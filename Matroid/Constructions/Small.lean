@@ -56,15 +56,15 @@ lemma eq_circuitOn_of_encard_ground_le_two [M.Loopless] [M.Coloopless] [M.Nonemp
     (hM : M.E.encard ≤ 2) : ∃ a b, a ≠ b ∧ M = circuitOn {a, b} := by
   wlog hr : 2 * M.eRank ≤ M.E.encard generalizing M with aux
   · have hrr := M.eRank_add_eRank_dual
-    obtain ⟨a, b, hab, hM⟩ := aux (M := M✶) (by simpa) (by enat_to_nat!; lia)
+    obtain ⟨a, b, hab, hM⟩ := aux (M := M✶) (by simpa) (by basify; lia)
     refine ⟨a, b, hab, ?_⟩
     rwa [← dual_inj, ← unifOn_pair_one hab, unifOn_one_dual]
   obtain heq | hlt := hM.eq_or_lt
-  · obtain ⟨E, rfl⟩ := M.eq_unifOn_of_eRank_le_one (by enat_to_nat! <;> lia)
+  · obtain ⟨E, rfl⟩ := M.eq_unifOn_of_eRank_le_one (by basify; lia)
     obtain ⟨a, b, hab, rfl : E = {a, b}⟩ := encard_eq_two.1 heq
     exact ⟨a, b, hab, unifOn_pair_one hab⟩
   have hpos := M.eRank_pos
-  enat_to_nat! <;> lia
+  basify; lia
 
 /-- A loopless, coloopless matroid on at most three elements is uniform.  -/
 lemma eq_unifOn_of_encard_ground_le_three [M.Loopless] [M.Coloopless] (hne : M.Nonempty)
@@ -74,13 +74,13 @@ lemma eq_unifOn_of_encard_ground_le_three [M.Loopless] [M.Coloopless] (hne : M.N
   · have hrr := M.eRank_add_eRank_dual
     obtain ⟨E, i, h0i, hiE, hE3, heq⟩ := aux (M := M✶)
       (by simp [← ground_nonempty_iff, hne.ground_nonempty])
-      (by simpa) (by rw [dual_dual]; enat_to_nat!; lia)
+      (by simpa) (by rw [dual_dual]; basify; lia)
     obtain ⟨j, hj⟩ := exists_add_of_le hiE.le
-    lift j to ℕ using (by enat_to_nat!)
-    refine ⟨E, j, by enat_to_nat!; lia, by enat_to_nat!; lia, hE3, ?_⟩
+    lift j to ℕ using (by basify)
+    refine ⟨E, j, by basify; lia, by basify; lia, hE3, ?_⟩
     rw [← dual_inj, heq, unifOn_dual_eq' (by rwa [add_comm])]
   have hrr := M.eRank_add_eRank_dual
-  obtain ⟨E, rfl⟩ := M.eq_unifOn_of_eRank_le_one (by enat_to_nat! <;> lia)
+  obtain ⟨E, rfl⟩ := M.eq_unifOn_of_eRank_le_one (by basify; lia)
   refine ⟨E, 1, by simp, unifOn_coloopless_iff.1 (by assumption) hne.ground_nonempty, hM, rfl⟩
 
 /-- A loopless, coloopless three-element matroid is a triangle or triad.  -/
@@ -92,7 +92,7 @@ lemma eq_unifOn_of_encard_ground_eq_three [M.Loopless] [M.Coloopless] (hM : M.E.
   rw [unifOn_ground_eq, encard_eq_three] at hM
   obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := hM
   refine ⟨a, b, c, hab, hac, hbc, ?_⟩
-  obtain rfl | rfl : i = 1 ∨ i = 2 := by enat_to_nat!; lia
+  obtain rfl | rfl : i = 1 ∨ i = 2 := by basify; lia
   · exact .inl rfl
   refine .inr ?_
   rw [circuitOn_eq_unifOn]
@@ -117,7 +117,7 @@ lemma eq_of_encard_ground_eq_two (hM2 : M.E.encard = 2) : ∃ (e f : α) (_hef :
   simp only [disjointSum_ground_eq, loopyOn_ground, freeOn_ground] at hM2
   rw [encard_union_eq (by simp [hML, hMK]), encard_union_eq hLK] at hM2
   obtain ⟨e, f, hef, rfl⟩ := eq_circuitOn_of_encard_ground_le_two (M := M₀)
-    (by enat_to_nat! <;> lia)
+    (by basify; lia)
   obtain ⟨rfl, rfl⟩ : L = ∅ ∧ K = ∅ := by simpa [encard_pair hef] using hM2
   grind [loopyOn_empty, freeOn_empty, disjointSum_emptyOn]
 
@@ -138,7 +138,7 @@ lemma eq_freeOn_of_eRank_le_one_of_simple [M.Nonempty] [M.Simple] (hM : M.eRank 
   obtain ⟨x, hx⟩ := hnt.nonempty
   obtain ⟨y, hy, hxy⟩ := hnt.exists_ne x
   exact False.elim <| (encard_pair hxy.symm ▸ (M.pair_indep hx hy).encard_le_eRank.trans_lt
-    (by enat_to_nat!; lia)).ne rfl
+    (by basify; lia)).ne rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- There are nine isomorphism classes of three-element matroids. -/
@@ -171,7 +171,7 @@ lemma encard_eq_three_iff_eq (hM : M.E.encard = 3) : ∃ (a b c : α) (hab : a �
     obtain rfl : M = M₀ := by simpa using hMs
     obtain ⟨a, b, c, hab, hac, hbc, rfl | rfl⟩ := eq_unifOn_of_encard_ground_eq_three h3 <;> grind
   obtain ⟨e, f, hef, rfl⟩ := eq_circuitOn_of_encard_ground_le_two (M := M₀)
-    (by enat_to_nat! <;> lia)
+    (by basify; lia)
   have hLK1 : L.encard + K.encard = 1 := by
     simpa [encard_pair hef, show (3 : ℕ∞) = 2 + 1 from rfl] using hM
   simp only [circuitOn_ground, disjoint_insert_left, disjoint_singleton_left] at hMK hML
@@ -208,13 +208,13 @@ lemma isFiniteUniform_two_four_of_encard_ground_le_four_simple_simple_dual (hME 
   wlog hMr : 2 * M.eRank ≤ M.E.encard generalizing M with aux
   · have hrr := M.eRank_add_eRank_dual
     rw [← dual_ground] at hrr hMr
-    exact (aux (M := M✶) (by simpa) (by enat_to_nat!; lia)).of_dual
+    exact (aux (M := M✶) (by simpa) (by basify; lia)).of_dual
   have hrr := M.eRank_add_eRank_dual
-  have hM : M.Finite := ⟨finite_of_encard_le_ofNat hME⟩
-  obtain h2 | ⟨e, rfl⟩ := M.isFiniteRankUniform_or_freeOn_of_eRank_le_two <| by enat_to_nat! <;> lia
+  have hM : M.Finite := ⟨Set.finite_of_encard_le_coe (k := 4) hME⟩
+  obtain h2 | ⟨e, rfl⟩ := M.isFiniteRankUniform_or_freeOn_of_eRank_le_two <| by basify; lia
   · have := h2.eRank_eq
     obtain ⟨b, n, hMbn, hb, hn⟩ := h2.exists_isFiniteUniform_of_finite
-    obtain rfl : b = 2 := by enat_to_nat! <;> lia
+    obtain rfl : b = 2 := by basify; lia
     rwa [← hMbn.add_eq] at hMbn
   simp at hMr
 

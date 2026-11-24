@@ -63,13 +63,13 @@ lemma IsTriangle.nonempty_isMinor_delete_of_isMinor_contract' (h : M.IsTriangle 
   · exact False.elim <| hsi <| hN.simple <| Order.add_one_le_of_lt h4
   rw [show (3 : ℕ∞) = 2 + 1 from rfl] at hN hM
   obtain ⟨a, rfl | rfl | b, n, hNab, hab, hba, -⟩ :=
-    hN.isFiniteUniform_of_encard_le (by enat_to_nat! <;> lia) (by simp)
+    hN.isFiniteUniform_of_encard_le (by basify <;> lia) (by simp)
   · simp [hNab.simple_iff] at hsi
   · have ha : a ≤ 1 := by simpa [hNab.simple_iff] using hsi
     rw [zero_add] at hNab
     obtain ⟨C, hCn, hCfin, rfl⟩ := hNab.exists_eq_circuitOn
     rw [nonempty_circuitOn_isoMinor_iff_of_finite hCn hCfin]
-    obtain ⟨C', hC'⟩ := (hM.connected_deleteElem (by enat_to_nat!; lia) f).exists_isCircuit_of_ne
+    obtain ⟨C', hC'⟩ := (hM.connected_deleteElem (by basify; lia) f).exists_isCircuit_of_ne
       (by grind) (by grind) h.ne₁₃
     refine ⟨C', hC'.1, ?_⟩
     grw [← show ({e, g} : Set α) ⊆ C' by grind, encard_pair h.ne₁₃, ← circuitOn_ground (C := C),
@@ -82,18 +82,18 @@ lemma IsTriangle.nonempty_isMinor_delete_of_isMinor_contract' (h : M.IsTriangle 
   simp_rw [show K.encard = (circuitOn K).E.encard from rfl, ← hKN, hNab.encard_eq, ← hNab.add_eq]
   refine exists_isCircuit_encard_ge_three ?_ ?_
   · have hne : (M ＼ {f})✶.Nonempty := ⟨e, h.mem_ground₁, h.ne₁₂⟩
-    exact (hM.deleteElem (by enat_to_nat!; lia) f).dual.connected rfl.le
+    exact (hM.deleteElem (by basify; lia) f).dual.connected rfl.le
   by_contra! hlt
   rw [dual_delete, ← ENat.add_one_lt_add_one_iff,
    h.isNonColoop₂.isNonloop_dual.eRank_contractElem_add_one, ENat.lt_add_one_iff (by simp)] at hlt
   have hc1 : M.eConn {e, f, g} ≤ 1 := by
     have hc := (M.eRk_add_eRk_dual_eq {e, f, g}).symm.le
     grw [h.three_elements, h.eRk, eRk_le_eRank] at hc
-    enat_to_nat! <;> lia
-  obtain h2 | h3 := hM.encard_eq_or_encard_compl_eq (X := {e, f, g}) (by enat_to_nat! <;> lia)
+    basify <;> lia
+  obtain h2 | h3 := hM.encard_eq_or_encard_compl_eq (X := {e, f, g}) (by basify <;> lia)
   · simp [← h2, h.three_elements] at hc1
   rw [← encard_sdiff_add_encard_of_subset h.subset_ground, h.three_elements] at h5
-  enat_to_nat! <;> lia
+  basify; lia
 
 lemma IsTriangle.nonempty_isMinor_remove_of_isMinor_remove (h : (M.bDual b).IsTriangle {e, f, g})
     (hM : M.TutteConnected 3) (h5 : 5 ≤ M.E.encard) (hNM : Nonempty (N ≤i M.remove (!b) {e}))
@@ -203,7 +203,7 @@ theorem splitterTheorem [M.Finite] {N : Matroid α} (hM : M.TutteConnected 3) (h
   · exact splitter_small hM h5.le hNM hN
   by_cases! hex :
       ∀ e b, e ∈ M.E → Nonempty (N ≤i M.remove b {e}) → ∀ T, (M.bDual !b).IsTriangle T → e ∉ T
-  · exact splitter_no_triangle_minor hM (by enat_to_nat!; lia) hNM hN hex
+  · exact splitter_no_triangle_minor hM (by basify; lia) hNM hN hex
   have h4 : 4 ≤ M.E.encard := le_trans (by simp) h5
   by_contra! hcon
   -- find a length-four fan `F₀` whose first element is removable in the right way for `N`.

@@ -22,9 +22,10 @@ namespace Set
 
 theorem image_val_eq_coe (s : Set α) (x : Set s) : (fun a : s ↦ a.1) '' x = ↑x := rfl
 
-@[simp] theorem image_val_image_eq (s : Set α) (t : Set s) (f : α → β) :
+@[simp]
+theorem image_val_image_eq (s : Set α) (t : Set s) (f : α → β) :
     (fun (x : s) ↦ f ↑x) '' t = f '' (↑t) :=
-  Eq.symm (image_image f Subtype.val t)
+  (Set.image_image f Subtype.val t).symm
 
 theorem Subset.eq_image_val {s x : Set α} (hsx : x ⊆ s) : ∃ (y : Set s), x = ↑y :=
   ⟨s ↓∩ x, by simpa⟩

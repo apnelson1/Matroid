@@ -445,7 +445,7 @@ lemma mixedLineOfEnsembleMap_edgeDisjoint [DecidableEq α]
     (A : L'(G).VertexEnsemble (inl s) (inl t) ι) : (mixedLineOfEnsembleMap A).edgeDisjoint := by
   classical
   rintro i j hne
-  simp only [onFun, mixedLineOfEnsembleMap, disjoint_iff_forall_notMem, mem_edgeSet_iff]
+  simp only [onFun, mixedLineOfEnsembleMap, disjoint_left, mem_edgeSet_iff]
   intro e hei hej
   have h1 := mem_of_mem_walkOfMixedLineGraph_edge (A.isPath i).isWalk (A.first_eq i) (A.last_eq i)
     hei

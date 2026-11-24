@@ -79,7 +79,7 @@ lemma IsTriangle.nontrivial (h : M.IsTriangle T) : T.Nontrivial :=
   (h.nontrivial_diff_singleton h.nonempty.some).mono sdiff_subset
 
 lemma IsTriangle.finite (h : M.IsTriangle T) : T.Finite := by
-  simp [← encard_lt_top_iff, h.three_elements]
+  simp +decide [← encard_lt_top_iff, h.three_elements]
 
 -- the lemmas ahead allow one to comfortably work with terms of the form `IsTriangle {e, f, g}`
 -- rather than `IsTriangle T`.
@@ -287,7 +287,7 @@ lemma IsTriad.mem_ground₃ (h : M.IsTriad {e, f, g}) : g ∈ M.E :=
 lemma IsTriangle.eRk (hT : M.IsTriangle T) : M.eRk T = 2 := by
   have h := hT.three_elements
   rw [← hT.isCircuit.eRk_add_one_eq] at h
-  enat_to_nat!; lia
+  basify; lia
 
 lemma IsTriad.eRk_dual (hT : M.IsTriad T) : M✶.eRk T = 2 :=
   hT.dual_isTriangle.eRk
@@ -324,7 +324,8 @@ lemma isTriangle_of_dep_of_encard_le [h : M.Simple] (hT : M.Dep T) (hcard : T.en
   rw [← three_le_girth_iff] at h
   refine ⟨hT.isCircuit_of_encard_le_girth ?_ (hcard.trans h),
       hcard.antisymm (h.trans hT.girth_le_card)⟩
-  grw [← encard_lt_top_iff]; enat_to_nat!
+  grw [← encard_lt_top_iff]
+  basify
 
 @[mk_iff]
 structure Triassic (M : Matroid α) : Prop where

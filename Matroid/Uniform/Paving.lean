@@ -207,7 +207,7 @@ lemma IsPaving.encard_eq_or_eq_of_isCircuit (hM : M.IsPaving) (hC : M.IsCircuit 
     C.encard = M.eRank ∨ C.encard = M.eRank + 1 := by
   have := hM.eRelRk_ground_le_of_dep hC.dep
   rw [← eRk_ground, ← M.eRelRk_add_eRk_of_subset hC.subset_ground, ← hC.eRk_add_one_eq]
-  eomega
+  bomega
 
 /-- Every base in a non-free paving matroid is nearly a circuit. -/
 lemma IsPaving.exists_isCircuit_of_isBase [M✶.RankPos] (hM : M.IsPaving) (hB : M.IsBase B) :

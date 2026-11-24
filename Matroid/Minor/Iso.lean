@@ -440,13 +440,13 @@ lemma IsoMinor.rank_le (e : N ≤i M) [RankFinite M] : N.rank ≤ M.rank := by
 lemma IsoMinor.encard_ground_le (e : N ≤i M) : N.E.encard ≤ M.E.encard := by
   obtain ⟨M₀, hM₀, i, -⟩ := e.exists_iso
   convert encard_le_encard hM₀.subset
-  exact i.toEquiv.encard_eq
+  exact Set.encard_congr i.toEquiv
 
 lemma StrictIsoMinor.encard_ground_lt (e : N <i M) (hN : N.Finite) : N.E.encard < M.E.encard := by
   obtain ⟨M₀, hM₀, i, -⟩ := e.exists_iso
-  rw [i.toEquiv.encard_eq]
+  rw [Set.encard_congr i.toEquiv]
   refine Finite.encard_lt_encard ?_ hM₀.ssubset
-  rw [← encard_lt_top_iff, ← i.toEquiv.encard_eq, encard_lt_top_iff]
+  rw [← encard_lt_top_iff, ← Set.encard_congr i.toEquiv, encard_lt_top_iff]
   exact N.ground_finite
 
 structure IsDeletableSet (M : Matroid α) (N : Matroid β) (D : Set α) where

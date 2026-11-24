@@ -88,7 +88,7 @@ lemma Q1_inter_right (h : P.IsRightLeg A S T) : V(h.Q1) ∩ T ⊆ {P.first} := b
 
 lemma Q1_disjoint_right_of_nonempty (h : P.IsRightLeg A S T) (hP : P.Nonempty) :
     Disjoint V(h.Q1) T := by
-  rw [disjoint_iff_forall_notMem]
+  rw [disjoint_left]
   rintro x hxQ1 hxT
   obtain rfl := h.Q1_inter_right ⟨hxQ1, hxT⟩
   exact (first_ne_last_iff h.nodup).mpr hP <| h.eq_last_of_mem first_mem hxT
@@ -216,7 +216,7 @@ lemma path_remove_Q_disjoint_bQ2 (h : P.IsRightLeg A S T) :
   rw [h.bQ2_vertexSet, disjoint_union_right]
   have hdj := A.path_remove_vertexSet_disjoint h.Q_mem
   refine ⟨?_, hdj.mono_right h.Q2_isSuffix.subset⟩
-  rw [disjoint_iff_forall_notMem] at hdj ⊢
+  rw [disjoint_left] at hdj ⊢
   rintro x hxQ hxP
   obtain rfl := h.eq_first_of_mem hxP <| by simp_all
   exact hdj hxQ (A.mem_of_vertex h.first_mem)

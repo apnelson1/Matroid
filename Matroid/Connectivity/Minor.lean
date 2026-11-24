@@ -526,7 +526,7 @@ lemma eConn_contract_diff_eq_eConn_project (M : Matroid α) (C X : Set α) :
 lemma eConn_contract_eq_eConn_project (M : Matroid α) (X C : Set α) :
     (M ／ C).eConn X = (M.project C).eConn X := by
   rw [← eConn_contract_diff_eq_eConn_project, ← eConn_inter_ground, eq_comm, ← eConn_inter_ground,
-    contract_ground, eq_comm, sdiff_inter_sdiff_right, inter_sdiff_assoc]
+    contract_ground, eq_comm, ← sdiff_inter_distrib_right, inter_sdiff_assoc]
 
 lemma eConn_contract_eq_eConn_contract_diff (M : Matroid α) (X C : Set α) :
     (M ／ C).eConn X = (M ／ C).eConn (X \ C) := by
@@ -779,7 +779,7 @@ lemma eConn_eq_zero_of_dep_dep {X : Set α} (hX : X.encard ≤ 2) (hd : M.Dep X)
   grw [← ENat.add_one_le_add_one_iff, add_assoc (eRk ..), hd'.eRk_add_one_le_encard,
     add_comm (M.eRk X), ← ENat.add_one_le_add_one_iff, add_assoc (encard ..),
     hd.eRk_add_one_le_encard, add_assoc, one_add_one_eq_two] at hr
-  enat_to_nat!
+  basify
   lia
 
 lemma eConn_insert_le_eConn_contract_add_one (M : Matroid α) (X : Set α) (e : α) :

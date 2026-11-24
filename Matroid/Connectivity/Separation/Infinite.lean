@@ -113,12 +113,12 @@ lemma CyclicallyConnected.encard_le (h : M.CyclicallyConnected ⊤) :
     M.E.encard ≤ 2 * M.eRank + 1 := by
   by_contra! hlt
   obtain ⟨D, hDE, hD⟩ :=
-    exists_subset_encard_eq (k := M.eRank + 1) (s := M.E) (by enat_to_nat!; lia)
+    exists_subset_encard_eq (k := M.eRank + 1) (s := M.E) (by basify; lia)
   have hle' : M.eRank + 1 ≤ (M.E \ D).encard := by
     rw [← encard_sdiff_add_encard_of_subset hDE] at hlt
-    enat_to_nat! <;> lia
+    basify; lia
   obtain ⟨D', hD'E, hD'⟩ := exists_subset_encard_eq hle'
-  have hrt : ¬ M.RankInfinite := by rw [← eRank_eq_top_iff]; enat_to_nat!
+  have hrt : ¬ M.RankInfinite := by rw [← eRank_eq_top_iff]; basify
   refine (h.inter_nonempty_of_dep_dep ?_ ?_).not_disjoint (disjoint_sdiff_right.mono_right hD'E)
   · rw [← not_indep_iff]
     exact fun hi ↦ hrt <| by simpa [hD] using hi.encard_le_eRank
@@ -154,7 +154,7 @@ lemma unifOn_tutteConnected_top_iff {E : Set α} {k : ℕ} (hkE : k ≤ E.encard
       sdiff_subset, tutteDegen_iff]
   intro X hX
   have hcard := encard_sdiff_add_encard_of_subset hX
-  enat_to_nat!; lia
+  basify; lia
 
 
 /-- `U₃,₈` (for example) is `(3 + 1)`-connected with rank `3`, but not `(4 + 1)` connected;
@@ -192,9 +192,9 @@ lemma unifOn_tutteConnected_iff {E : Set α} {r : ℕ} (hrE : r ≤ E.encard) :
   · exact hconn.mono le_top
   obtain ⟨hkr, hkrE⟩ := (or_iff_left hconn).1 h
   rw [unifOn_tutteConnected_top_iff hrE] at hconn
-  have : 2 * k + 2 ≤ E.encard := by enat_to_nat!; lia
+  have : 2 * k + 2 ≤ E.encard := by basify; lia
   rw [tutteConnected_iff_verticallyConnected_girth
-    (by rw [unifOn_ground_eq]; enat_to_nat!; lia),
+    (by rw [unifOn_ground_eq]; basify; lia),
     le_girth_iff, verticallyConnected_iff_forall]
   refine ⟨fun P hPconn hPsep ↦ ?_, fun C hC ↦ ?_⟩
   · simp_rw [isVerticalSeparation_iff_forall_nonspanning, ← Separation.not_spanning_iff,
@@ -202,7 +202,7 @@ lemma unifOn_tutteConnected_iff {E : Set α} {r : ℕ} (hrE : r ≤ E.encard) :
     rw [← (unifOn_ground_eq E (k := r)), ← eRank_add_eRank_dual,
       ← Indep.eConn_eq_of_compl_indep (I := P true), P.eConn_eq, unifOn_eRank_eq,
       min_eq_right hrE, add_comm, WithTop.add_le_add_iff_left (ENat.natCast_ne_top r)] at hkrE
-    · enat_to_nat! <;> lia
+    · enat_to_nat! with k <;> lia
     · simpa [(hPsep true).le] using P.subset_ground
     rw [P.compl_true]
     simpa [(hPsep false).le] using P.subset_ground
@@ -218,20 +218,19 @@ lemma IsFiniteRankUniform.tutteConnected_iff {a : ℕ} (ha : M.IsFiniteRankUnifo
   rw [unifOn_tutteConnected_iff haE, unifOn_ground_eq]
   convert Iff.rfl
   · refine ⟨fun h ↦ h.encard_eq, fun h ↦ ⟨ha, by simpa, ?_⟩⟩
-    rw [unifOn_dual_eq' (j := a) (by simp [h, two_mul]), unifOn_eRank_eq' (by enat_to_nat! <;> lia)]
+    rw [unifOn_dual_eq' (j := a) (by simp [h, two_mul]), unifOn_eRank_eq' (by basify)]
   · rw [isFiniteUniform_iff _ _ _ _, and_iff_right ha]
-    refine ⟨fun h ↦ ?_, fun h ↦ ⟨by enat_to_nat! <;> lia, ?_, ?_⟩⟩
+    refine ⟨fun h ↦ ?_, fun h ↦ ⟨by basify; lia, ?_, ?_⟩⟩
     · rw [unifOn_ground_eq] at h
-      enat_to_nat! <;> lia
+      basify <;> lia
     · rw [unifOn_ground_eq]
-      enat_to_nat! <;> lia
-    rw [unifOn_dual_eq' (j := a - 1), unifOn_eRank_eq' (by enat_to_nat! <;> lia)]
-    enat_to_nat! <;> lia
+      basify; lia
+    rw [unifOn_dual_eq' (j := a - 1), unifOn_eRank_eq' (by basify; lia)]
+    basify; lia
   rw [isFiniteUniform_iff _ _ _ _, and_iff_right ha, unifOn_ground_eq, Nat.cast_add, Nat.cast_mul,
     Nat.cast_ofNat, Nat.cast_one, and_iff_left_iff_imp]
   intro hE
-  rw [unifOn_dual_eq' (j := a + 1) (by enat_to_nat! <;> lia), unifOn_eRank_eq'
-    (by enat_to_nat! <;> lia)]
+  rw [unifOn_dual_eq' (j := a + 1) (by basify; lia), unifOn_eRank_eq' (by basify; lia)]
 
 lemma IsFiniteUniform.tutteConnected_iff {a b n : ℕ} (ha : M.IsFiniteUniform a b n) :
     M.TutteConnected (k + 1) ↔ (k ≤ a ∧ k ≤ b) ∨ a = b ∨ a = b + 1 ∨ b = a + 1 := by
@@ -247,7 +246,7 @@ lemma IsFiniteUniform.tutteConnected_iff {a b n : ℕ} (ha : M.IsFiniteUniform a
     · rw [h, Nat.add_one_sub_one]
       exact (h.symm ▸ ha).congr₃ <| by lia
     rw [← ENat.natCast_inj, ENat.natCast_add, ← ha.eRank_dual_eq, h.2.eRank_dual_eq]
-    enat_to_nat! <;> lia
+    basify; lia
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · exact (h.symm ▸ ha).congr₃ <| by lia
   rw [← ENat.natCast_inj, ← ha.eRank_dual_eq, h.eRank_dual_eq]
@@ -276,7 +275,7 @@ lemma TutteConnected.girth_ge_of_not_tutteConnected_top (h : M.TutteConnected k)
   obtain rfl | ⟨k, rfl⟩ := k.eq_zero_or_exists_eq_add_one; simp
   refine h.girth_ge ?_
   contrapose! h_top
-  exact h.tutteConnected_top_of_encard_add_one_le <| by enat_to_nat!; lia
+  exact h.tutteConnected_top_of_encard_add_one_le <| by basify; lia
 
 -- /-- In a `3`-connected matroid with at most five elements,
 -- either `M ／ e` is `3`-connected for all `e`, or `M ＼ e` is `3`-connected for all `e`. -/
@@ -341,7 +340,7 @@ lemma IsUniform.tutteConnected_iff [M.Tame] (h : M.IsUniform) :
     exact h.isSparsePaving.rankFinite_or_rankFinite_dual.elim (False.elim ∘ hfin) id
   have hrle := M.eRank_lt_top
   have hr := M.eRank_add_eRank_dual
-  rw [tutteConnected_iff_verticallyConnected_girth (by enat_to_nat! <;> lia), le_girth_iff,
+  rw [tutteConnected_iff_verticallyConnected_girth (by basify; lia), le_girth_iff,
     verticallyConnected_iff_forall]
   refine ⟨fun P hP hsep ↦ ?_, fun C hC ↦ ?_⟩
   · rw [isVerticalSeparation_iff_forall_nonspanning] at hsep
@@ -353,13 +352,13 @@ lemma IsUniform.tutteConnected_iff [M.Tame] (h : M.IsUniform) :
     grw [← hle', ← P.union_eq, encard_union_le, ← h1.eRk_eq_encard, ← h2.eRk_eq_encard] at hr
     have hconn := M.eConn_add_eRank_eq (X := P true)
     rw [P.eConn_eq, P.compl_eq, Bool.not_true] at hconn
-    enat_to_nat! <;> lia
+    basify <;> lia
   rwa [← hC.eRk_add_one_eq, (h.spanning_of_dep hC.dep).eRk_eq, ENat.add_one_le_add_one_iff]
 
 lemma TutteConnected.exists_forall_remove_of_isUniform (hM : M.TutteConnected (k + 1))
     (hU : M.IsUniform) (hfin : M.Finite) : ∃ i, ∀ e, (M.remove i {e}).TutteConnected (k + 1) := by
   wlog hr : M.eRank ≤ M✶.eRank generalizing M with aux
-  · obtain ⟨i, hi⟩ := aux hM.dual hU.dual M.dual_finite (by rw [dual_dual]; enat_to_nat! <;> lia)
+  · obtain ⟨i, hi⟩ := aux hM.dual hU.dual M.dual_finite (by rw [dual_dual]; basify <;> lia)
     exact ⟨!i, fun e ↦ by simpa using (hi e).dual⟩
   suffices aux : ∀ e ∈ M.E, (M ＼ {e}).TutteConnected (k + 1)
   · refine ⟨false, fun e ↦ ?_⟩
@@ -367,15 +366,15 @@ lemma TutteConnected.exists_forall_remove_of_isUniform (hM : M.TutteConnected (k
     · rwa [remove_singleton_of_notMem he]
     exact aux e he
   obtain ⟨a, b, hu, ha, hb⟩ := hU.exists_isFiniteUniform_of_finite'
-  rw [hu.tutteConnected_iff, or_iff_right (show a ≠ b + 1 by enat_to_nat! <;> lia)] at hM
+  rw [hu.tutteConnected_iff, or_iff_right (show a ≠ b + 1 by basify <;> lia)] at hM
   intro e he
   obtain rfl | b := b
   · have hM : M.E = ∅ := by
       rw [← encard_eq_zero, ← M.eRank_add_eRank_dual]
-      enat_to_nat! <;> lia
+      basify <;> lia
     simp [hM] at he
   rw [(hu.deleteElem' he).tutteConnected_iff]
-  enat_to_nat! <;> lia
+  basify <;> lia
 
 /-- Every tame, infinitely Tutte-connected matroid is finite. -/
 lemma TutteConnected.finite_of_tame [M.Tame] (hM : M.TutteConnected ⊤) : M.Finite := by
@@ -386,7 +385,7 @@ lemma TutteConnected.finite_of_tame [M.Tame] (hM : M.TutteConnected ⊤) : M.Fin
     exact ⟨(aux hM.dual (by infer_instance)).ground_finite⟩
   grw [finite_iff, ← encard_lt_top_iff, hM.cyclicallyConnected.encard_le]
   have := M.eRank_lt_top
-  enat_to_nat!
+  basify
 
 lemma tutteConnected_top_iff_of_tame [M.Tame] : M.TutteConnected ⊤ ↔
     M.IsUniform ∧ M.Finite ∧ M.E.encard ≤ 2 * M.eRank + 1 ∧ 2 * M.eRank ≤ M.E.encard + 1 := by
@@ -395,7 +394,7 @@ lemma tutteConnected_top_iff_of_tame [M.Tame] : M.TutteConnected ⊤ ↔
   obtain ⟨E, k, hkE, rfl, h'⟩ := hU.exists_eq_unifOn
   rw [unifOn_tutteConnected_top_iff hkE]
   rw [unifOn_ground_eq, unifOn_eRank_eq' hkE] at hle hle'
-  enat_to_nat!; lia
+  enat_to_nat! with; lia
 
 lemma IsPaving.cyclicallyConnected (h : M.IsPaving) (hk : k < M.eRank) :
     M.CyclicallyConnected k := by
@@ -431,7 +430,7 @@ lemma IsSparsePaving.tutteConnected_of_eRank_gt_eRank_dual_ge (h : M.IsSparsePav
     simp only [cyclicallyConnected_dual_iff] at h''
     exact ⟨h'', h'⟩
   rw [← eRank_add_eRank_dual]
-  enat_to_nat!
+  basify
   lia
 
 lemma IsSparsePaving.tutteConnected_of_eRank_ge_eRank_dual_gt (h : M.IsSparsePaving)

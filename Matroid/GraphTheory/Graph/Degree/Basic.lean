@@ -262,7 +262,7 @@ lemma eDegree_eq_zero_iff_inc : G.eDegree v = 0 ↔ ∀ e, ¬ G.Inc e v := by
   simp [eDegree]
 
 lemma eDegree_eq_zero_iff_adj : G.eDegree v = 0 ↔ ∀ x, ¬ G.Adj v x := by
-  simp only [eDegree, tsum_eq_zero_iff, ENat.coe_eq_zero, incFun_vertex_eq_zero_iff]
+  simp only [eDegree, tsum_eq_zero_iff, Nat.cast_eq_zero, incFun_vertex_eq_zero_iff]
   exact ⟨fun h x ⟨e, hvx⟩ ↦ h e hvx.inc_left, fun h e ⟨y, hev⟩ ↦ h y hev.adj⟩
 
 lemma degree_eq_zero_iff_inc [G.LocallyFinite] : G.degree v = 0 ↔ ∀ e, ¬ G.Inc e v := by
@@ -419,7 +419,7 @@ lemma encard_adj_le_encard_inc : N(G, x).encard ≤ E(G, x).encard :=
 lemma encard_inc_le_eDegree : E(G, x).encard ≤ G.eDegree x := by
   rw [eDegree_eq_encard_add_encard, incEdges_eq_isLoopAt_union_isNonloopAt,
     encard_union_eq disjoint_isLoopAt_isNonLoopAt]
-  enat_to_nat! <;> omega
+  basify; omega
 
 lemma eDegree_eq_encard_inc [G.Loopless] : G.eDegree x = E(G, x).encard := by
   simp [eDegree_eq_encard_add_encard, not_isLoopAt, isNonloopAt_iff_inc_not_isLoopAt, IncEdges]

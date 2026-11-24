@@ -423,7 +423,7 @@ lemma IsModularPair.distrib_of_subset_left (hFX : M.IsModularPair F X) (hF : M.I
     (disjoint_sdiff_left.mono_right inter_subset_left).inter_eq, union_empty] at hsk
 
   have h := hsk.inter_closure_eq
-  simp only [contract_closure_eq, sdiff_inter_sdiff_right] at h
+  simp only [contract_closure_eq, ← sdiff_inter_distrib_right] at h
   rw [union_comm (F ∩ X), ← union_assoc, ← union_assoc, sdiff_union_self, union_right_comm,
     sdiff_union_inter, union_eq_self_of_subset_right hYF, sdiff_union_self, union_right_comm,
     inter_comm F, sdiff_union_inter, hF.closure, union_comm Y, inter_comm X, contract_loops_eq] at h
@@ -460,7 +460,7 @@ lemma isModularPair_iff_forall_distrib_of_subset_left (hF : M.IsFlat F) (hXE : X
   · rw [← skew_iff_isBases_skew hIF' hIX', hIF'.indep.skew_iff_disjoint_union_indep hIX'.indep,
       hI.indep.contract_indep_iff, ← union_sdiff_distrib, sdiff_union_of_subset,
       and_iff_right disjoint_sdiff_left, and_iff_left hIu]
-    · rw [disjoint_iff_inter_eq_empty, sdiff_inter_sdiff_right, sdiff_eq_empty]
+    · rw [disjoint_iff_inter_eq_empty, ← sdiff_inter_distrib_right, sdiff_eq_empty]
       rw [hI.eq_of_subset_indep (hIF.indep.inter_right _) (subset_inter hIIF hIIX)]
       exact inter_subset_inter hIF.subset hIX.subset
     exact hIIF.trans subset_union_left

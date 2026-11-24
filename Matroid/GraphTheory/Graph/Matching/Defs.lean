@@ -107,7 +107,7 @@ lemma IsMatching.eDegree_le_two (hM : G.IsMatching M) (x : α) : (G ↾ M).eDegr
   have bound := hM.incEdges_encard_le_one x
   rw [incEdges_eq_isLoopAt_union_isNonloopAt,
     encard_union_eq (disjoint_isLoopAt_isNonLoopAt)] at bound
-  enat_to_nat!; omega
+  bomega
 
 @[simp, grind .]
 lemma IsMatching.maxDegreeLE_two (hM : G.IsMatching M) : (G ↾ M).MaxDegreeLE 2 :=
@@ -433,7 +433,7 @@ lemma exists_isMaxMatching' (G : Graph α β) (hν : ν(G) ≠ ⊤) : ∃ M, G.I
       intro i hi j hj heq
       have hi_le : i ≤ ν(G) := le_matchingNumber_of_mem_matchingNumberSet hi
       have hj_le : j ≤ ν(G) := le_matchingNumber_of_mem_matchingNumberSet hj
-      enat_to_nat!
+      basify
       simp only [ENat.toNat_natCast] at heq
       assumption
     have im_eq : ENat.toNat '' G.matchingNumberSet ⊆ {i | i ≤ ν(G).toNat} := by
@@ -928,7 +928,7 @@ lemma IsPathGraph.eDegree_eq_one_or_two (hP : P.IsPathGraph) (hne : E(P).Nonempt
   have deg_ge := hP.degreePos hne
   rw [degreePos_iff'] at deg_ge
   specialize deg_ge hxP
-  enat_to_nat!; omega
+  bomega
 
 lemma IsPathGraph.eq_first_or_last_or_inner (hP : P.IsPathGraph) (hxP : x ∈ V(P)) :
     x = hP.first ∨ x = hP.last ∨ P.eDegree x = 2 := by

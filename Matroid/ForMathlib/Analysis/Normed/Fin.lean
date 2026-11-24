@@ -15,13 +15,16 @@ one-dimensional cell of a CW structure needs all of them.
 
 open Set Metric
 
-@[simp] lemma norm_le_one_iff_fin_one (x : Fin 1 → ℝ) : ‖x‖ ≤ 1 ↔ ‖x 0‖ ≤ 1 := by
-  simp [Pi.norm_def]
+@[simp]
+lemma norm_le_one_iff_fin_one (x : Fin 1 → ℝ) : ‖x‖ ≤ 1 ↔ ‖x 0‖ ≤ 1 := by
+  simp [pi_norm_le_iff_of_nonneg]
 
-@[simp] lemma norm_lt_one_iff_fin_one (x : Fin 1 → ℝ) : ‖x‖ < 1 ↔ ‖x 0‖ < 1 := by
-  simp [Pi.norm_def]
+@[simp]
+lemma norm_lt_one_iff_fin_one (x : Fin 1 → ℝ) : ‖x‖ < 1 ↔ ‖x 0‖ < 1 := by
+  simp [pi_norm_lt_iff]
 
-@[simp] lemma norm_eq_one_iff_fin_one (x : Fin 1 → ℝ) : ‖x‖ = 1 ↔ ‖x 0‖ = 1 := by
+@[simp]
+lemma norm_eq_one_iff_fin_one (x : Fin 1 → ℝ) : ‖x‖ = 1 ↔ ‖x 0‖ = 1 := by
   simp [Pi.norm_def]
 
 /-- The unit sphere of `Fin 1 → ℝ` is its two-point boundary. -/

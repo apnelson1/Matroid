@@ -625,7 +625,7 @@ lemma between.extend_right_le_two (hAST : A.between S (T ∪ V(P))) (hP : G.IsPa
     rw [symmDiff_of_ge (union_subset_union sdiff_subset (by simp [pair_subset])), ← sdiff_sdiff,
       union_diff_diff]
     apply Disjoint.mono_right <| sdiff_subset
-    rw [disjoint_comm, disjoint_iff_forall_notMem]
+    rw [disjoint_comm, disjoint_left]
     simp only [List.countP_eq_zero, mem_vertex, decide_eq_true_eq] at h0
     exact h0
 

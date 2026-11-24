@@ -44,12 +44,12 @@ lemma IsAugmenter.matched_vertexSet_eq' (hP : G.IsAugmenter M P) :
 lemma IsAugmenter.maxDegreeLE_two (hP : G.IsAugmenter M P) : P.MaxDegreeLE 2 := by
   rw [maxDegreeLE_iff']
   intro x hx
-  obtain (h | h) := hP.eDegree_eq_one_or_two hx <;> (enat_to_nat!; omega)
+  obtain (h | h) := hP.eDegree_eq_one_or_two hx <;> bomega
 
 lemma IsAugmenter.degreePos (hP : G.IsAugmenter M P) : P.DegreePos := by
   rw [degreePos_iff']
   intro x hx
-  obtain (h | h) := hP.eDegree_eq_one_or_two hx <;> (enat_to_nat!; omega)
+  obtain (h | h) := hP.eDegree_eq_one_or_two hx <;> basify
 
 lemma IsAugmenter.edgeSet_nonempty (hP : G.IsAugmenter M P) : E(P).Nonempty := by
   have ⟨x, e, hex⟩ := hP.exists_isLeaf
@@ -199,8 +199,7 @@ lemma IsAugmenter.matching_encard_add_one_le_diff_matching_encard [P.Loopless] (
   have VPM_fin : V(P, E(P) ∩ M).Finite := VP_fin.subset (incVertexSet_subset _ _)
   suffices hssub : V(P, E(P) ∩ M) ⊂ V(P) by
     have hlt := VPM_fin.encard_lt_encard hssub
-    enat_to_nat!
-    omega
+    bomega
   rw [ssubset_iff_exists]
   refine ⟨incVertexSet_subset _ _, ?_⟩
   obtain ⟨x, hx⟩ := hP.exists_isLeaf
@@ -231,7 +230,7 @@ lemma IsMaxMatching.not_isAugmenter [G.EdgeFinite] (hM : G.IsMaxMatching M) (P :
     hP.symmDiff_matching_isMatching hM.toIsMatching
   have := hP.matching_encard_add_one_le_symmDiff_matching_encard hM.toIsMatching
   have := hM.max _ M'_isMatching
-  enat_to_nat!; omega
+  bomega
 
 /-
  sketch of other direction:
@@ -463,7 +462,7 @@ lemma exists_isAugmenter_of_matching_encard_lt [G.Loopless] [G.EdgeFinite] (hM :
     rw [degreePos_iff'] at P_degPos
     have := P_degPos (vertexSet_mono hP'P.le hx)
     rw [hP'P.isClosedSubgraph.eDegree_eq hx]
-    enat_to_nat! <;> omega
+    bomega
   have _ : P'.Loopless := ‹P.val.Loopless›.mono hP'P.le
 
   refine ⟨P', hP'P.le.trans P.2, P'_deg, ⟨hP'_path.first, hP'_path.isLeaf_first ?_⟩,
@@ -475,7 +474,7 @@ lemma exists_isAugmenter_of_matching_encard_lt [G.Loopless] [G.EdgeFinite] (hM :
     -- we have (E(P') ∩ M).encard < (E(P') ∩ M').encard, and we want to show that E(P').encard ≠ 0
     intro bad
     have : (E(P') ∩ M').encard ≤ E(P').encard := encard_le_encard inter_subset_left
-    enat_to_nat! <;> omega
+    bomega
   -- the leaf vertices of P' are exactly those matched by one of M or M'
   have P'_leaf : {x | P'.eDegree x = 1} = V(P', M) \ V(P', M') ∪ V(P', M') \ V(P', M) := by
     ext x
@@ -515,7 +514,7 @@ lemma exists_isAugmenter_of_matching_encard_lt [G.Loopless] [G.EdgeFinite] (hM :
       by_contra hcon
       have h : (E(P') ∩ M').encard ≤ E(P').encard := encard_le_encard (inter_subset_left)
       clear P'_deg
-      enat_to_nat! <;> omega
+      bomega
     simp only [eDegree_eq_one_iff, hP'_path.setOf_isLeaf_eq nontrivial]
     exact encard_pair <| hP'_path.first_ne_last nontrivial
 

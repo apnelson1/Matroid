@@ -480,10 +480,10 @@ lemma mapEquiv_extendBy [DecidableEq α] (U : M.ModularCut) (he : e ∉ M.E) (hf
   · simp [mapEquiv_eq_map]
   refine Eq.symm <| ext_indep ?_ fun I (hI : I ⊆ insert f M.E) ↦ ?_
   · rw [extendBy_E, mapEquiv_ground_eq, extendBy_E, image_insert_eq,
-      Equiv.swap_apply_left, (Equiv.bijOn_swap' (by simp [he, hf])).image_eq]
+      Equiv.swap_apply_left, (Equiv.swap_bijOn_self (by simp [he, hf])).image_eq]
   simp only [extendBy_Indep, mapEquiv_indep_iff, Equiv.symm_swap]
   by_cases! hfI : f ∉ I
-  · rw [(Equiv.bijOn_swap' (by grind)).image_eq, extIndep_iff_of_notMem (by grind),
+  · rw [(Equiv.swap_bijOn_self (by grind)).image_eq, extIndep_iff_of_notMem (by grind),
       extIndep_iff_of_notMem (by grind)]
   rw [extIndep_iff_of_mem hfI, extIndep_iff_of_mem (by grind), Equiv.swap_comm,
     Equiv.swap_image_eq_exchange hfI (by grind), insert_sdiff_self_of_notMem (by grind)]

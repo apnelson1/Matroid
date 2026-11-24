@@ -93,7 +93,7 @@ lemma eConnAux_submod (M : Matroid α) (X Y : Set α) :
   rw [union_sdiff_self, eRk_eq_eRank subset_union_right, ← eConnAux] at h1 h2 hu hi
   simp_rw [← cast_rk_eq] at *
   clear hlt
-  enat_to_nat!
+  basify
   lia
 
 /-- The connectivity function of a matroid, given as a `ConnSystem`. -/

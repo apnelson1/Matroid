@@ -255,7 +255,7 @@ lemma IsFan.subset_ground (h : M.IsFan F b c) : {x | x ∈ F} ⊆ M.E := by
     simp [show e ∈ M.E by simpa using he.mem_ground, show f ∈ M.E by simpa using hf.mem_ground,
       Set.subset_def]
   | cons_triangle e x y F b c h heF hT ih =>
-    rwa [toSet_cons_eq, insert_subset_iff, and_iff_right (by simpa using hT.mem_ground₁)]
+    rwa [setOfPred_mem_cons, insert_subset_iff, and_iff_right (by simpa using hT.mem_ground₁)]
 
 lemma IsFan.ground_nontrivial (h : M.IsFan F b c) : M.E.Nontrivial := by
   grw [← two_le_encard_iff_nontrivial, ← h.subset_ground, h.nodup.encard_toSet_eq,
@@ -537,7 +537,7 @@ lemma IsFan.eRk_le (h : M.IsFan F b c) (hlen : 3 ≤ F.length) :
       cases b
       · grw [eRk_insert_le_add_one, mul_add, ih (by grind)]
         simp [h.bool_right_eq]
-        enat_to_nat! <;> lia
+        basify <;> lia
       grw [← eRk_closure_eq, closure_insert_eq_of_mem_closure, eRk_closure_eq, ih (by grind)]
       · simp [h.bool_right_eq]
       exact mem_of_mem_of_subset hT.mem_closure₁ <| M.closure_subset_closure <| by grind

@@ -95,7 +95,7 @@ lemma banana_connGE_iff : (banana u v F).ConnGE n ↔ n = 0 ∨ (n = 1 ∧ (u = 
     · simp only [mem_singleton_iff, insert_eq_of_mem, encard_singleton, Nat.cast_le_one] at hle
       lia
     have := encard_pair_le u v
-    enat_to_nat!
+    basify
     omega
   rintro (rfl | rfl)
   · simp
@@ -164,11 +164,11 @@ lemma IsComplete.edgeConnGE_iff [G.Finite] [G.Simple] (h : G.IsComplete) (hnt : 
     specialize hk _ (IsEdgeCut.of_vert u) ⟨e, by grind⟩
     rw [setLinkEdges_singleton_compl_eq_incEdges, encard_incEdges, h.neighbors hu,
       encard_sdiff_singleton_of_mem hu] at hk
-    eomega
+    bomega
   apply h.edgeConnGE |>.anti_right (n := k)
   have := G.vertexSet_finite.encard_lt_top.ne
   rw [ncard]
-  enat_to_nat!
+  basify
   rw [ENat.toNat_natCast]
   grind
 
@@ -177,7 +177,7 @@ lemma completeGraph_edgeConnGE_iff {n : ℕ} (hn : 1 < n) (k : ℕ) :
     (CompleteGraph n).EdgeConnGE k ↔ k + 1 ≤ n := by
   rw [completeGraph_isComplete n |>.edgeConnGE_iff (by use 0, by grind, 1, by grind, by simp) k]
   simp only [↓encard_vertexSet_completeGraph, Order.add_one_le_iff]
-  eomega
+  bomega
 
 lemma completeBipartiteGraph_connected {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
     (CompleteBipartiteGraph m n).Connected := by

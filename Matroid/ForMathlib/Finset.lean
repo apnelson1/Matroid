@@ -1,14 +1,13 @@
 -- import Mathlib.Data.Set.Finite.Basic -- inefficient import
 module
 
+public import Mathlib.Algebra.Ring.Int.Defs
+public import Mathlib.Data.Finset.CastCard
+public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Powerset -- inefficient import
 public import Mathlib.Order.Interval.Set.Basic
 
 @[expose] public section
--- import Mathlib.Data.Fintype.Lattice
--- import Mathlib.Data.Int.Cast.Basic
--- import Mathlib.Algebra.Group.Int
--- import Mathlib.Algebra.Ring.Int
 
 variable {α β : Type*} {s t r : Finset α} {a b : α}
 
@@ -19,6 +18,7 @@ variable [DecidableEq α]
 lemma sdiff_erase_notMem (h : a ∉ s) : s \ t.erase a = s \ t := by
   rw [sdiff_eq_sdiff_iff_inter_eq_inter, inter_erase, erase_eq_of_notMem (by simp [h])]
 
+@[deprecated sdiff_le_iff +typeChanged (since := "2026-11-24")]
 lemma sdiff_subset_iff : s \ t ⊆ r ↔ s ⊆ t ∪ r := sdiff_le_iff
 
 lemma pair_sdiff_left (hne : a ≠ b) : ({a, b} : Finset α) \ ({a} : Finset α) = {b} := by
@@ -32,10 +32,10 @@ lemma erase_eq_empty_of_mem {s : Finset α} {a : α} (h : a ∈ s) :
   rw [Finset.erase_eq_empty_iff, or_iff_right_iff_imp]
   aesop
 
+@[deprecated Finset.cast_card_inter +typeChanged (since := "2026-11-24")]
 lemma coe_card_inter (s : Finset α) (t : Finset α) :
-    (s ∩ t).card = (s.card : ℤ) + t.card - (s ∪ t).card := by
-  rw [Finset.card_inter, Int.natCast_sub, Int.natCast_add]
-  exact card_union_le s t
+    (s ∩ t).card = (s.card : ℤ) + t.card - (s ∪ t).card :=
+  Finset.cast_card_inter (R := ℤ)
 
 lemma singleton_subset_inter_and_union_subset_singleton {s t : Finset α} {e : α}
     (h : {e} ⊆ s ∩ t) (h' : s ∪ t ⊆ {e}) : s = {e} ∧ t = {e} := by
@@ -50,13 +50,9 @@ lemma singleton_of_mem_card_le_one {e : α} {s : Finset α} (hs : s.card ≤ 1)
   · simp_rw [(card_le_one_iff.mp hs) he h, mem_singleton]
   rwa [mem_singleton.mp h]
 
-lemma inter_ssubset_of_not_subset_left {s t : Finset α} (h : ¬s ⊆ t) : s ∩ t ⊂ s := by
-  refine ssubset_iff_subset_ne.mpr ⟨inter_subset_left, ?_⟩
-  contrapose h
-  rwa [inter_eq_left] at h
+alias ⟨_, inter_ssubset_of_not_subset_left⟩ := inf_lt_left
 
-lemma inter_ssubset_of_not_subset_right {s t : Finset α} (h : ¬t ⊆ s) : s ∩ t ⊂ t := by
-  rw [inter_comm]; exact inter_ssubset_of_not_subset_left h
+alias ⟨_, inter_ssubset_of_not_subset_right⟩ := inf_lt_right
 
 -- lemma exists_minimal_satisfying_subset (P : Finset α → Prop) {s : Finset α}
 --     {e : Finset α} (he : e ⊆ s) (hP : P e) : ∃ a ⊆ s, P a ∧ ∀ ⦃a'⦄, P a' → a' ⊆ a → a ⊆ a' := by
@@ -73,9 +69,10 @@ lemma inter_ssubset_of_not_subset_right {s t : Finset α} (h : ¬t ⊆ s) : s �
 --   push_neg at h₂
 --   exact h₂ ha'
 
+@[deprecated Finset.union_biUnion +typeChanged (since := "2026-11-24")]
 lemma finset_biUnion_union (s t : Finset α) (u : α → Finset β) [DecidableEq β]:
-    (s ∪ t).biUnion u = s.biUnion u ∪ t.biUnion u := by
-  aesop
+    (s ∪ t).biUnion u = s.biUnion u ∪ t.biUnion u :=
+  Finset.union_biUnion
 
 lemma finset_biUnion_inter (s t : Finset α) (u : α → Finset β) [DecidableEq β]:
     (s ∩ t).biUnion u ⊆ s.biUnion u ∩ t.biUnion u := by
@@ -88,9 +85,8 @@ lemma erase_inter_distrib (s : Finset α) (t : Finset α) (a : α) :
     (s ∩ t).erase a = s.erase a ∩ t.erase a := by
   aesop
 
-@[simp] lemma coe_nontrivial {α : Type*} {s : Finset α} :
-    (s : Set α).Nontrivial ↔ s.Nontrivial := by
-  rfl
+@[simp, deprecated (since := "2026-11-22")]
+alias coe_nontrivial := nontrivial_coe
 
 lemma subset_range_two {P : Finset ℕ} (hP : P ⊆ Finset.range 2) :
     P = ∅ ∨ P = {0} ∨ P = {1} ∨ P = {0, 1} := by

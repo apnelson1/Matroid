@@ -10,19 +10,15 @@ open Set Function
 
 section ENat
 
+@[deprecated WithTop.eq_top_iff_forall_ge +typeChanged (since := "2026-11-24")]
 lemma WithTop.eq_top_iff_forall_le {α : Type*} [Preorder α] [NoMaxOrder α] {x : WithTop α} :
-    x = ⊤ ↔ ∀ (a : α), a ≤ x := by
-  refine ⟨by rintro rfl; simp, fun h ↦ by_contra fun hne ↦ ?_⟩
-  lift x to α using hne
-  obtain ⟨y, hy⟩ := exists_gt x
-  exact hy.not_ge <| by simpa using h y
+    x = ⊤ ↔ ∀ (a : α), a ≤ x :=
+  WithTop.eq_top_iff_forall_ge
 
+@[deprecated WithBot.eq_bot_iff_forall_le +typeChanged (since := "2026-11-24")]
 lemma WithBot.eq_bot_iff_forall_ge {α : Type*} [Preorder α] [NoMinOrder α] {x : WithBot α} :
-    x = ⊥ ↔ ∀ (a : α), x ≤ a := by
-  refine ⟨by simp +contextual, fun h ↦ by_contra fun hne ↦ ?_⟩
-  lift x to α using hne
-  obtain ⟨y, hy⟩ := exists_lt x
-  exact hy.not_ge <| by simpa using h y
+    x = ⊥ ↔ ∀ (a : α), x ≤ a :=
+  WithBot.eq_bot_iff_forall_le
 
 -- lemma ENat.eq_top_iff_forall_le {n : ℕ∞} : n = ⊤ ↔ ∀ (m : ℕ), m ≤ n := by
 --   refine ⟨by rintro rfl; simp, fun h ↦ by_contra fun hne ↦ ?_⟩
@@ -31,8 +27,9 @@ lemma WithBot.eq_bot_iff_forall_ge {α : Type*} [Preorder α] [NoMinOrder α] {x
 --   norm_cast at h
 --   simp at h
 
-@[simp] lemma ENat.lt_one_iff (n : ℕ∞) : n < 1 ↔ n = 0 := by
-  rw [← not_iff_not, not_lt, Order.one_le_iff_ne_zero]
+@[deprecated Order.lt_one_iff +typeChanged (since := "2026-11-24")]
+lemma ENat.lt_one_iff (n : ℕ∞) : n < 1 ↔ n = 0 :=
+  Order.lt_one_iff
 
 -- @[simp] theorem zero_ne_top : (0 : ℕ∞) ≠ ⊤ :=
 --   ENat.natCast_toNat_eq_self.mp rfl
@@ -108,16 +105,10 @@ section Swap
 
 variable {e f : α}
 
+@[deprecated Equiv.swap_bijOn_self +typeChanged (since := "2026-11-24")]
 theorem Equiv.bijOn_swap' [DecidableEq α] {S : Set α} (hef : e ∈ S ↔ f ∈ S) :
-    BijOn (Equiv.swap e f) S S := by
-  by_cases heS : e ∈ S
-  · exact Equiv.bijOn_swap heS <| by rwa [← hef]
-  rw [EqOn.bijOn_iff (f₂ := id)]
-  · exact bijOn_id S
-  refine fun x hx ↦ ?_
-  rw [swap_apply_of_ne_of_ne (by rintro rfl; contradiction), id_eq]
-  rintro rfl
-  simp [heS, hx] at hef
+    BijOn (Equiv.swap e f) S S :=
+  Equiv.swap_bijOn_self hef
 
 theorem Equiv.swap_image_eq_self [DecidableEq α] {S : Set α} (hef : e ∈ S ↔ f ∈ S) :
     (Equiv.swap e f) '' S = S := by

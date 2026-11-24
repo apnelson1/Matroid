@@ -51,7 +51,7 @@ def gutsModularCut (M : Matroid α) (X : ι → Set α) (Xu : ⋃ i, X i = M.E) 
     have h₃ (i) : X i ⊆ (M.project G₀).closure ((B \ G₀) ∩ (X i)) := by
       refine (subset_iInter₂_iff.2 (h₁ i)).trans ?_
       rw [← closure_biInter_eq_biInter_closure_of_biUnion_indep hne (hB.indep.subset (by simp)),
-        project_closure, ← inter_distrib_biInter _ hne, ← union_iInter₂, ← sInter_eq_biInter,
+        project_closure, inter_biInter hne _ _, ← union_iInter₂, ← sInter_eq_biInter,
         inter_union_distrib_left, closure_union_congr_right h₂.closure_eq_closure]
       exact M.closure_subset_closure (by tauto_set)
     refine IsSkewFamily.mono (IsSkewFamily.cls_isSkewFamily ?_) h₃

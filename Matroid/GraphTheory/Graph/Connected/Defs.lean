@@ -315,7 +315,7 @@ def of_not_connBetween (h : ¬ G.ConnBetween x y) (hx : x ∈ V(G)) (hy : y ∈ 
   nonempty_left := ⟨x, by simpa⟩
   nonempty_right := ⟨y, by simpa [h]⟩
   disjoint := by
-    rw [disjoint_iff_forall_notMem]
+    rw [disjoint_left]
     rintro z ⟨hz, hxz⟩ ⟨_, hyz⟩
     exact hyz hxz
   union_eq := by
@@ -599,7 +599,7 @@ lemma exists_isSepSet_encard_lt_of_not_connGE (hnV : n < V(G).encard) (h : ¬ G.
 lemma exists_isSepSet_encard_le_of_not_connGE (hnV : n + 1 < V(G).encard) (h : ¬ G.ConnGE (n+1)) :
     ∃ C, G.IsSep C ∧ C.encard ≤ n := by
   obtain ⟨C, hC, hlt⟩ := exists_isSepSet_encard_lt_of_not_connGE (G := G) (n := n+1) hnV h
-  use C, hC, by enat_to_nat! <;> omega
+  use C, hC, by basify <;> omega
 
 /-- A graph has `EdgeConnGE n`, if for every pair of vertices `s` and `t`, there is no
     `n`-edge cut between them. -/
@@ -739,9 +739,9 @@ lemma nat_le_cardConnectivityBound_iff (n : ℕ) :
   unfold cardConnectivityBound
   split_ifs with hV
   · refine ⟨fun _ => Or.inl hV, fun _ => le_top⟩
-  refine ⟨fun hn => Or.inr ?_, by simp only [hV, false_or]; eomega⟩
+  refine ⟨fun hn => Or.inr ?_, by simp only [hV, false_or]; bomega⟩
   rw [not_subsingleton_iff, ← one_lt_encard_iff_nontrivial] at hV
-  eomega
+  bomega
 
 lemma connGE_iff_le_connectivity (n : ℕ) : G.ConnGE n ↔ n ≤ κ(G) := by
   rw [connectivity, le_min_iff, connGE_iff, le_sepConnectivity_iff,
@@ -809,7 +809,7 @@ lemma connGE_zero : G.ConnGE 0 := by
 @[gcongr]
 lemma ConnGE.anti_right (hle : n ≤ m) (h : G.ConnGE m) : G.ConnGE n where
   le_cut C hC := (by simpa : (n : ℕ∞) ≤ ↑m).trans (h.le_cut hC)
-  le_card := h.le_card.imp id (fun h ↦ by enat_to_nat!; omega)
+  le_card := h.le_card.imp id (fun h ↦ by basify; omega)
 
 @[simp]
 lemma connGE_one_iff : G.ConnGE 1 ↔ G.Connected := by
@@ -895,7 +895,7 @@ lemma connGE_iff_forall_connected (h' : V(G).encard = n → ¬ G.IsComplete) :
   refine ⟨fun h X hX hXn ↦ connected_iff.2 ⟨?_, h.pre.preconnected_deleteVerts hXn⟩, fun h ↦ ?_⟩
   · obtain rfl | hssu := hX.eq_or_ssubset
     · have hcon := preconnGE_add_two_le_encard_of_not_isComplete (h' hXn.le) h.pre
-      enat_to_nat!; lia
+      basify; lia
     simp only [vertexSet_deleteVerts]
     exact sdiff_nonempty.2 hssu.not_subset
   rw [← preconnGE_iff_connGE_of_not_isComplete h', preconnGE_iff_forall_preconnected]
@@ -968,7 +968,7 @@ lemma ConnGE.deleteVerts (h : G.ConnGE n) (hFin : (V(G) ∩ X).Finite) :
     · rw [deleteVerts_vertexSet] at ha hb
       exact h ha.1 hb.1
     rw [ENat.natCast_toNat (by simp), this, inter_comm]
-    enat_to_nat! <;> omega
+    basify <;> omega
 
 lemma ConnGE.vertexSet_encard_of_nontrivial (h : G.ConnGE n) (hnt : V(G).Nontrivial) :
     n + 1 ≤ V(G).encard := by
@@ -1047,7 +1047,7 @@ lemma ConnGE.connGE_add_one_of_delete_of_forall_adj (hG : (G - {v}).ConnGE n) (h
     (hv : ∀ x ∈ V(G), x ≠ v → G.Adj x v) : G.ConnGE (n + 1) := by
   have hvV : v ∈ V(G) := by
     obtain ⟨x, hx⟩ :=
-      (one_lt_encard_iff_nontrivial.1 (show 1 < V(G).encard by enat_to_nat!; lia)).exists_ne v
+      (one_lt_encard_iff_nontrivial.1 (show 1 < V(G).encard by basify; lia)).exists_ne v
     exact (hv x hx.1 hx.2).right_mem
   by_cases hcomp : G.IsComplete
   · have h' : (G - {v}).IsComplete := hcomp.isInducedSubgraph <| deleteVerts_isInducedSubgraph ..

@@ -49,15 +49,15 @@ lemma biUnion_eq_biUnion_nonempty (s : ι → Set α) {u : Set ι} :
 lemma sInter_subset_sUnion {s : Set (Set α)} (hs : s.Nonempty) : ⋂₀ s ⊆ ⋃₀ s :=
   (sInter_subset_of_mem hs.some_mem).trans (subset_sUnion_of_mem hs.some_mem)
 
+@[deprecated Set.inter_biInter +typeChanged (since := "2026-11-24")]
 lemma inter_distrib_biInter (s : ι → Set α) {u : Set ι} (hu : u.Nonempty) (t : Set α) :
-    t ∩ ⋂ i ∈ u, s i = ⋂ i ∈ u, t ∩ s i := by
-  exact Eq.symm (inter_biInter hu (fun i ↦ s i) t)
-  -- have := hu.coe_sort
-  -- rw [biInter_eq_iInter, inter_iInter, biInter_eq_iInter]
+    t ∩ ⋂ i ∈ u, s i = ⋂ i ∈ u, t ∩ s i :=
+  (Set.inter_biInter hu s t).symm
 
+@[deprecated Set.biInter_inter +typeChanged (since := "2026-11-24")]
 lemma biInter_distrib_inter (s : ι → Set α) {u : Set ι} (hu : u.Nonempty) (t : Set α) :
-    (⋂ i ∈ u, s i) ∩ t = ⋂ i ∈ u, s i ∩ t := by
-  simp_rw [inter_comm, inter_distrib_biInter _ hu]
+    (⋂ i ∈ u, s i) ∩ t = ⋂ i ∈ u, s i ∩ t :=
+  (Set.biInter_inter hu s t).symm
 
 lemma union_distrib_biUnion (s : ι → Set α) {u : Set ι} (hu : u.Nonempty) (t : Set α) :
     t ∪ ⋃ i ∈ u, s i = ⋃ i ∈ u, t ∪ s i := by
@@ -70,7 +70,7 @@ lemma biUnion_distrib_union (s : ι → Set α) {u : Set ι} (hu : u.Nonempty) (
 
 lemma inter_distrib_sInter {s : Set (Set α)} (hs : s.Nonempty) (t : Set α) :
     t ∩ ⋂₀ s = ⋂ x ∈ s, (t ∩ x) := by
-  rw [sInter_eq_biInter, inter_distrib_biInter _ hs]
+  rw [sInter_eq_biInter, inter_biInter hs]
 
 lemma sInter_distrib_inter {s : Set (Set α)} (hs : s.Nonempty) (t : Set α) :
     ⋂₀ s ∩ t = ⋂ x ∈ s, x ∩ t := by
@@ -97,8 +97,7 @@ lemma sdiff_eq_sdiff_iff_inter_eq_inter {s t r : Set α} : s \ t = s \ r ↔ (t 
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h]⟩
   rw [← sdiff_sdiff_cancel_left inter_subset_right, h, sdiff_sdiff_cancel_left inter_subset_right]
 
-@[simp] lemma sdiff_inter_sdiff_right {s t r : Set α} : (t \ s) ∩ (r \ s) = (t ∩ r) \ s :=
-  (sdiff_inter_distrib_right s t r).symm
+attribute [simp ←] sdiff_inter_distrib_right
 
 @[simp]
 lemma iInter_sdiff_distrib {ι α : Type*} [Nonempty ι] {G : ι → Set α} {X : Set α} :
@@ -207,7 +206,9 @@ lemma insert_eq_singleton_iff {x y : α} {s : Set α} :
 --   · simp only [iUnion_subset_iff]
 --     exact fun i x hxi ↦ mem_iUnion.2 ⟨f x (mem_iUnion_of_mem i hxi), by simp [hf x _]⟩
 
-lemma disjoint_iff_forall_notMem (A B : Set α) : Disjoint A B ↔ ∀ ⦃x⦄, x ∈ A → x ∉ B := by grind
+@[deprecated "Use `Set.disjoint_left (s := A) (t := B)` instead." (since := "2026-11-24")]
+lemma disjoint_iff_forall_notMem (A B : Set α) : Disjoint A B ↔ ∀ ⦃x⦄, x ∈ A → x ∉ B :=
+  Set.disjoint_left
 
 lemma sdiff_symmDiff_sdiff (A B C : Set α) : (A \ B) ∆ (A \ C) = A ∩ (B ∆ C) := by grind
 
@@ -286,15 +287,8 @@ lemma iUnion_sdiff_iUnion {ι α : Type*} {s t : ι → Set α} (hts : ∀ i, t 
   rw [iUnion_sdiff]
   exact iUnion_mono fun i ↦ sdiff_subset_sdiff_right <| subset_iUnion ..
 
-@[simp]
-lemma forall_mem_const' {α : Type*} {p : Prop} {s : Set α} (hs : s.Nonempty) :
-    (∀ x ∈ s, p) ↔ p := ⟨fun h ↦ h _ hs.some_mem, fun hp _ _ ↦ hp⟩
+attribute [simp] Nonempty.forall_const forall₂_and
 
-@[simp]
-lemma forall_mem_and {α : Type*} {p q : α → Prop} {s : Set α} :
-    (∀ x ∈ s, p x ∧ q x) ↔ (∀ x ∈ s, p x) ∧ (∀ x ∈ s, q x) :=
-  ⟨fun h ↦ ⟨fun x hx ↦ (h x hx).1, fun x hx ↦ (h x hx).2⟩,
-    fun ⟨hp, hq⟩ x hx ↦ ⟨hp x hx, hq x hx⟩⟩
 
 lemma biUnion_congr {α ι : Type*} {p : Set ι} {s t : ι → Set α}
     (h : ∀ i ∈ p, s i = t i) : ⋃ i ∈ p, s i = ⋃ i ∈ p, t i :=

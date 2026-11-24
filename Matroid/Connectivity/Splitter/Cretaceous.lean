@@ -205,7 +205,7 @@ lemma TutteConnected.exists_flexible_of_subsingleton {N : Matroid α} (hM : M.Tu
     simp [h0]
   obtain ⟨a, d, rfl⟩ := eq_bDual_of_encard_ground_eq_one (M := N) (by simp [he0])
   rw [bDual_isMinor_iff, bDual_remove, loopyOn_isMinor_iff, coindep_singleton]
-  have hc := (hM.bDual d).removeElem (k := 2) (by rw [bDual_ground]; enat_to_nat!; lia) (d != b) f
+  have hc := (hM.bDual d).removeElem (k := 2) (by rw [bDual_ground]; basify; lia) (d != b) f
   refine (hc.coloopless rfl.le ?_).isNonColoop_of_mem ?_
   · grw [remove_ground, bDual_ground, ← two_le_encard_iff_nontrivial, ← ENat.add_one_le_add_one_iff,
       ← encard_le_encard_sdiff_singleton_add_one, ← h4]
@@ -222,12 +222,12 @@ lemma exists_flexible {N : Matroid α} (hM : M.TutteConnected 3) (h4 : 4 ≤ M.E
       ∃ f ∈ M.E, ∀ b, Nonempty (N ≤i M.remove b {f}) := by
   rw [show (3 : ℕ∞) = 1 + 1 + 1 from rfl] at *
   obtain hss | hnt := N.E.subsingleton_or_nontrivial
-  · obtain ⟨f, hf, h⟩ := hM.exists_flexible_of_subsingleton (by enat_to_nat!; lia)
+  · obtain ⟨f, hf, h⟩ := hM.exists_flexible_of_subsingleton (by basify)
       (hNM.trans <| delete_isMinor ..) hss
     exact ⟨f, hf, fun b ↦ ⟨(h b).isoMinor⟩⟩
-  have hM2 : (M ＼ {e}).TutteConnected (1 + 1) := (hM.deleteElem (e := e) (by enat_to_nat!; lia))
+  have hM2 : (M ＼ {e}).TutteConnected (1 + 1) := (hM.deleteElem (e := e) (by basify; lia))
   obtain ⟨P, hPconn, hP⟩ := hM2.exists_of_not_tutteConnected_add_one hMe
-  rw [ENat.add_one_inj] at hPconn
+  rw [add_left_inj_of_ne_top ENat.one_ne_top] at hPconn
   have hsi := (hM.simple h4).delete {e}
   rw [← three_le_girth_iff] at hsi hsi'
   obtain ⟨i, hi⟩ := hN.exists_subsingleton_of_isTutteSeparation (P := P.induce N)

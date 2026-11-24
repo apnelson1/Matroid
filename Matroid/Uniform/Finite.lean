@@ -152,7 +152,7 @@ theorem nonempty_iso_unifOn_iff {β : Type*} {X : Set β} {a : ℕ} (haX : a ≤
     Nonempty (M ≂ (unifOn X a)) ↔ M.IsFiniteRankUniform a ∧ Nonempty (X ≃ M.E) := by
   refine ⟨fun ⟨i⟩ ↦ ⟨⟨unifOn_eRank_eq' haX ▸ i.eRank_eq, ?_⟩, ⟨i.1.symm⟩⟩, fun ⟨h, ⟨i⟩⟩ ↦ ?_⟩
   · obtain rfl | hne := X.eq_empty_or_nonempty
-    · obtain rfl : M = emptyOn α := by simpa [ground_eq_empty_iff] using i.1.encard_eq
+    · obtain rfl : M = emptyOn α := by simpa [ground_eq_empty_iff] using Set.encard_congr i.1
       simp [isUniform_iff_forall_spanning_of_isCircuit]
     have aux : (unifOn X a).Nonempty := by rwa [← ground_nonempty_iff, unifOn_ground_eq]
     obtain ⟨f, hf, h⟩ := i.symm.exists_eq_map'
@@ -250,7 +250,7 @@ lemma IsFiniteRankUniform.contract (h : M.IsFiniteRankUniform a) (hC : C ⊆ M.E
     (hab : a = b + C.encard) : (M ／ C).IsFiniteRankUniform b := by
   have hCi : M.Indep C := by
     grw [h.indep_iff, and_iff_left hC, hab, ← le_add_self]
-  have hr : M.eRk C ≠ ⊤ := by rw [hCi.eRk_eq_encard]; enat_to_nat!
+  have hr : M.eRk C ≠ ⊤ := by rw [hCi.eRk_eq_encard]; basify
   rw [isFiniteRankUniform_iff, and_iff_left (h.isUniform.contract C),
     ← (ENat.add_left_injective_of_ne_top hr).eq_iff,
     eRank_contract_add_eRk, h.eRank_eq, hab, hCi.eRk_eq_encard]
@@ -372,7 +372,7 @@ lemma IsFiniteUniform.contractElem (h : M.IsFiniteUniform (a + 1) b (n + 1)) (he
   have hrd := (M ／ {e}).eRank_add_eRank_dual
   rw [hcard, (h.toIsFiniteRankUniform.contractElem he).eRank_eq] at hrd
   have ha := h.add_eq
-  enat_to_nat!
+  basify
   lia
 
 lemma IsFiniteUniform.deleteElem (h : M.IsFiniteUniform a (b + 1) (n + 1)) (he : e ∈ M.E) :
@@ -411,7 +411,7 @@ lemma IsFiniteUniform.nonempty_iso (hM : M.IsFiniteUniform a b n) {β : Type*} {
 lemma IsFiniteUniform.of_iso (hM : M.IsFiniteUniform a b n) {β : Type*} {N : Matroid β}
     (e : M ≂ N) : N.IsFiniteUniform a b n := by
   refine ⟨hM.toIsFiniteRankUniform.of_iso e, ?_, ?_⟩
-  · rw [← e.toEquiv.encard_eq, hM.encard_eq]
+  · rw [← Set.encard_congr e.toEquiv, hM.encard_eq]
   rw [← e.dual.eRank_eq, hM.eRank_dual_eq]
 
 lemma Iso.isFiniteUniform_iff {β : Type*} {N : Matroid β} (e : M ≂ N) :
@@ -460,7 +460,7 @@ lemma isUniform_of_eRank_add_one_le_girth [M.RankFinite] (hM : M.eRank + 1 ≤ M
   grw [spanning_iff_eRk, ← ENat.add_one_le_add_one_iff, hM, hX.girth_le_eRk_add_one]
 
 lemma isUniform_of_eRank_lt_girth (hM : M.eRank < M.girth) : M.IsUniform := by
-  have _ : M.RankFinite := by rw [← eRank_lt_top_iff]; enat_to_nat!
+  have _ : M.RankFinite := by rw [← eRank_lt_top_iff]; basify
   refine isUniform_of_eRank_add_one_le_girth <| Order.add_one_le_of_lt hM
 
 theorem nonempty_iso_unif_iff' :
@@ -470,7 +470,7 @@ theorem nonempty_iso_unif_iff' :
   simp only [Nat.cast_add, and_congr_right_iff, iff_self_and]
   intro hr he
   rw [← eRank_add_eRank_dual, hr.eRank_eq] at he
-  enat_to_nat!; lia
+  basify; lia
 
 theorem nonempty_iso_unif_iff (hab : a ≤ b) :
     Nonempty (M ≂ (unif a b)) ↔ M.IsFiniteRankUniform a ∧ M.E.encard = b := by
@@ -478,7 +478,7 @@ theorem nonempty_iso_unif_iff (hab : a ≤ b) :
   rw [nonempty_iso_unif_iff']
   refine ⟨fun h ↦ ⟨h.toIsFiniteRankUniform, h.encard_eq⟩, fun h ↦ ⟨h.1, h.2, ?_⟩⟩
   rw [← eRank_add_eRank_dual, h.1.eRank_eq] at h
-  enat_to_nat!; lia
+  basify; lia
 
 theorem nonempty_iso_unif_iff'' :
     Nonempty (M ≂ (unif a b)) ↔ M.IsFiniteRankUniform (min a b) ∧ M.E.encard = b := by

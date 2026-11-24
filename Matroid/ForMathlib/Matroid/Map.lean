@@ -153,17 +153,14 @@ theorem map_comapOn {N : Matroid β} {f : α → β} {X : Set α}
   rw [h_bij.image_eq]
   exact Indep.subset_ground
 
+@[deprecated Matroid.comapOn_dual_eq_of_bijOn +typeChanged (since := "2026-11-24")]
 lemma comapOn_dual {f : α → β} {X : Set α} {N : Matroid β} (h_bij : BijOn f X N.E) :
-    (N.comapOn X f)✶ = N✶.comapOn X f := by
-  refine ext_isBase rfl fun B (hB : B ⊆ X) ↦ ?_
-  rw [dual_isBase_iff, comapOn_isBase_iff_of_bijOn (by simpa), comapOn_ground_eq,
-    comapOn_isBase_iff_of_bijOn (by simpa), and_iff_left sdiff_subset, and_iff_left hB,
-    dual_isBase_iff', ← h_bij.image_eq, image_sdiff_of_injOn h_bij.injOn hB,
-    and_iff_left (image_mono hB)]
+    (N.comapOn X f)✶ = N✶.comapOn X f :=
+  Matroid.comapOn_dual_eq_of_bijOn h_bij
 
 lemma comap_dual {f : α → β} {N : Matroid β} (h_bij : BijOn f (f ⁻¹' N.E) N.E) :
     (N.comap f)✶ = N✶.comap f := by
-  convert comapOn_dual h_bij using 1
+  convert comapOn_dual_eq_of_bijOn h_bij using 1
   · rw [← (N.comap f).restrict_ground_eq_self, comapOn, comap_ground_eq]
   rw [← (N✶.comap f).restrict_ground_eq_self, comapOn, comap_ground_eq, dual_ground]
 
@@ -181,8 +178,7 @@ lemma restrictSubtype_ground_closure (M : Matroid α) (Y : Set M.E) :
 
 /-- `map_dual` is a bad lemma because it uses `InjOn f M.E` rather than `InjOn f M✶.E` in its def.-/
 lemma map_dual' {f : α → β} {M : Matroid α} {hf : InjOn f M.E} :
-    (M.map f hf)✶ = M✶.map f (show InjOn f M✶.E by simpa using hf) := by
-  exact map_dual
+    (M.map f hf)✶ = M✶.map f (show InjOn f M✶.E by simpa using hf) := map_dual
 
 @[simp]
 lemma map_coindep_iff {f : α → β} {hf : InjOn f M.E} {I : Set β} :

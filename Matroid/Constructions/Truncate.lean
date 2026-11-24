@@ -429,8 +429,8 @@ instance [M.Loopless] : (freeLift M).Simple := by
 
 lemma freeLift_dep_iff {D} :
   M.freeLift.Dep D ↔ D.Nonempty ∧ (∀ e ∈ D, M.Dep (D \ {e})) ∧ D ⊆ M.E := by
-  simp only [dep_iff, freeLift_indep_iff, mem_inter_iff, Classical.not_imp, not_exists, not_and,
-    and_imp, freeLift_ground, sdiff_singleton_subset_iff, forall_mem_and]
+  simp only [dep_iff, freeLift_indep_iff, mem_inter_iff, not_imp, not_exists, not_and, and_imp,
+    freeLift_ground, sdiff_singleton_subset_iff, forall₂_and]
   grind
 
 lemma truncate_freeLift (M : Matroid α) [M.RankPos] [M✶.RankPos] :

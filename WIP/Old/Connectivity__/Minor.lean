@@ -474,7 +474,7 @@ lemma eConn_contract_diff_eq_eConn_project (M : Matroid α) (C X : Set α) :
 lemma eConn_contract_eq_eConn_project (M : Matroid α) (X C : Set α) :
     (M ／ C).eConn X = (M.project C).eConn X := by
   rw [← eConn_contract_diff_eq_eConn_project, ← eConn_inter_ground, eq_comm, ← eConn_inter_ground,
-    contract_ground, eq_comm, sdiff_inter_sdiff_right, inter_sdiff_assoc]
+    contract_ground, eq_comm, ← sdiff_inter_distrib_right, inter_sdiff_assoc]
 
 lemma eConn_contract_eq_eConn_contract_diff (M : Matroid α) (X C : Set α) :
     (M ／ C).eConn X = (M ／ C).eConn (X \ C) := by

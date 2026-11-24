@@ -147,18 +147,6 @@ protected lemma add_tsub_cancel (hab : a ≤ b) (hb : b ≠ ⊤) : a + b - a = b
 protected lemma add_tsub_cancel_right (hb : b ≠ ⊤) : a + b - b = a := by
   enat_to_nat <;> lia
 
-
-  -- have := @ofNat_eq_coe ℕ∞ _ n _ 0
-  -- rw [Ne, ← this]
-
-  -- rw [Ne, ← coe_zero, ofNat_eq_coe]
-
-  -- change (n : ℕ) ≠ 0
-  -- obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (show 2 ≤ n from Nat.AtLeastTwo.prop)
-  -- rw [ofNat_eq_coe]
-
-
-
 @[simp]
 protected lemma one_le_two : (1 : ℕ∞) ≤ 2 :=
   le_add_self (α := ℕ∞) (a := 1) (b := 1)

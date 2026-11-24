@@ -475,7 +475,7 @@ def VertexEnsemble.sum (P : G.VertexEnsemble s t ι) (Q : G.VertexEnsemble s t �
   | Sum.inl i, Sum.inr j => by
     simp only
     have := h.mono (P.subset_vertexSet_of_mem i) (Q.subset_vertexSet_of_mem j)
-    rw [disjoint_iff_inter_eq_empty, sdiff_inter_sdiff_right, sdiff_eq_empty] at this
+    rw [disjoint_iff_inter_eq_empty, ← sdiff_inter_distrib_right, sdiff_eq_empty] at this
     apply this.antisymm
     simp only [subset_inter_iff]
     exact ⟨by simp [← P.first_eq i, first_mem, ← P.last_eq i, last_mem, pair_subset],
@@ -483,7 +483,8 @@ def VertexEnsemble.sum (P : G.VertexEnsemble s t ι) (Q : G.VertexEnsemble s t �
   | Sum.inr i, Sum.inl j => by
     simp only
     have := h.mono (P.subset_vertexSet_of_mem j) (Q.subset_vertexSet_of_mem i)
-    rw [disjoint_iff_inter_eq_empty, sdiff_inter_sdiff_right, sdiff_eq_empty, inter_comm] at this
+    rw [disjoint_iff_inter_eq_empty, ← sdiff_inter_distrib_right, sdiff_eq_empty,
+      inter_comm] at this
     apply this.antisymm
     simp only [subset_inter_iff]
     exact ⟨by simp [← Q.first_eq i, first_mem, ← Q.last_eq i, last_mem, pair_subset],
@@ -547,7 +548,7 @@ def EdgePathEnsemble.ofVertexEnsemble (P : G.VertexEnsemble s t ι)
   first_eq i := P.first_eq i
   last_eq i := P.last_eq i
   edgeDisjoint i j hne := by
-    simp only [onFun, disjoint_iff_forall_notMem, mem_edgeSet_iff]
+    simp only [onFun, disjoint_left, mem_edgeSet_iff]
     refine fun e hei hej => hne <| ?_
     obtain ⟨x, y, hxyi⟩ := exists_isLink_of_mem_edge hei
     have hxyG : G.IsLink e x y := (P.isPath i).isWalk.isLink_mono hxyi

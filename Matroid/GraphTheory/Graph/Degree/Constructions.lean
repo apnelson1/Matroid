@@ -192,7 +192,7 @@ lemma IsTrail.eq_first_or_last_of_eDegree_le_one {P} (hP : G.IsTrail P) (hxP : x
 
 lemma IsTrail.disjoint_of_degree_le_one {w X} (hw : G.IsTrail w) (hX : ∀ x ∈ X, G.eDegree x ≤ 1)
     (hf : w.first ∉ X) (hl : w.last ∉ X) : Disjoint V(w) X := by
-  rw [disjoint_comm, disjoint_iff_forall_notMem]
+  rw [disjoint_comm, disjoint_left]
   intro x hxX hxw
   apply hw.eq_first_or_last_of_eDegree_le_one hxw (hX x hxX) |>.elim <;> grind
 

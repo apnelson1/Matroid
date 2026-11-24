@@ -103,16 +103,16 @@ theorem imp_congr_of_left {a a' b b' : Prop} (ha : a ↔ a')
     exact (hb ha0).mpr (hab' (ha.mp ha0))
 
 /-- Transport equality through an equivalence. -/
-theorem eq_congr_equiv {α β : Sort*} (e : α ≃ β) (x y : α) :
-    (x = y) ↔ (e x = e y) := e.injective.eq_iff.symm
+-- @[deprecated Equiv.apply_eq_iff_eq +typeChanged (since := "2026-11-24")]
+theorem eq_congr_equiv {α β : Sort*} (e : α ≃ β) (x y : α) : (x = y) ↔ (e x = e y) :=
+  e.apply_eq_iff_eq.symm
 
 /-- Transport membership through an equivalence. -/
 theorem mem_congr_equiv {α β : Type*} (e : α ≃ β) (x : α) (S : Set α) :
     x ∈ S ↔ e x ∈ e '' S := by simp
 
 /-- Transport subset through an equivalence. -/
-theorem subset_congr_equiv {α β : Type*} (e : α ≃ β) (S T : Set α) :
-    S ⊆ T ↔ e '' S ⊆ e '' T :=
+theorem subset_congr_equiv {α β : Type*} (e : α ≃ β) (S T : Set α) : S ⊆ T ↔ e '' S ⊆ e '' T :=
   (Set.image_subset_image_iff e.injective).symm
 
 /-! ### Coherence cleanup for structural binder equivalences
@@ -161,13 +161,12 @@ theorem sumCongr_apply_inr {α₁ α₂ β₁ β₂ : Type*}
 transport of a set therefore cancels.  This is the set-level analogue of
 `Equiv.apply_symm_apply`. -/
 theorem image_setCongr_symm_apply {α β : Type*} (e : α ≃ β) (S : Set β) :
-    e '' ((Equiv.setCongr e).symm S) = S := by
-  change e '' (e.symm '' S) = S
-  exact e.image_symm_image S
+    e '' ((Equiv.setCongr e).symm S) = S :=
+  e.image_symm_image S
 
 /-- Expose the image representation used by set-valued naturality rules. -/
-theorem setCongr_apply_eq_image {α β : Type*} (e : α ≃ β) (S : Set α) :
-    Equiv.setCongr e S = e '' S := rfl
+@[defeq, deprecated (since := "2026-11-22"), deprecated_arg S s (since := "2026-11-22")]
+alias setCongr_apply_eq_image := Equiv.setCongr_apply
 
 /-- Applying a function transported backwards by `arrowCongr` to an argument transported backwards,
 then transporting the result forwards, recovers ordinary target-side application. -/
@@ -198,8 +197,8 @@ theorem optionCongr_some {α β : Type*} (e : α ≃ β) (x : α) :
 
 /-- Forward transport cancels inverse transport beneath `Option.some`. -/
 theorem optionCongr_some_symm {α β : Type*} (e : α ≃ β) (x : β) :
-    Equiv.optionCongr e (some (e.symm x)) = some x := by
-  simp [Equiv.optionCongr]
+    Equiv.optionCongr e (some (e.symm x)) = some x :=
+  congrArg some (e.apply_symm_apply x)
 
 /-- Rewrite a universally quantified proposition using an equivalence of binder types. -/
 theorem forall_congr_equiv {α β : Sort*} (e : α ≃ β)
@@ -216,13 +215,10 @@ theorem exists_and_left_explicit {α : Sort u} (b : Prop) (p : α → Prop) :
     (∃ x, b ∧ p x) ↔ b ∧ ∃ x, p x := exists_and_left
 
 /-- Turn an implication-guarded universal quantifier into a subtype quantifier. -/
+@[deprecated Subtype.forall' +typeChanged (since := "2026-11-24")]
 theorem forall_guard_to_subtype {α : Sort*} {S : α → Prop} {P : α → Prop} :
-    (∀ x, S x → P x) ↔ ∀ x : {x // S x}, P x := by
-  constructor
-  · intro h x
-    exact h x.1 x.2
-  · intro h x hx
-    exact h ⟨x, hx⟩
+    (∀ x, S x → P x) ↔ ∀ x : {x // S x}, P x :=
+  Subtype.forall' (q := fun x _ ↦ P x)
 
 /-- Turn a conjunction-guarded existential quantifier into a subtype quantifier. -/
 theorem exists_guard_to_subtype {α : Sort*} {S : α → Prop} {P : α → Prop} :
@@ -1043,6 +1039,8 @@ partial def findDomain (ctx : TransportContext) (source : Expr) : MetaM DomainRe
         (← supportedResultFromDescriptor source descriptor))
   return .total (← deriveEquiv ctx source)
 
+-- The set congruence alias preserves the `defeq` rule used for nested set transports.
+set_option linter.deprecated false in
 /-- Lemmas used to tidy up the transported proposition.
 
 This must stay a *small, targeted* list.  Running the full default simp set here is actively

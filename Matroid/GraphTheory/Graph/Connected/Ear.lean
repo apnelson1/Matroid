@@ -245,7 +245,7 @@ theorem IsEar.connGE_two_union (hP : G.IsEar H P) (hle : H ≤ G) (hH : H.ConnGE
     encard_le_encard (vertexSet_mono hP.le_union)
   le_cut S hS := by
     by_contra! hlt
-    replace hlt : S.encard ≤ 1 := by eomega
+    replace hlt : S.encard ≤ 1 := by bomega
     obtain rfl | ⟨s, rfl⟩ := encard_le_one_iff_eq.1 hlt
     · exact empty_isSep_iff.mp hS <| compatible_of_le_le hle hP.toGraph_le
         |>.union_connected_of_nonempty_inter (hH.connected one_le_two)

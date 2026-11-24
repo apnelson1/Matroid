@@ -3,6 +3,7 @@ module
 public meta import Mathlib.Tactic.Ineq
 public meta import Mathlib.Tactic.ENatToNat
 public import Mathlib.Data.Nat.Cast.Order.Basic
+public import Mathlib.Tactic.Basify
 
 public meta section
 
@@ -92,12 +93,16 @@ elab "generalize_enats" " with" e:(ppSpace colGt ident)* : tactic => do
 elab "generalize_enats" : tactic => do
   Elab.Tactic.liftMetaTactic' (generalizeAtoms #[])
 
--- this might give weird errors if the `generalize_enats` fails
+@[deprecated "basify" +typeChanged (since := "2026-11-24")]
 macro "enat_to_nat!": tactic =>
-  `(tactic | (generalize_enats; enat_to_nat))
+  `(tactic | (basify))
 
+macro "bomega": tactic =>
+  `(tactic | (basify <;> omega))
+
+@[deprecated "bomega" +typeChanged (since := "2026-11-24")]
 macro "eomega": tactic =>
-  `(tactic | (generalize_enats; enat_to_nat <;> omega))
+  `(tactic | (basify <;> omega))
 
 -- this might give weird errors if the `generalize_enats` fails
 macro "enat_to_nat!" " with" e:(ppSpace colGt ident)* : tactic =>
@@ -114,7 +119,7 @@ variable {f : ℤ → ℕ∞}
 example {a : ℤ} (h : 3 ≤ f a) : f a ≠ 0 := by
   enat_to_nat!; omega
 
-example {a b c : ℕ∞} {x : ℤ} (h : 2 * (f x + b) < f x) : a ≠ ⊤ := by
+example {a b : ℕ∞} {x : ℤ} (h : 2 * (f x + b) < f x) : a ≠ ⊤ := by
   enat_to_nat! <;> omega
 
 example {f : ℤ → ℕ∞} {a b e : ℤ} (h : 2 * f e + f a + f b ≤ f a) : 2 * f a ≤ 3 * f a + f b := by

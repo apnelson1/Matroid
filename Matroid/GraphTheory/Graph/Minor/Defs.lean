@@ -613,8 +613,7 @@ lemma minorMap.edgeSet_intermediate (F : minorMap G H) :
   · simp only [iUnion_coe_set, iUnion_subset_iff]
     intro x hx
     exact F.map_le ⟨x, hx⟩ |>.edgeSet_mono
-  simp only [disjoint_iff_forall_notMem, mem_setIncEdges_iff, mem_sdiff, not_exists, not_and,
-    and_imp]
+  simp only [disjoint_left, mem_setIncEdges_iff, mem_sdiff, not_exists, not_and, and_imp]
   exact fun _ he _ _ hy hey ↦ hy <| F.mem_iUnion_of_edge_mem he hey
 
 lemma minorMap.intermediate_le (F : minorMap G H) : F.intermediate ≤ H := by

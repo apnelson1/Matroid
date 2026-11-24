@@ -118,18 +118,18 @@ lemma BijOn.bijOn_insert_iff (h : BijOn f s t) (hx : x ∉ s) :
   tauto
 
 lemma BijOn.insert_notMem (h : BijOn f s t) (hx : x ∉ s) (hx' : f x ∉ t) :
-    BijOn f (Insert.insert x s) (Insert.insert (f x) t) := by
-  simpa [h.bijOn_insert_iff hx]
+    BijOn f (Insert.insert x s) (Insert.insert (f x) t) :=
+  (Set.BijOn.insert_iff hx hx').mpr h
 
-lemma BijOn.diff_singleton (h : BijOn f s t) (hx : x ∈ s) : BijOn f (s \ {x}) (t \ {f x}) := by
-  convert h.subset_left sdiff_subset
-  rw [h.injOn.image_sdiff, h.image_eq, inter_eq_self_of_subset_right (by simpa), image_singleton]
+@[deprecated Set.BijOn.sdiff_singleton +typeChanged (since := "2026-11-24")]
+lemma BijOn.diff_singleton (h : BijOn f s t) (hx : x ∈ s) : BijOn f (s \ {x}) (t \ {f x}) :=
+  h.sdiff_singleton hx
 
 lemma BijOn.bijOn_update [DecidableEq α] (h : BijOn f s t) (hx : x ∈ s) (hy : y ∉ t) :
     BijOn (Function.update f x y) s (Insert.insert y (t \ {f x})) := by
   rw [show s = Insert.insert x (s \ {x}) by simp [hx]]
   have h_eq : EqOn f (Function.update f x y) (s \ {x}) := fun a h ↦ Eq.symm <| update_of_ne h.2 _ f
-  rw [((h.diff_singleton hx).congr h_eq).bijOn_insert_iff (by simp)]
+  rw [((h.sdiff_singleton hx).congr h_eq).bijOn_insert_iff (by simp)]
   simp [hy]
 
 end BijOn
@@ -160,11 +160,8 @@ variable {f : α → β} {x : α} {y : β}
       ((Equiv.sumSet h).symm x) = f x := by
   by_cases h : x.1 ∈ s <;> simp [h]
 
-lemma RightInvOn.injOn {f : α → β} {g : β → α} {s : Set α} (hinv : RightInvOn f g s) :
-    InjOn f s := by
-  rintro a ha b hb h_eq
-  replace h_eq := congr_arg g h_eq
-  rwa [hinv.eq ha, hinv.eq hb] at h_eq
+lemma RightInvOn.injOn {f : α → β} {g : β → α} {s : Set α} (hinv : RightInvOn f g s) : InjOn f s :=
+  Set.LeftInvOn.injOn hinv
 
 lemma RightInvOn.injOn_image {f : α → β} {g : β → α} {s : Set α} (hinv : RightInvOn f g s) :
     InjOn g (f '' s) := by
@@ -178,6 +175,7 @@ lemma LeftInvOn.injOn_image {f : α → β} {g : β → α} {t : Set β} (hinv :
 
 end Set
 
+@[defeq, deprecated Function.onFun_comp_eq +typeChanged (since := "2026-11-24")]
 lemma Function.onFun_comp {α β γ : Type*} {r : α → α → Prop} {f : β → α} {g : γ → β} :
     (r on f ∘ g) = ((r on f) on g) := rfl
 
@@ -253,12 +251,12 @@ lemma Pairwise.restrict {s : Set ι} : Pairwise (r on (f · : s → α)) ↔ s.P
 
 lemma Pairwise.sum_left {γ : Type*} {G : ι → γ} {H : ι' → γ} {r : γ → γ → Prop}
     (h : Pairwise (r on Sum.elim G H)) : Pairwise (r on G) := by
-  rw [← Sum.elim_comp_inl G H, onFun_comp]
+  rw [← Sum.elim_comp_inl G H, onFun_comp_eq]
   exact h.comp_of_injective Sum.inl_injective
 
 lemma Pairwise.sum_right {γ : Type*} {G : ι → γ} {H : ι' → γ} {r : γ → γ → Prop}
     (h : Pairwise (r on Sum.elim G H)) : Pairwise (r on H) := by
-  rw [← Sum.elim_comp_inr G H, onFun_comp]
+  rw [← Sum.elim_comp_inr G H, onFun_comp_eq]
   exact h.comp_of_injective Sum.inr_injective
 
 /-! ### Factorization along a surjective function -/

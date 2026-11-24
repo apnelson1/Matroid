@@ -149,7 +149,7 @@ lemma restrict_eDegree_le_eDegree {F : Set β} : (G ↾ F).eDegree x ≤ G.eDegr
 
 @[simp, grind .]
 lemma ENat.le_zero {i : ℕ∞} : i ≤ 0 ↔ i = 0 := by
-  refine ⟨?_, ?_⟩ <;> enat_to_nat! <;> omega
+  refine ⟨?_, ?_⟩ <;> basify <;> omega
 
 lemma mem_edgeSet_iff_exists_inc : e ∈ E(G) ↔ ∃ x, G.Inc e x := by
   refine ⟨?_, ?_⟩
@@ -438,7 +438,7 @@ theorem Konig'sTheorem [H.Simple] [H.Finite] (hB : H.Bipartite) : τ(H) = ν(H) 
   -- trivial case: `G` is empty.
   obtain (hempty|hnonempty) := em' (V(G).Nonempty)
   · replace hempty : V(G).encard = 0 := by simpa only [encard_eq_zero, ← not_nonempty_iff_eq_empty]
-    have hτ : τ(G) = 0 := by have := G.coverNumber_le_vertexSet_encard; enat_to_nat! <;> omega
+    have hτ : τ(G) = 0 := by have := G.coverNumber_le_vertexSet_encard; basify; omega
     have hν : ν(G) = 0 := nonpos_iff_eq_zero.mp (hτ ▸ G.matchingNumber_le_coverNumber)
     grind only [hMin.1]
   simp only [ne_eq, minimal_iff_forall_lt, Decidable.not_not] at hMin
@@ -493,7 +493,7 @@ theorem Konig'sTheorem [H.Simple] [H.Finite] (hB : H.Bipartite) : τ(H) = ν(H) 
     rw [W_encard, hW'.encard, hMin.2 hlt] at this
     have hle := G.matchingNumber_le_coverNumber
     clear! u W' e hB
-    enat_to_nat! <;> omega
+    basify; omega
 
   /-
   Case 2: Assume there exists a maximum matching M of G having no edge incident at v. [cite: 18]

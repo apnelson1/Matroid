@@ -115,7 +115,7 @@ lemma Menger'sTheorem_aux [G.Finite] {S T : Set α} (hS : S ⊆ V(G)) (hT : T �
       have hxlA : x ∈ last '' (A.path_remove R.Q).paths := by rwa [A.path_remove_last R.Q_mem]
       exact R.path_remove_Q_disjoint_bQ2.notMem_of_mem_left (image_last_subset _ hxlA) hxbQ2
     split_ifs with hyW
-    · rw [R.bQ2_isPath.nodup.countP_eq_card, Finset.card_eq_two]
+    · rw [← R.bQ2_isPath.nodup.card_eq_countP, Finset.card_eq_two]
       use y, P'.first, hyP'f
       ext x
       simp only [Finset.mem_filter, List.mem_toFinset, mem_vertex, Finset.mem_insert,
@@ -126,7 +126,7 @@ lemma Menger'sTheorem_aux [G.Finite] {S T : Set α} (hS : S ⊆ V(G)) (hT : T �
       rintro (rfl | rfl)
       · exact hyW
       simp
-    rw [R.bQ2_isPath.nodup.countP_eq_card, Finset.card_eq_one]
+    rw [← R.bQ2_isPath.nodup.card_eq_countP, Finset.card_eq_one]
     use P'.first
     ext x
     simp only [Finset.mem_filter, List.mem_toFinset, mem_vertex, Finset.mem_singleton]
@@ -336,7 +336,7 @@ theorem Menger'sTheorem [G.Finite] (hι : ENat.card ι = n) (hnt : V(G).Nontrivi
       have : 1 + ({hιn.some}ᶜ : Set ι).encard = ↑n + 1 := by
         simpa [hι] using encard_add_encard_compl ({hιn.some} : Set ι)
       simp only [ENat.card_coe_set_eq]
-      enat_to_nat!
+      basify
       omega
     obtain ⟨A⟩ := (G ＼ E(G, s, t)).Menger'sTheoremPre hι' |>.mp
       (h.deleteEdges_linkEdges s t |>.pre) (by simpa : s ∈ _) (by simpa : t ∈ _)

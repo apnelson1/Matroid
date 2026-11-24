@@ -148,13 +148,13 @@ lemma encard_neighbors_le [G.Simple] (h : x ∈ V(G)) : N(G, x).encard + 1 ≤ V
 lemma eDegree_le_encard [G.Simple] (h : x ∈ V(G)) : G.eDegree x + 1 ≤ V(G).encard := by
   have solver : E(G, x) ≃ N(G, x) := G.incAdjEquiv x
   simp only [eDegree_eq_encard_inc, ge_iff_le]
-  rw [solver.encard_eq]
+  rw [Set.encard_congr solver]
   exact encard_neighbors_le h
 
 lemma degree_le_ncard [G.Simple] [G.Finite] (h : x ∈ V(G)) : G.degree x + 1 ≤ V(G).ncard := by
   suffices hyp : G.eDegree x + 1 ≤ V(G).encard by
     rw [←natCast_degree_eq, ←Set.Finite.cast_ncard_eq vertexSet_finite] at hyp
-    enat_to_nat!; assumption
+    basify
   exact eDegree_le_encard h
 
 lemma degree_lt_ncard [G.Simple] [G.Finite] (h : x ∈ V(G)) : G.degree x < V(G).ncard := by
@@ -164,8 +164,7 @@ lemma minEDegree_le_encard [G.Simple] (hne : V(G).Nonempty) : G.minEDegree + 1 �
   obtain ⟨x, hx⟩ := hne
   have := eDegree_le_encard hx
   have h1 := minEDegree_le_eDegree hx
-  enat_to_nat!
-  omega
+  bomega
 
 lemma minDegree_lt_ncard [G.Simple] [G.Finite] (hNe : V(G).Nonempty) :G.minDegree < V(G).ncard := by
   have ⟨v, hvG, vspec⟩ := G.exists_vertex_minDegree hNe
@@ -175,9 +174,7 @@ lemma minDegree_lt_ncard [G.Simple] [G.Finite] (hNe : V(G).Nonempty) :G.minDegre
 lemma unique_neighbor_of_eDegree_eq_one (hx : G.eDegree x = 1) (hxy : G.Adj x y) (hxz : G.Adj x z) :
     y = z := by
   have heq := hx ▸ G.eDegree_eq_encard_add_encard x
-  have no_loops : {e | G.IsLoopAt e x}.encard = 0 := by
-    enat_to_nat!
-    omega
+  have no_loops : {e | G.IsLoopAt e x}.encard = 0 := by bomega
   rw [no_loops, mul_zero, zero_add, eq_comm] at heq
   simp only [encard_eq_zero, Set.ext_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false] at no_loops
   have h : {e | G.Inc e x}.Subsingleton := by

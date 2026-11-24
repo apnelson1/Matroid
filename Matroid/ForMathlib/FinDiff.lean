@@ -348,7 +348,7 @@ lemma FinDiff.finDiff_union_union_iff {P Q : Set α} (hPQ : FinDiff P Q) (hPX : 
   have hPQ1 := hPQ.encard_sdiff_comm
   have hPQfin := encard_lt_top_iff.2 hPQ.sdiff_finite
   simp_rw [finDiff_iff, ← encard_lt_top_iff]
-  enat_to_nat!
+  basify
   lia
 
 lemma FinDiff.finDiff_sdiff_sdiff_iff {P Q : Set α} (hPQ : FinDiff P Q) (hPX : P ⊆ X)

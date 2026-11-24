@@ -31,11 +31,16 @@ theorem Set.Finite.encard_union_eq_add_encard_iff_disjoint (h : (s ∪ t).Finite
     and_iff_right h.disjoint_of_sum_encard_le, ← encard_union_add_encard_inter]
   exact fun hdj ↦ by simp [hdj.inter_eq]
 
-@[simp] theorem encard_pair_le (e f : α) : encard {e, f} ≤ 2 := by
-  obtain (rfl | hne) := eq_or_ne e f
-  · simp only [mem_singleton_iff, insert_eq_of_mem, encard_singleton]
-    exact one_le_two
-  rw [encard_pair hne]
+@[simp]
+lemma Set.encard_insert_le_ofNat_iff {a : α} {n : ℕ} [NeZero n] :
+    (insert a s).encard ≤ ofNat(n + 1) ↔ s.encard ≤ ↑n ∨ a ∈ s ∧ s.encard ≤ (n + 1) := by
+  change (insert a s).encard ≤ ↑(n + 1) ↔ _
+  obtain ha | ha := em (a ∈ s)
+  · simp only [ha, insert_eq_of_mem, Nat.cast_add, Nat.cast_one, true_and, iff_or_self]
+    exact (self_le_add_right (n : ℕ∞) 1).trans'
+  simp [ha, encard_insert_of_notMem]
+
+theorem encard_pair_le (e f : α) : encard {e, f} ≤ 2 := by simp
 
 @[simp]
 lemma encard_pair_iff (e f : α) : encard {e, f} = 2 ↔ e ≠ f := by
@@ -44,25 +49,20 @@ lemma encard_pair_iff (e f : α) : encard {e, f} = 2 ↔ e ≠ f := by
   simp only [mem_singleton_iff, insert_eq_of_mem, encard_singleton] at h
   enat_to_nat; lia
 
-@[simp]
-lemma encard_triple_le (e f g : α) : encard {e, f, g} ≤ 3 := by
-  grw [encard_insert_le, encard_pair_le]
-  rfl
+lemma encard_triple_le (e f g : α) : encard {e, f, g} ≤ 3 := by simp
+
 
 lemma two_le_encard_iff_nontrivial : 2 ≤ s.encard ↔ s.Nontrivial := by
   rw [← s.one_lt_encard_iff_nontrivial, ← one_add_one_eq_two, ENat.add_one_le_iff (by simp)]
 
 @[grind →]
-lemma Nonempty.one_le_encard (hs : s.Nonempty) : 1 ≤ s.encard :=
-  one_le_encard_iff_nonempty.2 hs
+alias ⟨_, Set.Nonempty.one_le_encard⟩ := Set.one_le_encard_iff_nonempty
 
 @[grind →]
-lemma Nontrivial.two_le_encard (hs : s.Nontrivial) : 2 ≤ s.encard :=
-  two_le_encard_iff_nontrivial.2 hs
+alias ⟨_, Set.Nontrivial.two_le_encard⟩ := two_le_encard_iff_nontrivial
 
 @[grind →]
-lemma Subsingleton.encard_le_one (hs : s.Subsingleton) : s.encard ≤ 1 :=
-  encard_le_one_iff_subsingleton.2 hs
+alias ⟨_, Set.Subsingleton.encard_le_one⟩ := Set.encard_le_one_iff_subsingleton
 
 lemma encard_le_encard_sdiff_singleton_add_one (s : Set α) x : s.encard ≤ (s \ {x}).encard + 1 := by
   grw [← encard_singleton x, ← encard_union_le, sdiff_union_self, ← subset_union_left]
@@ -108,20 +108,23 @@ theorem Set.encard_le_cast_iff {n : ℕ} :
   rintro ⟨t, rfl, ht⟩
   simpa
 
+@[deprecated Set.finite_of_encard_eq_coe +typeChanged (since := "2026-11-24")]
 lemma finite_of_encard_eq_ofNat {n : ℕ} [n.AtLeastTwo] (h : s.encard = ofNat(n)) : s.Finite :=
   finite_of_encard_eq_coe h
 
+@[deprecated Set.finite_of_encard_le_coe +typeChanged (since := "2026-11-24")]
 lemma finite_of_encard_le_ofNat {n : ℕ} [n.AtLeastTwo] (h : s.encard ≤ ofNat(n)) : s.Finite :=
   finite_of_encard_le_coe h
 
+@[deprecated Set.finite_of_encard_eq_coe +typeChanged (since := "2026-11-24")]
 lemma finite_of_encard_eq_one (h : s.encard = 1) : s.Finite :=
   finite_of_encard_eq_coe h
 
 theorem Equiv.encard_univ_eq (e : α ≃ β) : encard (univ : Set α) = encard (univ : Set β) := by
   rw [encard_univ, encard_univ, ENat.card_congr e]
 
-theorem Equiv.encard_eq {s : Set α} {t : Set β} (e : s ≃ t) : s.encard = t.encard :=
-  e.toEmbedding.encard_le.antisymm e.symm.toEmbedding.encard_le
+@[deprecated (since := "2026-11-22")]
+alias Equiv.encard_eq := Set.encard_congr
 
 theorem Fin.nonempty_embedding_iff_le_encard : Nonempty (Fin n ↪ s) ↔ n ≤ s.encard := by
   refine ⟨fun ⟨i⟩ ↦ ?_, fun h ↦ ?_⟩
@@ -138,7 +141,7 @@ theorem Fin.nonempty_embedding_iff_le_encard : Nonempty (Fin n ↪ s) ↔ n ≤ 
   simp [encard_eq_coe_toFinset_card]
 
 theorem Fin.nonempty_equiv_iff_encard_eq : Nonempty (s ≃ Fin n) ↔ s.encard = n := by
-  refine ⟨fun ⟨e⟩ ↦ by simpa using e.encard_univ_eq, fun h ↦ ?_⟩
+  refine ⟨fun ⟨e⟩ ↦ by simpa using ENat.card_congr e, fun h ↦ ?_⟩
   have _ := Finite.fintype (finite_of_encard_eq_coe h).to_subtype
   refine ⟨Fintype.equivFinOfCardEq <| ?_⟩
   rwa [encard_eq_coe_toFinset_card, ENat.natCast_inj, toFinset_card] at h

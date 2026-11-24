@@ -154,7 +154,7 @@ lemma TutteConnected.exists_removeElem_tutteConnected_three (hM : M.TutteConnect
   by_cases! heE : e ∉ M.E
   · exact ⟨true, by rwa [remove_singleton_of_notMem heE]⟩
   obtain hlt | hle := lt_or_ge M.E.encard 4
-  · have hU := hM.isUniform_of_encard_le (by enat_to_nat!; lia)
+  · have hU := hM.isUniform_of_encard_le (by basify; lia)
     obtain ⟨i, hi⟩ := hM.exists_forall_remove_of_isUniform (k := 2) hU
       (by grw [finite_iff, ← encard_lt_top_iff, hlt]; simp)
     refine ⟨i, hi _⟩

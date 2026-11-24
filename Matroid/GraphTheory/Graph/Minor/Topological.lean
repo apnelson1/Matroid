@@ -232,7 +232,7 @@ lemma contractBranch_edge_disjoint_pattern
     (hlabels : ∀ e, e.val ∈ E(S.route e)) (v : V(H)) : Disjoint E(H) E(S.contractBranch v) := by
   rw [contractBranch, edgeSet_restrict]
   refine (disjoint_iUnion_right.mpr fun f ↦ ?_).mono_right inter_subset_right
-  rw [disjoint_iff_forall_notMem]
+  rw [disjoint_left]
   rintro a haH ha
   simp only [branchEdges, mem_union, mem_ite_empty_right] at ha
   obtain ⟨-, ha⟩ | ⟨-, ha⟩ := ha

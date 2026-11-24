@@ -344,7 +344,7 @@ lemma exists_isSepSet_with_encard_lt_components_encard (hG : 3 ≤ V(G).encard)
   have hNeBot : V(G).Nonempty := by
     rw [← encard_pos]
     suffices aux : (0 : ℕ∞) < 3 from aux.trans_le hG
-    eomega
+    bomega
   obtain ⟨H, hH⟩ := exists_isCompOf hNeBot
   obtain ⟨K, hK, hHK⟩ := (components_nontrivial_of_not_connected hNeBot hConn).exists_ne H
   obtain ⟨x, hx⟩ := hH.nonempty
@@ -608,7 +608,7 @@ lemma Preconnected.walkable_singleton_left_of_deleteVerts_connected (hG : G.Prec
       ← connBetween_iff_mem_walkable_of_mem, mem_singleton_iff, hne.symm, not_false_eq_true,
       and_true] at this
     exact hG.deleteEdges_linkEdges_not_connBetween h this
-  · rw [disjoint_iff_forall_notMem, deleteVerts_edgeSet_diff, setIncEdges_singleton]
+  · rw [disjoint_left, deleteVerts_edgeSet_diff, setIncEdges_singleton]
     intro e ⟨he, heu⟩
     contrapose heu
     exact G.linkEdges_subset_incEdges_left u v heu
@@ -697,19 +697,19 @@ lemma ConnGE.deleteEdges_linkEdges (h : G.ConnGE (n + 1)) (u v : α) :
     · simpa [hcd.not_ge] using h.le_cut h3 |>.trans <| encard_insert_le ..
     obtain h | hss := h.le_card.symm
     · grw [h4, insert_union, singleton_union, encard_insert_le, encard_insert_le] at h
-      enat_to_nat!
+      basify
       omega
     obtain hne | rfl := eq_or_ne u v |>.symm
     · apply hss.not_nontrivial
       use u, (by simp [h4]), v, (by simp [h4])
     rw [deleteEdges_isLoopAt_isSep_iff] at hC
     have := h.le_cut ⟨hC.subset_vx, hC.not_connected⟩
-    enat_to_nat!
+    basify
     omega
   le_card := by
     simp only [vertexSet_deleteEdges]
     refine h.le_card.imp id (fun h ↦ ?_)
-    enat_to_nat!
+    basify
     omega
 
 lemma Preconnected.exists_isLink_of_mem (h : G.Preconnected) (hV : V(G).Nontrivial) (hx : x ∈ V(G)):
@@ -788,7 +788,7 @@ lemma IsSep.exists_adj_of_isCompOf_deleteVerts (hM : IsSep G S) (hG : G.Connecte
     exact (hno y · x hxH <| by simpa [adj_comm] using hxy.adj)
   obtain rfl : H = G := hG.eq_of_isClosedSubgraph hHcl hH.1.2
   obtain ⟨x, hxS⟩ := hM.nonempty_of_connected hG
-  have : ∀ ⦃x : α⦄, x ∈ V(H) → x ∉ S := by simpa [disjoint_iff_forall_notMem] using hHcl'.le
+  have : ∀ ⦃x : α⦄, x ∈ V(H) → x ∉ S := by simpa [disjoint_left] using hHcl'.le
   exact this (hM.subset_vx hxS) hxS
 
 /-- Every vertex in a mininum cardinality separator has an edge to components of the vertex-deleted
@@ -1100,8 +1100,8 @@ lemma IsSepBetween.ne_of_noEdge (h : (Graph.noEdge X β).IsSepBetween x y Y) (hx
 lemma isSepBetween_noEdge_of_ne (hne : x ≠ y) (hY : Y ⊆ X \ {x, y}) :
     (Graph.noEdge X β).IsSepBetween x y Y where
   subset := subset_sdiff.mp hY |>.1
-  left_not_mem := (disjoint_iff_forall_notMem ..).mp (subset_sdiff.mp hY).2.symm (by simp)
-  right_not_mem := (disjoint_iff_forall_notMem ..).mp (subset_sdiff.mp hY).2.symm (by simp)
+  left_not_mem := disjoint_left.mp (subset_sdiff.mp hY).2.symm (by simp)
+  right_not_mem := disjoint_left.mp (subset_sdiff.mp hY).2.symm (by simp)
   not_connBetween := by
     rintro ⟨W, hW, rfl, rfl⟩
     rw [isWalk_deleteVerts_iff] at hW

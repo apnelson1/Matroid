@@ -16,9 +16,8 @@ attribute [grind <=] Part.mem_right_unique
 attribute [simp, grind .] preimage_subset_dom
 attribute [gcongr] preimage_mono
 
--- strictly stronger than preimage_inter
-theorem preimage_inter' (s t : Set β) :
-    f.preimage (s ∩ t) = f.preimage s ∩ f.preimage t := by grind
+@[deprecated (since := "2026-11-22")]
+alias preimage_inter' := preimage_inter
 
 attribute [simp] preimage_univ
 
@@ -30,9 +29,9 @@ lemma mem_preimage_self (h : a ∈ f.Dom) : a ∈ f.preimage {(f a).get h} := by
   simp only [mem_preimage, mem_singleton_iff, exists_eq_left]
   exact Part.get_mem h
 
-@[simp]
-lemma mem_image_iff {S : Set α} : x ∈ f.image S ↔ ∃ a ∈ S, x ∈ f a := by
-  simp [image, graph']
+@[deprecated "Use `PFun.mem_image f x S` instead." (since := "2026-11-24")]
+lemma mem_image_iff {S : Set α} : x ∈ f.image S ↔ ∃ a ∈ S, x ∈ f a :=
+  f.mem_image x S
 
 def codRestrict (f : α →. β) (S : Set β) : α →. β :=
   f.restrict (preimage_subset_dom f S)

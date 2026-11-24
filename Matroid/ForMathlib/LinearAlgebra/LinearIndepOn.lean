@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
@@ -32,11 +33,7 @@ noncomputable def Basis.mkImage {ι R M : Type*} [Semiring R] [AddCommMonoid M] 
 theorem LinearIndepOn.union_of_quotient' {R M ι : Type*} [DivisionRing R] [AddCommGroup M]
     [Module R M] {s t : Set ι} {f : ι → M}
     (hs : LinearIndepOn R f s) (ht : LinearIndepOn R (mkQ (span R (f '' s)) ∘ f) t) :
-    LinearIndepOn R f (s ∪ t) := by
-  apply hs.union ht.of_comp
-  convert (Submodule.range_ker_disjoint ht).symm
-  · simp
-  aesop
+    LinearIndepOn R f (s ∪ t) := hs.union_of_quotient ht
 
 theorem linearIndepOn_pair_iff' {R M ι : Type*} [Ring R] [AddCommGroup M] [Module R M] {i j : ι}
     (f : ι → M) (hij : i ≠ j) :

@@ -179,7 +179,7 @@ lemma Simple.contractElem_loopless (hM : M.Simple) (e : α) : (M ／ {e}).Loople
   have hg := M.girth_le_girth_contract_add {e}
   grw [eRk_singleton_le] at hg
   rw [← three_le_girth_iff] at hM
-  enat_to_nat!; lia
+  basify; lia
 
 instance contractElem_loopless [M.Simple] (e : α) : (M ／ {e}).Loopless :=
   Simple.contractElem_loopless (by assumption) e
@@ -852,7 +852,7 @@ noncomputable def IsSimplification.pointEquiv {N : Matroid α} (h : N.IsSimplifi
 
 lemma IsSimplification.encard_ground_eq (h : N.IsSimplification M) :
     N.E.encard = {P | M.IsPoint P}.encard := by
-  exact h.pointEquiv.encard_eq
+  exact Set.encard_congr h.pointEquiv
 
 end IsSimplification
 

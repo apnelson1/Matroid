@@ -101,7 +101,7 @@ lemma ConnGE.contract_isLink {n : ℕ} (hG : G.ConnGE (n + 1)) (hl : G.IsLink e 
     rw [IsLink.vertexSet_contract]
     apply lt_of_lt_of_le ?_ <| encard_le_encard (subset_insert ..)
     rw [encard_sdiff_singleton_of_mem hl.right_mem]
-    enat_to_nat!
+    basify
     omega
 
 /-!
@@ -141,7 +141,7 @@ theorem exists_contract_connGE_three [G.Finite] (hG : G.ConnGE 3) (hV : 5 ≤ V(
     have hAdj : G.Adj x y := hl.adj
     have hnV : ((3 : ℕ) : ℕ∞) < V(hl.contract).encard := by
       rw [hl.vertexSet_contract_of_ne hxy, encard_sdiff_singleton_of_mem hl.right_mem]
-      enat_to_nat!
+      basify
       omega
     obtain ⟨T, hTsep, hTcard, hxT, hyT⟩ :=
       hG.exists_isSepSet_endpoints_of_not_connGE_contract_isLink hl hnV (hbad e x y hl); clear hnV
@@ -192,7 +192,7 @@ theorem exists_contract_connGE_three [G.Finite] (hG : G.ConnGE 3) (hV : 5 ≤ V(
   have := hG.exists_isSepSet_endpoints_of_not_connGE_contract_isLink hzw ?_ (hbad _ _ _ hzw)
   swap
   · rw [hzw.contract_vertex_encard_eq_add_one hzwne] at hV
-    enat_to_nat! <;> omega
+    basify <;> omega
   obtain ⟨T, hTsep, hTcard, hzT, hwT⟩ := this; clear hbad hV
 
   -- 3. Either `x` or `y` is not in `T`. WLOG, assume `x ∉ T`.

@@ -18,14 +18,6 @@ The complement of a closed ball is the union of the spheres of radius `> r`, eac
 by `isPathConnected_sphere` and each meeting a fixed ray; that union is realised here as the image
 of `sphere 0 1 ×ˢ Ioi r` under `(u, t) ↦ x + t • u`.
 
-Mathlib's home for these is `Mathlib/Analysis/Normed/Module/Connected.lean`, beside the sphere
-lemmas they are proved from. They are not in this repo's
-`Matroid/ForMathlib/Analysis/Normed/Module/Connected.lean` because that file is a *fork* of the
-Mathlib module: it re-declares `isPathConnected_sphere`, `isPreconnected_sphere` and their
-neighbours at their Mathlib names without importing Mathlib's copy. Importing both is not
-rejected — Lean silently resolves those names to Mathlib's — so a file that drags the fork onto
-downstream modules makes which copy they see a property of the import graph rather than of
-anything written down. Fold this file into that one when the fork is rebased onto Mathlib's.
 -/
 
 @[expose] public section

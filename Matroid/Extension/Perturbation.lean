@@ -268,7 +268,7 @@ lemma isPerturbation_loopify (M : Matroid α) (X : Set α) :
     exact subset_closure _ _ (by simp [hX'])
   have hNrlt : N.eRk X' < M.eRk X := by
     rw [← M.eRk_inter_ground, ← hX']
-    enat_to_nat!; lia
+    basify; lia
   rw [hNMX, ← hNr, mul_add_one, add_comm]
   exact hMN.trans <| isPerturbation_loopify N X'
 termination_by M.eRk X

@@ -31,7 +31,9 @@ converse is `flip`
 
 scoped macro:1050 r:term "ᵀ" : term => `(flip $r)
 
-@[simp] lemma compl_apply : (r a x)ᶜ ↔ ¬r a x := Iff.rfl
+@[deprecated compl_iff_not +typeChanged (since := "2026-11-24")]
+lemma compl_apply : (r a x)ᶜ ↔ ¬r a x :=
+  compl_iff_not (r a x)
 
 @[simp] lemma flip_apply (r : α → α → Prop) : rᵀ a b ↔ r b a := Iff.rfl
 

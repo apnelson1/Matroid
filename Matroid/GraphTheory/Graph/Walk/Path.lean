@@ -379,7 +379,7 @@ lemma IsPath.diff_Last_disjoint_of_append (hP : G.IsPath <| P₀ ++ P₁) :
   have hdj := List.disjoint_of_nodup_append <| by simpa [append_vertex] using hP.nodup
   rw [disjoint_iff_forall_ne]
   rintro x ⟨hxP₀, hxl⟩ y hyP₁ rfl
-  exact hdj (P₀.vertex.mem_dropLast_of_mem_ne (by simp)  hxP₀ (by simpa using hxl)) hyP₁
+  exact hdj (List.mem_dropLast_of_mem_of_ne_getLast hxP₀ (by simpa using hxl)) hyP₁
 
 lemma IsPath.disjoint_of_append_append (hP : G.IsPath <| P₀ ++ P₁ ++ P₂) (heq : P₀.last = P₁.first)
     (hP₁ : P₁.Nonempty) : Disjoint V(P₀) V(P₂) := by
@@ -395,7 +395,7 @@ lemma IsPath.inter_eq_singleton_of_append (hP : G.IsPath <| P₀ ++ P₁) (heq :
     heq ▸ first_mem, and_self, and_imp, true_and]
   rintro x hxP₀ hxP₁
   by_contra! hne
-  exact hdj (P₀.vertex.mem_dropLast_of_mem_ne (by simp) hxP₀ (by simpa)) hxP₁
+  exact hdj (List.mem_dropLast_of_mem_of_ne_getLast hxP₀ (by simpa)) hxP₁
 
 lemma IsPath.not_nontrivial_of_dInc {P : WList α β} {e : β} {x y s t : α} (hP : G.IsPath P)
     (hfirst : P.first = s) (hlast : P.last = t) (he : P.DInc e x y)

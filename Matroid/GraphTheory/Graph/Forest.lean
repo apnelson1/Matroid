@@ -272,13 +272,13 @@ lemma IsCycle.loopless_iff (hG : G.IsCycle) : G.Loopless ↔ V(G).Nontrivial := 
   rw [hC.toGraph_loopless_iff, toGraph_vertexSet, ← two_le_encard_iff_nontrivial,
     hC.encard_vertexSet]
   have := hC.nonempty.length_pos
-  enat_to_nat!
+  basify
   lia
 
 lemma IsCycle.simple_iff (hG : G.IsCycle) : G.Simple ↔ 3 ≤ V(G).encard := by
   obtain ⟨C, hC, rfl⟩ := hG.exists_isCyclicWalk_eq
   rw [hC.toGraph_simple_iff, toGraph_vertexSet, hC.encard_vertexSet]
-  enat_to_nat!
+  basify
 
 /-- Given a cycle and a vertex in the cycle, there exists a cyclic walk that starts with the vertex.
 The direction of the cyclic walk is not known. -/
@@ -555,7 +555,7 @@ theorem ConnGE.exists_isCycle_le (hG : G.ConnGE 2) (hx : x ∈ V(G)) :
     by_contra hlt
     have hle1 : (N(G', x) \ {x}).encard ≤ 1 := by
       rw [not_le] at hlt
-      eomega
+      bomega
     have hSle : ({x} ∪ (N(G', x) \ {x})).encard ≤ 2 := by
       refine (encard_union_le ..).trans ?_
       rw [encard_singleton, add_comm]

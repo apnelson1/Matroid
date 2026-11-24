@@ -52,8 +52,8 @@ def ofContract {C : Set α} (U : (M ／ C).ModularCut) (hC : C ⊆ M.E) : M.Modu
       set φ : ((· \ C) '' Fs) → Fs := fun ⟨X, hX⟩ ↦ ⟨X ∪ C, hφ X hX⟩ with hφ'
       convert h'.comp φ
       grind
-    simp_rw [Set.sdiff_eq]
-    rw [← biInter_distrib_inter _ hne, sInter_eq_biInter, ← Set.sdiff_eq, sdiff_union_of_subset]
+    simp_rw [sdiff_eq]
+    rw [biInter_inter hne _ _, sInter_eq_biInter, ← sdiff_eq, sdiff_union_of_subset]
     simp only [subset_iInter_iff]
     refine fun F hF ↦ ?_
     obtain ⟨F, -, rfl⟩ := hFs F hF

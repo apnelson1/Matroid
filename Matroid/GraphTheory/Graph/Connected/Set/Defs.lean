@@ -311,7 +311,7 @@ lemma IsSetCut.prefixUntil_disjoint [DecidablePred (· ∈ C)] (hP : G.IsWalk P)
   have hPC : G.IsWalkFrom S C PC := by
     use hP.prefix (P.prefixUntil_isPrefix (· ∈ C)), ?_, prefixUntil_prop_last hexPC
     simpa [PC]
-  rw [disjoint_iff_forall_notMem]
+  rw [disjoint_left]
   rintro x hxPC ⟨hxT, hxC⟩
   change x ∈ PC at hxPC
   let Px := PC.prefixUntilVertex x

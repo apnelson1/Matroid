@@ -1061,7 +1061,7 @@ lemma contract_skew_iff {C : Set α} (hXC : Disjoint X C) (hYC : Disjoint Y C)
 lemma Skew.contract_subset_left {C : Set α} (hXY : M.Skew X Y) (hCX : C ⊆ X) :
     (M ／ C).Skew (X \ C) (Y \ C) := by
   grw [contract_skew_iff disjoint_sdiff_left disjoint_sdiff_left (hCX.trans hXY.subset_ground_left),
-    sdiff_union_of_subset hCX, sdiff_union_self, sdiff_inter_sdiff_right, hXY.inter_subset_loops,
+    sdiff_union_of_subset hCX, sdiff_union_self, ← sdiff_inter_distrib_right, hXY.inter_subset_loops,
     sdiff_subset, loops, and_iff_left (M.closure_subset_closure (empty_subset C))]
   exact hXY.isModularPair_union_right_of_subset_left hCX
 
@@ -1083,7 +1083,7 @@ lemma Skew.contract_subset_union {C : Set α} (hXY : M.Skew X Y) (hC : C ⊆ X �
     (M ／ C).Skew (X \ C) (Y \ C) := by
   have hCE : C ⊆ M.E := by grw [hC, hXY.subset_ground_left, hXY.subset_ground_right, union_self]
   grw [contract_skew_iff disjoint_sdiff_left disjoint_sdiff_left, sdiff_union_self, sdiff_union_self,
-    sdiff_inter_sdiff_right, hXY.inter_subset_loops, sdiff_subset,
+    ← sdiff_inter_distrib_right, hXY.inter_subset_loops, sdiff_subset,
     and_iff_left (M.loops_subset_closure C)]
   exact hXY.isModularPair_union_union_of_subset hC
 
@@ -1092,7 +1092,7 @@ lemma IsModularPair.contract_subset_union {C : Set α} (hXY : M.IsModularPair X 
   have hXE := hXY.subset_ground_left
   have hYE := hXY.subset_ground_left
   rw [isModularPair_iff_skew_contract_inter] at ⊢ hXY
-  · rw [sdiff_inter_sdiff_right, contract_contract, union_sdiff_self, union_comm,
+  · rw [← sdiff_inter_distrib_right, contract_contract, union_sdiff_self, union_comm,
       ← union_sdiff_self, ← contract_contract]
     exact (hXY.contract_subset_union (by grind)).mono (by grind) (by grind)
   · grind [contract_ground]

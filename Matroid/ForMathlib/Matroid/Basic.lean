@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Combinatorics.Matroid.Basic
 public import Mathlib.Combinatorics.Matroid.Closure
 public import Matroid.ForMathlib.Matroid.Grind
 public import Mathlib.Tactic.Have
@@ -16,16 +17,16 @@ attribute [grind ->] Indep.subset_ground IsBase.subset_ground IsBasis.subset_gro
 
 -- attribute [grind =] dual_ground
 
-@[grind ->]
-lemma IsBasis.subset_ground_left {I X} (h : M.IsBasis I X) : I ⊆ M.E :=
-  h.indep.subset_ground
+@[grind ->, deprecated (since := "2026-11-22"), deprecated_arg h hI (since := "2026-11-22")]
+alias IsBasis.subset_ground_left := IsBasis.left_subset_ground
 
 @[grind ->]
 lemma IsBasis'.subset_ground_left {I X} (h : M.IsBasis' I X) : I ⊆ M.E :=
   h.indep.subset_ground
 
-lemma isBasis_restrict_univ_iff {I X : Set α} : (M ↾ univ).IsBasis I X ↔ M.IsBasis' I X := by
-  rw [isBasis_restrict_iff', isBasis'_iff_isBasis_inter_ground, and_iff_left (subset_univ _)]
+@[deprecated Matroid.isBasis'_iff_isBasis_restrict_univ +typeChanged (since := "2026-11-24")]
+lemma isBasis_restrict_univ_iff {I X : Set α} : (M ↾ univ).IsBasis I X ↔ M.IsBasis' I X :=
+  Matroid.isBasis'_iff_isBasis_restrict_univ.symm
 
 lemma Indep.isBasis_iff_eq {I J : Set α} (hI : M.Indep I) : M.IsBasis J I ↔ J = I := by
   refine ⟨fun h ↦ h.eq_of_subset_indep hI h.subset rfl.subset, ?_⟩

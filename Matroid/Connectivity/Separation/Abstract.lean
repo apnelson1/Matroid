@@ -304,7 +304,7 @@ lemma NumConnected.eConn_union_le_of_eConn_le_eConn_le_ge {w : Matroid α → Se
     (hQ : Q.eConn ≤ k) {b c j : Bool} (hwt : k ≤ (P.cross Q b c i).eConn + w M (P b ∩ Q c)) :
     (P.cross Q (!b) (!c) j).eConn ≤ k := by
   by_contra! hlt
-  have hk : k ≠ ⊤ := by enat_to_nat!
+  have hk : k ≠ ⊤ := by basify
   have hsm := P.submod_cross Q b c i j
   grw [hP, hQ] at hsm
   obtain hle | hlt' := le_or_gt k (P.cross Q b c i).eConn

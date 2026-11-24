@@ -59,7 +59,7 @@ lemma isNonspanningCircuit_iff_isCircuit_encard_le [M.RankFinite] :
   intro hC
   rw [nonspanning_iff_eRk_lt, ← ENat.add_one_lt_add_one_iff, hC.eRk_add_one_eq]
   have := M.eRank_lt_top
-  enat_to_nat!; lia
+  basify; lia
 
 lemma ext_isCircuit_encard_le {M N : Matroid α} (hE : M.E = N.E) (hr : M.eRank = N.eRank)
     [M.RankFinite] (hMN : ∀ C ⊆ M.E, C.encard ≤ M.eRank → (M.IsCircuit C ↔ N.IsCircuit C)) :

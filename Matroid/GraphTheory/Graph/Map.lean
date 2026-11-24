@@ -397,7 +397,7 @@ lemma exists_isLoopAt_map_deleteVerts_of_mem (hφ : G.IsContractClosed φ C) (S 
 
 lemma disjoint_of_isWalk_noLoop (hφ : G.IsContractClosed φ C) {W : WList α' β}
     (h : (φ ''ᴳ G).IsWalk W) (hloop : W.NoLoop) : Disjoint E(W) C := by
-  rw [disjoint_iff_forall_notMem]
+  rw [disjoint_left]
   rintro e heW heC
   obtain ⟨x, y, hxy⟩ := G.exists_isLink_of_mem_edgeSet <| h.edge_mem_of_mem heW
   have hl := hφ.isLoopAt_map_of_mem heC hxy

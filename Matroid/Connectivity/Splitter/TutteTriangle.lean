@@ -133,7 +133,7 @@ protected lemma Q_nontrivial (Δ : M.TriangleDeletePair) {b} : (Δ.Q b).Nontrivi
 
 protected lemma Q_inter_eq (Δ : M.TriangleDeletePair) (i j) :
     Δ.Q true i ∩ Δ.Q false j = Δ.P true i ∩ Δ.P false j := by
-  rw [Δ.Q_apply', Δ.Q_apply', sdiff_inter_sdiff_right, sdiff_eq_left.2 (by simp)]
+  rw [Δ.Q_apply', Δ.Q_apply', ← sdiff_inter_distrib_right, sdiff_eq_left.2 (by simp)]
 
 /-- For the next few lemmas, we assume that `M ＼ {e,f}` is connected.
 We first show that each `P b` is faithful to `M ＼ {e,f}`, since otherwise its connectivity
@@ -257,7 +257,7 @@ protected lemma subsingleton_true (Δ : M.TriangleDeletePair) (R : (M ＼ range 
     (hR : R.eConn = 0) (hgR : Δ.g ∈ R false) : (R true).Subsingleton := by
   have hconn := Δ.eConn_le_one R hR hgR
   have hnt := Δ.three_connected.not_isTutteSeparation (by simpa using hconn)
-  grw [isTutteSeparation_iff_lt_encard (by enat_to_nat!), not_forall, Bool.exists_bool,
+  grw [isTutteSeparation_iff_lt_encard (by basify), not_forall, Bool.exists_bool,
     not_lt, not_lt, induce_false_true, induce_apply_of_delete_self, hconn,
     apply_inter_ground_of_delete, ← subset_union_right, Δ.encard_range,
     or_iff_right (by simp), encard_le_one_iff_subsingleton] at hnt

@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 public import Mathlib.Data.Finset.Card
+public import Mathlib.Order.Interval.Finset.Nat
 
 @[expose] public section
 
@@ -16,13 +17,15 @@ lemma getElem_mem_dropLast {i} (hi : i < l.length - 1) : l[i] ∈ l.dropLast := 
   rw [← l.getElem_dropLast (by simpa using hi)]
   exact getElem_mem ..
 
+@[deprecated List.Nodup.card_eq_countP +typeChanged (since := "2026-11-24")]
 lemma Nodup.countP_eq_card {α} {l : List α} {P : α → Prop} [DecidableEq α] [DecidablePred P]
     (h : l.Nodup) : countP P l = (l.toFinset.filter P).card :=
   h.card_eq_countP.symm
 
+@[deprecated List.Nodup.head_eq_getLast_iff +typeChanged (since := "2026-11-24")]
 lemma Nodup.eq_singleton_iff_head_getLast {α} {l : List α} (hnd : l.Nodup) (hne : l ≠ []) :
     l.head hne = l.getLast hne ↔ ∃ x, l = [x] :=
-  ⟨fun h => by cases l <;> grind, fun ⟨x, hx⟩ => by grind⟩
+  hnd.head_eq_getLast_iff hne
 
 lemma Nodup.head_notMem_tail {l : List α} (hl : l.Nodup) {hne : l ≠ []} :
     l.head hne ∉ l.tail := by
@@ -66,9 +69,10 @@ lemma mem_dropLast_iff {ι} {x : ι} {l : List ι} (hnd : l.Nodup) (hne : l ≠ 
     x ∈ l.dropLast ↔ x ∈ l ∧ x ≠ l.getLast hne := by
   obtain rfl | ⟨l', y, rfl⟩ := l.eq_nil_or_concat <;> grind
 
+@[deprecated List.mem_dropLast_of_mem_of_ne_getLast +typeChanged (since := "2026-11-24")]
 lemma mem_dropLast_of_mem_ne {ι} {x : ι} {l : List ι} (hne : l ≠ []) (hmem : x ∈ l)
-    (hxne : x ≠ l.getLast hne) : x ∈ l.dropLast := by
-  obtain rfl | ⟨l', y, rfl⟩ := l.eq_nil_or_concat <;> grind
+    (hxne : x ≠ l.getLast hne) : x ∈ l.dropLast :=
+  mem_dropLast_of_mem_of_ne_getLast hmem hxne
 
 lemma mem_iff_eq_head_or_mem_tail {α} {x : α} {l : List α} (hne : l ≠ []) :
     x ∈ l ↔ x = l.head hne ∨ x ∈ l.tail := by
@@ -112,14 +116,15 @@ lemma Nodup.toSet_eq_of_subset_of_length_ge {l l' : List α} (hl : l.Nodup) (hss
   refine Finset.eq_of_subset_of_card_le hss' ?_
   grw [toFinset_card_of_nodup hl, toFinset_card_le, hlen]
 
+@[deprecated List.Nodup.eq_of_head_mem_of_suffix +typeChanged (since := "2026-11-24")]
 lemma IsSuffix.eq_of_first_mem {α} {l₁ l₂ : List α} (h : l₁.IsSuffix l₂) (hnd : l₂.Nodup)
-    (hne : l₂ ≠ []) (hl : l₂.head hne ∈ l₁) : l₁ = l₂ := by
-  match h with
-  | .intro w h => grind
+    (hne : l₂ ≠ []) (hl : l₂.head hne ∈ l₁) : l₁ = l₂ :=
+  hnd.eq_of_head_mem_of_suffix h hl
 
+@[deprecated List.Nodup.eq_of_getLast_mem_of_prefix +typeChanged (since := "2026-11-24")]
 lemma IsPrefix.eq_of_last_mem {α} {l₁ l₂ : List α} (h : l₁.IsPrefix l₂) (hnd : l₂.Nodup)
-    (hne : l₂ ≠ []) (hl : l₂.getLast hne ∈ l₁) : l₁ = l₂ := by
-  simpa using h.reverse.eq_of_first_mem (by simpa) (by simpa) (by simpa)
+    (hne : l₂ ≠ []) (hl : l₂.getLast hne ∈ l₁) : l₁ = l₂ :=
+  hnd.eq_of_getLast_mem_of_prefix h hl
 
 @[gcongr] lemma IsPrefix.tail {α} {l₁ l₂ : List α} (h : l₁ <+: l₂) : l₁.tail <+: l₂.tail := by
   convert h.drop 1 using 1 <;> exact drop_one.symm
@@ -206,12 +211,7 @@ lemma range'_infix {a b n} (h : a + b ≤ n) : range' a b <:+: range n :=
 --     range' (a + d) (b + d - a) := by
 --   sorry
 
-@[simp]
-lemma map_toFinset {α β : Type*} [DecidableEq α] [DecidableEq β] (L : List α) (f : α → β) :
-    (L.map f).toFinset = L.toFinset.image f := by
-  induction L with
-  | nil => simp
-  | cons a L ih => simp [ih]
+attribute [simp] List.toFinset_map
 
 lemma map_toFinset_embedding {α β : Type*} [DecidableEq α] [DecidableEq β]
     (L : List α) (f : α ↪ β) : (L.map f).toFinset = L.toFinset.map f := by
@@ -264,10 +264,7 @@ lemma Subset.toFinset_subset [DecidableEq α] {a b : List α} (hab : a ⊆ b) :
     a.toFinset ⊆ b.toFinset :=
   fun i hi ↦ by simpa using hab <| by simpa using hi
 
-@[simp]
-lemma toFinset_range (n : ℕ) : (range n).toFinset = Finset.range n := by
-  ext
-  simp
+attribute [simp, deprecated_arg n a (since := "2026-11-22")] toFinset_range
 
 lemma setOf_two {a b : α} : {x | x ∈ [a, b]} = {a, b} := by
   ext; simp
@@ -314,8 +311,9 @@ theorem getElem_reverse' {l : List α} {i j : ℕ} (hij : i + j + 1 = l.length) 
   convert rfl
   lia
 
-lemma toSet_cons_eq {a : α} : {x | x ∈ a :: l} = insert a {x | x ∈ l} := by
-  simp [Set.ext_iff]
+@[deprecated "Use `List.setOfPred_mem_cons l a` instead." (since := "2026-11-24")]
+lemma toSet_cons_eq {a : α} : {x | x ∈ a :: l} = insert a {x | x ∈ l} :=
+  List.setOfPred_mem_cons l a
 
 lemma toSet_concat_eq {a : α} : {x | x ∈ l ++ [a]} = insert a {x | x ∈ l} := by
   simp [Set.ext_iff, or_comm]
@@ -326,7 +324,7 @@ lemma toSet_append_eq {l' : List α} : {x | x ∈ l ++ l'} = {x | x ∈ l} ∪ {
 lemma Nodup.toSet_tail_eq (hl : l.Nodup) (h0 : l ≠ []) :
     {x | x ∈ l.tail} = {x | x ∈ l} \ {l.head h0} := by
   nth_rw 2 [← cons_head_tail h0]
-  rw [toSet_cons_eq, Set.insert_sdiff_self_of_notMem]
+  rw [setOfPred_mem_cons, Set.insert_sdiff_self_of_notMem]
   cases hl with grind
 
 lemma Nodup.toSet_dropLast_eq (hl : l.Nodup) (h0 : l ≠ []) :

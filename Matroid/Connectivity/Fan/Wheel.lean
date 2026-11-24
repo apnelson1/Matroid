@@ -201,7 +201,7 @@ lemma wheel_connected (hn : 2 ≤ n) : (Matroid.wheel n).Connected := by
 lemma wheel_tutteConnected (hn : 2 < (Matroid.wheel n).E.encard) :
     (Matroid.wheel n).TutteConnected 2 := by
   have h2 : 2 < (n : ℕ∞) * 2 := by simpa [Matroid.wheel] using hn
-  exact (wheel_connected (by enat_to_nat! <;> lia)).tutteConnected_two
+  exact (wheel_connected (by basify <;> lia)).tutteConnected_two
 
 lemma wheel_isCircuitHyperplane (hn : n ≠ 0) :
     (Matroid.wheel n).IsCircuitHyperplane {e | e.2 = true} := by

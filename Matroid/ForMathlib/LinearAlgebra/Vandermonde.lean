@@ -11,10 +11,11 @@ set_option linter.style.longLine false
 open Fin Matrix MvPolynomial
 
 
+@[deprecated LinearIndepOn.encard_le_toENat_rank +typeChanged (since := "2026-11-24")]
 theorem LinearIndepOn.encard_le_toENat_rank' {ι R M : Type*} [Semiring R] [Nontrivial R]
     [AddCommMonoid M] [Module R M] {s : Set ι} {v : ι → M} (hs : LinearIndepOn R v s) :
-    s.encard ≤ Cardinal.toENat (Module.rank R M) := by
-  simpa using OrderHom.mono (β := ℕ∞) Cardinal.toENat <| hs.linearIndependent.cardinal_lift_le_rank
+    s.encard ≤ Cardinal.toENat (Module.rank R M) :=
+  hs.encard_le_toENat_rank
 
 variable {n : ℕ} {R K : Type*} [CommRing R] [Field K]
 
@@ -68,7 +69,7 @@ lemma rectVandermonde_linearIndepOn_iff {v w : α → R} {s : Set α} (hn : n �
   classical
   obtain hlt | hle := lt_or_ge (n : ℕ∞) s.encard
   · refine iff_of_false (fun hli ↦ hlt.not_ge ?_) (by simp [hlt])
-    simpa using hli.encard_le_toENat_rank'
+    simpa using hli.encard_le_toENat_rank
   refine ⟨fun h ↦ ⟨hle, ?_⟩, fun h ↦ ?_⟩
   · obtain rfl | n := n
     · simp [show s = ∅ by simpa using hle]
@@ -99,7 +100,7 @@ lemma rectVandermonde_linearIndepOn_iff₀ {v w : α → R} {s : Set α}
     (∀ ⦃i j⦄, i ∈ s → j ∈ s → v j * w i = v i * w j → i = j) := by
   obtain rfl | hne := eq_or_ne n 1
   · refine ⟨fun h ↦ ?_, fun ⟨hcard, h⟩ ↦ ?_⟩
-    · have hscard := by simpa using h.encard_le_toENat_rank'
+    · have hscard := by simpa using h.encard_le_toENat_rank
       refine ⟨hscard, ?_⟩
       rw [Set.encard_le_one_iff] at hscard
       aesop

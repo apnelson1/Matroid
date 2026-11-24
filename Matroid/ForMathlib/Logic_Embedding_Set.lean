@@ -18,17 +18,16 @@ variable {α β γ : Type*} {a : α} {b : β} {s : Set α} {f : s ↪ β}
 
 
 
--- this should be elsewhere.
+@[deprecated Set.range_comp +typeChanged (since := "2026-11-24")]
 theorem Function.Embedding.range_trans (f : α ↪ β) (g : β ↪ γ) :
     range (f.trans g) = g '' (range f) :=
   range_comp g f
 
-@[simp] theorem Function.Embedding.preimage_trans (f : α ↪ β) (g : β ↪ γ) (s : Set γ) :
-    (f.trans g) ⁻¹' s = f ⁻¹' (g ⁻¹' s) := rfl
 
+@[deprecated Set.image_comp +typeChanged (since := "2026-11-24")]
 theorem Function.Embedding.image_trans (f : α ↪ β) (g : β ↪ γ) :
     (f.trans g) '' s = g '' (f '' s) :=
-  Eq.symm <| image_image _ _ _
+  Set.image_comp g f s
 
 
 theorem Set.embeddingOfSubset_apply {s t : Set α} (hst : s ⊆ t) (x : s) :
@@ -45,16 +44,20 @@ theorem Set.embeddingOfSubset_preimage {s t : Set α} (hst : s ⊆ t) (r : Set t
 @[simp] theorem Set.embeddingOfSubset_coeFun {s t : Set α} (hst : s ⊆ t) :
     (embeddingOfSubset s t hst : s → t) = inclusion hst := rfl
 
-@[simp] theorem image_val_image_comp_inclusion (s : Set α) (r : Set s) {t t' : Set β} (ht : t ⊆ t')
+@[simp]
+theorem image_val_image_comp_inclusion (s : Set α) (r : Set s) {t t' : Set β} (ht : t ⊆ t')
     (f : s → t) : Subtype.val '' ((fun x ↦ inclusion ht (f x)) '' r) = ↑(f '' r) := by
-  simp_rw [image_image ]
+  rw [Set.image_image, Set.image_image]
 
-@[simp] theorem image_val_range_comp_inclusion (s : Set α) {t t' : Set β} (ht : t ⊆ t') (
+@[simp]
+theorem image_val_range_comp_inclusion (s : Set α) {t t' : Set β} (ht : t ⊆ t') (
     f : s → t) : Subtype.val '' (range (fun x ↦ inclusion ht (f x))) = ↑(range f) := by
-  rw [← image_univ, image_val_image_comp_inclusion]
-  simp
+  rw [← Set.range_comp, ← Set.range_comp]
+  rfl
 
-@[simp] theorem image_val_image_inclusion {s t : Set α} (hst : s ⊆ t) (r : Set s) :
+
+@[simp]
+theorem image_val_image_inclusion {s t : Set α} (hst : s ⊆ t) (r : Set s) :
     Subtype.val '' (inclusion hst '' r) = r :=
   image_image Subtype.val (inclusion hst) r
 

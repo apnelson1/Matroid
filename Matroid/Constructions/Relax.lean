@@ -444,7 +444,7 @@ lemma IsLawfulTightening.isCircuitHyperplane_tighten (hT : M.IsLawfulTightening 
     convert aux.compl_isHyperplane
     rw [tighten_E, sdiff_sdiff_cancel_left (by grind)]
   simp only [isCircuit_iff_dep_forall_sdiff_singleton_indep, dep_iff, tighten_Indep, hY,
-    not_true_eq_false, and_false, not_false_eq_true, tighten_E, true_and, forall_mem_and]
+    not_true_eq_false, and_false, not_false_eq_true, tighten_E, true_and, forall₂_and]
   refine ⟨(hT'.ssubset_ground hY).subset,
     fun e heY ↦ (hT'.isFreeBase_of_mem hY).isBase.indep.sdiff _, fun e heY heYb ↦ ?_⟩
   have := (hT'.isFreeBase_of_mem heYb).isBase.eq_of_subset_isBase (hT'.isFreeBase_of_mem hY).isBase

@@ -115,10 +115,10 @@ lemma Projectivization.Independent.linearIndependent {f : ι → V} {hf0 : ∀ i
     (h : Independent (fun i ↦ Projectivization.mk K (f i) (hf0 i))) : LinearIndependent K f := by
   simpa using h
 
-lemma LinearIndependent.independent_comp_mk {f : ι → V}
-    (h : LinearIndependent K f) :
-    Independent (fun i ↦ Projectivization.mk K (f i) (h.ne_zero i)) := by
-  simpa
+@[deprecated Projectivization.Independent.mk +typeChanged (since := "2026-11-24")]
+lemma LinearIndependent.independent_comp_mk {f : ι → V} (h : LinearIndependent K f) :
+    Independent (fun i ↦ Projectivization.mk K (f i) (h.ne_zero i)) :=
+  Projectivization.Independent.mk f (fun i ↦ h.ne_zero i) h
 
 lemma Projectivization.mapEquiv_indep_iff {W K : Type*} [Field K] [Module K V] [AddCommGroup W]
     [Module K W] (f : V ≃ₗ[K] W) (v : ι → Projectivization K V) :
@@ -130,8 +130,6 @@ lemma Projectivization.mapEquiv_indep_iff {W K : Type*} [Field K] [Module K V] [
   simp only [mapEquiv_mk_symm_mk]
 
 end map
-
-
 
 @[simp]
 theorem Projectivization.independent_subsingleton [Subsingleton ι] (f : ι → Projectivization K V) :

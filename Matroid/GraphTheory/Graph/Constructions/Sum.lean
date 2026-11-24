@@ -358,7 +358,7 @@ lemma directEdgeSum_eDegree (G₁ : Graph α β₁) (G₂ : Graph α β₂) (x :
   simp only [preimage_ofPred_eq, directEdgeSum_isLoopAt_inl_iff, directEdgeSum_isLoopAt_inr_iff,
     directEdgeSum_isNonloopAt_inl_iff, directEdgeSum_isNonloopAt_inr_iff,
     eDegree_eq_encard_add_encard]
-  enat_to_nat!
+  basify
   lia
 
 @[simp]

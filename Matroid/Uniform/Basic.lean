@@ -133,7 +133,7 @@ theorem unifOn_dual_eq {k : ℕ} (hE : E.Finite) :
     eq_tsub_iff_add_eq_of_le (by simpa), add_comm, eq_comm]
 
 lemma unifOn_dual_eq' {j k : ℕ} (hE : E.encard = k + j) : (unifOn E k)✶ = unifOn E j := by
-  have hEfin : E.Finite := by rw [← encard_lt_top_iff]; enat_to_nat!
+  have hEfin : E.Finite := by rw [← encard_lt_top_iff]; basify
   rw [hEfin.encard_eq_coe_toFinset_card, ← Nat.cast_add, ENat.natCast_inj] at hE
   rw [unifOn_dual_eq hEfin, hE, Nat.add_sub_cancel_left]
 
@@ -148,7 +148,7 @@ lemma unifOn_dual_eq_of_le {k : ℕ} (hEfin : E.Finite) (hle : k ≤ E.encard) :
 
 lemma unifOn_dual_eq_self {k : ℕ} {E : Set α} (hkE : E.encard = 2 * k) :
     (unifOn E k)✶ = unifOn E k :=
-  unifOn_dual_eq' <| by enat_to_nat!; lia
+  unifOn_dual_eq' <| by basify; lia
 
 lemma unifOn_bDual_eq_self {k : ℕ} {E : Set α} (hkE : E.encard = 2 * k) (d : Bool) :
     (unifOn E k).bDual d = unifOn E k := by
@@ -202,7 +202,7 @@ theorem unifOn_contract_finset_eq {C : Finset α} (hCE : (C : Set α) ⊆ E) :
   rw [subset_sdiff] at hIE
   simp [hC.contract_indep_iff, unifOn_indep_iff, hIE.1, hCE, subset_sdiff, hIE.2,
     encard_union_eq hIE.2]
-  enat_to_nat!; lia
+  basify; lia
 
 theorem unifOn_contractElem (heE : e ∈ E) : (unifOn E (k+1)) ／ {e} = unifOn (E \ {e}) k := by
   simpa using unifOn_contract_finset_eq (C := {e}) (E := E) (k := (k+1)) (by simpa)
@@ -265,13 +265,13 @@ lemma unifOn_isHyperplane_iff {n : ℕ} {H : Set α} (hnE : n ≤ E.encard) :
   wlog hHE : H ⊆ E with aux
   · exact iff_of_false (fun h ↦ hHE h.subset_ground) (by simp [hHE])
   rw [isHyperplane_iff_maximal_nonspanning, and_iff_left hHE]
-  have h' : H.encard < n ↔ H.encard + 1 ≤ n := by generalize H.encard = a; enat_to_nat! <;> omega
+  have h' : H.encard < n ↔ H.encard + 1 ≤ n := by generalize H.encard = a; basify <;> omega
   -- enat_to_nat! failure in the line above; doesn't generalize `H.encard` correctly.
   rw [maximal_iff_forall_insert (fun _ _ h hst ↦ h.subset hst), ← not_spanning_iff,
     unifOn_spanning_iff hnE hHE, not_le, h', le_antisymm_iff, and_congr_right_iff]
   refine fun hle ↦ ⟨fun hmax ↦ not_lt.1 fun hlt ↦ ?_, fun hle' x hxH hns ↦ hns.not_spanning ?_⟩
   · obtain rfl | hssu := hHE.eq_or_ssubset
-    · enat_to_nat!; omega
+    · basify; omega
     obtain ⟨e, heE, heH⟩ := exists_of_ssubset hssu
     have heHE : insert e H ⊆ E := insert_subset heE hHE
     specialize hmax e heH
