@@ -1156,7 +1156,8 @@ lemma simpleArc_cons_of_ne (hab : a ≠ b) (P : PolygonalPath b y) :
         let q := R.lastContactPoint b a
         let B := (R.breakAt (R.lastContactPoint_mem_from_source a).2).2
         if hqa : q = a then B.cast hqa rfl else cons a q B := by
-  rw [simpleArc, dite_eq_right hab]
+  conv_lhs => unfold simpleArc
+  rw [dite_eq_right hab]
 
 @[simp] lemma simpleArc_direct_of_ne (hxy : x ≠ y) :
     (direct x y).simpleArc = direct x y := by simp [direct, simpleArc, hxy]

@@ -117,27 +117,28 @@ attribute [enat_to_nat_top] not_true add_top and_true true_and or_false false_or
 variable {f : ℤ → ℕ∞}
 
 example {a : ℤ} (h : 3 ≤ f a) : f a ≠ 0 := by
-  enat_to_nat!; omega
+  enat_to_nat! with; omega
 
 example {a b : ℕ∞} {x : ℤ} (h : 2 * (f x + b) < f x) : a ≠ ⊤ := by
-  enat_to_nat! <;> omega
+  enat_to_nat! with
+  omega
 
 example {f : ℤ → ℕ∞} {a b e : ℤ} (h : 2 * f e + f a + f b ≤ f a) : 2 * f a ≤ 3 * f a + f b := by
-  enat_to_nat!; omega
+  enat_to_nat! with; omega
 
 example {P : ℕ∞ → Prop} {a b c : ℕ∞} (ha : ¬ P a) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by
-  enat_to_nat!
+  enat_to_nat! with
   omega
 
 example (a b c d : ℕ∞) (x : ℤ) (hab : a ≤ b) (hbc : 2 * f x + d < c) : f x ≠ ⊤ := by
-  enat_to_nat!
+  enat_to_nat! with
 
 example {a : ℤ} : 0 ≤ f a := by
-  enat_to_nat!
+  enat_to_nat! with
   omega
 
 example {a b : ℤ} (h1 : ¬ (f a ≠ 0 ∧ 1 ≤ f a)): 0 ≤ f b := by
-  enat_to_nat!
+  enat_to_nat! with
   omega
 
 /-! ### Replacing `enat_to_nat`. -/

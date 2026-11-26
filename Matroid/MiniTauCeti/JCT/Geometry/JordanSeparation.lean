@@ -42,7 +42,7 @@ private theorem exists_support_points {C : Set ℂ} (hC : IsCircuit C)
       exact Complex.ext ((h y y.prop x x.prop).antisymm (h x x.prop y y.prop)) hxy
     apply not_isCircuit_real (Complex.im '' C)
     apply hC.image
-    exact ((Complex.continuous_im.comp continuous_subtype_val).isClosedEmbedding him).isEmbedding
+    exact ((Complex.continuous_im.comp continuous_subtypeVal).isClosedEmbedding him).isEmbedding
   obtain ⟨x, hx, y, hy, hxy⟩ := hwidth
   obtain ⟨a₀, ha₀, hmin⟩ := hcompact.exists_isMinOn hC.nonempty Complex.continuous_re.continuousOn
   obtain ⟨b₀, hb₀, hmax⟩ := hcompact.exists_isMaxOn hC.nonempty Complex.continuous_re.continuousOn
@@ -290,8 +290,8 @@ private theorem assemble {P Q R D T : Set ℂ} {a b d u v r : ℂ}
   obtain ⟨hza, hzb, hzd, hzu, hzv, hzr⟩ := hzout
   clear hw hinj
   apply_fun (z ∈ ·) at hPQ hPR hQR hDP hDQ hTD hTR hPP hQQ hRR hDD
-  simp only [mem_inter_iff, mem_insert_iff, mem_singleton_iff,
-    hza, hzb, hzd, hzu, hzv, hzr, or_self, eq_iff_iff, iff_false] at hPQ hPR hQR hDP hDQ hTD hTR hPP hQQ hRR hDD
+  simp only [mem_inter_iff, mem_insert_iff, hza, mem_singleton_iff, hzb, or_self, eq_iff_iff,
+    iff_false, hzu, hzv, hzd, hzr] at hPQ hPR hQR hDP hDQ hTD hTR hPP hQQ hRR hDD
   have hPL := @hPL z
   have hPR' := @hPR' z
   have hQL := @hQL z
@@ -307,7 +307,8 @@ private theorem assemble {P Q R D T : Set ℂ} {a b d u v r : ℂ}
   all_goals try exact (hne rfl).elim
   all_goals simp only [L, Matrix.cons_val_zero', Matrix.cons_val_succ', mem_inter_iff] at hz
   all_goals
-    clear * - hz hPQ hPR hQR hDP hDQ hTD hTR hPP hQQ hRR hDD hPL hPR' hQL hQR' hRL hRR' hDL hDR' hDR hTP hTQ
+    clear * - hz hPQ hPR hQR hDP hDQ hTD hTR hPP hQQ hRR hDD hPL hPR' hQL hQR' hRL hRR' hDL hDR' hDR
+      hTP hTQ
     grind -ring -linarith only
 
 /-- A connected complement of a compact intrinsic plane circuit would provide the nine links

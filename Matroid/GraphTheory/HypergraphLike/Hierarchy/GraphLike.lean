@@ -6,7 +6,6 @@ Authors: Jun Kwon
 module
 
 public import Matroid.GraphTheory.HypergraphLike.Degree
-public import Matroid.GraphTheory.HypergraphLike.Finite
 public import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -195,6 +194,12 @@ lemma eorder_le_two : eorder G e ≤ 2 := by
   · exact (eorder_eq_two he).le
   simp [eorder_of_notMem_edges he]
 
+instance (e : E) : Finite (edgeFiber G e) :=
+  (eorder_lt_top_iff.mp (lt_of_le_of_lt eorder_le_two (by decide))).to_subtype
+
+lemma LocallyFinite.of_graphLike [FiniteVertexFibers G] : HypergraphLike.LocallyFinite G :=
+  LocallyFinite.of_finite_fibers
+
 lemma order_le_two : order G e ≤ 2 := ENat.toNat_le_of_le_natCast eorder_le_two
 
 lemma exists_pair_edgeMap_iff [Nonempty E] (he : e ∈ E(G)) :
@@ -321,6 +326,9 @@ lemma adj_iff_of_verts_eq_singleton (hV : V(G) = {v}) :
 
 lemma incVerts_encard_le_two : (incVerts G e).encard ≤ 2 :=
   encard_incVerts_le_eorder.trans eorder_le_two
+
+lemma incVerts_finite : (incVerts G e).Finite :=
+  (encard_le_coe_iff_finite_ncard_le.mp incVerts_encard_le_two).1
 
 lemma incVerts_ncard_le_two : (incVerts G e).ncard ≤ 2 :=
   (encard_le_coe_iff_finite_ncard_le.mp incVerts_encard_le_two).2

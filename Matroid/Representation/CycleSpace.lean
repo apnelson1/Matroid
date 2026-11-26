@@ -1,7 +1,9 @@
 module
 
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.LinearAlgebra.Projectivization.Basic -- inefficient import
 public import Matroid.Representation.Minor
+public import Matroid.ForMathlib.Data.Finsupp.ZModTwo
 public import Matroid.ForMathlib.LinearAlgebra.Finsupp
 
 @[expose] public section
@@ -33,6 +35,21 @@ lemma Rep.supported_finiteDimensional [M.Finite] (_ : M.Rep 𝔽 W) :
 lemma Rep.mem_cycleSpace_iff (v : M.Rep 𝔽 W) :
     c ∈ v.cycleSpace ↔ c.linearCombination 𝔽 v = 0 ∧ support c ⊆ M.E := by
   simp [Rep.cycleSpace, Finsupp.mem_supported]
+
+lemma Rep.mem_cycleSpace_iff_mkQ (v : M.Rep 𝔽 W) : c ∈ v.cycleSpace ↔ v.cycleSpace.mkQ c = 0 := by
+  simp
+
+lemma Rep.exists_mem_cycleSpace_support_eq_iff_binary {W : Type*} [AddCommGroup W]
+    [Module (ZMod 2) W] (v : M.Rep (ZMod 2) W) {F : Set α} :
+    (∃ c ∈ v.cycleSpace, (c.support : Set α) = F) ↔
+      F ⊆ M.E ∧ ∃ hF : F.Finite, ∑ e ∈ hF.toFinset, v e = 0 := by
+  suffices (F ⊆ M.E ∧ ∃ c, (Finsupp.linearCombination (ZMod 2) ⇑v) c = 0 ∧ ↑c.support = F) ↔
+      F ⊆ M.E ∧ ∃ hF : F.Finite, ∑ e ∈ hF.toFinset, v e = 0 by
+    grind [v.mem_cycleSpace_iff]
+  simp_rw [← Finsupp.sum_eq_linearCombination _ v, and_congr_right_iff]
+  refine fun hF ↦ ⟨?_, fun ⟨hf, hsum⟩ ↦ ⟨⟨hf.toFinset, F.indicator 1, by simp⟩, by simpa⟩⟩
+  rintro ⟨c, hc, rfl⟩
+  exact ⟨c.support.finite_toSet, by rwa [Finset.finite_toSet_toFinset]⟩
 
 lemma Rep.mem_supportedCycleSpace_iff (v : M.Rep 𝔽 W) {c : Finsupp.supported 𝔽 𝔽 M.E} :
     c ∈ v.supportedCycleSpace ↔ c.1.linearCombination 𝔽 v = 0 := by
@@ -153,6 +170,16 @@ lemma Rep.exists_mem_cycleSpace_of_isCircuit (v : M.Rep 𝔽 W) (hC : M.IsCircui
     ∃ w ∈ v.cycleSpace, w.support = C := by
   obtain ⟨c, rfl, hc⟩ := v.exists_finsupp_of_isCircuit hC
   exact ⟨c, ⟨hc, by simp [Finsupp.mem_supported, hC.subset_ground]⟩, rfl⟩
+
+lemma Rep.isCircuit_iff_minimal_cycleSpace_support (v : M.Rep 𝔽 W) : M.IsCircuit C ↔
+    Minimal (fun S : Set α ↦ (∃ c ∈ v.cycleSpace, (c.support : Set α) = S) ∧ S.Nonempty) C := by
+  refine ⟨fun hC ↦ ⟨⟨v.exists_mem_cycleSpace_of_isCircuit hC, hC.nonempty⟩, ?_⟩, fun h ↦ ?_⟩
+  · rintro S ⟨⟨c, hc, rfl⟩, hne⟩ hSC
+    exact hC.minimal.2 ((v.support_cyclic_of_mem_cycleSpace hc).dep_of_nonempty hne) hSC
+  obtain ⟨⟨c, hc, rfl⟩, hne⟩ := h.prop
+  obtain ⟨D, hDC, hD⟩ :=
+    ((v.support_cyclic_of_mem_cycleSpace hc).dep_of_nonempty hne).exists_isCircuit_subset
+  rwa [h.eq_of_subset ⟨v.exists_mem_cycleSpace_of_isCircuit hD, hD.nonempty⟩ hDC] at hD
 
 variable {𝔽 W : Type*} [Field 𝔽] [AddCommGroup W] [Module 𝔽 W] [Module 𝔽 W']
 

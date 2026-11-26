@@ -62,7 +62,7 @@ theorem edge_subset_of_isCircuit (G : GraphLike X) (hK : IsCircuit K)
     (hKG : K ⊆ G.carrier) (he : e ∈ E(G)) (hne : (K ∩ G.edgeInterior e).Nonempty) :
     e ⊆ K := by
   have hK' := (isCircuit_preimage_subtypeVal_iff hKG).mpr hK
-  obtain ⟨a, _, b, _, hb, hl⟩ := G.boundary_isPair he
+  obtain ⟨a, _, b, _, hb, hl⟩ := G.exists_IsPrimitiveLink he
   obtain ⟨P, hP, hPrange⟩ := hl.restrictSubtype (G.edge_subset he)
   have hint : P.Interior = G.carrier ↓∩ G.edgeInterior e := by
     rw [← hP.range_diff_endpoints, hPrange]

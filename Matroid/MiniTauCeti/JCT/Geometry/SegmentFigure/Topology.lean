@@ -68,7 +68,7 @@ theorem locallyPathConnectedSpace [T2Space V] (hS : IsSegmentFigure S) :
     ⟨AffineMap.lineMap e.1.1 e.1.2 (t : ℝ), hS ▸ mem_biUnion e.2
       ((segment_eq_image_lineMap ℝ e.1.1 e.1.2) ▸ mem_image_of_mem _ t.2)⟩
   have hf : Continuous f := continuous_sigma fun e ↦
-    (AffineMap.lineMap_continuous.comp continuous_subtype_val).subtype_mk _
+    (AffineMap.lineMap_continuous.comp continuous_subtypeVal).subtype_mk _
   refine (IsQuotientMap.of_surjective_continuous (fun ⟨x, hx⟩ ↦ ?_) hf).locallyPathConnectedSpace
   obtain ⟨e, he, hxe⟩ := mem_iUnion₂.mp <| hS ▸ hx
   obtain ⟨t, ht, rfl⟩ := segment_eq_image_lineMap ℝ e.fst e.snd ▸ hxe

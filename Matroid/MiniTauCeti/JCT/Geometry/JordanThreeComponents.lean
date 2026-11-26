@@ -22,7 +22,7 @@ private theorem exists_open_interval_target {x : ℂ} {P : Path x x}
   let f : Ioo (0 : I) 1 → range P := fun u ↦ ⟨P u, mem_range_self (u : I)⟩
   have hf := hP.isPrimitive.isOpenEmbedding_interior
   let A : Set (Ioo (0 : I) 1) := Subtype.val ⁻¹' Ioo s t
-  have hA : IsOpen A := isOpen_Ioo.preimage continuous_subtype_val
+  have hA : IsOpen A := isOpen_Ioo.preimage continuous_subtypeVal
   obtain ⟨O, hO, heq⟩ := isOpen_induced_iff.mp (hf.isOpenMap A hA)
   refine ⟨O, hO, ?_⟩
   ext z

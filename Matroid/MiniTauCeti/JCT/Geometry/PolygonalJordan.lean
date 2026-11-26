@@ -46,7 +46,7 @@ private theorem frontier_connectedComponentIn_compl_eq (hP : P.IsSimpleLoop)
   have hclosed : IsClosed (range P) := hL.isClosed
   have hsub := hclosed.frontier_connectedComponentIn_compl_subset (x := z)
   let A : Set (range P) := Subtype.val ⁻¹' frontier (connectedComponentIn (range P)ᶜ z)
-  have hAcl : IsClosed A := isClosed_frontier.preimage continuous_subtype_val
+  have hAcl : IsClosed A := isClosed_frontier.preimage continuous_subtypeVal
   have hAne : A.Nonempty := by
     obtain ⟨p, hp⟩ := frontier_connectedComponentIn_compl_nonempty hL.isConnected.nonempty hz
     exact ⟨⟨p, hsub hp⟩, hp⟩
@@ -59,7 +59,7 @@ private theorem frontier_connectedComponentIn_compl_eq (hP : P.IsSimpleLoop)
     obtain ⟨C, hC, hCK⟩ := exists_sector_subset_connectedComponentIn_compl
       hYne hstar (mem_ball_self hr) hp
     refine ⟨Subtype.val ⁻¹' ball p.1 r, ?_,
-      isOpen_ball.preimage continuous_subtype_val, mem_ball_self hr⟩
+      isOpen_ball.preimage continuous_subtypeVal, mem_ball_self hr⟩
     intro q hq
     refine ⟨closure_mono hCK
       (ball_inter_subset_closure_sector_of_card_eq_two hr hY hcard hstar hC ⟨hq, q.2⟩), ?_⟩

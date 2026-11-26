@@ -23,7 +23,7 @@ theorem IsClosed.exists_segment_inter_eq_singleton {E : Type*} [TopologicalSpace
   have hts := P.le_firstVisitAfter B t
   have himage : P '' Icc t s = segment ℝ (P t) (P s) := by
     change (fun u : unitInterval ↦ lineMap a b (u : ℝ)) '' Icc t s = _
-    rw [← image_image, image_subtype_val_Icc,
+    rw [← image_image, image_subtypeVal_Icc,
       ← segment_eq_Icc (show (t : ℝ) ≤ s from hts), image_segment]
     simp [P, Path.segment_apply]
   refine ⟨P t, ht, P s, hs, ?_, ?_, ?_⟩

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Set.SymmDiff
 public import Mathlib.Algebra.Ring.Parity
 public import Matroid.ForMathlib.ENat
 public import Mathlib.Algebra.BigOperators.WithTop
@@ -387,3 +388,11 @@ theorem Set.even_ncard_union {A B : Set α} (hAB : Disjoint A B)
   · rw [ncard_union_eq hAB (hfin.subset subset_union_left) (hfin.subset subset_union_right)]
     exact hA.add hB
   · simp [hinf.ncard]
+
+open scoped symmDiff in
+theorem Set.odd_ncard_symmDiff {α : Type*} {A B : Set α} (ha : A.Finite) (hb : B.Finite) :
+    Odd (A ∆ B).ncard ↔ (Odd A.ncard ∧ ¬ Odd B.ncard) ∨ (Odd B.ncard ∧ ¬ Odd A.ncard) := by
+  rw [symmDiff_def, ncard_union_eq (disjoint_sdiff_left.mono_right sdiff_subset) ha.sdiff hb.sdiff]
+  have h₁ := ncard_inter_add_ncard_sdiff_eq_ncard A B ha
+  have h₂ := inter_comm B A ▸ ncard_inter_add_ncard_sdiff_eq_ncard B A hb
+  grind

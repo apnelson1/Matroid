@@ -48,22 +48,22 @@ lemma IsSpanningSubgraph.minDegree_le_minDegree [G.LocallyFinite] (hHG : H ≤s 
 
 lemma Connected.exists_vertex_eDegree_ge_two (hT : T.Connected) (hV : 3 ≤ V(T).encard) :
     ∃ x ∈ V(T), 2 ≤ T.eDegree x := by
-  have hMinDeg := hT.degreePos (by rw [← one_lt_encard_iff_nontrivial]; enat_to_nat!; omega)
+  have hMinDeg := hT.degreePos (by rw [← one_lt_encard_iff_nontrivial]; basify; omega)
   by_contra! hyp
   replace hyp : ∀ x ∈ V(T), T.eDegree x = 1 := by
     intro x hxT
     specialize hyp _ hxT
     have := hMinDeg.one_le_eDegree hxT
-    enat_to_nat! <;> omega
+    basify <;> omega
   clear hMinDeg
   obtain ⟨x, hxT⟩ : V(T).Nonempty := by
     simp only [←Set.encard_pos]
-    enat_to_nat!
+    basify
     omega
   have hx_ssub : {x} ⊂ V(T) := by
     refine ⟨by rw [singleton_subset_iff]; tauto, fun bad ↦ ?_⟩
     have := encard_singleton _ ▸ Set.encard_le_encard bad
-    enat_to_nat!
+    basify
     omega
   rw [connected_iff_forall_exists_adj ⟨x, hxT⟩] at hT
   obtain ⟨y, ⟨hyT, hne⟩, hadj⟩ := by simpa [←ne_eq] using hT _ hx_ssub (by simp)
@@ -71,7 +71,7 @@ lemma Connected.exists_vertex_eDegree_ge_two (hT : T.Connected) (hV : 3 ≤ V(T)
     refine ssubset_of_subset_of_ne (pair_subset hxT hyT) ?_
     apply_fun Set.encard
     have := encard_pair_le x y
-    enat_to_nat!
+    basify
     omega
   obtain ⟨x', (rfl | rfl), z, hz⟩ := hT _ hxy_ssub (by simp)
     <;> apply hz.1.2
@@ -163,7 +163,7 @@ lemma IsTree.exists_isMinSepSet (hT : T.IsTree) (hV : 3 ≤ V(T).encard) :
   obtain ⟨S, hS, hS_encard⟩ := hT.isForest.exists_isSepSet hV
   refine ⟨S, ⟨hS, fun A hA ↦ ?_⟩, hS_encard⟩
   by_contra! hcon
-  replace hcon : A.encard = 0 := by enat_to_nat! <;> omega
+  replace hcon : A.encard = 0 := by basify <;> omega
   obtain rfl := by simpa using hcon
   simp [hT.connected] at hA
 
@@ -250,7 +250,7 @@ lemma Hamiltonian_alpha_kappa_exists_cycle [G.Simple] [G.Finite] (h3 : 3 ≤ V(G
   have A_encard : V(G).encard ≤ 2 * A.encard := B.isMaxIndependent_encard_ge hA
   -- 4 : Therefore, in a tree on at least three vertices, the hypothesis `A.encard ≤ S.encard` is
   --      impossible.
-  enat_to_nat!
+  basify
   omega
 
 omit [DecidableEq α] in
@@ -272,13 +272,13 @@ lemma dirac_connected [G.Simple] [hFinite : G.Finite] (hV : 3 ≤ V(G).encard)
     exact vertexSet_finite
   have hNeBot : V(G).Nonempty := by
     rw [← Set.encard_pos]
-    enat_to_nat! <;> omega
+    basify <;> omega
   simp only [← G.natCast_minDegree_eq hNeBot] at hDegree
   rw [encard_eq_ncard] at hV hDegree
   enat_to_nat
 
   -- Suppose not.
-  by_contra! hyp_contra
+  by_contra hyp_contra
 
   -- There thus must be at least two components.
   have num_components_ge_2 : 2 ≤ G.Components.encard :=
@@ -418,7 +418,7 @@ lemma dirac_exists_cycle [G.Simple] [G.Finite] (hNontrivial : 3 ≤ V(G).encard)
   -- enat_to_nat away encard → ncard
   have G_nonempty : V(G).Nonempty := by
     rw [←encard_ne_zero]
-    enat_to_nat! <;> omega
+    basify <;> omega
   simp only [← ((show V(G).Finite
     from vertexSet_finite).cast_ncard_eq), Nat.ofNat_le_cast] at hDegree hNontrivial
   simp only [← G.natCast_minDegree_eq G_nonempty] at hDegree
@@ -571,7 +571,7 @@ lemma dirac_exists_cycle [G.Simple] [G.Finite] (hNontrivial : 3 ≤ V(G).encard)
     tauto
 
   have h_disj : Disjoint V(pref) V(suff) := by
-    by_contra! hcon
+    by_contra hcon
     rw [not_disjoint_iff_nonempty_inter] at hcon
     obtain ⟨u, hu_pref, hu_suff⟩ := hcon
     have h_isPath := hP.isPath.reverse
@@ -665,7 +665,7 @@ lemma dirac_isHamiltonianCycle [G.Simple] [G.Finite] (hNontrivial : 3 ≤ V(G).e
   -- Since G is connected, we can find a path from x to C, say Q.
   -- Let z be the last element of Q which is not in C.
   -- Then we can extend P by z to contradict the maximality of P.
-  by_contra! hcon
+  by_contra hcon
   have vx_finite : V(G).Finite := vertexSet_finite
   obtain ⟨hC, hCP⟩ := hC
   simp only [IsHamiltonCycle, not_and] at hcon
@@ -685,7 +685,7 @@ lemma dirac_isHamiltonianCycle [G.Simple] [G.Finite] (hNontrivial : 3 ≤ V(G).e
   symm at hQ_first hQ_last
   let pref := Q.prefixUntil (· ∈ V(C))
   have pref_isPath : G.IsPath pref := hQ.prefix (Q.prefixUntil_isPrefix (· ∈ V(C)))
-  have pref_last : V(C) pref.last := Q.prefixUntil_prop_last ⟨y, (hQ_last.symm ▸ Q.last_mem), hy⟩
+  have pref_last : pref.last ∈ V(C) := Q.prefixUntil_prop_last ⟨y, (hQ_last.symm ▸ Q.last_mem), hy⟩
   have last_ne_first : pref.last ≠ pref.first := by
     conv => rhs
     simp only [pref]
@@ -737,7 +737,7 @@ lemma dirac [G.Simple] [G.Finite] (hV : 3 ≤ V(G).encard) (hDegree : V(G).encar
     ∃ C, G.IsHamiltonCycle C := by
   have hnonempty : V(G).Nonempty := by
     rw [← Set.encard_pos]
-    enat_to_nat! <;> omega
+    basify <;> omega
   have ⟨P, hP⟩ := G.exists_longest_path hnonempty
   have ⟨C, hC⟩ := dirac_exists_cycle hV hDegree hP
   exact ⟨C, dirac_isHamiltonianCycle hV hDegree hP hC⟩

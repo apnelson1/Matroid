@@ -19,7 +19,7 @@ private lemma restrict_decomposition :
   have hSA : S ⊆ A := union_subset inter_subset_left (sUnion_subset fun _ he ↦ he.2)
   refine ⟨rfl, ?_, ?_, ?_⟩
   · intro e he
-    obtain ⟨a, -, b, -, hb, hl⟩ := G.boundary_isPair he.1
+    obtain ⟨a, -, b, -, hb, hl⟩ := G.exists_IsPrimitiveLink he.1
     refine ⟨a, b, hl, ?_⟩
     rw [← hb, edgeBoundary]
     ext x
@@ -356,7 +356,7 @@ lemma induce_disjoint (hd : Disjoint (V(G) ∩ U) (V(G) ∩ W)) :
   · exact hd.notMem_of_mem_left ⟨hxV, (G.mem_induce_of_mem_vertexSet hxV).mp hxU⟩
       ⟨hxV, (G.mem_induce_of_mem_vertexSet hxV).mp hxW⟩
   obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem ⟨G.induce_subset U hxU, hxV⟩
-  obtain ⟨a, ha, b, -, hab, -⟩ := G.boundary_isPair he
+  obtain ⟨a, ha, b, -, hab, -⟩ := G.exists_IsPrimitiveLink he
   have haB : a ∈ G.edgeBoundary e := by simp [hab]
   exact hd.notMem_of_mem_left ⟨ha, (G.mem_induce_of_mem_edgeInterior he hxe).mp hxU haB⟩
     ⟨ha, (G.mem_induce_of_mem_edgeInterior he hxe).mp hxW haB⟩
@@ -366,7 +366,7 @@ lemma induce_disjoint (hd : Disjoint (V(G) ∩ U) (V(G) ∩ W)) :
   rintro x (hx | hx)
   · exact hx.2
   obtain ⟨e, he, -⟩ := mem_sUnion.mp hx
-  obtain ⟨a, -, b, -, hab, -⟩ := G.boundary_isPair he.1
+  obtain ⟨a, -, b, -, hab, -⟩ := G.exists_IsPrimitiveLink he.1
   exact he.2 (show a ∈ G.edgeBoundary e from by simp [hab])
 
 @[simp] lemma induce_univ : G.induce univ = G := by
@@ -439,7 +439,7 @@ lemma isCompact_induce (hG : IsCompact G.carrier) (hU : IsOpen U) (hW : IsOpen W
   · rintro y ⟨hyW, hyF⟩ (hyU | hyU)
     · exact hd.notMem_of_mem_left ⟨y.prop, hyU.right⟩ ⟨y.prop, hyW⟩
     obtain ⟨e, he, hye⟩ := mem_sUnion.mp hyU
-    obtain ⟨a, -, b, -, hab, hl⟩ := G.boundary_isPair he.left
+    obtain ⟨a, -, b, -, hab, hl⟩ := G.exists_IsPrimitiveLink he.left
     obtain ⟨x, hxe, hx⟩ :=
       not_subset.mp <| (G.edge_isConnected he.left).isPreconnected.not_subset_union hU hW
         (hd.mono (inter_subset_inter_left _ <| G.edge_subset he.left) <| inter_subset_inter_left _

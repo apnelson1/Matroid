@@ -43,7 +43,7 @@ theorem IsPrimitiveLink.local_agreement [T2Space M] (hL : IsPrimitiveLink L x y)
       by obtain ⟨z, hz⟩ := (hsub s).2; exact ⟨z, Subtype.ext hz⟩⟩
   let f : Ioo l r → D := fun s ↦ e.symm (g s)
   have hg : Continuous g :=
-    ((P.continuous.comp continuous_subtype_val).subtype_mk _).subtype_mk _
+    ((P.continuous.comp continuous_subtypeVal).subtype_mk _).subtype_mk _
   have hf : Continuous f := e.symm.continuous.comp hg
   have hinj : Injective f := by
     intro s z hsz

@@ -20,7 +20,7 @@ theorem map_isStraightLine (hG : G.IsStraightLine) (f : X →ᵃ[ℝ] Y)
   intro e he x y hb
   rw [G.map_edgeSet hf] at he
   obtain ⟨d, hd, rfl⟩ := he
-  obtain ⟨a, -, b, -, hab, -⟩ := G.boundary_isPair hd
+  obtain ⟨a, -, b, -, hab, -⟩ := G.exists_IsPrimitiveLink hd
   rw [G.mapEdge_boundary hf (G.edge_subset hd), hab, image_pair, pair_eq_pair_iff] at hb
   rw [hG hd hab, image_segment]
   obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := hb

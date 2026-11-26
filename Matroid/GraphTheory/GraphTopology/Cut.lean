@@ -2,6 +2,7 @@ module
 
 public import Matroid.ForMathlib.Set
 public import Matroid.GraphTheory.GraphTopology.Restriction
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 public import Mathlib.Order.Preorder.Finite
 
 /-! # Topological edge cuts and bonds of graphlike spaces -/
@@ -44,9 +45,20 @@ lemma mem_edgeCut_iff (hxy : G.IsLink e x y) :
   · exact ⟨x, y, hxy, hx, hy⟩
   exact ⟨y, x, hxy.symm, hy, hx⟩
 
+/-- If both endpoints avoid the frontier and the edge meets it finitely often, the edge
+belongs to the cut exactly when its number of boundary crossings is odd. -/
+theorem IsLink.mem_edgeCut_iff_odd_boundaryCrossings (hl : G.IsLink e x y)
+    (hx : x ∉ frontier U) (hy : y ∉ frontier U) (hfin : (e ∩ frontier U).Finite) :
+    e ∈ G.edgeCut U ↔ (boundaryCrossings e U).ncard % 2 = 1 := by
+  classical
+  let : T2Space ↥e := (Topology.IsEmbedding.inclusion (G.edge_subset hl.edge_mem)).t2Space
+  rw [GraphLike.mem_edgeCut_iff hl, hl.isPrimitiveLink.ncard_boundaryCrossings_mod_two hfin hx hy]
+  split <;> simp_all
+  tauto
+
 lemma notMem_edgeCut_iff (he : e ∈ E(G)) :
     e ∉ G.edgeCut U ↔ G.edgeBoundary e ⊆ U ∨ G.edgeBoundary e ⊆ Uᶜ := by
-  obtain ⟨x, _, y, _, hb, _⟩ := G.boundary_isPair he
+  obtain ⟨x, _, y, _, hb, _⟩ := G.exists_IsPrimitiveLink he
   rw [mem_edgeCut_iff (show G.IsLink e x y from ⟨he, hb⟩), hb]
   simp only [pair_subset_iff, mem_compl_iff]
   tauto
@@ -58,6 +70,13 @@ lemma edgeCut_congr (h : ∀ x ∈ V(G), x ∈ U ↔ x ∈ W) : G.edgeCut U = G.
   · exact ⟨x, y, hxy, (h x hxy.left_mem).mp hx, mt (h y hxy.right_mem).mpr hy⟩
   exact ⟨x, y, hxy, (h x hxy.left_mem).mpr hx, mt (h y hxy.right_mem).mp hy⟩
 
+lemma edgeCut_eq_of_disjoint_frontier (h : Disjoint V(G) (frontier U)) (hi : interior U ⊆ W)
+    (hc : W ⊆ closure U) : G.edgeCut U = G.edgeCut W := by
+  refine edgeCut_congr fun x hx ↦ ?_
+  have hout := h.notMem_of_mem_left hx
+  exact ⟨fun hU ↦ hi ((mem_interior_iff_notMem_frontier hU).mpr hout),
+    fun hW ↦ by_contra fun hn ↦ hout ⟨hc hW, fun hin ↦ hn (interior_subset hin)⟩⟩
+
 @[simp] lemma edgeCut_compl (G : GraphLike X) (U : Set X) : G.edgeCut Uᶜ = G.edgeCut U := by
   ext e
   constructor <;> rintro ⟨x, y, hxy, hx, hy⟩
@@ -68,7 +87,7 @@ lemma edgeCut_symmDiff (G : GraphLike X) (U W : Set X) :
     G.edgeCut (U ∆ W) = G.edgeCut U ∆ G.edgeCut W := by
   ext e
   by_cases he : e ∈ E(G)
-  · obtain ⟨x, hx, y, hy, hb, _⟩ := G.boundary_isPair he
+  · obtain ⟨x, hx, y, hy, hb, _⟩ := G.exists_IsPrimitiveLink he
     have hxy : G.IsLink e x y := ⟨he, hb⟩
     simp only [mem_symmDiff, mem_edgeCut_iff hxy]
     tauto
@@ -78,14 +97,13 @@ lemma edgeCut_symmDiff (G : GraphLike X) (U W : Set X) :
 /-- A region whose frontier avoids the vertices induces a topological edge cut. -/
 lemma isEdgeCut_edgeCut_of_disjoint_frontier (h : Disjoint V(G) (frontier U)) :
     G.IsEdgeCut (G.edgeCut U) := by
-  refine ⟨interior U, interior Uᶜ, isOpen_interior, isOpen_interior, ?_, ?_, edgeCut_congr ?_⟩
+  refine ⟨interior U, interior Uᶜ, isOpen_interior, isOpen_interior, ?_, ?_,
+    (edgeCut_eq_of_disjoint_frontier h Subset.rfl interior_subset_closure).symm⟩
   · exact (disjoint_compl_right.mono interior_subset interior_subset).mono
       inter_subset_right inter_subset_right
   · intro x hx
     have hx' : x ∈ (frontier U)ᶜ := h.notMem_of_mem_left hx
     rwa [compl_frontier_eq_union_interior] at hx'
-  exact fun x hx ↦ ⟨fun hi ↦ interior_subset hi, fun hxU ↦
-    (mem_interior_iff_notMem_frontier hxU).mpr (h.notMem_of_mem_left hx)⟩
 
 @[simp] lemma edgeCut_empty (G : GraphLike X) : G.edgeCut ∅ = ∅ := by
   ext e

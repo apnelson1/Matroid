@@ -19,7 +19,7 @@ theorem exists_radius_edgeInterior (G : GraphLike X) {e : Set X} (he : e ∈ E(G
     (hpoly : IsSegmentFigure e) {p : X} (hp : p ∈ G.edgeInterior e) :
     ∃ ρ > 0, ∃ Y : Finset X, ↑Y ⊆ sphere p ρ ∧ Y.card = 2 ∧ ↑Y ⊆ e ∧
       closedBall p ρ ∩ G.carrier = {p} ∪ ⋃ y ∈ Y, segment ℝ p y := by
-  obtain ⟨a, _, b, _, hb, hlink⟩ := G.boundary_isPair he
+  obtain ⟨a, _, b, _, hb, hlink⟩ := G.exists_IsPrimitiveLink he
   have hends : p ∉ ({a, b} : Set X) := fun h ↦ hp.2 (hb.symm ▸ h).2
   obtain ⟨δ, hδ, hlocal⟩ := Metric.mem_nhds_iff.mp (G.carrier_eventuallyEq_edge he hp)
   obtain ⟨ρ, hρ, hρδ, Y, hcard, hY, hstar⟩ :=

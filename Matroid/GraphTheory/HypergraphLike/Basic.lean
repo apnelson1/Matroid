@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Data.Set.Pairwise.Basic
+public import Mathlib.Data.Set.SymmDiff
 
 /-!
 # General interface for graph-like structures
@@ -64,6 +65,7 @@ primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
 @[expose] public section
 
 open Set Function
+open scoped symmDiff
 
 attribute [grind =] Set.mem_iUnion
 
@@ -287,6 +289,19 @@ lemma biUnion_vertexFiber (G : Gr) [HypergraphLike V I E G] :
     ⋃ v ∈ V(G), vertexFiber G v = I(G) := by
   ext i
   simp [vertexFiber]
+
+def incsBetween (G : Gr) [HypergraphLike V I E G] (S : Set V) (F : Set E) : Set I :=
+  {i | ∃ hi : i ∈ I(G), (attach' (G := G) ⟨i, hi⟩ : V) ∈ S ∧ (edgeMap' ⟨i, hi⟩ : E) ∈ F}
+
+lemma incsBetween_symmDiff_left (S T : Set V) (F : Set E) :
+    incsBetween G (S ∆ T) F = incsBetween G S F ∆ incsBetween G T F := by
+  ext i
+  by_cases hi : i ∈ I(G) <;> grind [incsBetween]
+
+lemma incsBetween_symmDiff_right (S : Set V) (F D : Set E) :
+    incsBetween G S (F ∆ D) = incsBetween G S F ∆ incsBetween G S D := by
+  ext i
+  by_cases hi : i ∈ I(G) <;> grind [incsBetween]
 
 /-! ### Links and adjacency -/
 

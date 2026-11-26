@@ -103,7 +103,7 @@ def IsLinkDecomposition.toGraphLike (h : IsLinkDecomposition S Z D) :
   interior_isOpen' := fun x hx => by
     obtain ⟨d, hd, hcomponent, -⟩ := component_spec h hx
     exact hcomponent ▸ h.interior_open d hd
-  boundary_isPair' := fun x hx => by
+  exists_IsPrimitiveLink' := fun x hx => by
     obtain ⟨d, hd, hcomponent, hclosure⟩ := component_spec h hx
     obtain ⟨a, b, hl, hv⟩ := h.link d hd
     have ha : a ∈ Z := (show a ∈ d ∩ Z from hv.symm ▸ mem_insert _ _).2

@@ -61,7 +61,6 @@ theorem edge_subset_frontier_of_mem (he : e ∈ E(G)) (hpoly : IsSegmentFigure e
   obtain ⟨w, hw⟩ := nonempty_of_mem_faceSet hF
   have hFeq := eq_connectedComponentIn_of_mem_faceSet hF hw
   let U : Set (G.edgeInterior e) := Subtype.val ⁻¹' frontier F
-  have hUclosed : IsClosed U := isClosed_frontier.preimage continuous_subtypeVal
   have hUopen : IsOpen U := by
     rw [isOpen_iff_forall_mem_open]
     intro z hz
@@ -78,13 +77,8 @@ theorem edge_subset_frontier_of_mem (he : e ∈ E(G)) (hpoly : IsSegmentFigure e
     refine ⟨closure_mono hCF'
       (ball_inter_subset_closure_sector_of_card_eq_two hr hY hcard hstar hC ⟨hq, hqG⟩), ?_⟩
     exact fun h ↦ subset_compl_of_mem_faceSet hF (interior_subset h) hqG
-  let : ConnectedSpace (G.edgeInterior e) :=
-    isConnected_iff_connectedSpace.mp (G.edgeInterior_isConnected he)
-  have hU : U = univ := IsClopen.eq_univ ⟨hUclosed, hUopen⟩ ⟨⟨p, hp⟩, hpF⟩
-  have hsub : G.edgeInterior e ⊆ frontier F := by
-    intro q hq
-    exact (show (⟨q, hq⟩ : G.edgeInterior e) ∈ U from hU ▸ mem_univ _)
-  exact (G.edge_subset_closure_edgeInterior he).trans (closure_minimal hsub isClosed_frontier)
+  exact (G.edge_subset_iff_inter_edgeInterior_nonempty he
+    (isClosed_frontier.preimage continuous_subtypeVal) hUopen).mpr ⟨p, hpF, hp⟩
 
 /-- The frontier of a face of a polygonal graphlike meets the carrier in the carrier of a
 whole-edge restriction: every edge meeting the frontier in an interior point lies in it. -/

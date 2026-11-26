@@ -617,7 +617,7 @@ private lemma isOpen_Ioc_zero_one : IsOpen (Ioc (0 : I) 1) := by
     simp only [mem_Ioc, mem_preimage, mem_Ioi, ← unitInterval.coe_pos]
     exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, unitInterval.le_one t⟩⟩
   rw [h]
-  exact isOpen_Ioi.preimage continuous_subtype_val
+  exact isOpen_Ioi.preimage continuous_subtypeVal
 
 /-- An open edge is open in the whole realization, not merely in `edgeInteriorSet`.  The
 whole-edge model can only state clopen-ness relative to the subspace. -/

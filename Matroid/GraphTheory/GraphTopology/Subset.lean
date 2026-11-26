@@ -1,13 +1,13 @@
 module
 
 public import Matroid.GraphTheory.GraphTopology.RestrictionGeometry
-public import Matroid.ForMathlib.Analysis.Convex.Segment
-public import Matroid.ForMathlib.Geometry.SegmentFigure.Topology
+public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
 /-! # Subsets and differences of straight-line graph-like spaces
 
-Connected-subset inheritance uses edge remainders and interval topology. Finite-support
-differences use the general support law; the right selection need not be finite.
+Connected-subset inheritance uses edge remainders and interval topology. Differences of
+restrictions use the general closure law; only the left restriction must be finite.
 -/
 
 @[expose] public section
@@ -17,27 +17,27 @@ open Set Topology unitInterval Topology.IsInducing
 namespace GraphLike
 
 variable {X : Type*} [TopologicalSpace X] [AddCommGroup X] [Module ℝ X] {G : GraphLike X}
+  {A C : Set X}
 
-/-- Relative closure of a difference of supports of a straight-line space is a figure.
-Only the selections on the left must be finite. -/
-theorem isSegmentFigure_relativeClosure_sdiff (hG : G.IsStraightLine)
-    (A C : Set X) (B D : Set (Set X)) (hA : A.Finite) (hB : B.Finite) :
-    IsSegmentFigure (G.carrier ∩ closure (G.support A B \ G.support C D)) := by
-  rw [G.closure_support_sdiff A C B D hA hB]
-  exact hG.isSegmentFigure_support _ _ hA.sdiff hB.sdiff
+/-- Relative closure of a difference of restrictions of a straight-line space is a figure.
+Only the restriction on the left must be finite. -/
+theorem isSegmentFigure_relativeClosure_sdiff (hG : G.IsStraightLine) (C : Set X)
+    (hV : (A ∩ V(G)).Finite) (hE : {e ∈ E(G) | e ⊆ A}.Finite) :
+    IsSegmentFigure ((G : Set X) ∩ closure ((G.restrict A : Set X) \ G.restrict C)) := by
+  rw [← G.coe_restrict_relativeClosure_sdiff C hV hE]
+  let := G.restrict_relativeClosure_sdiff_finite C hV hE
+  exact (restrict_isStraightLine hG _).isSegmentFigure_carrier
 
-/-- In a Hausdorff ambient space the finite left support is closed, so the ambient
+/-- In a Hausdorff ambient space the finite left restriction is closed, so the ambient
 closure is the same as the relative closure. -/
-theorem isSegmentFigure_closure_sdiff [T2Space X] (hG : G.IsStraightLine)
-    (A C : Set X) (B D : Set (Set X)) (hA : A.Finite) (hB : B.Finite) :
-    IsSegmentFigure (closure (G.support A B \ G.support C D)) := by
-  have hc : IsCompact (G.support A B) :=
-    (hA.inter_of_left _).isCompact.union
-      ((hB.inter_of_left _).isCompact_sUnion fun e he ↦ G.edge_isCompact he.2)
-  have hsub : closure (G.support A B \ G.support C D) ⊆ G.carrier :=
-    (closure_minimal sdiff_subset hc.isClosed).trans (G.support_subset A B)
-  simpa only [inter_eq_right.mpr hsub] using
-    isSegmentFigure_relativeClosure_sdiff hG A C B D hA hB
+theorem isSegmentFigure_closure_sdiff [T2Space X] (hG : G.IsStraightLine) (C : Set X)
+    (hV : (A ∩ V(G)).Finite) (hE : {e ∈ E(G) | e ⊆ A}.Finite) :
+    IsSegmentFigure (closure ((G.restrict A : Set X) \ G.restrict C)) := by
+  let : (G.restrict A).Finite := (G.restrict_finite_iff A).mpr ⟨hV, hE⟩
+  have hsub : closure ((G.restrict A : Set X) \ G.restrict C) ⊆ (G : Set X) :=
+    (closure_minimal sdiff_subset (G.restrict A).isCompact.isClosed).trans
+      (G.restrict_subset_self A)
+  simpa only [inter_eq_right.mpr hsub] using isSegmentFigure_relativeClosure_sdiff hG C hV hE
 
 variable [ContinuousAdd X] [ContinuousSMul ℝ X]
 
@@ -49,22 +49,21 @@ private theorem isSegmentFigure_image_segment_of_isCompact_ordConnected {T : Set
   obtain ⟨s, t, hst, rfl⟩ := IsEmbedding.id.exists_eq_image_Icc_of_isConnected_isCompact
     (by simp : T ⊆ range id) ⟨hne, ho.isPreconnected⟩ hc
   simp only [image_id, Path.segment_apply]
-  rw [← image_image, image_subtype_val_Icc,
+  rw [← image_image, image_subtypeVal_Icc,
     ← segment_eq_Icc (show (s : ℝ) ≤ t from hst), image_segment]
   exact isSegmentFigure_segment ..
 
 /-- A relatively closed preconnected subset of a finite straight-line carrier is a figure.
 The subset may cut edges partway; it need not be a whole-edge restriction. -/
 theorem isSegmentFigure_of_isClosed_isPreconnected [G.Finite] (hG : G.IsStraightLine)
-    {C : Set X} (hCS : C ⊆ G.carrier)
-    (hc : IsClosed (Subtype.val ⁻¹' C : Set G.carrier)) (hconn : IsPreconnected C) :
-    IsSegmentFigure C := by
+    (hCS : C ⊆ G.carrier) (hc : IsClosed (Subtype.val ⁻¹' C : Set G.carrier))
+    (hconn : IsPreconnected C) : IsSegmentFigure C := by
   obtain rfl | hne := C.eq_empty_or_nonempty
   · exact isSegmentFigure_empty
   let : CompactSpace G.carrier := isCompact_iff_compactSpace.mp G.isCompact
   have hCc : IsCompact C := by
     simpa only [Subtype.image_preimage_coe, inter_eq_right.mpr hCS] using
-      hc.isCompact.image continuous_subtype_val
+      hc.isCompact.image continuous_subtypeVal
   have hCeq : C = (C ∩ V(G)) ∪ ⋃ e ∈ E(G), C ∩ e := by
     rw [← inter_iUnion₂, ← sUnion_eq_biUnion, ← inter_union_distrib_left,
       ← G.carrier_eq_vertexSet_union_sUnion_edges, inter_eq_left.mpr hCS]
@@ -72,7 +71,7 @@ theorem isSegmentFigure_of_isClosed_isPreconnected [G.Finite] (hG : G.IsStraight
   refine IsSegmentFigure.union
     (IsSegmentFigure.of_finite <| GraphLike.Finite.vertexSet_finite.subset inter_subset_right)
     (IsSegmentFigure.biUnion Finite.edgeSet_finite fun e he ↦ ?_)
-  obtain ⟨a, _, b, _, hb, _⟩ := G.boundary_isPair he
+  obtain ⟨a, _, b, _, hb, _⟩ := G.exists_IsPrimitiveLink he
   have heq := hG he hb
   have hsegS : segment ℝ a b ⊆ G.carrier := heq ▸ G.edge_subset he
   let : T2Space ↥(segment ℝ a b) := (IsEmbedding.inclusion hsegS).t2Space

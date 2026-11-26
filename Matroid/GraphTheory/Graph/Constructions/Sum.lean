@@ -720,7 +720,7 @@ lemma IsPath.isCyclicWalk_apex {P} (hP : G.IsPath P) (hPne : P.Nonempty) :
     simpa [eq_comm, hP.first_eq_last_iff]
 
 lemma apex_isBond_setLinkEdges_singleton (G : Graph α β) (hx : x ∈ V(G)) :
-    G.apex.IsBond (δ(G.apex, {some x})) := by
+    G.apex.IsBond (E(G.apex, {some x}, V(G.apex) \ {some x})) := by
   refine isBond_of_conn (by simpa) (preconnected_of_vertexSet_subsingleton (by simp)) ?_ ?_
   · rw [← image_singleton, ← apex_deleteVerts]
     exact (apex_connected ..).pre

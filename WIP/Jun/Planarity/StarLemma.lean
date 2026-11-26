@@ -1250,7 +1250,7 @@ theorem facesAt_eq [G.Finite] (D : PLDrawing G V) {e : E(G)}
     intro z
     obtain ⟨ε, hε, H⟩ := hloc z.1 z.2
     refine ⟨Subtype.val ⁻¹' ball (z : V) ε,
-      isOpen_ball.preimage continuous_subtype_val, mem_ball_self hε, ?_⟩
+      isOpen_ball.preimage continuous_subtypeVal, mem_ball_self hε, ?_⟩
     intro z' hz'
     have hzball : (z'.1 : V) ∈ ball z.1 ε := hz'
     exact H z'.1 z'.2 (by

@@ -805,6 +805,34 @@ lemma injective_subpath_iff : Injective (γ.subpath s t) ↔ s ≠ t ∧ InjOn �
 lemma injective_subpath (hγ : Injective γ) (hst : s ≠ t) : Injective (γ.subpath s t) :=
   injective_subpath_iff.mpr ⟨hst, hγ.injOn⟩
 
+/-- A path with both endpoints in an open set has an interior closed subpath covering
+every point of the range outside that set. -/
+theorem exists_subpath_compl_subset (P : Path x y) {O : Set α} (hO : IsOpen O) (hx : x ∈ O)
+    (hy : y ∈ O) :
+    ∃ a b : unitInterval, 0 < a ∧ a < b ∧ b < 1 ∧ range P \ range (P.subpath a b) ⊆ O := by
+  have hzero : P ⁻¹' O ∈ 𝓝 (0 : unitInterval) :=
+    (hO.preimage P.continuous).mem_nhds (by simpa using hx)
+  have hone : P ⁻¹' O ∈ 𝓝 (1 : unitInterval) :=
+    (hO.preimage P.continuous).mem_nhds (by simpa using hy)
+  obtain ⟨a', ha', hleft⟩ := exists_Ico_subset_of_mem_nhds hzero
+    (show ∃ t : unitInterval, 0 < t from ⟨half, zero_lt_half⟩)
+  obtain ⟨b', hb', hright⟩ := exists_Ioc_subset_of_mem_nhds hone
+    (show ∃ t : unitInterval, t < 1 from ⟨half, half_lt_one⟩)
+  obtain ⟨a, ha0, haa⟩ := exists_between (lt_min ha' zero_lt_half)
+  obtain ⟨b, hbb, hb1⟩ := exists_between (max_lt hb' half_lt_one)
+  have hab : a < b := (lt_of_lt_of_le haa (min_le_right ..)).trans
+    (lt_of_le_of_lt (le_max_right ..) hbb)
+  refine ⟨a, b, ha0, hab, hb1, ?_⟩
+  rintro z ⟨⟨t, rfl⟩, ht⟩
+  have ht' : t ∉ Icc a b := by
+    intro ht'
+    exact ht (P.range_subpath_of_le a b hab.le ▸ mem_image_of_mem P ht')
+  obtain hta | hbt := not_and_or.mp ht'
+  · exact hleft ⟨t.property.1, (lt_of_not_ge hta).trans
+      (lt_of_lt_of_le haa (min_le_left ..))⟩
+  · exact hright ⟨(lt_of_le_of_lt (le_max_left ..) hbb).trans (lt_of_not_ge hbt),
+      t.property.2⟩
+
 /-- The subpath from the source to the midpoint. -/
 noncomputable def firstHalf (γ : Path x y) : Path x (γ half) :=
   (γ.subpath 0 half).cast γ.source.symm rfl

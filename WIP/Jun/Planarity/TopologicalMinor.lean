@@ -120,13 +120,13 @@ lemma edgePath_congr_mem {e : β} {he he' : e ∈ E(G)} (t : I) :
   rw [h]
 
 -- lemma continuous_squishLeft : Continuous squishLeft :=
---   Continuous.subtype_mk (continuous_subtype_val.div_const 2) _
+--   Continuous.subtype_mk (continuous_subtypeVal.div_const 2) _
 
 -- lemma continuous_squishRight : Continuous squishRight :=
---   Continuous.subtype_mk ((continuous_subtype_val.add continuous_const).div_const 2) _
+--   Continuous.subtype_mk ((continuous_subtypeVal.add continuous_const).div_const 2) _
 
 -- lemma continuous_symm_I : Continuous (σ : I → I) :=
---   Continuous.subtype_mk (by simpa [coe_symm_eq] using continuous_const.sub continuous_subtype_val) _
+--   Continuous.subtype_mk (by simpa [coe_symm_eq] using continuous_const.sub continuous_subtypeVal) _
 
 -- lemma range_path_symm {X : Type*} [TopologicalSpace X] {x y : X} (P : Path x y) :
 --     range P.symm = range P := by

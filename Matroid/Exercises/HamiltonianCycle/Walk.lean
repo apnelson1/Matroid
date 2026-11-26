@@ -38,15 +38,15 @@ private lemma IsWalk.vertex_mem_of_mem' (hp : G.IsWalk p) (x) (hx : x ∈ p.vert
 
 -- Important def: for any graph G, we have an embedding {p // G.IsWalk p} ↪ List V(G)
 def IsWalk.vertexAttach (hp : G.IsWalk p) : List ↑V(G) :=
-  p.vertex.attachWith V(G) hp.vertex_mem_of_mem'
+  p.vertex.attachWith (· ∈ V(G)) hp.vertex_mem_of_mem'
 
 lemma IsWalk.vertexAttach_inj [G.Simple] (hp : G.IsWalk p) (hq : G.IsWalk q)
     (heq : hp.vertexAttach = hq.vertexAttach) : p = q := by
   apply congr_arg (List.map Subtype.val) at heq
   replace heq : p.vertex = q.vertex := by
     simp only [vertexAttach, List.map_subtype, List.map_id_fun', id_eq] at heq
-    have rw1 := p.vertex.unattach_attachWith (p := V(G)) (H := hp.vertex_mem_of_mem')
-    have rw2 := q.vertex.unattach_attachWith (p := V(G)) (H := hq.vertex_mem_of_mem')
+    have rw1 := p.vertex.unattach_attachWith (p := (· ∈ V(G))) (H := hp.vertex_mem_of_mem')
+    have rw2 := q.vertex.unattach_attachWith (p := (· ∈ V(G))) (H := hq.vertex_mem_of_mem')
     simp [rw1, rw2] at heq
     assumption
   exact hp.eq_of_vertex_eq hq heq
@@ -69,7 +69,7 @@ private lemma IsWalk.edge_mem_of_mem' (hp : G.IsWalk p) (e) (he : e ∈ p.edge) 
 
 -- Important def: for any graph `G`, we can attach the edges of a walk as elements of `E(G)`.
 def IsWalk.edgeAttach (hp : G.IsWalk p) : List ↑E(G) :=
-  p.edge.attachWith E(G) hp.edge_mem_of_mem'
+  p.edge.attachWith (· ∈ E(G)) hp.edge_mem_of_mem'
 
 lemma IsTrail.edgeAttach_nodup (hp : G.IsTrail p) : hp.isWalk.edgeAttach.Nodup :=
   List.nodup_attachWith .. |>.mpr hp.edge_nodup
@@ -83,8 +83,8 @@ lemma IsWalk.eq_of_edgeAttach_eq_first_eq (hp : G.IsWalk p) (hq : G.IsWalk q)
   apply congr_arg (List.map Subtype.val) at heq
   have hedge : p.edge = q.edge := by
     simp only [IsWalk.edgeAttach, List.map_subtype, List.map_id_fun', id_eq] at heq
-    have rw1 := p.edge.unattach_attachWith (p := E(G)) (H := hp.edge_mem_of_mem')
-    have rw2 := q.edge.unattach_attachWith (p := E(G)) (H := hq.edge_mem_of_mem')
+    have rw1 := p.edge.unattach_attachWith (p := (· ∈ E(G))) (H := hp.edge_mem_of_mem')
+    have rw2 := q.edge.unattach_attachWith (p := (· ∈ E(G))) (H := hq.edge_mem_of_mem')
     simpa [rw1, rw2] using heq
   exact hp.eq_of_edge_eq_first_eq hq hfirst hedge
 
@@ -170,7 +170,7 @@ lemma IsLongestPath.reverse (hp : G.IsLongestPath p) : G.IsLongestPath p.reverse
 -- TODO: this already exists in library.
 -- by maximality, each neighbour of is on the path
 lemma first_neighbors_mem_path (hP : G.IsLongestPath P) (hx : G.Adj P.first x) : x ∈ P := by
-  by_contra! hyp
+  by_contra hyp
   obtain ⟨e, he⟩ := hx
   have hQ : G.IsPath (cons x e P) := by simp_all [he.symm]
   simpa using hP.le hQ

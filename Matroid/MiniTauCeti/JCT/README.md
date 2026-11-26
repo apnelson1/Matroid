@@ -25,7 +25,9 @@ configuration. This route is distinct from Tau Ceti's JCT and Schoenflies develo
 Graph-specific consumers remain in
 [`Matroid/GraphTheory/Graph/Topology`](../../GraphTheory/Graph/Topology/README.md).
 Unfinished mathematics remains in [`Unfinished`](../../../Unfinished/README.md).
-The Janiszewski and later duality foundations in separate T3 checkouts have not yet been imported.
+[Janiszewski separation](Topology/Janiszewski.lean) supplies the
+[local sides of a planar circuit](Topology/JordanLocalSides.lean). The
+[surface crossing theorems](Topology/PrimitiveLink/Surface.lean) apply these local results in charts.
 
 [Verification commands and their limits](Verification.md) describe the build commands, registered regressions,
 and limits of the remaining checks.

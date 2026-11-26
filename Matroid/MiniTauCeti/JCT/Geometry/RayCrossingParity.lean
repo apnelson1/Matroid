@@ -391,7 +391,7 @@ theorem isLocallyConstant_rayCrossings_parity_of_even_boundaryCrossings
   have hfin' : ∀ᶠ q in 𝓝 z.1,
       (S ∩ {p | ∃ t : ℝ, 0 ≤ t ∧ p = q + t • v}).Finite :=
     Filter.Eventually.mono (hclosed.isOpen_compl.mem_nhds z.2) fun q hq ↦ hfin q hq
-  exact continuous_subtype_val.continuousAt.eventually
+  exact continuous_subtypeVal.continuousAt.eventually
     (o.eventually_rayCrossings_parity_eq hEven (by rw [hclosed.closure_eq]; exact z.2) hfin')
 
 end Orientation

@@ -131,6 +131,36 @@ theorem closure_inside : closure (hJ.inside hc) = hJ.inside hc ∪ J :=
 theorem closure_outside : closure (hJ.outside hc) = hJ.outside hc ∪ J :=
   (closure_eq_self_union_frontier _).trans (congrArg _ (hJ.frontier_outside hc))
 
+theorem interior_compl_inside :
+    interior (hJ.inside hc)ᶜ = hJ.outside hc := by
+  rw [interior_compl, hJ.closure_inside hc, compl_union]
+  exact inter_comm _ _
+
+/-- A bounded Jordan region stays in any closed ball containing its frontier. -/
+theorem closure_inside_subset_closedBall {c : E} {r : ℝ}
+    (hball : J ⊆ Metric.closedBall c r) : closure (hJ.inside hc) ⊆ Metric.closedBall c r := by
+  have hdim : 1 < Module.rank ℝ E := Module.one_lt_rank_of_one_lt_finrank (by
+    rw [Fact.out (p := Module.finrank ℝ E = 2)]
+    norm_num)
+  let : Nontrivial E := Module.nontrivial_of_finrank_eq_succ (R := ℝ) (M := E)
+    (n := 1) Fact.out
+  have hdis : Disjoint (Metric.closedBall c r)ᶜ (frontier (hJ.inside hc)) := by
+    rw [hJ.frontier_inside hc]
+    exact disjoint_compl_left.mono_right hball
+  have hsub : hJ.inside hc ⊆ Metric.closedBall c r := by
+    rcases (isPreconnected_compl_closedBall hdim c r).disjoint_frontier_iff.mp hdis
+      with hin | hout
+    · have hbounded : Bornology.IsBounded (Metric.closedBall c r)ᶜ :=
+        (hJ.inside_isBounded hc).subset (hin.trans interior_subset)
+      exact (NormedSpace.unbounded_univ ℝ E (by
+        simpa only [union_compl_self] using
+          (show Bornology.IsBounded (Metric.closedBall c r) from
+            Metric.isBounded_closedBall).union hbounded)).elim
+    · intro z hz
+      by_contra hzball
+      exact interior_subset (hout hzball) hz
+  exact closure_minimal hsub Metric.isClosed_closedBall
+
 /-- The closures of the two complementary regions meet exactly in the Jordan curve. -/
 theorem closure_inside_inter_closure_outside :
     closure (hJ.inside hc) ∩ closure (hJ.outside hc) = J := by

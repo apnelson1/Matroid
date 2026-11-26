@@ -16,6 +16,10 @@ namespace Graph
 /-- `G.IsCycleSet C` means that `C` is the edge set of a cycle of `G`. -/
 def IsCycleSet (G : Graph α β) (C : Set β) : Prop := ∃ C₀, G.IsCyclicWalk C₀ ∧ E(C₀) = C
 
+lemma IsCycleSet.finite (hC : G.IsCycleSet F) : F.Finite := by
+  obtain ⟨W, _, rfl⟩ := hC
+  exact W.edgeSet_finite
+
 lemma IsCyclicWalk.isCycleSet_edgeSet (hC : G.IsCyclicWalk C) : G.IsCycleSet E(C) :=
   ⟨C, hC, rfl⟩
 

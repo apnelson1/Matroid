@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.ENat.Basic
 public import Matroid.GraphTheory.HypergraphLike.Degree
+public import Matroid.GraphTheory.HypergraphLike.Subgraph
+public import Matroid.GraphTheory.HypergraphLike.Compatibility
 public import Matroid.GraphTheory.HypergraphLike.Hierarchy.Directed
 
 /-!
@@ -71,14 +73,28 @@ variable {G H : IncidenceHypergraph V I E} {e : E} {v : V} {k : ℕ∞}
 
 /-- Two incidence hypergraphs are equal if their active sets and incidence maps agree. -/
 @[ext]
-protected lemma ext {G H : IncidenceHypergraph V I E} (hV : V(G) = V(H)) (hI : I(G) = I(H))
-    (hE : E(G) = E(H)) (hEdge : ∀ (i : I) (hiG : i ∈ I(G)) (hiH : i ∈ I(H)),
-    G.edgeMap' ⟨i, hiG⟩ = H.edgeMap' ⟨i, hiH⟩) (hAttach : ∀ (i : I) (hiG : i ∈ I(G))
-    (hiH : i ∈ I(H)), G.attach' ⟨i, hiG⟩ = H.attach' ⟨i, hiH⟩) : G = H := by
+protected lemma ext (hV : V(G) = V(H)) (hI : I(G) = I(H)) (hE : E(G) = E(H))
+    (hEdge : ∀ (i : I) (hiG : i ∈ I(G)) (hiH : i ∈ I(H)), G.edgeMap' ⟨i, hiG⟩ = H.edgeMap' ⟨i, hiH⟩)
+    (hAttach : ∀ (i : I) (hiG : i ∈ I(G)) (hiH : i ∈ I(H)), G.attach' ⟨i, hiG⟩ = H.attach' ⟨i, hiH⟩)
+    : G = H := by
   cases G
   cases H
   cases hI
   simp_all [verts, incs, edges, funext_iff]
+
+lemma ext_of_compatible (hV : V(G) = V(H)) (hI : I(G) = I(H)) (hE : E(G) = E(H))
+    (hHG : Compatible G H) : G = H :=
+  IncidenceHypergraph.ext hV hI hE (fun _ h ↦ hHG.edgeMap'_eq h) fun _ h ↦ hHG.attach'_eq h
+
+instance : PartialOrder (IncidenceHypergraph V I E) where
+  le := (IsSubgraph · ·)
+  le_refl G := IsSubgraph.refl G
+  le_trans H G K hHG hHK := IsSubgraph.trans hHG hHK
+  le_antisymm H G hHG hGH := by
+    refine ext_of_compatible ?_ ?_ ?_ hHG.compatible
+    · exact hHG.verts_mono.antisymm hGH.verts_mono
+    · exact hHG.incs_mono.antisymm hGH.incs_mono
+    exact hHG.edges_mono.antisymm hGH.edges_mono
 
 /-! ### Duality -/
 

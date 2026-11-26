@@ -6,6 +6,8 @@ Authors: Jun Kwon
 module
 
 public import Matroid.GraphTheory.HypergraphLike.Degree
+public import Matroid.GraphTheory.HypergraphLike.Subgraph
+public import Matroid.GraphTheory.HypergraphLike.Hierarchy.Directed
 
 /-!
 # Compatibility of hypergraph-like structures
@@ -81,6 +83,12 @@ instance [∀ G : Gr, HypergraphLike V I E G] : Std.Symm (Compatible (Gr := Gr) 
   symm _ _ := .symm
 
 lemma compatible_comm : Compatible G H ↔ Compatible H G := ⟨.symm, .symm⟩
+
+lemma IsSubgraph.compatible [Undirected H] (h : IsSubgraph H G) : Compatible H G where
+  edgeMap'_eq _ hiH hiG := h.edgeMap'_eq hiH hiG
+  attach'_eq _ hiH hiG := h.attach'_eq hiH hiG
+  isSource_iff _ hiH _ := ⟨fun hs ↦ h.isSource_mono hs, fun _ ↦ isSource_of_mem_incs hiH⟩
+  isTarget_iff _ hiH _ := ⟨fun ht ↦ h.isTarget_mono ht, fun _ ↦ isTarget_of_mem_incs hiH⟩
 
 lemma Compatible.of_disjoint_incs (h : Disjoint I(G) I(H)) : Compatible G H where
   edgeMap'_eq _ hiG hiH := (disjoint_left.mp h hiG hiH).elim

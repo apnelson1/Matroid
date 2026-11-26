@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice -- inefficient import
 public import Mathlib.Data.Set.Notation -- inefficient import
+public import Mathlib.Order.Preorder.Finite
 
 @[expose] public section
 
@@ -28,23 +29,22 @@ variable {α : Type*} {s : Set α}
 --     ⟨fun (_ : Fin 1) ↦ a, fun i j _ ↦ Subsingleton.elim _ _⟩
 --   exact ⟨f, by simpa using (hf 0).symm⟩
 
+lemma Set.Finite.exists_minimal_subset {P : Set α → Prop} (hs : s.Finite) (h : P s) :
+    ∃ t ⊆ s, Minimal P t := by
+  have hfamily : {t | t ⊆ s ∧ P t}.Finite := hs.powerset.subset fun _ ht ↦ ht.1
+  obtain ⟨t, ht⟩ := hfamily.exists_minimal ⟨s, Subset.rfl, h⟩
+  exact ⟨t, ht.prop.1, ht.prop.2, fun u hu hut ↦ ht.2 ⟨hut.trans ht.prop.1, hu⟩ hut⟩
+
 lemma Set.Finite.subset_sUnion_directedOn_iff (hs : s.Finite) {C : Set (Set α)}
-    (hC : DirectedOn (· ⊆ ·) C) (hne : C.Nonempty) : s ⊆ ⋃₀ C ↔ ∃ t ∈ C, s ⊆ t := by
-  refine ⟨fun h ↦ ?_, fun ⟨t, ht, hst⟩ ↦ subset_sUnion_of_subset _ _ hst ht⟩
-  apply hs.induction_on_subset (motive := fun x _ ↦ ∃ u ∈ C, x ⊆ u) _
-    ⟨_, hne.some_mem,empty_subset _⟩
-  rintro a t has - - ⟨u, huC, htu⟩
-  obtain ⟨v, hvC, hav⟩ := h has
-  obtain ⟨z, hzC, huz, hvz⟩ := hC _ huC _ hvC
-  exact ⟨z, hzC, insert_subset (hvz hav) (htu.trans huz)⟩
+    (hC : DirectedOn (· ⊆ ·) C) (hne : C.Nonempty) : s ⊆ ⋃₀ C ↔ ∃ t ∈ C, s ⊆ t :=
+  ⟨hC.exists_mem_subset_of_finite_of_subset_sUnion hne hs,
+    fun ⟨_, ht, hst⟩ ↦ hst.trans (subset_sUnion_of_mem ht)⟩
 
 lemma Set.Finite.subset_biUnion_mono_iff {ι : Type*} [LE ι] {v : ι → Set α} {a : Set ι}
     (hs : s.Finite) (ha : DirectedOn (· ≤ ·) a) (hne : a.Nonempty)
     (hv : ∀ ⦃i j⦄, i ≤ j → v i ⊆ v j) : s ⊆ ⋃ i ∈ a, v i ↔ ∃ i ∈ a, s ⊆ v i := by
-  have doimage : DirectedOn (· ⊆ ·) (v '' a) := by
-    rintro _ ⟨i, hi, rfl⟩ _ ⟨j, hj, rfl⟩
-    obtain ⟨k, hka, hik, hjk⟩ := ha i hi j hj
-    exact ⟨v k, ⟨k, hka, rfl⟩, hv hik, hv hjk⟩
+  have doimage : DirectedOn (· ⊆ ·) (v '' a) :=
+    DirectedOn.mono_comp (fun _ _ h ↦ hv h) ha
   simpa using hs.subset_sUnion_directedOn_iff doimage (hne.image v)
 
 /-- If `s` is an indexed directed family of sets, then a finite subset of their union is
@@ -121,3 +121,14 @@ lemma Directed.exists_eq_iInf {α ι : Type*} [CompleteLattice α] [Finite ι] [
 lemma DirectedOn.iInf_mem {α : Type*} [CompleteLattice α] {s : Set α}
     (hdir : DirectedOn (fun a b ↦ b ≤ a) s) (hs : s.Nonempty) (hfin : s.Finite) : sInf s ∈ s :=
   DirectedOn.iSup_mem (α := αᵒᵈ) hdir hs hfin
+
+lemma DirectedOn.exists_inter_eq_sInter {C : Set (Set α)} (hd : DirectedOn (· ⊇ ·) C)
+    (hne : C.Nonempty) {s : Set α} (hs : (s \ ⋂₀ C).Finite) : ∃ A ∈ C, A ∩ s = (⋂₀ C) ∩ s := by
+  have hd' : DirectedOn (· ⊆ ·) (compl '' C) :=
+    DirectedOn.mono_comp (fun _ _ h ↦ compl_subset_compl.mpr h) hd
+  obtain ⟨_, ⟨A, hAC, rfl⟩, hA⟩ :=
+    hd'.exists_mem_subset_of_finite_of_subset_sUnion (hne.image compl) hs
+      (by simpa only [← compl_sInter] using sdiff_subset_compl (s := s) (t := ⋂₀ C))
+  refine ⟨A, hAC, Set.ext fun a ↦ ⟨fun ⟨ha, has⟩ ↦ ⟨?_, has⟩, fun ⟨ha, has⟩ ↦ ⟨ha A hAC, has⟩⟩⟩
+  by_contra hn
+  exact hA ⟨has, hn⟩ ha

@@ -25,7 +25,7 @@ private lemma separates_subtype {K : Type*} [TopologicalSpace K] {E : Set K}
   have hw : (Subtype.val : E → K) ⁻¹' {w.val} = {w} := by
     ext z
     simp only [mem_preimage, mem_singleton_iff, Subtype.val_inj]
-  simpa only [hE, hw] using h.preimage continuous_subtype_val.continuousOn
+  simpa only [hE, hw] using h.preimage continuous_subtypeVal.continuousOn
 
 /-- Parametrize a compact separable completed two-puncture component, preserving its endpoints.
 Compactness and separability are needed only on this component, not on the whole circuit. -/
@@ -56,7 +56,7 @@ theorem IsCircuit.exists_path_range_closure_component {K : Type*} [TopologicalSp
     exact separates_subtype (hK.separates_endpoints_in_closure_component hpq hz)
   obtain ⟨P, hP, hPrange⟩ := CutPoint.exists_path_range_univ lo hi
     (fun h ↦ hpq (congrArg Subtype.val h)) hsep
-  refine ⟨P.map continuous_subtype_val, Subtype.val_injective.comp hP, ?_⟩
+  refine ⟨P.map continuous_subtypeVal, Subtype.val_injective.comp hP, ?_⟩
   change range (Subtype.val ∘ P) = E
   rw [range_comp, hPrange, image_univ, Subtype.range_coe]
 
@@ -95,7 +95,7 @@ theorem IsCircuit.exists_isSimpleLoop {X : Type*} [TopologicalSpace X] {S : Set 
       rw [← hinter, ← hPrange, ← hQrange]
       exact ⟨hz.1, Q.symm_range ▸ hz'.1⟩
     exact hzpair.elim (fun h ↦ hz'.2 h) (fun h ↦ hz.2 h)
-  let R := (P.trans Q.symm).map continuous_subtype_val
+  let R := (P.trans Q.symm).map continuous_subtypeVal
   refine ⟨R, Subtype.val_injective.injOn.comp hloop (mapsTo_univ _ _), ?_⟩
   change range (Subtype.val ∘ (P.trans Q.symm)) = S
   rw [range_comp, Path.trans_range, Path.symm_range, hPrange, hQrange, hcover]

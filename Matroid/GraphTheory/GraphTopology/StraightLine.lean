@@ -43,12 +43,12 @@ theorem interior_eq_openSegment (hG : G.IsStraightLine) (he : e ∈ E(G))
 /-- A straight-line edge is determined by its endpoint pair. -/
 theorem edge_eq_of_boundary_eq (hG : G.IsStraightLine) (he : e ∈ E(G)) (hf : f ∈ E(G))
     (h : G.edgeBoundary e = G.edgeBoundary f) : e = f := by
-  obtain ⟨x, _, y, _, hb, _⟩ := G.boundary_isPair he
+  obtain ⟨x, _, y, _, hb, _⟩ := G.exists_IsPrimitiveLink he
   exact (hG he hb).trans (hG hf (h.symm.trans hb)).symm
 
 /-- Straight-line edges are convex. -/
 theorem convex_range (hG : G.IsStraightLine) (he : e ∈ E(G)) : Convex ℝ e := by
-  obtain ⟨x, _, y, _, h, _⟩ := G.boundary_isPair he
+  obtain ⟨x, _, y, _, h, _⟩ := G.exists_IsPrimitiveLink he
   rw [hG he h]
   exact convex_segment x y
 
@@ -74,14 +74,14 @@ theorem isSegmentFigure_carrier (hG : G.IsStraightLine) [G.Finite] : IsSegmentFi
   rw [G.carrier_eq_vertexSet_union_sUnion_edges, sUnion_eq_biUnion]
   refine (IsSegmentFigure.of_finite Finite.vertexSet_finite).union
     (IsSegmentFigure.biUnion Finite.edgeSet_finite fun e he ↦ ?_)
-  obtain ⟨x, _, y, _, h, _⟩ := G.boundary_isPair he
+  obtain ⟨x, _, y, _, h, _⟩ := G.exists_IsPrimitiveLink he
   rw [hG he h]
   exact isSegmentFigure_segment x y
 
 /-- Straight edges are segment figures. -/
 theorem isPolygonal (hG : G.IsStraightLine) : G.IsPolygonal := by
   intro e he
-  obtain ⟨x, _, y, _, hb, _⟩ := G.boundary_isPair he
+  obtain ⟨x, _, y, _, hb, _⟩ := G.exists_IsPrimitiveLink he
   rw [hG he hb]
   exact isSegmentFigure_segment x y
 
@@ -112,7 +112,7 @@ theorem exists_edge_iff (hG : G.IsStraightLine) :
 theorem of_finer (hG : G.IsStraightLine) (hGH : G.finer H) : H.IsStraightLine := by
   intro e he x y h
   obtain ⟨f, ⟨hf, -, hef⟩, -⟩ := finer.existsUnique_edge G hGH he
-  obtain ⟨a, -, b, -, hab, -⟩ := G.boundary_isPair hf
+  obtain ⟨a, -, b, -, hab, -⟩ := G.exists_IsPrimitiveLink hf
   have hseg : segment ℝ a b ⊆ G.carrier := hG hf hab ▸ G.edge_subset hf
   let : T2Space ↥(segment ℝ a b) := (Topology.IsEmbedding.inclusion hseg).t2Space
   refine (H.edge_isPrimitiveLink he h).eq_segment_of_subset (a := a) (b := b) ?_

@@ -27,7 +27,7 @@ def toGraph (hZ : GraphLike X) : Graph X (Set X) where
     simpa using this
   edge_mem_iff_exists_isLink e := by
     refine ⟨fun he ↦ ?_, fun ⟨x, y, h⟩ ↦ h.edge_mem⟩
-    obtain ⟨x, _, y, _, hb, _⟩ := hZ.boundary_isPair he
+    obtain ⟨x, _, y, _, hb, _⟩ := hZ.exists_IsPrimitiveLink he
     exact ⟨x, y, he, hb⟩
   left_mem_of_isLink _ _ _ h := h.left_mem
 
@@ -41,7 +41,8 @@ lemma toGraph_finite_iff (G : GraphLike X) : G.toGraph.Finite ↔ G.Finite :=
 
 variable {G : GraphLike X} {B : Set (Set X)}
 
-lemma edgeCut_eq (G : GraphLike X) (U : Set X) : G.edgeCut U = δ(G.toGraph, U) := by
+lemma edgeCut_eq (G : GraphLike X) (U : Set X) :
+    G.edgeCut U = E(G.toGraph, U, V(G.toGraph) \ U) := by
   ext e
   simp only [edgeCut, Graph.mem_setLinkEdges_iff, mem_sdiff]
   constructor
@@ -99,7 +100,7 @@ lemma toGraph_inc_iff {e : Set X} {x : X} :
     rw [hb]
     exact Or.inl rfl
   rintro ⟨he, hx⟩
-  obtain ⟨a, ha, b, hb, hab, hl⟩ := G.boundary_isPair he
+  obtain ⟨a, ha, b, hb, hab, hl⟩ := G.exists_IsPrimitiveLink he
   obtain rfl | rfl := (show x ∈ ({a, b} : Set X) from hab ▸ hx)
   · exact ⟨b, he, hab⟩
   exact ⟨a, he, hab.trans (pair_comm _ _)⟩
@@ -182,7 +183,7 @@ private lemma connBetween_of_isPreconnected {K : Set X} {F : Set (Set X)} {a b :
   let R := F \ L
   have heconn {e : Set X} (he : e ∈ F) {z w : X} (hz : z ∈ e ∩ V(G))
       (hw : w ∈ e ∩ V(G)) : H.ConnBetween z w := by
-    obtain ⟨x, hx, y, hy, hxy, hl⟩ := G.boundary_isPair (hFE he)
+    obtain ⟨x, hx, y, hy, hxy, hl⟩ := G.exists_IsPrimitiveLink (hFE he)
     have hh : H.IsLink e x y := by
       exact ⟨he, hFE he, hxy⟩
     have hz' : z ∈ ({x, y} : Set X) := hxy ▸ hz
@@ -256,7 +257,7 @@ lemma IsCircuitSet.toGraph_isCycleSet (hC : G.IsCircuitSet C) (hfin : C.Finite) 
     obtain ⟨e, he, _⟩ := mem_sUnion.mp (hKE ▸ hx)
     exact ⟨e, he⟩
   obtain ⟨e, he⟩ := hCne
-  obtain ⟨a, ha, b, hb, hab, hl⟩ := G.boundary_isPair he.1
+  obtain ⟨a, ha, b, hb, hab, hl⟩ := G.exists_IsPrimitiveLink he.1
   have heK : G.edgeInterior e ⊆ K := sdiff_subset.trans he.2
   have hp := (hK.isPreconnected_sdiff_iff heK).mpr (G.edgeInterior_isConnected he.1).isPreconnected
   have ha' : a ∈ K \ G.edgeInterior e := ⟨he.2 hl.left_mem, fun h ↦ h.2 ha⟩

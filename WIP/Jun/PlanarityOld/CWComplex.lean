@@ -157,7 +157,7 @@ lemma isOpen_openCell_skeleton (e : cell K n) : IsOpen (↑(skeleton K n) ↓∩
   rw [← isClosed_compl_iff, hpre]
   refine CWComplex.isClosed_of_disjoint_openCell_or_isClosed_inter_closedCell
     (sdiff_subset.trans (skeleton K n).subset_complex) (fun m hm j ↦ ?_)
-    |>.preimage continuous_subtype_val
+    |>.preimage continuous_subtypeVal
   by_cases hmn : m ≤ n
   · right
     rw [sdiff_inter_right_comm, inter_sdiff_assoc]
@@ -195,12 +195,12 @@ lemma isClosed_preimage_openCellStratum (e : cell K n) :
     obtain rfl | hef := eq_or_ne e f
     · exact hxf
     exact (disjoint_closedCell_openCell_sameDim_of_ne hef |>.notMem_of_mem_left hxcl) hxf |>.elim
-  exact hpre_closed ▸ isClosed_closedCell.preimage continuous_subtype_val
+  exact hpre_closed ▸ isClosed_closedCell.preimage continuous_subtypeVal
 
 lemma isOpen_preimage_openCellStratum (e : cell K n) :
     IsOpen (openCellStratum K n ↓∩ openCell n e) := by
   let f : openCellStratum K n → skeleton K n := fun x ↦ ⟨x, openCellStratum_subset_skeleton x.prop⟩
-  have hf : Continuous f := continuous_subtype_val.subtype_mk _
+  have hf : Continuous f := continuous_subtypeVal.subtype_mk _
   exact (isOpen_openCell_skeleton e).preimage hf
 
 lemma isClopen_preimage_openCellStratum (e : cell K n) :
@@ -272,7 +272,7 @@ theorem subset_of_not_disjoint_of_path (P : Path (map 0 u 0) (map 0 v 0))
     rwa [← (map 1 e).image_source_eq_target, source_eq]
   let coord : openCell 1 e → ℝ := fun z ↦ (map 1 e).symm (z : E) 0
   have hcoord_cont : Continuous coord :=
-    (continuous_apply 0).comp <| (continuousOn_symm 1 e).comp_continuous continuous_subtype_val
+    (continuous_apply 0).comp <| (continuousOn_symm 1 e).comp_continuous continuous_subtypeVal
       (fun z ↦ htarget_of_mem_openCell z.prop)
   have hA_open : IsOpen A := by
     refine isOpen_iff_forall_mem_open.mpr fun z ⟨t, ht⟩ ↦ ?_
@@ -312,7 +312,7 @@ theorem subset_of_not_disjoint_of_path (P : Path (map 0 u 0) (map 0 v 0))
   have : PreconnectedSpace (openCell 1 e) :=
     isPreconnected_iff_preconnectedSpace.mp (isPathConnected_openCell e).isConnected.isPreconnected
   have hA_univ : A = univ := IsClopen.eq_univ ⟨(isCompact_range P.continuous).isClosed.preimage
-    continuous_subtype_val, hA_open⟩ ⟨⟨x, hxe⟩, hxP⟩
+    continuous_subtypeVal, hA_open⟩ ⟨⟨x, hxe⟩, hxP⟩
   exact fun y hy ↦ (show (⟨y, hy⟩ : openCell 1 e) ∈ A by simp [hA_univ])
 
 

@@ -110,10 +110,10 @@ lemma carrier_eventuallyEq_edge (he : e ∈ E(G)) (hx : x ∈ G.edgeInterior e) 
   filter_upwards [hU.mem_nhds hxU] with y hy
   exact ⟨fun hyG ↦ ((hmem ⟨y, hyG⟩).mp hy).1, fun hy ↦ G.edge_subset he hy⟩
 
-lemma boundary_isPair (he : e ∈ E(G)) :
+lemma exists_IsPrimitiveLink (he : e ∈ E(G)) :
     ∃ x ∈ V(G), ∃ y ∈ V(G), G.edgeBoundary e = {x, y} ∧ IsPrimitiveLink e x y := by
   obtain ⟨c, hc, rfl⟩ := he
-  obtain ⟨x, y, hb, hl⟩ := G.boundary_isPair' c hc
+  obtain ⟨x, y, hb, hl⟩ := G.exists_IsPrimitiveLink' c hc
   exact ⟨x, x.2, y, y.2, (G.edgeBoundary_componentClosure c).trans hb, hl⟩
 
 /-- Every edge interior has an open unit-interval chart in the carrier.
@@ -125,7 +125,7 @@ operation. The statement therefore asserts availability without designating a ch
 lemma exists_isOpenEmbedding_edgeInterior (he : e ∈ E(G)) :
     ∃ f : Ioo (0 : unitInterval) 1 → G.carrier, IsOpenEmbedding f ∧
       range f = G.carrier ↓∩ G.edgeInterior e := by
-  obtain ⟨a, ha, b, hb, hboundary, hlink⟩ := G.boundary_isPair he
+  obtain ⟨a, ha, b, hb, hboundary, hlink⟩ := G.exists_IsPrimitiveLink he
   obtain ⟨P, hP, hPrange⟩ := hlink.restrictSubtype (G.edge_subset he)
   let f : Ioo (0 : unitInterval) 1 → G.carrier := fun t ↦ P t
   have hf : IsEmbedding f := IsEmbedding.subtypeVal.comp hP.isOpenEmbedding_interior.isEmbedding
@@ -147,21 +147,21 @@ lemma exists_isOpenEmbedding_edgeInterior (he : e ∈ E(G)) :
 
 lemma edge_isPrimitiveLink (he : e ∈ E(G)) (hb : G.edgeBoundary e = {x, y}) :
     IsPrimitiveLink e x y := by
-  obtain ⟨a, _, b, _, hab, hlink⟩ := G.boundary_isPair he
+  obtain ⟨a, _, b, _, hab, hlink⟩ := G.exists_IsPrimitiveLink he
   obtain ⟨ha, hb⟩ | ⟨ha, hb⟩ := pair_eq_pair_iff.mp (hab.symm.trans hb)
   · simpa only [ha, hb] using hlink
   simpa only [ha, hb] using hlink.symm
 
 lemma edge_isCompact (he : e ∈ E(G)) : IsCompact e := by
-  obtain ⟨x, _, y, _, _, h⟩ := G.boundary_isPair he
+  obtain ⟨x, _, y, _, _, h⟩ := G.exists_IsPrimitiveLink he
   exact h.isCompact
 
 lemma edge_isConnected (he : e ∈ E(G)) : IsConnected e := by
-  obtain ⟨_, _, _, _, _, h⟩ := G.boundary_isPair he
+  obtain ⟨_, _, _, _, _, h⟩ := G.exists_IsPrimitiveLink he
   exact h.isConnected
 
 lemma edgeBoundary_finite (he : e ∈ E(G)) : (G.edgeBoundary e).Finite := by
-  obtain ⟨x, _, y, _, hb, _⟩ := G.boundary_isPair he
+  obtain ⟨x, _, y, _, hb, _⟩ := G.exists_IsPrimitiveLink he
   rw [hb]
   exact (finite_singleton _).insert _
 
@@ -207,6 +207,25 @@ lemma edge_eq_inter_closure_edgeInterior (he : e ∈ E(G)) :
 
 lemma edge_subset_closure_edgeInterior (he : e ∈ E(G)) : e ⊆ closure (G.edgeInterior e) :=
   fun _ hx ↦ ((G.edge_eq_inter_closure_edgeInterior he).symm ▸ hx).right
+
+theorem edge_subset_iff_inter_edgeInterior_nonempty (G : GraphLike X) (he : e ∈ E(G))
+    (hc : IsClosed (e ↓∩ K)) (ho : IsOpen (G.edgeInterior e ↓∩ K)) :
+    e ⊆ K ↔ (K ∩ G.edgeInterior e).Nonempty := by
+  refine ⟨fun h ↦ ?_, fun ⟨p, hpK, hp⟩ ↦ ?_⟩
+  · obtain ⟨p, hp⟩ := G.edgeInterior_nonempty he
+    exact ⟨p, h hp.1, hp⟩
+  obtain ⟨C, hC, htrace⟩ := isClosed_induced_iff.mp hc
+  have hclosed : IsClosed (G.edgeInterior e ↓∩ K) :=
+    hc.preimage (continuous_inclusion (G.edgeInterior_subset_edge e))
+  let : ConnectedSpace (G.edgeInterior e) :=
+    isConnected_iff_connectedSpace.mp (G.edgeInterior_isConnected he)
+  have hall := IsClopen.eq_univ ⟨hclosed, ho⟩ ⟨⟨p, hp⟩, hpK⟩
+  have agree (x : e) : x.val ∈ C ↔ x.val ∈ K := Set.ext_iff.mp htrace x
+  intro x hx
+  refine (agree ⟨x, hx⟩).mp ((closure_minimal ?_ hC) (G.edge_subset_closure_edgeInterior he hx))
+  intro x hx
+  exact (agree ⟨x, hx.1⟩).mpr <|
+    show ⟨x, hx⟩ ∈ G.edgeInterior e ↓∩ K from hall ▸ mem_univ (G.edgeInterior e)
 
 lemma edge_eq_inter_closure_edgeInterior_of_subset (he : e ∈ E(G)) {S : Set X}
     (heS : e ⊆ S) (hSG : S ⊆ G) : S ∩ closure (G.edgeInterior e) = e :=
@@ -311,7 +330,7 @@ lemma exists_edge_of_isConnected_of_mem_closure (hK : IsConnected K) (hsub : K �
     ∃ e ∈ E(G), K = G.edgeInterior e ∧ G.edgeBoundary e = {x, y} := by
   obtain ⟨e, he, hKe⟩ := G.exists_edge_of_isConnected hK hsub
   have hb : G.edgeBoundary e = {x, y} := by
-    obtain ⟨a, -, b, -, hb, -⟩ := G.boundary_isPair he
+    obtain ⟨a, -, b, -, hb, -⟩ := G.exists_IsPrimitiveLink he
     have hxB : x ∈ G.edgeBoundary e :=
       ⟨G.edge_eq_inter_closure_edgeInterior he ▸ ⟨G.subset hx, closure_mono hKe hxK⟩, hx⟩
     have hyB : y ∈ G.edgeBoundary e :=

@@ -1,7 +1,7 @@
 module
 
 public import Matroid.GraphTheory.GraphTopology.ToGraph
-public import Matroid.Axioms.Circuit
+public import Matroid.Binary.SymmDiff
 public import Matroid.Graphic
 
 /-! # Matroids on the geometric edges of graphlike spaces
@@ -23,22 +23,14 @@ variable {X : Type*} [TopologicalSpace X] {G : GraphLike X} {B C I : Set (Set X)
 def finiteCycleMatroid (G : GraphLike X) : Matroid (Set X) := G.toGraph.cycleMatroid
 
 /-- The finitary matroid whose circuits are the finite topological bonds. -/
-def finiteBondMatroid (G : GraphLike X) : Matroid (Set X) := FiniteCircuitMatroid.matroid {
-  E := E(G)
-  IsCircuit B := G.IsBond B ∧ B.Finite
-  empty_not_isCircuit := fun h ↦ h.1.nonempty.ne_empty rfl
-  circuit_antichain := fun B hB D hD hne hBD ↦
-    hne (hD.1.eq_of_subset hB.1.isEdgeCut hB.1.nonempty hBD)
-  circuit_elimination := by
-    intro B D e hB hD hne heB heD
-    obtain ⟨C, hC, hbond, hfin⟩ := hB.1.elimination hD.1 hB.2 hD.2 hne heB heD
-    exact ⟨C, ⟨hbond, hfin⟩, fun he ↦ (hC he).2 rfl, hC.trans sdiff_subset⟩
-  circuit_finite := fun _ h ↦ h.2
-  circuit_subset_ground := fun _ h ↦ h.1.isEdgeCut.subset }
+noncomputable def finiteBondMatroid (G : GraphLike X) : Matroid (Set X) :=
+  Matroid.ofSymmDiff E(G) {F | G.IsEdgeCut F}
+    (fun _ _ hF hD _ _ ↦ hF.symmDiff hD)
 
 /-- The dual of the finite topological bond matroid. Without further hypotheses on the
 carrier, its matroid circuits are not asserted to be intrinsic circuit supports. -/
-def topologicalCycleMatroid (G : GraphLike X) : Matroid (Set X) := G.finiteBondMatroid✶
+noncomputable def topologicalCycleMatroid (G : GraphLike X) : Matroid (Set X) :=
+  G.finiteBondMatroid✶
 
 instance (G : GraphLike X) : Matroid.Finitary G.finiteCycleMatroid :=
   inferInstanceAs (Matroid.Finitary G.toGraph.cycleMatroid)
@@ -60,14 +52,23 @@ instance (G : GraphLike X) : Matroid.Finitary G.finiteBondMatroid := by
     G.finiteCycleMatroid.IsCocircuit B ↔ G.toGraph.IsBond B :=
   G.toGraph.cycleMatroid_cocircuit B
 
+lemma finiteBondMatroid_eq_ofSymmDiff (G : GraphLike X) :
+    G.finiteBondMatroid = Matroid.ofSymmDiff E(G) {F | G.IsEdgeCut F}
+      (fun _ _ hF hD _ _ ↦ hF.symmDiff hD) := rfl
+
+lemma finiteBondMatroid_representable (G : GraphLike X) :
+    G.finiteBondMatroid.Representable (ZMod 2) :=
+  Matroid.ofSymmDiff_representable ..
+
 @[simp] lemma finiteBondMatroid_isCircuit :
     G.finiteBondMatroid.IsCircuit B ↔ G.IsBond B ∧ B.Finite := by
-  rw [finiteBondMatroid, FiniteCircuitMatroid.matroid_isCircuit]
+  rw [finiteBondMatroid, Matroid.ofSymmDiff_isCircuit]
+  exact ⟨And.right, fun h ↦ ⟨h.1.isEdgeCut.subset, h⟩⟩
 
 lemma finiteBondMatroid_indep :
     G.finiteBondMatroid.Indep I ↔ I ⊆ E(G) ∧ ∀ B ⊆ I, G.IsBond B → B.Infinite := by
-  rw [finiteBondMatroid, FiniteCircuitMatroid.matroid_indep_iff]
-  simp only [not_and]
+  rw [Matroid.indep_iff_forall_subset_not_isCircuit', and_comm]
+  simp only [finiteBondMatroid_ground, finiteBondMatroid_isCircuit, not_and]
   rfl
 
 @[simp] lemma topologicalCycleMatroid_isCocircuit :
@@ -111,9 +112,7 @@ lemma finiteBondMatroid_eq_dual (G : GraphLike X) [G.Finite] :
 theorem finiteCycleMatroid_isCircuit_iff :
     G.finiteCycleMatroid.IsCircuit C ↔ G.IsCircuitSet C ∧ C.Finite := by
   rw [finiteCycleMatroid_isCircuit]
-  refine ⟨fun h ↦ ⟨isCircuitSet_of_toGraph_isCycleSet h, ?_⟩,
+  exact ⟨fun h ↦ ⟨isCircuitSet_of_toGraph_isCycleSet h, h.finite⟩,
     fun h ↦ h.1.toGraph_isCycleSet h.2⟩
-  obtain ⟨W, _, rfl⟩ := h
-  exact W.edgeSet_finite
 
 end GraphLike

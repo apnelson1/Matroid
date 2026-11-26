@@ -55,7 +55,7 @@ theorem of_isClosed_preimage_isPreconnected (hS : IsSegmentFigure S) (hCS : C �
 /-- Ambient closedness implies the relative closedness needed by the subset theorem. -/
 theorem of_isClosed_isPreconnected (hS : IsSegmentFigure S) (hCS : C ⊆ S) (hc : IsClosed C)
     (hconn : IsPreconnected C) : IsSegmentFigure C :=
-  hS.of_isClosed_preimage_isPreconnected hCS (hc.preimage continuous_subtype_val) hconn
+  hS.of_isClosed_preimage_isPreconnected hCS (hc.preimage continuous_subtypeVal) hconn
 
 open ConnectedComponents in
 /-- A subset of a Hausdorff figure is a figure exactly when it is relatively closed and
@@ -74,7 +74,7 @@ theorem iff_isClosed_preimage_finite_connectedComponents (hS : IsSegmentFigure S
   change IsSegmentFigure (Subtype.val '' mk ⁻¹' {mk x})
   rw [connectedComponents_preimage_singleton]
   refine hS.of_isClosed_preimage_isPreconnected (fun y ⟨z, _, hz⟩ ↦ hz ▸ hCS z.prop) ?_ <|
-    isPreconnected_connectedComponent.image _ continuous_subtype_val.continuousOn
+    isPreconnected_connectedComponent.image _ continuous_subtypeVal.continuousOn
   have hinc : IsClosedEmbedding <| inclusion hCS := by
     refine ⟨IsEmbedding.inclusion hCS, ?_⟩
     convert hc using 1
@@ -92,7 +92,7 @@ theorem iff_isClosed_finite_connectedComponents [T2Space V] (hS : IsSegmentFigur
     IsSegmentFigure C ↔ IsClosed C ∧ Finite (ConnectedComponents C) :=
   ⟨fun h ↦ ⟨h.isClosed, h.finite_connectedComponents⟩,
     fun ⟨hc, hfin⟩ ↦ (hS.iff_isClosed_preimage_finite_connectedComponents hCS).mpr
-      ⟨hc.preimage continuous_subtype_val, hfin⟩⟩
+      ⟨hc.preimage continuous_subtypeVal, hfin⟩⟩
 
 end IsSegmentFigure
 

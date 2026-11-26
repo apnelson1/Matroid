@@ -117,3 +117,24 @@ lemma boundaryCrossings_eq_inter (h : CrossesOnce T S) {V : Set X}
 end CrossesOnce
 
 end Set
+
+/-- Crossing at a point can be checked in any open chart containing it. -/
+lemma Topology.IsOpenEmbedding.straddlesAt_preimage_iff {Y : Type*} [TopologicalSpace Y]
+    {f : X → Y} (hf : IsOpenEmbedding f) {A B : Set Y} :
+    StraddlesAt (f ⁻¹' A) (f ⁻¹' B) p ↔ StraddlesAt A B (f p) := by
+  have frontier_pre := hf.isOpenMap.preimage_frontier_eq_frontier_preimage hf.continuous
+  have crossing_pre := hf.isOpenMap.preimage_boundaryCrossings hf.continuous
+  constructor
+  · rintro ⟨U, hg, hc⟩
+    refine ⟨f '' U, ?_, ?_⟩
+    · rw [← hf.map_nhds_eq p]
+      apply Filter.eventually_map.mpr
+      change f ⁻¹' frontier (f '' U) =ᶠ[𝓝 p] f ⁻¹' B
+      rwa [frontier_pre, hf.injective.preimage_image]
+    · change p ∈ f ⁻¹' boundaryCrossings A (f '' U)
+      rwa [← crossing_pre, hf.injective.preimage_image]
+  · rintro ⟨V, hg, hc⟩
+    refine ⟨f ⁻¹' V, ?_, ?_⟩
+    · rw [← frontier_pre]
+      exact hf.continuous.continuousAt.eventually hg
+    · rwa [crossing_pre]

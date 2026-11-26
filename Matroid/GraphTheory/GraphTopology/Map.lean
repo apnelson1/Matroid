@@ -44,13 +44,13 @@ noncomputable def map (G : GraphLike X) (f : X → Y) (hf : IsEmbeddingOn f G.ca
       ← hf.image_connectedComponentIn sdiff_subset hp, ← hf.homeomorphImage.isOpen_preimage,
       hf.homeomorphImage_preimage_image <| (connectedComponentIn_subset ..).trans sdiff_subset]
       using G.interior_isOpen' p (⟨hp, (hpV <| mem_image_of_mem f ·)⟩)
-  boundary_isPair' := by
+  exists_IsPrimitiveLink' := by
     rintro _ ⟨⟨p, hp, rfl⟩, hpV⟩
     dsimp only
     rw [← hf.injOn.image_sdiff_subset G.subset,
       ← hf.image_relative_closure_connectedComponentIn sdiff_subset hp,
       ← hf.image_connectedComponentIn sdiff_subset hp]
-    obtain ⟨x, y, hb, hl⟩ := G.boundary_isPair' p (⟨hp, (hpV <| mem_image_of_mem f ·)⟩)
+    obtain ⟨x, y, hb, hl⟩ := G.exists_IsPrimitiveLink' p (⟨hp, (hpV <| mem_image_of_mem f ·)⟩)
     refine ⟨⟨f x.val, mem_image_of_mem f x.prop⟩, ⟨f y.val, mem_image_of_mem f y.prop⟩, ?_, ?_⟩
     · rw [← (hf.injOn.mono inter_subset_left).image_sdiff_subset <|
       subset_inter ((connectedComponentIn_subset ..).trans sdiff_subset) subset_closure,

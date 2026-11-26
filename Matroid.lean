@@ -8,6 +8,7 @@ public import Matroid.Axioms.Rank
 public import Matroid.BaseExchange
 public import Matroid.Binary.Crossing
 public import Matroid.Binary.Representation
+public import Matroid.Binary.SymmDiff
 public import Matroid.Bool
 public import Matroid.Circuit
 public import Matroid.Closure
@@ -158,6 +159,7 @@ public import Matroid.GraphTheory.GraphTopology.Circuit
 public import Matroid.GraphTheory.GraphTopology.Cut
 public import Matroid.GraphTheory.GraphTopology.Defs
 public import Matroid.GraphTheory.GraphTopology.Dual
+public import Matroid.GraphTheory.GraphTopology.DualRegion
 public import Matroid.GraphTheory.GraphTopology.Map
 public import Matroid.GraphTheory.GraphTopology.MapGeometry
 public import Matroid.GraphTheory.GraphTopology.MapRestriction
@@ -174,10 +176,13 @@ public import Matroid.GraphTheory.GraphTopology.StraightLine
 public import Matroid.GraphTheory.GraphTopology.ToGraph
 public import Matroid.GraphTheory.HypergraphLike.Basic
 public import Matroid.GraphTheory.HypergraphLike.Compatibility
+public import Matroid.GraphTheory.HypergraphLike.Cut
 public import Matroid.GraphTheory.HypergraphLike.Degree
 -- public import Matroid.GraphTheory.HypergraphLike.Examples
 public import Matroid.GraphTheory.HypergraphLike.Finite
+public import Matroid.GraphTheory.HypergraphLike.Graph.Cut
 public import Matroid.GraphTheory.HypergraphLike.Graph.Hom
+public import Matroid.GraphTheory.HypergraphLike.Graph.Matroid
 public import Matroid.GraphTheory.HypergraphLike.Hierarchy.Directed
 public import Matroid.GraphTheory.HypergraphLike.Hierarchy.GraphLike
 public import Matroid.GraphTheory.HypergraphLike.Hierarchy.Loopless

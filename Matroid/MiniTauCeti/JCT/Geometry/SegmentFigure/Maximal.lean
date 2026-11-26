@@ -201,7 +201,7 @@ theorem IsSegmentFigure.singleton_mem_maximalSegments_iff [TopologicalSpace V]
       · rintro rfl
         exact hxK
     rw [← heq]
-    exact hK.isOpen_compl.preimage continuous_subtype_val
+    exact hK.isOpen_compl.preimage continuous_subtypeVal
   · intro hx
     apply mem_maximalSegments_iff.mpr
     refine ⟨⟨(x : V), (x : V), (segment_same ℝ _).symm⟩,

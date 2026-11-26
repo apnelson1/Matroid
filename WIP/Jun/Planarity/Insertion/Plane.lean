@@ -181,14 +181,14 @@ theorem exists_face_frontier_superset_edgePath_interior [G.Finite] (D : PLDrawin
     refine and_iff_left fun hint ↦ ?_
     exact (D.toDrawing.faceSet_disjoint_support F).notMem_of_mem_left (interior_subset hint)
       (D.toDrawing.edgePath_range_subset_support e (Path.interior_subset_range _ z.2))
-  have hUclosed : IsClosed U := hUeq ▸ isClosed_closure.preimage continuous_subtype_val
+  have hUclosed : IsClosed U := hUeq ▸ isClosed_closure.preimage continuous_subtypeVal
   have hUne : U.Nonempty := ⟨⟨p, hp⟩, hpF⟩
   have hUopen : IsOpen U := by
     rw [isOpen_iff_forall_mem_open]
     intro z hzU
     obtain ⟨ρz, hρz, Yz, hYzsph, hYzcard, _, hstarz⟩ := D.exists_radius_edgeInterior z.2
     refine ⟨Subtype.val ⁻¹' ball (z : Plane) ρz,
-      ?_, isOpen_ball.preimage continuous_subtype_val, mem_ball_self hρz⟩
+      ?_, isOpen_ball.preimage continuous_subtypeVal, mem_ball_self hρz⟩
     intro z' hz'
     have hzball : (z'.1 : Plane) ∈ ball z.1 ρz := hz'
     have hz'_sup : z'.1 ∈ D.toDrawing.support :=

@@ -23,7 +23,7 @@ structure GraphLike (X : Type*) [TopologicalSpace X] where
   isTotallySeparated : IsTotallySeparated (carrier ↓∩ vertexSet)
   interior_isOpen' (p : X) (hp : p ∈ carrier \ vertexSet) :
     IsOpen (carrier ↓∩ connectedComponentIn (carrier \ vertexSet) p)
-  boundary_isPair' (p : X) (hp : p ∈ carrier \ vertexSet) :
+  exists_IsPrimitiveLink' (p : X) (hp : p ∈ carrier \ vertexSet) :
     let U := connectedComponentIn (carrier \ vertexSet) p
     ∃ x y : vertexSet, (carrier ∩ closure U) \ U = {x.1, y.1} ∧
       IsPrimitiveLink (carrier ∩ closure U) x.1 y.1

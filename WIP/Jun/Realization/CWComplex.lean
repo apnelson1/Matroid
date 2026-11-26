@@ -124,7 +124,7 @@ noncomputable instance : Topology.CWComplex (univ : Set G.Realization) where
     | Sum.inr ⟨e', t'⟩ => fun _ ↦ 2 * t' - 1
     have h_f_pre_cont : Continuous f_pre := by
       refine continuous_sum_dom.mpr ⟨continuous_of_discreteTopology, continuous_pi fun i ↦ ?_⟩
-      exact (continuous_const.mul <| continuous_subtype_val.comp Sigma.continuous_snd).sub
+      exact (continuous_const.mul <| continuous_subtypeVal.comp Sigma.continuous_snd).sub
         continuous_const
     refine ContinuousOn.congr h_f_pre_cont.continuousOn fun x hx ↦ ?_
     ext i

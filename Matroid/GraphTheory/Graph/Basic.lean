@@ -392,10 +392,6 @@ def SetLinkEdges (G : Graph α β) (S T : Set α) : Set β := {e | ∃ x ∈ S, 
 
 notation "E(" G ", " S ", " T ")" => SetLinkEdges G S T
 
-/-- The edge boundary (or cut) of `S`: edges with one endpoint in `S`
-and one endpoint outside `S`. -/
-notation "δ(" G ", " S ")" => SetLinkEdges G S (V(G) \ S)
-
 @[grind =]
 lemma mem_setLinkEdges_iff (G : Graph α β) (S T : Set α) (e : β) :
   e ∈ E(G, S, T) ↔ ∃ x ∈ S, ∃ y ∈ T, G.IsLink e x y := Iff.rfl
@@ -448,7 +444,7 @@ lemma setLinkEdges_subset_setIncEdges_right (G : Graph α β) (S T : Set α) :
   exact ⟨y, hyT, hxy.inc_right⟩
 
 lemma setLinkEdges_singleton_eq_setOf_isNonloopAt (v : α) :
-    δ(G, {v}) = {e | G.IsNonloopAt e v} := by
+    E(G, {v}, V(G) \ {v}) = {e | G.IsNonloopAt e v} := by
   ext e
   simp only [mem_setLinkEdges_iff, mem_singleton_iff, mem_sdiff, IsNonloopAt, ne_eq, mem_ofPred_eq]
   constructor

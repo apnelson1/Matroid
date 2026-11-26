@@ -63,7 +63,7 @@ lemma setOf_isNonloopAt_incEdges [G.Loopless] (x : α) : {e | G.IsNonloopAt e x}
 
 @[simp]
 lemma setLinkEdges_singleton_compl_eq_incEdges (G : Graph α β) [G.Loopless] (x : α) :
-    δ(G, {x}) = E(G, x) := by
+    E(G, {x}, V(G) \ {x}) = E(G, x) := by
   rw [setLinkEdges_singleton_eq_setOf_isNonloopAt, setOf_isNonloopAt_incEdges]
 
 @[simp]
@@ -463,7 +463,7 @@ instance completeBipartiteGraph_simple {m n : ℕ} : (CompleteBipartiteGraph m n
 
 @[simp↓]
 lemma encard_setLinkEdges_singleton_compl_completeGraph (n : ℕ) (x : ℕ) (hx : x < n) :
-    δ(CompleteGraph n, {x}).encard = n - 1 := by
+    E(CompleteGraph n, {x}, V(CompleteGraph n) \ {x}).encard = n - 1 := by
   rw [setLinkEdges_singleton_compl_eq_incEdges, encard_incEdges,
     encard_neighbors_completeGraph _ _ hx, ENat.natCast_sub, Nat.cast_one]
 

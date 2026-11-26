@@ -495,7 +495,7 @@ lemma isClopen_edgePath_Ioo (e : E(G)) : IsClopen (G.edgeInteriorSet ↓∩ edge
     refine isOpen_iUnion fun e' ↦ isOpen_iUnion fun (_ : e' ≠ e) ↦ ?_
     rw [isOpen_edgePath_image e' (by simp) (by simp)]
     exact isOpen_Ioo
-  refine ⟨?_, hU_open.preimage continuous_subtype_val⟩
+  refine ⟨?_, hU_open.preimage continuous_subtypeVal⟩
   have eq_compl : (G.edgeInteriorSet ↓∩ edgePath e '' Ioo 0 1)ᶜ =
       Subtype.val ⁻¹' (G.edgeInteriorSet \ edgePath e '' Ioo 0 1) := by
     rw [← preimage_compl]
@@ -517,7 +517,7 @@ lemma eq_edgePath_Ioo_of_mem_pathComponentPartition (T : Set G.Realization)
   have hU_pathConn : IsPathConnected U := by
     let f : Ioo (0 : ℝ) 1 → G.Realization := fun x ↦ edgePath e ⟨x.val, ⟨x.prop.1.le, x.prop.2.le⟩⟩
     have hf : Continuous f := (edgePath e).continuous.comp
-      (continuous_subtype_val.subtype_mk fun x ↦ ⟨x.prop.1.le, x.prop.2.le⟩)
+      (continuous_subtypeVal.subtype_mk fun x ↦ ⟨x.prop.1.le, x.prop.2.le⟩)
     have hU_eq : U = range f := by
       ext y
       simp only [U, mem_image, mem_range, Subtype.exists]
@@ -552,7 +552,7 @@ lemma Realization.nonempty_homeomorph_Ioo_of_mem_pathComponentPartition (T : Set
   obtain ⟨e, rfl⟩ := eq_edgePath_Ioo_of_mem_pathComponentPartition T hT
   let f : Ioo (0 : ℝ) 1 → G.Realization := fun x ↦ edgePath e ⟨x.val, ⟨x.prop.1.le, x.prop.2.le⟩⟩
   have hf_cont : Continuous f :=
-    (edgePath e).continuous.comp (continuous_subtype_val.subtype_mk _)
+    (edgePath e).continuous.comp (continuous_subtypeVal.subtype_mk _)
   have h_inj : Injective f := by
     intro x y hxy
     simpa [Subtype.ext_iff] using edgePath_inj_of_mem_Ioo x.prop hxy
@@ -580,7 +580,7 @@ lemma Realization.nonempty_homeomorph_Ioo_of_mem_pathComponentPartition (T : Set
     linarith [u.prop.2, show u.val = 1 from h_eq]
   have h3 : IsOpen (edgePath e '' Subtype.val ⁻¹' (Subtype.val '' U)) :=
     (isOpen_edgePath_image e hX0 hX1).mpr <| (isOpen_Ioo.isOpenMap_subtype_val U hU).preimage
-      continuous_subtype_val
+      continuous_subtypeVal
   have h4 : edgePath e '' Subtype.val ⁻¹' (Subtype.val '' U) = Subtype.val '' (E '' U) := by
     ext y
     simp only [mem_image, mem_preimage, Subtype.exists, exists_and_right, exists_eq_right]
@@ -590,7 +590,7 @@ lemma Realization.nonempty_homeomorph_Ioo_of_mem_pathComponentPartition (T : Set
   have h5 : E '' U = Subtype.val ⁻¹' (Subtype.val '' (E '' U)) := by
     ext ⟨y, hy⟩
     simp
-  convert h3.preimage continuous_subtype_val
+  convert h3.preimage continuous_subtypeVal
   rw [h5, h4]
 
 end Graph

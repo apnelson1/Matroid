@@ -22,10 +22,52 @@ protected class Finite (G : Gr) [HypergraphLike V ι E G] : Prop where
   incidenceSet_finite : I(G).Finite
   edgeSet_finite : E(G).Finite
 
-instance [HypergraphLike.Finite G] : _root_.Finite V(G) := Finite.vertexSet_finite
+abbrev FiniteVertexFibers (G : Gr) [HypergraphLike V ι E G] := ∀ v : V, Finite (vertexFiber G v)
 
-instance [HypergraphLike.Finite G] : _root_.Finite I(G) := Finite.incidenceSet_finite
+abbrev FiniteEdgeFibers (G : Gr) [HypergraphLike V ι E G] := ∀ e : E, Finite (edgeFiber G e)
 
-instance [HypergraphLike.Finite G] : _root_.Finite E(G) := Finite.edgeSet_finite
+abbrev FiniteIncVerts (G : Gr) [HypergraphLike V ι E G] := ∀ e : E, Finite (incVerts G e)
+
+abbrev FiniteIncEdges (G : Gr) [HypergraphLike V ι E G] := ∀ v : V, Finite (incEdges G v)
+
+protected class LocallyFinite (G : Gr) [HypergraphLike V ι E G] : Prop where
+  vertexFinite (v : V) : Finite (vertexFiber G v)
+  edgeFinite (e : E) : Finite (edgeFiber G e)
+
+attribute [instance] LocallyFinite.vertexFinite LocallyFinite.edgeFinite
+
+lemma LocallyFinite.of_finite_fibers [FiniteVertexFibers G] [FiniteEdgeFibers G] :
+    HypergraphLike.LocallyFinite G where
+  vertexFinite _ := inferInstance
+  edgeFinite _ := inferInstance
+
+instance [HypergraphLike.Finite G] : Finite V(G) := Finite.vertexSet_finite
+
+instance [HypergraphLike.Finite G] : Finite I(G) := Finite.incidenceSet_finite
+
+instance [HypergraphLike.Finite G] : Finite E(G) := Finite.edgeSet_finite
+
+instance [Finite I(G)] (e : E) : Finite (edgeFiber G e) :=
+  ((Set.toFinite I(G)).subset edgeFiber_subset_incs).to_subtype
+
+instance [Finite I(G)] (v : V) : Finite (vertexFiber G v) :=
+  ((Set.toFinite I(G)).subset vertexFiber_subset_incs).to_subtype
+
+instance [Finite I(G)] : HypergraphLike.LocallyFinite G :=
+  LocallyFinite.of_finite_fibers
+
+instance (e : E) [Finite (edgeFiber G e)] : Finite (incVerts G e) :=
+  (((Set.toFinite (edgeFiber G e)).of_finite_image Subtype.val_injective.injOn).image
+    (fun i : I(G) ↦ (attach' i : V))).to_subtype
+
+instance (v : V) [Finite (vertexFiber G v)] : Finite (incEdges G v) :=
+  (((Set.toFinite (vertexFiber G v)).of_finite_image Subtype.val_injective.injOn).image
+    (fun i : I(G) ↦ (edgeMap' i : E))).to_subtype
+
+instance [Finite V(G)] (e : E) : Finite (incVerts G e) :=
+  ((Set.toFinite V(G)).subset incVerts_subset_verts).to_subtype
+
+instance [Finite E(G)] (v : V) : Finite (incEdges G v) :=
+  ((Set.toFinite E(G)).subset incEdges_subset_edges).to_subtype
 
 end HypergraphLike

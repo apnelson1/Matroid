@@ -5,7 +5,7 @@ Authors: Jun Kwon
 -/
 module
 
-public import Matroid.GraphTheory.HypergraphLike.Basic
+public import Matroid.GraphTheory.HypergraphLike.Finite
 public import Mathlib.Data.Set.Card.Arithmetic
 
 /-!
@@ -28,12 +28,6 @@ open Set Function
 namespace HypergraphLike
 
 variable {V I E Gr : Type*} {G : Gr} [HypergraphLike V I E G] {u u' v v' w : V} {i j : I} {e f : E}
-
-instance [Finite I(G)] : Finite (edgeFiber G e) :=
-  ((Set.toFinite I(G)).subset edgeFiber_subset_incs).to_subtype
-
-instance [Finite I(G)] : Finite (vertexFiber G v) :=
-  ((Set.toFinite I(G)).subset vertexFiber_subset_incs).to_subtype
 
 /-! ### Extended degree and order -/
 

@@ -18,19 +18,19 @@ namespace Graph
 /-! ### IsEdgeCut -/
 
 lemma IsWalk.inter_setLinkEdges_nonempty (hWf : W.first ∈ S) (hWl : W.last ∉ S) (hW : G.IsWalk W) :
-    (E(W) ∩ δ(G, S)).Nonempty := by
+    (E(W) ∩ E(G, S, V(G) \ S)).Nonempty := by
   obtain ⟨e, x, y, hxy, hxS, hyS⟩ := W.exists_isLink_prop_not_prop W.first_mem hWf W.last_mem hWl
   use e, hxy.edge_mem, x, hxS, y
   replace hxy := hW.isLink_mono hxy
   grind
 
 lemma deleteEdges_setLinkEdge_not_connBetween (hx : x ∈ S) (hy : y ∉ S) :
-    ¬ (G ＼ δ(G, S)).ConnBetween x y := by
+    ¬ (G ＼ E(G, S, V(G) \ S)).ConnBetween x y := by
   rintro ⟨P, hP, rfl, rfl⟩
   obtain ⟨e, heP, he⟩ := hP.inter_setLinkEdges_nonempty hx hy
   simp at he
 
-lemma setLinkEdges_eq_empty_iff (hS : S ⊆ V(G)) : δ(G, S) = ∅ ↔ G[S] ≤c G := by
+lemma setLinkEdges_eq_empty_iff (hS : S ⊆ V(G)) : E(G, S, V(G) \ S) = ∅ ↔ G[S] ≤c G := by
   refine ⟨fun h ↦ IsClosedSubgraph.mk' (induce_le hS) ?_, fun h ↦ ?_⟩
   · rintro e x ⟨y, hxy⟩ hxS
     rw [edgeSet_induce]
@@ -43,10 +43,9 @@ lemma setLinkEdges_eq_empty_iff (hS : S ⊆ V(G)) : δ(G, S) = ∅ ↔ G[S] ≤c
   rintro x hxS y hy hyS hxy
   exact hyS <| h.isLink_congr hxS |>.mpr hxy |>.right_mem
 
-/-- A bond is a subset of edges that separates the graph into two connected components -/
-def IsEdgeCut (G : Graph α β) (F : Set β) : Prop := ∃ S : Set α, δ(G, S) = F
+def IsEdgeCut (G : Graph α β) (F : Set β) : Prop := ∃ S : Set α, E(G, S, V(G) \ S) = F
 
-lemma IsEdgeCut.exists (hF : G.IsEdgeCut F) : ∃ S ⊆ V(G), δ(G, S) = F := by
+lemma IsEdgeCut.exists (hF : G.IsEdgeCut F) : ∃ S ⊆ V(G), E(G, S, V(G) \ S) = F := by
   obtain ⟨S, rfl⟩ := hF
   use V(G) ∩ S, inter_subset_left ..
   ext e
@@ -89,7 +88,7 @@ lemma isEdgeCut_edgeMap_image_iff_of_injective {F : Set β} {β' : Type*} {σ : 
   rw [isEdgeCut_edgeMap_image_iff hσ.injOn hFE]
 
 lemma IsEdgeCut.exists_of_isLink (he : G.IsLink e u v) (heF : e ∈ F) (hF : G.IsEdgeCut F) :
-    ∃ S ⊆ V(G), δ(G, S) = F ∧ u ∈ S ∧ v ∉ S := by
+    ∃ S ⊆ V(G), E(G, S, V(G) \ S) = F ∧ u ∈ S ∧ v ∉ S := by
   obtain ⟨S, hS, rfl⟩ := hF.exists
   rw [he.mem_setLinkEdges_iff] at heF
   obtain ⟨huS, hvS⟩ | ⟨huS, hvS⟩ := heF
@@ -107,7 +106,7 @@ lemma IsEdgeCut.not_isLoopAt (hF : G.IsEdgeCut F) (he : e ∈ F) : ¬ G.IsLoopAt
   obtain ⟨rfl, rfl⟩ := hev.eq_of_isLink hxy
   tauto
 
-lemma IsEdgeCut.of_vert (v : α) : G.IsEdgeCut δ(G, {v}) := by use {v}
+lemma IsEdgeCut.of_vert (v : α) : G.IsEdgeCut E(G, {v}, V(G) \ {v}) := by use {v}
 
 @[grind →]
 lemma IsEdgeCut.symmDiff (hF : G.IsEdgeCut F) (hF' : G.IsEdgeCut F') : G.IsEdgeCut (F ∆ F') := by
@@ -169,7 +168,7 @@ lemma isEdgeCut_subset_of_not_connBetween (hcon : G.ConnBetween x y)
   obtain ⟨P, hP, rfl, rfl⟩ := hcon.exists_isPath
   have hx : P.first ∈ V(G') := mem_walkable <| by simpa using hcon.left_mem
   have hy : P.last ∉ V(G') := by simpa [G', mem_walkable_iff] using hcon'
-  use δ(G, V(G')), (by use V(G')), this,
+  use E(G, V(G'), V(G) \ V(G')), (by use V(G')), this,
     (hP.isWalk.inter_setLinkEdges_nonempty hx hy).mono inter_subset_right
   rintro ⟨w, hw, hwf, hwl⟩
   obtain ⟨e, hew, he⟩ := hw.of_le deleteEdges_le
@@ -466,7 +465,7 @@ lemma IsBond.exists_minimal_not_connBetween (hB : G.IsBond B) :
   exact hB.2 ⟨hF', hF'ne⟩ (hF'F.trans hFB) |>.trans hF'F
 
 lemma isBond_of_conn (hS : S ⊆ V(G)) (hScon : G[S].Preconnected) (hS'con : (G - S).Preconnected)
-    (h : δ(G, S).Nonempty) : G.IsBond δ(G, S) := by
+    (h : E(G, S, V(G) \ S).Nonempty) : G.IsBond E(G, S, V(G) \ S) := by
   refine ⟨⟨(by use S), h⟩, fun F hF hFδ e he ↦ ?_⟩
   by_contra heF
   obtain ⟨u, v, huv, huv'⟩ := hF.1.exists_not_connBetween hF.2
@@ -500,7 +499,7 @@ lemma isBond_of_conn (hS : S ⊆ V(G)) (hScon : G[S].Preconnected) (hS'con : (G 
   <| hS'con y v (by simp [hy, hyS]) (by simp [h1, huv.right_mem]) |>.mono hS'leF
 
 lemma PreconnGE.isBond_setLinkEdges_singleton (hG : G.PreconnGE 2) (hv : v ∈ V(G))
-    (hnt : V(G).Nontrivial) : G.IsBond (δ(G, {v})) := by
+    (hnt : V(G).Nontrivial) : G.IsBond (E(G, {v}, V(G) \ {v})) := by
   refine isBond_of_conn (by simpa) ?_ ?_ ?_
   · exact preconnected_of_vertexSet_subsingleton (by simp)
   · exact hG.preconnected_deleteVerts <| by simp
@@ -542,19 +541,19 @@ lemma exists_isBond_subset_of_not_connBetween (hcon : G.ConnBetween x y)
   have hxGy : x ∉ V(Gy) := fun h ↦ by simpa [mem_walkable, Gx] using h.right_mem
   have hyGx : y ∉ V(Gx) := hcon'
   have hyGy : y ∈ V(Gy) := by simpa [mem_walkable, Gy, hyGx] using hcon.right_mem
-  have hδGx : δ(G, V(Gx)) ⊆ F := by
+  have hδGx : E(G, V(Gx), V(G) \ V(Gx)) ⊆ F := by
     rintro e ⟨u, huGx, v, ⟨hv, hvGx⟩, huv⟩
     contrapose hvGx
     exact huGx.trans (IsLink.connBetween ⟨huv, hvGx⟩)
-  have hδGy : δ(G, V(Gy)) ⊆ δ(G, V(Gx)) := by
+  have hδGy : E(G, V(Gy), V(G) \ V(Gy)) ⊆ E(G, V(Gx), V(G) \ V(Gx)) := by
     rintro e ⟨u, huGy, v, ⟨hv, hvGy⟩, huv⟩
     simp [huv.mem_setLinkEdges_iff, huGy.right_mem.2, huv.left_mem]
     contrapose hvGy
     exact huGy.trans (IsLink.connBetween ⟨huv, huGy.right_mem, huv.right_mem, hvGy⟩)
-  have hnxy : ¬(G ＼ δ(G, V(Gy))).ConnBetween x y := by
+  have hnxy : ¬(G ＼ E(G, V(Gy), V(G) \ V(Gy))).ConnBetween x y := by
     rw [connBetween_comm]
     exact deleteEdges_setLinkEdge_not_connBetween (mem_walkable ⟨hcon.right_mem, hyGx⟩) hxGy
-  refine ⟨δ(G, V(Gy)), ?_, ?_, hnxy⟩
+  refine ⟨E(G, V(Gy), V(G) \ V(Gy)), ?_, ?_, hnxy⟩
   · rintro e ⟨u, huGy, v, ⟨hv, hvGy⟩, huv⟩
     exact hδGx <| hδGy <| by simp [huv.mem_setLinkEdges_iff, hvGy, huv.right_mem, huGy]
   clear hδGy hδGx hcon'
@@ -638,7 +637,7 @@ lemma EdgeConnGE.minDegreeGE {n : ℕ} (hN : V(G).Nontrivial) (hn : G.EdgeConnGE
   | 0 => exact fun _ _ ↦ zero_le
   | n + 1 =>
     intro v hv
-    have hFne : δ(G, {v}).Nonempty := by
+    have hFne : E(G, {v}, V(G) \ {v}).Nonempty := by
       obtain ⟨u, hu, huv⟩ := hN.exists_ne v
       have hcon : G.ConnBetween v u := (edgeConnGE_iff_isEdgeCut (by omega)).mp hn |>.1 v u hv hu
       by_contra! hc

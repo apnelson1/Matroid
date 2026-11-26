@@ -188,7 +188,8 @@ lemma setLinkEdges_eq_inter_of_le (hle : G ≤ H) (S T : Set α) : E(G, S, T) = 
   simp only [mem_setLinkEdges_iff, mem_inter_iff]
   grind
 
-lemma setLinkEdges_eq_inter_of_le' (hle : G ≤ H) (S) : δ(G, S) = E(G) ∩ δ(H, S) := by
+lemma setLinkEdges_eq_inter_of_le' (hle : G ≤ H) (S) :
+    E(G, S, V(G) \ S) = E(G) ∩ E(H, S, V(H) \ S) := by
   ext e
   rw [setLinkEdges_eq_inter_of_le hle]
   grind
@@ -227,7 +228,8 @@ lemma IsInducedSubgraph.le' (h : H ≤i G) : H ≤ G := h.le
 
 lemma IsClosedSubgraph.le' (h : H ≤c G) : H ≤ G := h.le
 
-lemma isClosedSubgraph_iff_le_and_setLinkEdges_empty : H ≤c G ↔ (H ≤i G) ∧ δ(G, V(H)) = ∅ := by
+lemma isClosedSubgraph_iff_le_and_setLinkEdges_empty :
+    H ≤c G ↔ (H ≤i G) ∧ E(G, V(H), V(G) \ V(H)) = ∅ := by
   refine ⟨fun h ↦ ⟨h.isInducedSubgraph, ?_⟩,
     fun ⟨hle, hem⟩ ↦ ⟨hle, fun e x ⟨y, hxy⟩ hxH ↦ ?_⟩⟩
   · ext e
@@ -241,7 +243,7 @@ lemma isClosedSubgraph_iff_le_and_setLinkEdges_empty : H ≤c G ↔ (H ≤i G) �
     and_false, false_and, or_false, not_not] at hem
   exact hle.isLink_of_mem_mem hxy hxH hem |>.edge_mem
 
-lemma IsClosedSubgraph.setLinkEdges_empty (h : H ≤c G) : δ(G, V(H)) = ∅ := by
+lemma IsClosedSubgraph.setLinkEdges_empty (h : H ≤c G) : E(G, V(H), V(G) \ V(H)) = ∅ := by
   rw [isClosedSubgraph_iff_le_and_setLinkEdges_empty] at h
   exact h.2
 
