@@ -10,18 +10,10 @@ import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Subset
 
-/-!
-# Polygonal representatives of primitive links
-
-Polygonal paths trace segment figures. Conversely, a primitive link contained in a segment figure
-has a primitive polygonal representative. This includes loops and subarcs of figures that branch.
--/
-
 @[expose] public section
 
 open Set Path
 
-/-- The set traced by a polygonal path is a segment figure. -/
 @[grind .]
 theorem PolygonalPath.isSegmentFigure_toSet {V : Type*} [AddCommGroup V] [Module ℝ V]
     {x y : V} (P : PolygonalPath x y) : IsSegmentFigure P.toSet := by
@@ -75,8 +67,6 @@ private lemma exists_polygonalPath_in_star (hγ : γ.IsPrimitive) (hr : 0 < r) {
   exact ⟨direct (γ s) <| γ t,
     (toSet_direct ..).trans (range_eq_segment_of_subset (hγ.injective_subpath hne) hpiece).symm⟩
 
-/-- Every primitive path contained in a segment figure has a polygonal representative with
-exactly the same image. The parametrization is used only to select finitely many pieces. -/
 private theorem Path.IsPrimitive.exists_polygonalPath_of_isSegmentFigure (hγ : γ.IsPrimitive)
     {S : Set V} (hS : IsSegmentFigure S) (hsub : range γ ⊆ S) :
     ∃ P : PolygonalPath a b, P.toSet = range γ := open Nat in by
@@ -111,8 +101,6 @@ private theorem Path.IsPrimitive.exists_polygonalPath_of_isSegmentFigure (hγ : 
   refine ⟨P.cast (ht0 ▸ γ.source) <| hN N le_rfl ▸ γ.target, ?_⟩
   simpa only [toSet_cast, ht0, hN N le_rfl, Icc_eq_univ, image_univ] using hP
 
-/-- A set is a primitive link and a segment figure if and only if it has a primitive
-polygonal representative. -/
 theorem isPrimitiveLink_and_isSegmentFigure_iff {L : Set V} :
     IsPrimitiveLink L a b ∧ IsSegmentFigure L ↔
       ∃ P : PolygonalPath a b, P.toPath.IsPrimitive ∧ P.toSet = L := by
@@ -137,13 +125,10 @@ theorem isPrimitiveLink_and_isSegmentFigure_iff {L : Set V} :
   rintro ⟨P, hP, rfl⟩
   exact ⟨⟨P.toPath, hP, P.toSet_eq_range_toPath.symm⟩, P.isSegmentFigure_toSet⟩
 
-/-- A primitive link that is a segment figure has a primitive polygonal representative,
-including when its endpoints coincide. -/
 theorem IsPrimitiveLink.exists_polygonalPath {L : Set V} (hL : IsPrimitiveLink L a b)
     (hpoly : IsSegmentFigure L) : ∃ P : PolygonalPath a b, P.toPath.IsPrimitive ∧ P.toSet = L :=
   isPrimitiveLink_and_isSegmentFigure_iff.mp ⟨hL, hpoly⟩
 
-/-- A primitive link contained in a segment figure is itself a segment figure. -/
 theorem IsSegmentFigure.of_isPrimitiveLink_subset {S L : Set V} {a b : V}
     (hS : IsSegmentFigure S) (hL : IsPrimitiveLink L a b) (hsub : L ⊆ S) : IsSegmentFigure L :=
   hS.of_isClosed_isPreconnected hsub hL.isCompact.isClosed hL.isConnected.isPreconnected
@@ -172,8 +157,6 @@ private theorem simple_first_contact {X : Type*} [AddCommGroup X] [Module ℝ X]
     obtain ⟨u, hu, rfl⟩ := hz
     exact hbefore ⟨u, ⟨hu.1, lt_of_le_of_ne hu.2 (fun h ↦ hzq (congrArg P.toPath h))⟩, rfl⟩
 
-/-- A polygonal path meeting a closed set contains a polygonal arc from its source to that set.
-All other points of the arc lie in the source's complementary component. -/
 theorem PolygonalPath.exists_primitiveLink_first_contact {X : Type*}
     [AddCommGroup X] [Module ℝ X] [TopologicalSpace X]
     [ContinuousAdd X] [ContinuousSMul ℝ X]

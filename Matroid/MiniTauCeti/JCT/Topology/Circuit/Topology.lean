@@ -9,17 +9,6 @@ import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.Order
 
-/-!
-# Relative topology of intrinsic circuits
-
-Components of a pair puncture are open. The closure of a nonempty component adjoins exactly
-the deleted points, which may coincide, and its frontier is the deleted pair. For distinct
-deleted points, they are the only non-cut points of the completed component.
-All closures and frontiers are taken in the circuit carrier, without ambient separation
-assumptions. Openness and endpoint closure follow the argument of Khanfir–Seguin,
-*Flimsy Spaces*, Lemma 4.2.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -28,19 +17,16 @@ namespace IsCircuit
 
 variable {X K : Type*} [TopologicalSpace X] [TopologicalSpace K] {S : Set X}
 
-/-- A space whose universe is a circuit is T1. -/
 lemma t1Space_univ (hK : IsCircuit (univ : Set K)) : T1Space K :=
   let := hK.t1Space
   (Homeomorph.Set.univ K).symm.isEmbedding.t1Space
 
-/-- An intrinsic circuit has infinitely many points. -/
 lemma infinite (hS : IsCircuit S) : S.Infinite :=
   let := hS.t1Space
   let := Subtype.connectedSpace hS.isConnected
   let := nontrivial_coe_sort.mpr hS.nontrivial
   infinite_coe_iff.mp PreconnectedSpace.infinite
 
-/-- The carrier of an intrinsic circuit has no isolated points. -/
 lemma perfectSpace (hS : IsCircuit S) : PerfectSpace ↥S :=
   let := hS.t1Space
   let := Subtype.connectedSpace hS.isConnected
@@ -50,7 +36,6 @@ lemma perfectSpace (hS : IsCircuit S) : PerfectSpace ↥S :=
 variable (hK : IsCircuit (univ : Set K)) {p q r : K}
 include hK
 
-/-- Each component of a two-point puncture is open in the circuit carrier. -/
 lemma isOpen_connectedComponentIn_pair : IsOpen (connectedComponentIn ({p, q}ᶜ : Set K) r) :=
   let := hK.t1Space_univ
   let : Finite (ConnectedComponents ↥({p, q}ᶜ : Set K)) :=
@@ -70,8 +55,6 @@ private lemma endpoint_mem_closure (hpq : p ≠ q) (hr : r ∉ ({p, q} : Set K))
       exact hz.right.right rfl)
   exact connectedComponentIn_subset _ _ (hsub ⟨trivial, hpq⟩) <| Or.inl rfl
 
-/-- Closing a nonempty component of a pair puncture adjoins exactly the deleted points,
-which may coincide. -/
 lemma closure_connectedComponentIn_pair (hr : r ∉ ({p, q} : Set K)) :
     closure (connectedComponentIn ({p, q}ᶜ : Set K) r) =
       connectedComponentIn ({p, q}ᶜ : Set K) r ∪ {p, q} := by
@@ -99,7 +82,6 @@ lemma closure_connectedComponentIn_pair (hr : r ∉ ({p, q} : Set K)) :
     simpa only [pair_comm q p] using hK.endpoint_mem_closure (Ne.symm hpq)
       (show r ∉ ({q, p} : Set K) by simpa only [pair_comm] using hr)
 
-/-- The frontier of a component of a two-point puncture is the deleted pair. -/
 lemma frontier_connectedComponentIn_pair (hr : r ∉ ({p, q} : Set K)) :
     frontier (connectedComponentIn ({p, q}ᶜ : Set K) r) = {p, q} := by
   rw [hK.isOpen_connectedComponentIn_pair.frontier_eq,
@@ -109,7 +91,6 @@ lemma frontier_connectedComponentIn_pair (hr : r ∉ ({p, q} : Set K)) :
   simp only [mem_sdiff, mem_union, mem_compl_iff] at hz ⊢
   exact ⟨fun h ↦ h.1.resolve_left h.2, fun h ↦ ⟨Or.inr h, fun hC ↦ hz hC h⟩⟩
 
-/-- The two completed components cover the carrier and intersect exactly at the endpoints. -/
 lemma closure_components_union_inter {s : K}
     (hr : r ∉ ({p, q} : Set K)) (hs : s ∉ ({p, q} : Set K))
     (hne : connectedComponentIn ({p, q}ᶜ : Set K) r ≠
@@ -136,7 +117,6 @@ lemma closure_components_union_inter {s : K}
   · exact ((disjoint_connectedComponentIn_of_ne hne).notMem_of_mem_left h h').elim
   all_goals assumption
 
-/-- The only non-cut points of a completed puncture component are its endpoints. -/
 lemma noncut_closure_component_iff (hpq : p ≠ q) {w : K}
     (hw : w ∈ closure (connectedComponentIn ({p, q}ᶜ : Set K) r)) :
     IsPreconnected (closure (connectedComponentIn ({p, q}ᶜ : Set K) r) \ {w}) ↔
@@ -174,7 +154,6 @@ lemma noncut_closure_component_iff (hpq : p ≠ q) {w : K}
 
 end IsCircuit
 
-/-- No subset of a linear order with closed order relation is an intrinsic circuit. -/
 lemma not_isCircuit_of_orderClosedTopology {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderClosedTopology α] (S : Set α) : ¬ IsCircuit S := by
   intro hS
@@ -195,7 +174,6 @@ lemma not_isCircuit_of_orderClosedTopology {α : Type*} [LinearOrder α] [Topolo
   · exact hpair ha hb h
   · exact hpair hb ha h
 
-/-- No subset of the real line is an intrinsic circuit. -/
 lemma not_isCircuit_real (S : Set ℝ) : ¬ IsCircuit S :=
   not_isCircuit_of_orderClosedTopology S
 
@@ -229,8 +207,6 @@ private lemma IsCircuit.false_of_ordered_triple {D X : Type*}
   · exact hxa.symm ▸ mem_range_self a
   exact image_subset_range _ _ (hsub ⟨hx, hxa⟩)
 
-/-- In an open interval chart with compact closed intervals, the trace of an intrinsic
-circuit is closed. This uses no compactness of the circuit. -/
 theorem IsCircuit.isClosed_preimage_of_isOpenEmbedding {D X : Type*}
     [LinearOrder D] [TopologicalSpace D] [OrderTopology D] [CompactIccSpace D]
     [TopologicalSpace X] [T2Space X] {K : Set X} (hK : IsCircuit K)
@@ -260,8 +236,6 @@ theorem IsCircuit.isClosed_preimage_of_isOpenEmbedding {D X : Type*}
   rw [heq]
   exact (hleft.finite.union hright.finite).isClosed
 
-/-- A chart on an order without endpoints is either disjoint from an intrinsic circuit
-or entirely contained in it. No compactness of the circuit is needed. -/
 theorem IsCircuit.range_subset_of_isOpenEmbedding {D X : Type*}
     [LinearOrder D] [TopologicalSpace D] [OrderTopology D] [CompactIccSpace D]
     [NoMinOrder D] [NoMaxOrder D] [TopologicalSpace X] [T2Space X]
@@ -323,8 +297,6 @@ private lemma IsCircuit.source_mem_of_interior_subset {X : Type*}
   have hut := hP.injOn_Ioo ⟨hu.1, hu.2.trans hq.2⟩ ht heq
   exact (hu.2.trans hqt).ne hut
 
-/-- A primitive path with open interior that meets an intrinsic circuit in its interior
-lies entirely in the circuit. Compactness of the circuit is unnecessary. -/
 theorem IsCircuit.range_subset_of_isPrimitive {X : Type*}
     [TopologicalSpace X] [T2Space X] {K : Set X} (hK : IsCircuit K)
     {a b : X} {P : Path a b} (hP : P.IsPrimitive)

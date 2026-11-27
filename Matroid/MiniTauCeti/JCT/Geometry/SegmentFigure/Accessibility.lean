@@ -8,16 +8,12 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
 
-/-! # Straight access to complementary components of segment figures -/
-
 @[expose] public section
 
 open Function Set Topology Metric
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : Set V} {p : V}
 
-/-- Inside a star ball, the segment from the centre to a point off the figure meets the figure
-only at the centre. -/
 theorem segment_sdiff_subset_compl_of_star {ρ : ℝ} {Y : Finset V} (hρ : 0 < ρ)
     (hY : ↑Y ⊆ sphere p ρ) (hstar : closedBall p ρ ∩ S = {p} ∪ ⋃ y ∈ Y, segment ℝ p y)
     {z : V} (hzball : z ∈ ball p ρ) (hzS : z ∉ S) :
@@ -39,7 +35,6 @@ theorem segment_sdiff_subset_compl_of_star {ρ : ℝ} {Y : Finset V} (hρ : 0 < 
         hseq.symm.trans (by simp [AffineMap.lineMap_apply, hs])
     have hvec : t • (y - p) = s • (z - p) := by
       have h1 := congrArg (fun u : V ↦ u - p) hseq
-      -- hseq : lineMap p z s = lineMap p y t, so s • (z-p) = t • (y-p)
       simp only [AffineMap.lineMap_apply, vadd_eq_add, vsub_eq_sub, add_sub_cancel_right] at h1
       exact h1.symm
     have hcoef_vec : z - p = (t / s) • (y - p) := by
@@ -74,7 +69,6 @@ theorem segment_sdiff_subset_compl_of_star {ρ : ℝ} {Y : Finset V} (hρ : 0 < 
       rw [hstar]; exact Or.inr (mem_iUnion₂.mpr ⟨y, hyY, hzseg⟩)
     exact hzS this.2
 
-/-- A segment with its left endpoint removed is connected when the endpoints differ. -/
 theorem isConnected_segment_sdiff_left {z : V} (hzne : z ≠ p) :
     IsConnected (segment ℝ p z \ {p}) := by
   have hseg_eq : segment ℝ p z \ {p} = AffineMap.lineMap p z '' Ioc (0 : ℝ) 1 := by
@@ -95,8 +89,6 @@ theorem isConnected_segment_sdiff_left {z : V} (hzne : z ≠ p) :
   exact (isConnected_Ioc (show (0 : ℝ) < 1 by norm_num)).image _
     AffineMap.lineMap_continuous.continuousOn
 
-/-- A point on the frontier of a complementary component of a segment figure can enter that
-component along a straight segment. -/
 theorem IsSegmentFigure.exists_segment_sdiff_subset_connectedComponentIn_compl
     (hS : IsSegmentFigure S) (hp : p ∈ S) {q : V}
     (hpF : p ∈ frontier (connectedComponentIn Sᶜ q)) :
@@ -111,8 +103,6 @@ theorem IsSegmentFigure.exists_segment_sdiff_subset_connectedComponentIn_compl
   exact (isConnected_segment_sdiff_left hzne).isPreconnected.subset_connectedComponentIn
     ⟨right_mem_segment ℝ p z, hzne⟩ (segment_sdiff_subset_compl_of_star hρ hY hstar hzball hzS)
 
-/-- A point on the boundary of a complementary component of a segment figure can enter that
-component along a straight segment. The component is taken in the one-point compactification. -/
 theorem IsSegmentFigure.exists_segment_sdiff_subset_connectedComponentIn
     (hS : IsSegmentFigure S) (hp : p ∈ S) {q : OnePoint V}
     (hpF : (p : OnePoint V) ∈ frontier (connectedComponentIn ((↑) '' S)ᶜ q)) :

@@ -10,18 +10,6 @@ import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
 import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
 import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
 
-/-!
-# A finite obstruction to a connected circuit complement
-
-Support points of a compact plane circuit determine an exterior cap. A closest pair on an
-intermediate vertical section determines a crossbar through the two complementary subarcs.
-If the circuit complement were connected, a trimmed polygonal connector between the cap and
-crossbar would supply nine primitive links with the incidences of `K₃,₃`.
-
-The proof uses intrinsic-circuit parametrization and elementary geometry. It does not use
-the Jordan curve theorem or the nonplanarity of `K₃,₃`.
--/
-
 @[expose] public section
 
 open Set Topology Function
@@ -313,8 +301,6 @@ private theorem assemble {P Q R D T : Set ℂ} {a b d u v r : ℂ}
       hTP hTQ
     grind -ring -linarith only
 
-/-- A connected complement of a compact intrinsic plane circuit would provide the nine links
-of a subdivision of the complete bipartite graph on two sets of three vertices. -/
 theorem of_connected_complement {C : Set ℂ}
     (hC : IsCircuit C) (hcompact : IsCompact C) (hconn : IsPreconnected Cᶜ) :
     ∃ (w : Fin 3 ⊕ Fin 3 → ℂ) (L : Fin 3 × Fin 3 → Set ℂ),

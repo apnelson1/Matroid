@@ -13,14 +13,6 @@ import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
 import Matroid.MiniTauCeti.JCT.Topology.Homotopy.Contractible
 
-/-!
-# Complements of bounded planar retracts
-
-A bounded retract of the complex plane has path-connected complement. The proof excludes bounded
-complementary components by constructing a retraction of the plane onto a circle. The circle
-obstruction follows from its fundamental group.
--/
-
 @[expose] public section
 
 open Set Topology Metric
@@ -66,8 +58,6 @@ private theorem complex_surjective_of_eqOn_compl_isBounded {g : ℂ → ℂ} (hg
     simp [Real.norm_eq_abs, abs_of_pos hRpos, hRc]
   exact Circle.not_contractibleSpace (ContractibleSpace.of_homotopy_retract i n (by rw [hni]))
 
-/-- A continuous map of a real normed plane that is the identity outside a bounded set
-is surjective. -/
 theorem Continuous.surjective_of_eqOn_compl_isBounded {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Fact (Module.finrank ℝ E = 2)]
     {g : E → E} (hg : Continuous g) {U : Set E} (hU : Bornology.IsBounded U)
@@ -87,7 +77,6 @@ theorem Continuous.surjective_of_eqOn_compl_isBounded {E : Type*}
 
 namespace Bornology.IsBounded
 
-/-- The complement of a bounded planar retract is path connected. -/
 theorem isPathConnected_compl_of_retract {K : Set ℂ} (hK : IsBounded K)
     {r : ℂ → ℂ} (hr : Continuous r) (hrange : range r ⊆ K)
     (hfix : EqOn r id K) : IsPathConnected Kᶜ := by

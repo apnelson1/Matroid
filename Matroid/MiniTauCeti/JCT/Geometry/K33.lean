@@ -87,7 +87,6 @@ private lemma polygonal_obstruction (v : Fin 3 ⊕ Fin 3 → ℂ)
   rw [hfront] at hqfront
   simp [A, hmem, eq_comm] at hqfront
 
-/-- Six distinct plane vertices cannot support nine links with the incidences of `K₃,₃`. -/
 theorem obstruction (v : Fin 3 ⊕ Fin 3 → ℂ) (L : Fin 3 × Fin 3 → Set ℂ)
     (hv : Injective v)
     (hL : ∀ e, IsPrimitiveLink (L e) (v (.inl e.1)) (v (.inr e.2)))

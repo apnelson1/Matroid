@@ -7,25 +7,12 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Matroid.MiniTauCeti.JCT.Analysis.Normed.Module.ConnectedBall
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Bounded regions and unbounded complementary components
-
-Uniqueness of an unbounded complementary component selects a bounded side of a two-region
-partition in a topological bornological space.
-
-A bounded set in a nontrivial real normed space has an unbounded complementary component.
-If the space has rank greater than one, every unbounded complementary component is the same.
-The bounded set need not be closed.
--/
-
 @[expose] public section
 
 open Set Topology
 
 namespace Bornology
 
-/-- Uniqueness of an unbounded complementary component selects a bounded region from
-a partition into two open connected regions with the same frontier. -/
 theorem exists_bounded_compl_region {X : Type*} [TopologicalSpace X] [Bornology X]
     {C : Set X} (hunique : ∀ {p q : X},
       ¬ IsBounded (connectedComponentIn Cᶜ p) →
@@ -67,7 +54,6 @@ theorem exists_bounded_compl_region {X : Type*} [TopologicalSpace X] [Bornology 
     exact disjoint_left.mp hUV hp (heq ▸ hp)
   exact ⟨V, hVC, hbV, hcV, hdiffV ▸ hcU, hfV, hdiffV ▸ hfU⟩
 
-/-- A ray outside a bounded set lies in an unbounded complementary component. -/
 theorem exists_unbounded_connectedComponentIn_compl {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
     {K : Set E} (hK : IsBounded K) :
@@ -104,7 +90,6 @@ theorem exists_unbounded_connectedComponentIn_compl {E : Type*}
   have := (div_le_iff₀ hvpos).mp htn
   linarith
 
-/-- Every unbounded complementary component of a bounded set meets the same large sphere. -/
 theorem unbounded_connectedComponentIn_compl_eq {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K : Set E} (hK : IsBounded K) (hdim : 1 < Module.rank ℝ E) {x y : E}
@@ -157,7 +142,6 @@ theorem unbounded_connectedComponentIn_compl_eq {E : Type*}
     exact hab
   exact (connectedComponentIn_eq hba).trans (connectedComponentIn_eq hb).symm
 
-/-- An unbounded complementary component of a bounded set has bounded complement. -/
 theorem isBounded_compl_connectedComponentIn_compl {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E} {x : E}
     (hK : IsBounded K) (hdim : 1 < Module.rank ℝ E)

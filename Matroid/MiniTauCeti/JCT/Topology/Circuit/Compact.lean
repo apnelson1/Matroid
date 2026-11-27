@@ -8,8 +8,6 @@ import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.OrderedCompactification
 
-/-! # Compactness of intrinsic circuits with totally disconnected remainders -/
-
 @[expose] public section
 
 open Set Topology Function
@@ -73,8 +71,6 @@ private lemma isCompact_completed_component (hK : IsCircuit K)
   rw [(show IsClosed E from isClosed_closure).closure_eq] at hxE
   exact hxnot (hrange.symm ▸ ⟨⟨x, hxK⟩, hxE, rfl⟩)
 
-/-- An intrinsic circuit with compact closure in a Hausdorff space is compact if its
-missing closure points lie in a closed totally disconnected set. -/
 theorem isCompact_of_closure_diff_subset (hK : IsCircuit K) (hcompact : IsCompact (closure K))
     (hV : IsClosed V)
     (hdisc : IsTotallyDisconnected V) (hrem : closure K \ K ⊆ V) : IsCompact K := by

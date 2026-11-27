@@ -43,7 +43,6 @@ lemma one_le_val_iff : 1 ≤ t.val ↔ t = 1 := by
 lemma Icc_eq_univ : Icc (0 : I) 1 = univ :=
   eq_univ_of_forall fun _ ↦ ⟨nonneg', le_one'⟩
 
-/-- Every parameter of `I` is an endpoint or lies in its open interior. -/
 lemma eq_zero_or_eq_one_or_mem_Ioo (t : I) : t = 0 ∨ t = 1 ∨ t ∈ Ioo (0 : I) 1 :=
   eq_endpoints_or_mem_Ioo_of_mem_Icc (Icc_eq_univ ▸ mem_univ t)
 
@@ -52,7 +51,6 @@ instance : PathConnectedSpace I :=
   isPathConnected_iff_pathConnectedSpace.mp <| (convex_Icc 0 1).isPathConnected ⟨0, by simp⟩
 instance : LocallyPathConnectedSpace I := (convex_Icc 0 1).locallyPathConnectedSpace
 
-/-- A parameter is interior exactly when it is neither endpoint. -/
 lemma mem_Ioo_iff : t ∈ Ioo (0 : I) 1 ↔ t ≠ 0 ∧ t ≠ 1 := by
   rw [mem_Ioo, unitInterval.pos_iff_ne_zero, unitInterval.lt_one_iff_ne_one]
 
@@ -67,8 +65,6 @@ lemma preimage_symm_Ioo : σ ⁻¹' Ioo (0 : I) 1 = Ioo 0 1 :=
 lemma closure_Ioo_zero_one : (closure <| Ioo (0 : I) 1) = univ := by
   simp [eq_univ_iff_forall, le_one']
 
-/-- Every nonempty open subinterval of the unit interval is path-connected, by transferring
-path-connectedness of the corresponding real interval to the subtype. -/
 lemma isPathConnected_Ioo {a b : I} (hab : a < b) : IsPathConnected <| Ioo a b :=
   ((convex_Ioo (a : ℝ) (b : ℝ)).isPathConnected
     (nonempty_Ioo.mpr (Subtype.coe_lt_coe.mpr hab))).preimage_coe
@@ -147,7 +143,6 @@ lemma half_lt_one : half < 1 := by
 
 @[simp] lemma half_ne_one : half ≠ 1 := half_lt_one.ne
 
-/-- The two halves of the parameter interval meet only at the midpoint. -/
 lemma squishLeft_eq_squishRight_iff {s t : I} : squishLeft s = squishRight t ↔ s = 1 ∧ t = 0 := by
   refine ⟨fun h ↦ ?_, fun ⟨hs, ht⟩ ↦ by rw [hs, ht, squishLeft_one, squishRight_zero]⟩
   have hs : squishLeft s = half := (squishLeft_le_half s).antisymm (h ▸ half_le_squishRight t)
@@ -159,21 +154,14 @@ lemma squishRight_lt_one (ht : t < 1) : squishRight t < 1 := by
   simp only [squishRight, ← Subtype.coe_lt_coe, Icc.coe_one]
   exact (div_lt_one₀ (by positivity)).mpr <| by linarith
 
-/-- `squishLeft` lands in the interior exactly when it is not squishing the left endpoint;
-the upper bound is automatic, since `squishLeft` never exceeds `half`. -/
 lemma squishLeft_mem_Ioo_iff : squishLeft t ∈ Ioo (0 : I) 1 ↔ t ≠ 0 := by
   rw [mem_Ioo, and_iff_left <| (squishLeft_le_half t).trans_lt half_lt_one,
     unitInterval.pos_iff_ne_zero, ne_eq, ne_eq, squishLeft_eq_zero_iff]
 
-/-- `squishRight` lands in the interior exactly when it is not squishing the right endpoint. -/
 lemma squishRight_mem_Ioo_iff : squishRight t ∈ Ioo (0 : I) 1 ↔ t ≠ 1 := by
   rw [mem_Ioo, and_iff_right <| zero_lt_half.trans_le <| half_le_squishRight t,
     unitInterval.lt_one_iff_ne_one, ne_eq, ne_eq, squishRight_eq_one_iff]
 
-/-- Every interior parameter is `squishLeft` of an interior parameter, the midpoint, or
-`squishRight` of an interior parameter.  This is the trichotomy that `Path.trans` induces on its
-parameter.  Like `eq_zero_or_eq_one_or_mem_Ioo` it is a splitter, so it carries no attribute and
-is passed to `grind` explicitly where it is wanted. -/
 lemma mem_Ioo_iff_exists_squishLeft_or_eq_half_or_exists_squishRight :
     t ∈ Ioo (0 : I) 1 ↔ (∃ s ∈ Ioo (0 : I) 1, squishLeft s = t) ∨ t = half ∨
       (∃ s ∈ Ioo (0 : I) 1, squishRight s = t) := by
@@ -210,7 +198,6 @@ lemma squishLeft_Ioo : squishLeft '' Ioo i j = Ioo (squishLeft i) (squishLeft j)
 lemma squishRight_Ioo : squishRight '' Ioo i j = Ioo (squishRight i) (squishRight j) :=
   continuous_squishRight.image_Ioo_of_strictMono strictMono_squishRight
 
-/-- Any subset of the unit interval containing its relative interior is open. -/
 lemma isOpen_of_Ioo_subset {U : Set I} (h : Ioo (0 : I) 1 ⊆ U) : IsOpen U := by
   rw [← isClosed_compl_iff]
   refine finite_singleton 1 |>.insert 0 |>.subset ?_ |>.isClosed
@@ -223,7 +210,6 @@ namespace Path
 
 variable [TopologicalSpace α] {P : Path x y} {Q : Path y z} {γ : Path x y} {η : Path a b}
 
-/-- Regard a path as a path in a subspace containing its range, preserving its parametrization. -/
 def codRestrict (P : Path x y) {U : Set α} (hU : range P ⊆ U) :
     Path (⟨x, hU P.source_mem_range⟩ : U) ⟨y, hU P.target_mem_range⟩ where
   toFun t := ⟨P t, hU (mem_range_self t)⟩
@@ -347,15 +333,11 @@ lemma trans_injective_iff : Injective (P.trans Q) ↔
     Subtype.ext_iff, Icc.coe_zero] at ht
   linarith
 
-/-- A concatenation is injective on the first half of its parameters exactly when its first path
-is injective. -/
 lemma trans_injOn_Icc_zero_half_iff (P : Path x y) (Q : Path y z) :
     InjOn (P.trans Q) (Icc 0 half) ↔ Injective P := by
   rw [← squishLeft_zero, ← squishLeft_one, ← squishLeft_Icc, ← squishLeft_injective.injOn.comp_iff]
   simp only [comp_def, trans_squishLeft, unitInterval.Icc_eq_univ, injOn_univ]
 
-/-- A concatenation is injective on the second half of its parameters exactly when its second
-path is injective. -/
 lemma trans_injOn_Icc_half_one_iff (P : Path x y) (Q : Path y z) :
     InjOn (P.trans Q) (Icc half 1) ↔ Injective Q := by
   rw [← squishRight_zero, ← squishRight_one, ← squishRight_Icc,
@@ -400,8 +382,6 @@ lemma trans_injOn_ico_iff {Q : Path y x} : InjOn (P.trans Q) (Ico 0 1) ↔
 
 section
 
-/-- A loop is a *simple loop* if it does not visit any point twice, except that it ends where it
-started. -/
 def IsSimpleLoop (P : Path x x) : Prop := InjOn P <| Ico 0 1
 
 variable {P : Path x x}
@@ -418,23 +398,15 @@ lemma IsSimpleLoop.injOn_ioo (h : P.IsSimpleLoop) : InjOn P <| Ioo 0 1 := h.mono
 
 end
 
-/-! ### Connected subsets of an injective path -/
-
-/-- An injective path is an embedding if its range is Hausdorff. -/
 lemma isEmbedding_of_injective [T2Space ↥(range γ)] (hinj : Injective γ) : IsEmbedding γ :=
   IsEmbedding.subtypeVal.comp <| (γ.continuous.subtype_mk mem_range_self).isClosedEmbedding
     (fun _ _ h ↦ hinj (congrArg Subtype.val h)) |>.isEmbedding
 
-/-- On an injectively parametrised path, a connected piece of the image containing `γ t₁` and
-`γ t₂` contains the whole parameter interval between them. -/
 @[grind →]
 lemma image_Icc_subset_of_isConnected [T2Space ↥(range γ)] (hinj : Injective γ) (hS : IsConnected S)
     (hSsub : S ⊆ range γ) {t₁ t₂ : I} (h₁ : γ t₁ ∈ S) (h₂ : γ t₂ ∈ S) : γ '' Icc t₁ t₂ ⊆ S :=
   (isEmbedding_of_injective hinj).image_Icc_subset_of_isPreconnected hSsub hS.isPreconnected h₁ h₂
 
-/-- A path in the range of an injective path fills the interval between the infimum and
-supremum of the parameters it visits. The contained path may have arbitrary endpoints
-and need not be injective. -/
 theorem range_eq_image_Icc_of_subset_injective [T2Space ↥(range γ)] (hinj : Injective γ)
     (hsub : range η ⊆ range γ) : range η = γ '' Icc (sInf (γ ⁻¹' range η)) (sSup (γ ⁻¹' range η)) :=
   (isEmbedding_of_injective hinj).eq_image_Icc_of_isConnected_isCompact hsub
@@ -449,8 +421,6 @@ theorem range_eq_of_subset_injective {W : Type*} [TopologicalSpace W]
   rw [unitInterval.Icc_eq_univ, image_univ] at hfull
   exact hsub.antisymm hfull
 
-/-- An injective path in a linearly ordered space fills the unordered interval between
-its endpoints. -/
 theorem range_eq_uIcc_of_injective {L : Type*} [LinearOrder L] [TopologicalSpace L]
     [OrderTopology L] {a b : L} {γ : Path a b} (hinj : Injective γ) : range γ = uIcc a b := by
   have h : γ '' uIcc (0 : I) 1 = uIcc (γ 0) (γ 1) := by
@@ -460,8 +430,6 @@ theorem range_eq_uIcc_of_injective {L : Type*} [LinearOrder L] [TopologicalSpace
   simpa only [uIcc_of_le (show (0 : I) ≤ 1 from zero_le_one), unitInterval.Icc_eq_univ,
     image_univ, Path.source, Path.target] using h
 
-/-- An injective path in an embedded linear order fills the image of the unordered interval
-between its endpoint coordinates. -/
 theorem range_eq_image_uIcc_of_isEmbedding {L : Type*} [LinearOrder L] [TopologicalSpace L]
     [OrderTopology L] {f : L → α} {a b : L} {γ : Path (f a) (f b)}
     (hf : IsEmbedding f) (hinj : Injective γ) (hsub : range γ ⊆ range f) :
@@ -476,8 +444,6 @@ theorem range_eq_image_uIcc_of_isEmbedding {L : Type*} [LinearOrder L] [Topologi
   rw [← δ.range_eq_uIcc_of_injective (fun s t ↦ by grind), ← range_comp]
   exact congrArg range (funext hδ).symm
 
-/-- An injective path contained in another injective path fills the subarc between its
-endpoint parameters, in either orientation. -/
 theorem range_eq_image_uIcc_of_subset_injective {s t : I} {η : Path (γ s) (γ t)}
     [T2Space ↥(range γ)] (hγ : Injective γ) (hη : Injective η) (hsub : range η ⊆ range γ) :
     range η = γ '' uIcc s t :=
@@ -498,10 +464,6 @@ theorem range_eq_segment_of_subset {W : Type*} [TopologicalSpace W] [AddCommGrou
     Path.segment_apply]
   rw [← image_image, image_subtypeVal_uIcc, ← segment_eq_uIcc, image_segment]
 
-/-! ### Cutting a path at closed sets -/
-
-/-- Before its first contact with a closed set, a path stays in the component of its source.
-The conclusion refers to parameters and therefore does not require an injective path. -/
 theorem exists_first_contact {X : Type*} [TopologicalSpace X] {p r : X}
     (P : Path p r) {C : Set X} (hC : IsClosed (P ⁻¹' C)) (hp : p ∉ C)
     (hmeet : (range P ∩ C).Nonempty) :
@@ -519,10 +481,8 @@ theorem exists_first_contact {X : Type*} [TopologicalSpace X] {p r : X}
   rintro z ⟨u, hu, rfl⟩ huc
   exact hu.2.not_ge (hmin huc)
 
-/-- The supremum of the visit parameters, with value `0` when there are no visits. -/
 noncomputable def lastVisit (γ : Path x y) (S : Set α) : I := sSup (γ ⁻¹' S)
 
-/-- The infimum of visit parameters at or after `t`, with value `1` when there are none. -/
 noncomputable def firstVisitAfter (γ : Path x y) (T : Set α) (t : I) : I :=
   sInf (Ici t ∩ γ ⁻¹' T)
 
@@ -587,7 +547,6 @@ lemma firstVisitAfter_mem {t : I} (hT : IsClosed (Ici t ∩ γ ⁻¹' T))
     (hne : (Ici t ∩ γ ⁻¹' T).Nonempty) : γ (γ.firstVisitAfter T t) ∈ T :=
   (γ.isLeast_firstVisitAfter hT hne).1.2
 
-/-- Every visit to the first set precedes every subsequent visit to the second set. -/
 lemma lastVisit_lt_firstVisitAfter (hS : IsClosed (γ ⁻¹' S))
     (hT : IsClosed (Ici (γ.lastVisit S) ∩ γ ⁻¹' T))
     (hdisj : Disjoint (γ ⁻¹' S) (γ ⁻¹' T)) (hSne : (γ ⁻¹' S).Nonempty)
@@ -620,7 +579,6 @@ lemma firstVisitAfter_mem_frontier {t : I}
   obtain ⟨u, ⟨huT, htu⟩, hus⟩ := nonempty_nhds_inter_Iio hnhds ht.not_isMin
   exact hus.not_ge (γ.firstVisitAfter_le htu.le (interior_subset huT))
 
-/-- The whole preimage of the set has no parameter after its last visit. -/
 lemma Ici_lastVisit_inter_preimage (hmem : γ (γ.lastVisit S) ∈ S) :
     Ici (γ.lastVisit S) ∩ γ ⁻¹' S = {γ.lastVisit S} := by
   ext u
@@ -642,9 +600,6 @@ lemma Icc_firstVisitAfter_inter_preimage {t : I} (hmem : γ (γ.firstVisitAfter 
       rcases hu with rfl
       exact ⟨⟨γ.le_firstVisitAfter T t, le_rfl⟩, hmem⟩⟩
 
-/-- The canonical cut from the last visit to `S` to the first subsequent visit to `T` meets
-both sets only at the corresponding endpoint, even for a noninjective path. Closedness is
-required only of the parameter sets. -/
 lemma lastVisit_firstVisitAfter_spec (γ : Path a b) (hS : IsClosed (γ ⁻¹' S))
     (hT : IsClosed (Ici (γ.lastVisit S) ∩ γ ⁻¹' T))
     (hdisj : Disjoint (γ ⁻¹' S) (γ ⁻¹' T)) (ha : a ∈ S) (hb : b ∈ T) :
@@ -661,11 +616,6 @@ lemma lastVisit_firstVisitAfter_spec (γ : Path a b) (hS : IsClosed (γ ⁻¹' S
     γ.Icc_lastVisit_inter_preimage (γ.lastVisit_mem hS hSne) hts.le,
     γ.Icc_firstVisitAfter_inter_preimage (γ.firstVisitAfter_mem hT hTne)⟩
 
-/-! ### The interior of a path
-
-`Path.Interior` is the image of the open parameter interval. -/
-
-/-- The image of the open parameter interval. -/
 def Interior (P : Path x y) : Set α :=
   P '' Ioo (0 : unitInterval) 1
 
@@ -703,8 +653,6 @@ lemma mem_range_iff_mem_interior_or_source_or_target (P : Path x y) (z : α) :
   · exact ⟨1, P.target⟩
   · exact P.interior_subset_range h
 
-/-- If neither endpoint is visited in the open parameter interval, deleting the endpoints from
-the range leaves exactly the interior. -/
 lemma range_diff_endpoints (hx : x ∉ P.Interior) (hy : y ∉ P.Interior) :
     range P \ {x, y} = P.Interior := by
   ext z
@@ -712,12 +660,10 @@ lemma range_diff_endpoints (hx : x ∉ P.Interior) (hy : y ∉ P.Interior) :
     mem_singleton_iff]
   grind
 
-/-- Recasting the endpoints of a path does not move its interior. -/
 lemma cast_interior {x' y' : α} (P : Path x y) (h1 : x' = x) (h2 : y' = y) :
     (P.cast h1 h2).Interior = P.Interior := by
   simp [Interior, Path.cast_coe]
 
-/-- Reversing a path does not move its interior. -/
 @[simp]
 lemma symm_interior (P : Path x y) : P.symm.Interior = P.Interior := by
   ext z
@@ -726,7 +672,6 @@ lemma symm_interior (P : Path x y) : P.symm.Interior = P.Interior := by
   · exact symm_mem_Ioo_iff.2 ht
   · simpa only [Function.comp_apply, unitInterval.symm_symm] using h
 
-/-- Reversing a path reflects the parameters on which it is injective. -/
 lemma symm_injOn_iff {U : Set I} : InjOn γ.symm U ↔ InjOn γ (σ ⁻¹' U) := by
   rw [← symm_involutive.image_eq_preimage_symm, ← symm_involutive.injective.injOn.comp_iff]
   exact Iff.rfl
@@ -735,7 +680,6 @@ lemma symm_injOn_iff {U : Set I} : InjOn γ.symm U ↔ InjOn γ (σ ⁻¹' U) :=
 lemma symm_injOn_Ioo_iff : InjOn γ.symm (Ioo 0 1) ↔ InjOn γ (Ioo 0 1) := by
   rw [symm_injOn_iff, preimage_symm_Ioo]
 
-/-- The interior of a concatenation is the two interiors together with the junction point. -/
 lemma trans_interior : (P.trans Q).Interior = P.Interior ∪ {y} ∪ Q.Interior := by
   have hparam : Ioo (0 : I) 1 =
       squishLeft '' Ioo 0 1 ∪ {half} ∪ squishRight '' Ioo 0 1 := by
@@ -746,9 +690,6 @@ lemma trans_interior : (P.trans Q).Interior = P.Interior ∪ {y} ∪ Q.Interior 
   rw [hparam, image_union, image_union, image_singleton, trans_apply_half]
   simp only [image_image, trans_squishLeft, trans_squishRight, Interior]
 
-/-- A concatenation is injective on the open parameter interval exactly when both halves are, the
-two interiors are disjoint, and neither contains the junction point.  Equivalently, the union
-displayed by `Path.trans_interior` is a disjoint one. -/
 lemma trans_injOn_ioo_iff : InjOn (P.trans Q) (Ioo 0 1) ↔ InjOn P (Ioo 0 1) ∧ InjOn Q (Ioo 0 1) ∧
       y ∉ P.Interior ∧ y ∉ Q.Interior ∧ Disjoint P.Interior Q.Interior := by
   have hparam : Ioo (0 : I) 1 = insert half (squishLeft '' Ioo 0 1 ∪ squishRight '' Ioo 0 1) := by
@@ -768,7 +709,6 @@ lemma trans_injOn_ioo_iff : InjOn (P.trans Q) (Ioo 0 1) ↔ InjOn P (Ioo 0 1) �
   tauto
 
 open Classical in
-/-- Reorient a path to a prescribed ordering of the same unordered pair of endpoints. -/
 noncomputable def reorient (γ : Path a b) (h : s(x, y) = s(a, b)) : Path x y :=
   if hx : x = a ∧ y = b then γ.cast hx.1 hx.2
   else
@@ -786,19 +726,14 @@ lemma reorient_interior (γ : Path a b) (h : s(x, y) = s(a, b)) :
   rw [reorient]
   split_ifs <;> simp only [cast_interior, symm_interior]
 
-/-- Reorienting does not affect injectivity on the open parameter interval. -/
 @[simp]
 lemma injOn_reorient_iff {γ : Path a b} (h : s(x, y) = s(a, b)) :
     InjOn (γ.reorient h) (Ioo (0 : I) 1) ↔ InjOn γ (Ioo (0 : I) 1) := by
   rw [reorient]
   split_ifs <;> simp [cast_coe]
 
-/-! ### Subpaths and halves -/
-
 variable {s t : I}
 
-/-- A subpath is injective exactly when its parameters are distinct and the original path is
-injective on the interval between them. -/
 lemma injective_subpath_iff : Injective (γ.subpath s t) ↔ s ≠ t ∧ InjOn γ (uIcc s t) := by
   refine ⟨fun h ↦ ⟨?_, range_subpathAux .. ▸ Injective.injOn_range h⟩, fun ⟨hst, hγ⟩ u v huv ↦ ?_⟩
   · rintro rfl
@@ -809,12 +744,9 @@ lemma injective_subpath_iff : Injective (γ.subpath s t) ↔ s ≠ t ∧ InjOn �
   simpa only [segment_apply, AffineMap.lineMap_apply_module, smul_eq_mul,
     Icc.coe_convexComb] using congrArg Subtype.val (hγ (hmem u) (hmem v) huv)
 
-/-- An injective path has injective subpaths between distinct parameters. -/
 lemma injective_subpath (hγ : Injective γ) (hst : s ≠ t) : Injective (γ.subpath s t) :=
   injective_subpath_iff.mpr ⟨hst, hγ.injOn⟩
 
-/-- A path with both endpoints in an open set has an interior closed subpath covering
-every point of the range outside that set. -/
 theorem exists_subpath_compl_subset (P : Path x y) {O : Set α} (hO : IsOpen O) (hx : x ∈ O)
     (hy : y ∈ O) :
     ∃ a b : unitInterval, 0 < a ∧ a < b ∧ b < 1 ∧ range P \ range (P.subpath a b) ⊆ O := by
@@ -841,14 +773,12 @@ theorem exists_subpath_compl_subset (P : Path x y) {O : Set α} (hO : IsOpen O) 
   · exact hright ⟨(lt_of_le_of_lt (le_max_left ..) hbb).trans (lt_of_not_ge hbt),
       t.property.2⟩
 
-/-- The subpath from the source to the midpoint. -/
 noncomputable def firstHalf (γ : Path x y) : Path x (γ half) :=
   (γ.subpath 0 half).cast γ.source.symm rfl
 
 lemma range_firstHalf (γ : Path x y) : range γ.firstHalf = γ '' Icc 0 half :=
   γ.range_subpath_of_le _ _ zero_lt_half.le
 
-/-- The subpath from the midpoint to the target. -/
 noncomputable def secondHalf (γ : Path x y) : Path (γ half) y :=
   (γ.subpath half 1).cast rfl γ.target.symm
 
@@ -860,22 +790,9 @@ lemma firstHalf_range_union_secondHalf_range (γ : Path x y) :
   rw [range_firstHalf, range_secondHalf, ← image_union,
     Icc_union_Icc_eq_Icc zero_lt_half.le half_lt_one.le, unitInterval.Icc_eq_univ, image_univ]
 
-/-! ### Excursions away from a set
-
-An excursion interval has both endpoint values in the set and no interior value in the set.
-When the path visits the set at a closed set of parameters, including both ends, these intervals
-partition the parameter values outside the set. Their images need not be disjoint unless the path
-is injective.
--/
-
-/-- The parameter intervals on which a path leaves `S` and returns to `S` without meeting it
-in between. The associated closed subpath is `γ.subpath uv.1 uv.2`. -/
 def excursions (γ : Path x y) (S : Set α) : Set (I × I) :=
   {uv | uv.1 < uv.2 ∧ γ uv.1 ∈ S ∧ γ uv.2 ∈ S ∧ ∀ t ∈ Ioo uv.1 uv.2, γ t ∉ S}
 
-/-- An excursion is determined by any parameter inside it: it runs from the last visit to `S`
-before that parameter to the first visit after it. This needs neither injectivity of the path nor
-closedness of the set; closedness only guarantees that the last and first visits exist. -/
 lemma mem_excursions_and_mem_Ioo_iff {uv : I × I} {t : I} :
     uv ∈ γ.excursions S ∧ t ∈ Ioo uv.1 uv.2 ↔
       γ t ∉ S ∧ IsGreatest (γ ⁻¹' S ∩ Iic t) uv.1 ∧ IsLeast (γ ⁻¹' S ∩ Ici t) uv.2 := by
@@ -891,8 +808,6 @@ lemma mem_excursions_and_mem_Ioo_iff {uv : I × I} {t : I} :
   · exact hr.1.not_ge (hu.2 ⟨hrS, hrt⟩)
   exact hr.2.not_ge (hv.2 ⟨hrS, htr⟩)
 
-/-- Distinct excursion intervals have disjoint parameter interiors. This does not require
-injectivity of the path or closedness of the set. -/
 lemma excursions_pairwiseDisjoint (γ : Path x y) (S : Set α) :
     (γ.excursions S).PairwiseDisjoint (fun uv ↦ Ioo uv.1 uv.2) := by
   refine fun u hu v hv hne ↦ disjoint_left.mpr fun t htu htv ↦ hne ?_
@@ -900,15 +815,10 @@ lemma excursions_pairwiseDisjoint (γ : Path x y) (S : Set α) :
   obtain ⟨-, hv₁, hv₂⟩ := mem_excursions_and_mem_Ioo_iff.1 ⟨hv, htv⟩
   exact Prod.ext (hu₁.unique hv₁) (hu₂.unique hv₂)
 
-/-- A path has at most countably many excursion intervals. There is no finiteness assumption
-on its intersections with `S`. -/
 lemma countable_excursions (γ : Path x y) (S : Set α) : (γ.excursions S).Countable :=
   (γ.excursions_pairwiseDisjoint S).countable_of_isOpen (fun _ _ ↦ isOpen_Ioo)
     (fun _ h ↦ nonempty_Ioo.mpr h.1)
 
-/-- A parameter mapped outside `S` lies in an excursion when the path visits `S` at a closed set
-of parameters including both ends. The endpoints are the last visit before that parameter and the
-first visit after it. -/
 lemma exists_mem_excursions (hS : IsClosed (γ ⁻¹' S)) (hx : x ∈ S) (hy : y ∈ S) {t : I}
     (ht : γ t ∉ S) : ∃ uv ∈ γ.excursions S, t ∈ Ioo uv.1 uv.2 := by
   obtain ⟨u, hu⟩ := (hS.inter isClosed_Iic).isCompact.exists_isGreatest
@@ -917,22 +827,17 @@ lemma exists_mem_excursions (hS : IsClosed (γ ⁻¹' S)) (hx : x ∈ S) (hy : y
     (show (γ ⁻¹' S ∩ Ici t).Nonempty from ⟨1, by simpa using hy, t.prop.2⟩)
   exact ⟨(u, v), mem_excursions_and_mem_Ioo_iff.2 ⟨ht, hu, hv⟩⟩
 
-/-- Excursion intervals partition the part of the parameter interval mapping outside `S`.
-Disjointness is supplied by `excursions_pairwiseDisjoint`. -/
 lemma preimage_compl_eq_biUnion_excursions (hS : IsClosed (γ ⁻¹' S)) (hx : x ∈ S) (hy : y ∈ S) :
     γ ⁻¹' Sᶜ = ⋃ uv ∈ γ.excursions S, Ioo uv.1 uv.2 := by
   ext t
   simp only [mem_iUnion₂, exists_prop]
   exact ⟨γ.exists_mem_excursions hS hx hy, fun ⟨uv, huv, ht⟩ ↦ huv.2.2.2 t ht⟩
 
-/-- The part of a path image outside `S` is precisely the union of its open excursion images. -/
 lemma range_diff_eq_biUnion_excursions (hS : IsClosed (γ ⁻¹' S)) (hx : x ∈ S) (hy : y ∈ S) :
     range γ \ S = ⋃ uv ∈ γ.excursions S, γ '' Ioo uv.1 uv.2 := by
   rw [← image_iUnion₂, ← γ.preimage_compl_eq_biUnion_excursions hS hx hy,
     image_preimage_eq_range_inter, sdiff_eq]
 
-/-- A closed excursion subpath meets `S` exactly at its endpoint values. The two values
-can coincide when the original path is not injective. -/
 lemma range_subpath_inter_of_mem_excursions {uv : I × I} (huv : uv ∈ γ.excursions S) :
     range (γ.subpath uv.1 uv.2) ∩ S = {γ uv.1, γ uv.2} := by
   rw [γ.range_subpath_of_le _ _ huv.1.le]

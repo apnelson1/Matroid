@@ -2,13 +2,6 @@ module
 
 public import Matroid.GraphTheory.GraphTopology.Defs
 
-/-! # Recognizing geometric edges
-
-A decomposition certifies that supplied primitive links are exactly the edges determined by a
-carrier and vertex set. Finite geometry discharges the same predicate; label correspondences
-are independent of how the graph-like space was constructed.
--/
-
 @[expose] public section
 
 open Set Function Topology Set.Notation
@@ -18,9 +11,6 @@ namespace GraphLike
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- `D` is the geometric edge set determined by carrier `S` and vertices `Z`.
-Closedness of `Z` and disjointness of interiors are consequences, not fields.
-`T2Space S` stays an external hypothesis: it is not implied by these four facts. -/
 structure IsLinkDecomposition (S Z : Set X) (D : Set (Set X)) : Prop where
   cover : S = Z ∪ ⋃₀ D
   link : ∀ e ∈ D, ∃ a b, IsPrimitiveLink e a b ∧ e ∩ Z = {a, b}
@@ -34,7 +24,6 @@ theorem IsLinkDecomposition.subset_carrier (h : IsLinkDecomposition S Z D) (he :
   rw [h.cover]
   exact (subset_sUnion_of_mem he).trans subset_union_right
 
-/-- With a cover and open interiors, vertices are relatively closed. No finiteness. -/
 theorem IsLinkDecomposition.vertices_isClosed (h : IsLinkDecomposition S Z D) :
     IsClosed (S ↓∩ Z) := by
   apply isOpen_compl_iff.mp
@@ -47,7 +36,6 @@ theorem IsLinkDecomposition.vertices_isClosed (h : IsLinkDecomposition S Z D) :
 
 variable [T2Space S]
 
-/-- The component of a point outside the vertices is the interior of a supplied piece. -/
 private theorem component_spec (h : IsLinkDecomposition S Z D) (hx : x ∈ S \ Z) :
     ∃ d ∈ D, connectedComponentIn (S \ Z) x = d \ Z ∧
       S ∩ closure (connectedComponentIn (S \ Z) x) = d := by
@@ -57,8 +45,6 @@ private theorem component_spec (h : IsLinkDecomposition S Z D) (hx : x ∈ S \ Z
     (h.interior_open d hd) ⟨hxd, hx.2⟩
   exact ⟨d, hd, hc, by rw [hc]; exact hl.inter_closure_sdiff_eq (h.subset_carrier hd) hv⟩
 
-/-- Supplied pieces are exactly the edges of any graph-like space with this carrier and
-these vertices, including one that already exists. This equality is not definitional. -/
 theorem edgeSet_eq (h : IsLinkDecomposition G.carrier V(G) D) : E(G) = D := by
   ext d
   refine ⟨?_, fun hd ↦ ?_⟩
@@ -74,8 +60,6 @@ theorem edgeSet_eq (h : IsLinkDecomposition G.carrier V(G) D) : E(G) = D := by
     (h.interior_open d hd) ⟨hxd, hxV⟩,
     hl.inter_closure_sdiff_eq (h.subset_carrier hd) hv]
 
-/-- Disjoint interiors follow from recognition. They are not a general hypothesis.
-Indexed injectivity does not yield this fact: distinct primitive links may cross. -/
 theorem IsLinkDecomposition.pairwise_disjoint_interior (h : IsLinkDecomposition S Z D) :
     D.Pairwise fun d f ↦ Disjoint (d \ Z) (f \ Z) := by
   intro d hd f hf hdf
@@ -121,15 +105,12 @@ def IsLinkDecomposition.toGraphLike (h : IsLinkDecomposition S Z D) :
 @[simp] theorem IsLinkDecomposition.toGraphLike_edgeSet (h : IsLinkDecomposition S Z D) :
     E(h.toGraphLike) = D := edgeSet_eq (G := h.toGraphLike) h
 
-/-- Any two decompositions of the same carrier and vertices name the same pieces. -/
 theorem IsLinkDecomposition.unique {D' : Set (Set X)} (h : IsLinkDecomposition S Z D)
     (h' : IsLinkDecomposition S Z D') : D = D' := by
   let G := h.toGraphLike
   exact (edgeSet_eq (G := G) h).symm.trans (edgeSet_eq (G := G) h')
 
 omit [TopologicalSpace X] in
-/-- Nonempty pairwise-disjoint interiors make an indexed family injective.
-The converse is false without a recognition hypothesis. -/
 theorem injective_of_pairwise_disjoint_interior {ι : Type*} {L : ι → Set X}
     (hdisj : Pairwise fun i j ↦ Disjoint (L i \ Z) (L j \ Z))
     (hne : ∀ i, (L i \ Z).Nonempty) : Injective L := by
@@ -138,7 +119,6 @@ theorem injective_of_pairwise_disjoint_interior {ι : Type*} {L : ι → Set X}
   obtain ⟨y, hy⟩ := hne i
   exact (hdisj hneij).notMem_of_mem_left hy (hij ▸ hy)
 
-/-- Identify supplied labels with geometric edges, retaining each supplied image. -/
 noncomputable def edgeEquivOfRange (G : GraphLike X) {ι : Type*} {L : ι → Set X}
     (hE : E(G) = range L) (hL : Injective L) : ι ≃ ↥E(G) :=
   (Equiv.ofInjective L hL).trans (Set.equivOfEq hE.symm)
@@ -164,8 +144,6 @@ private theorem isTotallySeparated_preimage_of_finite (hZ : Z.Finite) :
   · exact Or.inl (hxU (by simp))
   · exact Or.inr (hrestV ⟨hz, hzx⟩)
 
-/-- Finitely many compact pieces meeting only in a finite vertex set have relatively open
-interiors. This is where disjointness of interiors is used. -/
 private theorem isOpen_preimage_sdiff_of_finite (hZ : Z.Finite) (hD : D.Finite)
     (hcover : S = Z ∪ ⋃₀ D) (hcompact : ∀ d ∈ D, IsCompact d)
     (hdisj : D.Pairwise fun d d' ↦ Disjoint (d \ Z) (d' \ Z)) (he : e ∈ D) :
@@ -191,10 +169,6 @@ private theorem isOpen_preimage_sdiff_of_finite (hZ : Z.Finite) (hD : D.Finite)
 
 end Finite
 
-/-- Finite vertices and finitely many pieces whose interiors are disjoint discharge
-separation and relative openness. Disjointness is an input here because it proves
-openness; the general predicate then derives disjointness again. One edge law follows
-from `edgeSet_eq`, with no finite copy of the constructor equations. -/
 theorem IsLinkDecomposition.ofFinite (hZ : Z.Finite) (hD : D.Finite) (hS : S = Z ∪ ⋃₀ D)
     (hlink : ∀ e ∈ D, ∃ a b, IsPrimitiveLink e a b ∧ e ∩ Z = {a, b})
     (hdisj : D.Pairwise fun d f ↦ Disjoint (d \ Z) (f \ Z)) : IsLinkDecomposition S Z D := by
@@ -203,8 +177,6 @@ theorem IsLinkDecomposition.ofFinite (hZ : Z.Finite) (hD : D.Finite) (hS : S = Z
   obtain ⟨a, b, hl, -⟩ := hlink d hd
   exact hl.isCompact
 
-/-- Indexed finite families reduce to `ofFinite` on `range L`.
-The equivalence is separate: `edgeEquivOfRange`. -/
 theorem IsLinkDecomposition.ofFiniteIndexed {ι : Type*} [_root_.Finite ι] {L : ι → Set X}
     (hZ : Z.Finite) (hS : S = Z ∪ ⋃ i, L i)
     (hlink : ∀ i, ∃ a b, IsPrimitiveLink (L i) a b ∧ L i ∩ Z = {a, b})
@@ -217,7 +189,6 @@ theorem IsLinkDecomposition.ofFiniteIndexed {ι : Type*} [_root_.Finite ι] {L :
   rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hdf
   exact hdisj fun hij ↦ hdf (congrArg L hij)
 
-/-- Finite vertices and pieces give a finite graph-like space. -/
 theorem IsLinkDecomposition.toGraphLike_finite (h : IsLinkDecomposition S Z D)
     (hZ : Z.Finite) (hD : D.Finite) : h.toGraphLike.Finite := by
   refine ⟨hZ, ?_⟩

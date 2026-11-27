@@ -6,8 +6,6 @@ import Matroid.ForMathlib.Set
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 public import Mathlib.Order.Preorder.Finite
 
-/-! # Topological edge cuts and bonds of graphlike spaces -/
-
 @[expose] public section
 
 open Set Topology TopologicalSpace symmDiff
@@ -17,16 +15,12 @@ namespace GraphLike
 variable {X : Type*} [TopologicalSpace X] {G : GraphLike X} {x y : X} {B D : Set (Set X)}
   {e : Set X} {U W : Set X}
 
-/-- The edges with one endpoint in a set of carrier points and the other outside it. -/
 def edgeCut (G : GraphLike X) (U : Set X) : Set (Set X) :=
   {e | ∃ x y, G.IsLink e x y ∧ x ∈ U ∧ y ∉ U}
 
-/-- A topological cut is witnessed by open sets disjoint on the carrier and
-covering the vertices. -/
 def IsEdgeCut (G : GraphLike X) (B : Set (Set X)) : Prop :=
   ∃ U W : Set X, IsOpen U ∧ IsOpen W ∧ Disjoint (↑G ∩ U) (G ∩ W) ∧ V(G) ⊆ U ∪ W ∧ G.edgeCut U = B
 
-/-- A bond is an inclusion-minimal nonempty topological edge cut. -/
 def IsBond (G : GraphLike X) (B : Set (Set X)) : Prop :=
   Minimal (fun B ↦ G.IsEdgeCut B ∧ B.Nonempty) B
 
@@ -46,8 +40,6 @@ lemma mem_edgeCut_iff (hxy : G.IsLink e x y) :
   · exact ⟨x, y, hxy, hx, hy⟩
   exact ⟨y, x, hxy.symm, hy, hx⟩
 
-/-- If both endpoints avoid the frontier and the edge meets it finitely often, the edge
-belongs to the cut exactly when its number of boundary crossings is odd. -/
 theorem IsLink.mem_edgeCut_iff_odd_boundaryCrossings (hl : G.IsLink e x y)
     (hx : x ∉ frontier U) (hy : y ∉ frontier U) (hfin : (e ∩ frontier U).Finite) :
     e ∈ G.edgeCut U ↔ (boundaryCrossings e U).ncard % 2 = 1 := by
@@ -64,7 +56,6 @@ lemma notMem_edgeCut_iff (he : e ∈ E(G)) :
   simp only [pair_subset_iff, mem_compl_iff]
   tauto
 
-/-- Edge cuts depend only on which vertices belong to the chosen side. -/
 lemma edgeCut_congr (h : ∀ x ∈ V(G), x ∈ U ↔ x ∈ W) : G.edgeCut U = G.edgeCut W := by
   ext e
   constructor <;> rintro ⟨x, y, hxy, hx, hy⟩
@@ -95,7 +86,6 @@ lemma edgeCut_symmDiff (G : GraphLike X) (U W : Set X) :
   have hnot (S : Set X) : e ∉ G.edgeCut S := fun h ↦ he (G.edgeCut_subset S h)
   simp [mem_symmDiff, hnot]
 
-/-- A region whose frontier avoids the vertices induces a topological edge cut. -/
 lemma isEdgeCut_edgeCut_of_disjoint_frontier (h : Disjoint V(G) (frontier U)) :
     G.IsEdgeCut (G.edgeCut U) := by
   refine ⟨interior U, interior Uᶜ, isOpen_interior, isOpen_interior, ?_, ?_,
@@ -129,7 +119,6 @@ lemma restrict_edgeCut (G : GraphLike X) (A U : Set X) :
   rw [G.restrict_edgeBoundary ((G.restrict_edgeSet A).subset he).2]
   exact hxy.2
 
-/-- Restriction retains precisely the cut edges contained in the restricting set. -/
 lemma IsEdgeCut.restrict (hB : G.IsEdgeCut B) (A : Set X) :
     (G.restrict A).IsEdgeCut (B ∩ E(G.restrict A)) := by
   obtain ⟨U, W, hU, hW, hd, hc, rfl⟩ := hB
@@ -159,7 +148,6 @@ lemma IsBond.nonempty (h : G.IsBond B) : B.Nonempty := h.prop.2
 lemma IsBond.eq_of_subset (hB : G.IsBond B) (hD : G.IsEdgeCut D) (hDn : D.Nonempty) (hDB : D ⊆ B) :
     D = B := Minimal.eq_of_subset hB ⟨hD, hDn⟩ hDB
 
-/-- Compactness forces every topological cut to have finitely many edges. -/
 lemma IsEdgeCut.finite (hB : G.IsEdgeCut B) (hG : IsCompact G.carrier) : B.Finite := by
   let : CompactSpace G := isCompact_iff_compactSpace.mp hG
   obtain ⟨U, W, hU, hW, hd, hc, rfl⟩ := hB
@@ -175,7 +163,6 @@ lemma IsEdgeCut.finite (hB : G.IsEdgeCut B) (hG : IsCompact G.carrier) : B.Finit
     ⟨x, hxy.isPrimitiveLink.left_mem, hx⟩ ⟨y, hxy.isPrimitiveLink.right_mem, hyW⟩)
   exact ⟨hxy.edge_mem, ⟨z, G.edge_subset hxy.edge_mem hze⟩, hz, hze⟩
 
-/-- The two vertex-induced carriers partition the carrier after removing the cut interiors. -/
 lemma induce_union_compl (G : GraphLike X) (U : Set X) :
     (G.induce U : Set X) ∪ (G.induce Uᶜ : Set X) = V(G) ∪ ⋃₀ (E(G) \ G.edgeCut U) := by
   ext x
@@ -196,8 +183,6 @@ lemma induce_union_compl (G : GraphLike X) (U : Set X) :
     (fun h ↦ Or.inr (mem_sUnion.mpr ⟨e, ⟨he.1, h⟩, hxe⟩))
     (fun h ↦ Or.inr (mem_sUnion.mpr ⟨e, ⟨he.1, h⟩, hxe⟩))
 
-/-- A cut admits compact sides, without selecting a preferred vertex partition.
-For a supplied side, use `induce` and `isCompact_induce`. -/
 lemma IsEdgeCut.exists_compact_partition (hB : G.IsEdgeCut B) (hG : IsCompact G.carrier) :
     ∃ K0 K1 : Set X, IsCompact K0 ∧ IsCompact K1 ∧ Disjoint K0 K1 ∧ K0 ∪ K1 = V(G) ∪ ⋃₀ (E(G) \ B) ∧
       ∀ e ∈ B, ∃ a b, G.IsLink e a b ∧ e ∩ K0 = {a} ∧ e ∩ K1 = {b} := by
@@ -215,8 +200,6 @@ lemma IsEdgeCut.exists_compact_partition (hB : G.IsEdgeCut B) (hG : IsCompact G.
 lemma IsBond.finite (hB : G.IsBond B) (hG : IsCompact G.carrier) : B.Finite :=
   hB.isEdgeCut.finite hG
 
-/-- Every edge of a finite cut lies in a contained bond. This expresses coverage by
-contained bonds, without selecting a distinguished bond for each edge. -/
 lemma IsEdgeCut.exists_bond_subset_mem (hB : G.IsEdgeCut B) (hfin : B.Finite) (he : e ∈ B) :
     ∃ D ⊆ B, G.IsBond D ∧ e ∈ D := by
   have hfamily : {D | D ⊆ B ∧ G.IsEdgeCut D ∧ e ∈ D}.Finite :=
@@ -232,8 +215,6 @@ lemma IsEdgeCut.exists_bond_subset_mem (hB : G.IsEdgeCut B) (hfin : B.Finite) (h
   obtain ⟨a, ha⟩ := hA.2
   exact ((hsub (hAD ha)).2 ha).elim
 
-/-- Eliminating a shared edge yields a bond in the remaining union.
-This is an existence assertion for elimination, with no distinguished resulting bond. -/
 lemma IsBond.elimination (hB : G.IsBond B) (hD : G.IsBond D) (hBfin : B.Finite) (hDfin : D.Finite)
     (hne : B ≠ D) (heB : e ∈ B) (heD : e ∈ D) : ∃ C ⊆ (B ∪ D) \ {e}, G.IsBond C ∧ C.Finite := by
   have hsym := hB.isEdgeCut.symmDiff hD.isEdgeCut

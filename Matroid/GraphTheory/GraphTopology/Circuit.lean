@@ -9,8 +9,6 @@ import Matroid.MiniTauCeti.JCT.Topology.CompactConnected
 import Matroid.MiniTauCeti.JCT.Topology.Order
 import Matroid.MiniTauCeti.JCT.Topology.SeparatedUnion
 
-/-! # Intrinsic circuits in graphlike spaces and their edge sets -/
-
 @[expose] public section
 
 open Set Topology Function Set.Notation
@@ -19,15 +17,13 @@ namespace GraphLike
 
 variable {X : Type*} [TopologicalSpace X] {G : GraphLike X} {K : Set X}
 
-/-- Missing closure points of an intrinsic circuit in a graphlike carrier are vertices.
-Closure is taken inside the Hausdorff carrier. -/
 theorem closure_diff_subset_vertexSet_of_isCircuit (G : GraphLike X) (hK : IsCircuit K)
     (hKG : K ⊆ G.carrier) :
     closure (G.carrier ↓∩ K) \ (G.carrier ↓∩ K) ⊆ G.carrier ↓∩ V(G) := by
   have hK' : IsCircuit (G.carrier ↓∩ K) := (isCircuit_preimage_subtypeVal_iff hKG).mpr hK
   rintro x ⟨hxcl, hxnot⟩
   by_contra hxV
-  obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem ⟨x.property, hxV⟩
+  obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem x.prop hxV
   obtain ⟨f, hopen, hrange⟩ := G.exists_isOpenEmbedding_edgeInterior he
   have hc := hK'.isClosed_preimage_of_isOpenEmbedding hopen
   obtain ⟨t, rfl⟩ := hrange.symm ▸ (show x ∈ G.carrier ↓∩ G.edgeInterior e from hxe)
@@ -36,8 +32,6 @@ theorem closure_diff_subset_vertexSet_of_isCircuit (G : GraphLike X) (hK : IsCir
   rw [hc.closure_eq] at ht
   exact hxnot ht
 
-/-- Every intrinsic circuit contained in a compact graphlike carrier is compact.
-The ambient space need not be Hausdorff, and the graphlike space may be infinite or disconnected. -/
 theorem isCompact_of_isCircuit_subset (G : GraphLike X) (hG : IsCompact G.carrier)
     (hK : IsCircuit K) (hKG : K ⊆ G.carrier) : IsCompact K := by
   let : CompactSpace G.carrier := isCompact_iff_compactSpace.mp hG
@@ -49,7 +43,6 @@ theorem isCompact_of_isCircuit_subset (G : GraphLike X) (hG : IsCompact G.carrie
 
 variable {e : Set X}
 
-/-- An intrinsic circuit meeting an edge interior contains that entire interior. -/
 theorem edgeInterior_subset_of_isCircuit (G : GraphLike X) (hK : IsCircuit K)
     (hKG : K ⊆ G.carrier) (he : e ∈ E(G)) (hne : (K ∩ G.edgeInterior e).Nonempty) :
     G.edgeInterior e ⊆ K := by
@@ -62,7 +55,6 @@ theorem edgeInterior_subset_of_isCircuit (G : GraphLike X) (hK : IsCircuit K)
   exact hsub (hrange.symm ▸ (show (⟨x, G.edge_subset he hx.1⟩ : G.carrier) ∈
     G.carrier ↓∩ G.edgeInterior e from hx))
 
-/-- An intrinsic circuit meeting an edge interior contains the whole edge. -/
 theorem edge_subset_of_isCircuit (G : GraphLike X) (hK : IsCircuit K)
     (hKG : K ⊆ G.carrier) (he : e ∈ E(G)) (hne : (K ∩ G.edgeInterior e).Nonempty) :
     e ⊆ K := by
@@ -88,7 +80,6 @@ theorem edge_subset_of_isCircuit (G : GraphLike X) (hK : IsCircuit K)
   exact hsub (hPrange.symm ▸ (show (⟨x, G.edge_subset he hx⟩ : G.carrier) ∈
     G.carrier ↓∩ e from hx))
 
-/-- Nonvertices are dense in any nontrivial compact connected subset of the carrier. -/
 theorem subset_closure_sdiff_vertexSet_of_isPreconnected (G : GraphLike X)
     (hK : IsPreconnected K) (hne : K.Nontrivial) (hc : IsCompact K)
     (hKG : K ⊆ G.carrier) : K ⊆ closure (K \ V(G)) := by
@@ -113,8 +104,6 @@ theorem subset_closure_sdiff_vertexSet_of_isPreconnected (G : GraphLike X)
   rintro _ ⟨y, hy, rfl⟩
   exact ⟨y.2, hy⟩
 
-/-- A compact intrinsic circuit is recovered from the edges it contains by closure
-relative to the carrier, without an ambient separation assumption. -/
 theorem isCircuit_eq_inter_closure_edges (G : GraphLike X) (hK : IsCircuit K)
     (hc : IsCompact K) (hKG : K ⊆ G.carrier) :
     K = G.carrier ∩ closure (⋃₀ {e : Set X | e ∈ E(G) ∧ e ⊆ K}) := by
@@ -126,7 +115,7 @@ theorem isCircuit_eq_inter_closure_edges (G : GraphLike X) (hK : IsCircuit K)
       (G.subset_closure_sdiff_vertexSet_of_isPreconnected hK.isConnected.isPreconnected
         hK.nontrivial hc hKG hx)⟩
     intro y hy
-    obtain ⟨e, he, hye⟩ := G.exists_edge_of_mem ⟨hKG hy.1, hy.2⟩
+    obtain ⟨e, he, hye⟩ := G.exists_edge_of_mem (hKG hy.left) hy.right
     exact mem_sUnion.mpr ⟨e, ⟨he, G.edge_subset_of_isCircuit hK hKG he
       ⟨y, hy.1, hye⟩⟩, hye.1⟩
   · rintro x ⟨hxG, hx⟩
@@ -135,8 +124,6 @@ theorem isCircuit_eq_inter_closure_edges (G : GraphLike X) (hK : IsCircuit K)
     simp only [Subtype.image_preimage_coe, inter_eq_right.mpr hKG]
     exact closure_mono (sUnion_subset fun e (he : e ∈ E(G) ∧ e ⊆ K) ↦ he.2) hx
 
-/-- A connected nontrivial subset meeting only finitely many edge interiors is contained
-in the union of those edges. No compactness assumption on the carrier is needed. -/
 theorem subset_sUnion_edges_of_isPreconnected (G : GraphLike X)
     (hK : IsPreconnected K) (hne : K.Nontrivial) (hKG : K ⊆ G.carrier)
     {F : Set (Set X)} (hF : F.Finite) (hFE : F ⊆ E(G))
@@ -199,25 +186,22 @@ theorem subset_sUnion_edges_of_isPreconnected (G : GraphLike X)
     ⟨⟨y, hKG hyK⟩, hyK, fun h ↦ hyV h.2⟩
   exact hzN ((heq ▸ (show z ∈ (G.carrier ↓∩ K) ∩ (U \ A) from ⟨hzK, hzO⟩)).2)
 
-/-- An intrinsic circuit with finite edge support is the union of its edges. -/
 theorem isCircuit_eq_sUnion_edges_of_finite (G : GraphLike X) (hK : IsCircuit K)
     (hKG : K ⊆ G.carrier) (hF : {e | e ∈ E(G) ∧ e ⊆ K}.Finite) :
     K = ⋃₀ {e | e ∈ E(G) ∧ e ⊆ K} := by
   have hsub := G.subset_sUnion_edges_of_isPreconnected hK.isPreconnected hK.nontrivial hKG
     hF (fun _ he ↦ he.1) (by
       intro p hp
-      obtain ⟨e, he, hpe⟩ := G.exists_edge_of_mem ⟨hKG hp.1, hp.2⟩
-      exact mem_sUnion.mpr ⟨e, ⟨he, G.edge_subset_of_isCircuit hK hKG he ⟨p, hp.1, hpe⟩⟩,
-        hpe.1⟩)
+      obtain ⟨e, he, hpe⟩ := G.exists_edge_of_mem (hKG hp.left) hp.right
+      exact mem_sUnion.mpr ⟨e, ⟨he, G.edge_subset_of_isCircuit hK hKG he ⟨p, hp.left, hpe⟩⟩,
+        hpe.left⟩)
   exact hsub.antisymm (sUnion_subset fun _ he ↦ he.2)
 
-/-- An intrinsic circuit with finitely many geometric edges is compact. -/
 theorem isCompact_of_isCircuit_of_finite_edges (G : GraphLike X) (hK : IsCircuit K)
     (hKG : K ⊆ G.carrier) (hF : {e | e ∈ E(G) ∧ e ⊆ K}.Finite) : IsCompact K := by
   rw [G.isCircuit_eq_sUnion_edges_of_finite hK hKG hF]
   exact hF.isCompact_sUnion (fun _ he ↦ G.edge_isCompact he.1)
 
-/-- The geometric edge set of an intrinsic circuit in the carrier. -/
 def IsCircuitSet (G : GraphLike X) (C : Set (Set X)) : Prop :=
   ∃ K ⊆ G.carrier, IsCircuit K ∧ C = {e | e ∈ E(G) ∧ e ⊆ K}
 

@@ -1,27 +1,20 @@
 module
 
-public import Matroid.Minor.Rank
-public import Matroid.Uniform.Basic
-public import Matroid.Simple
-public import Matroid.Minor.Iso
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Data.Finset.Powerset
-public import Matroid.Flat.LowRank
-public import Matroid.ForMathlib.Topology.ENat
-public import Matroid.ForMathlib.Minimal
+public import Mathlib.Algebra.Order.Archimedean.Defs
 public import Mathlib.Data.Set.Card.Arithmetic
-public import Matroid.Uniform.Basic
-public import Matroid.Uniform.Paving
-public import Matroid.Uniform.Finite
-public import Matroid.Uniform.Minor
-public import Matroid.Rank.ENat
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import Matroid.ForMathlib.Minimal
 public import Matroid.ForMathlib.Topology.ENat
+public import Matroid.Uniform.Minor
+public import Matroid.Uniform.Paving
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 @[expose] public section
 
 variable {α : Type*} {M N M' : Matroid α} {I F X Y F' F₀ F₁ F₂ P L H H₁ H₂ H' B C D K : Set α}
-  {e f : α} {l r : ℕ} {a k : ℕ∞} {T : Set (Set α)} {ι : Type*} {i j : ι}
-  {P P' : Set α → Prop}
+  {e f : α} {l r : ℕ} {a k : ℕ∞} {T : Set (Set α)} {ι : Type*} {i j : ι} {P P' : Set α → Prop}
 
 open Set
 
@@ -42,7 +35,7 @@ def Set.HasCover (X : Set α) (P : Set α → Prop) : Prop := ∃ T, IsCover T X
 lemma hasCover_iff {X : Set α} : X.HasCover P ↔ {T | IsCover T X P}.Nonempty := Iff.rfl
 
 lemma Set.IsCover.nonempty (h : T.IsCover X P) (hX : X.Nonempty) : T.Nonempty := by
-  rw [nonempty_iff_empty_ne]
+  rw [← empty_ne_iff_nonempty]
   rintro rfl
   simp [isCover_iff, eq_comm] at h
   simp_all only [Set.not_nonempty_empty]
@@ -207,7 +200,7 @@ noncomputable def Set.coverNumber (X : Set α) (P : Set α → Prop) : ℕ∞ :=
 
 lemma Set.IsCover.coverNumber_le {T : Set (Set α)} (h : T.IsCover X P) :
     X.coverNumber P ≤ T.encard := by
-  simp only [coverNumber ]
+  simp only [coverNumber]
   exact biInf_le encard h
 
 lemma encard_eq_coverNumber_of_nonempty {P : Set α → Prop}
@@ -248,7 +241,7 @@ lemma Set.exists_cover (X : Set α) (P : Set α → Prop) :
     simp only [iInf_eq_top, Subtype.forall]
     intro T hT
     by_contra
-    exact Ne.elim (ne_of_mem_of_not_mem' hT fun a ↦ a) h0
+    exact (ne_of_mem_of_not_mem' hT fun a ↦ a) h0
   right
   exact exists_encard_eq_coverNumber h
 
@@ -485,7 +478,7 @@ lemma rkLE_not_ground (hX : M.E ∩ X = ∅) : M.RkLE 0 X := by
 
 lemma rkLE_eRk_eq {M N : Matroid α} {k : ℕ∞} (hMN : ∀ X, M.eRk X ≤ k ↔ N.eRk X ≤ k ) :
     M.RkLE k = N.RkLE k := by
-  refine setOf_inj.mp (ext hMN)
+  refine ofPred_inj.mp (ext hMN)
 
 lemma removeLoops_eRk (M : Matroid α) (X : Set α) : M.removeLoops.eRk X = M.eRk X := by
   rw [removeLoops_eq_restrict, eRk_restrict, ←eRk_ground_inter M X]
@@ -603,7 +596,7 @@ lemma setOf_point_isCover_rkLE (M : Matroid α) (X : Set α) [(M ↾ X).RankPos]
   have hgs := hF.subset_ground
   simp only [restrict_ground_eq] at hgs
   simp [RkLE]
-  grw [←inter_eq_left.2 (LE.le.subset hgs), ←restrict_eRk_eq', hF.eRk ]
+  grw [← inter_eq_left.2 hgs, ← restrict_eRk_eq', hF.eRk ]
 
 lemma setOf_point_isCover_rkLE' [hM : (M ↾ X).Loopless] :
     {P | (M ↾ X).IsPoint P}.IsCover X (M.RkLE 1) := by
@@ -656,7 +649,7 @@ lemma isCover_rkLE_delete (hT : T.IsCover X (M.RkLE k)) (D : Set α) :
     simp only [mem_sdiff] at he
     rw [←hT.sUnion_eq] at he
     obtain ⟨X, hX, hXe⟩ := he.1
-    have : e ∈ X \ D := mem_diff_of_mem hXe (he.2)
+    have : e ∈ X \ D := mem_sdiff_of_mem hXe he.2
     grind
   intro F hF
   obtain ⟨F' ,hF' ,hF2 ⟩ := hF
@@ -707,7 +700,7 @@ lemma rkLE_CoverNumber_delete_loop (hD : D ⊆ M.loops) (hne : (X \ D).Nonempty)
     rw [ht]
     grind
   have hcov := isCover_rkLE_loops_union_of_closure hT' (D := D ∩ X)
-    (LE.le.subset fun ⦃a⦄ a_1 ↦ hD (inter_subset_left a_1)) hne hh
+    (fun ⦃a⦄ a_1 ↦ hD (inter_subset_left a_1)) hne hh
   have h2 := hcov.coverNumber_le
   have : (X \ D) ∪ (D ∩ X) = X := by grind
   grw [this, encard_image_le (fun x ↦ x ∩ X) (M.closure '' T'),
@@ -811,7 +804,7 @@ lemma base_isCover {a : ℕ} (hr : M.eRank ≤ a + 1) (ha : 1 ≤ a) (hXfin : X.
       grind
     obtain ⟨E, hEX, hEunif⟩ := h.prop.2.exists_eq_unifOn
     --obtain rfl : X = E := congr_arg Matroid.E hEunif
-    by_contra! hcon
+    by_contra hcon
     simp only [sUnion_image, mem_ofPred_eq, mem_iUnion, exists_prop, not_exists, not_and,
       and_imp] at hcon
     have hcon' (Z) (hZ : Z ⊆ X) (hZa : Z.encard ≤ a) : e ∉ M.closure Z := by
@@ -843,7 +836,7 @@ lemma base_isCover {a : ℕ} (hr : M.eRank ≤ a + 1) (ha : 1 ≤ a) (hXfin : X.
       have : I \ {e} ⊆ E  := by
         rw [ ←unifOn_ground_eq E (k := a + 1), ← hEX, restrict_ground_eq, sdiff_subset_iff,
           singleton_union]
-        exact LE.le.subset hI
+        exact hI
       nth_grw 1 [hEX, unifOn_indep_iff, sdiff_subset] at hrestr
       grind
     by_cases! heI : e ∉ I
@@ -892,7 +885,7 @@ lemma baseCase {a b : ℕ} (ha : 1 ≤ a) (hM : NoUniformMinor M (a + 1) (b + 1)
   have hXb : X.encard < b + 1 := hYbound X hX.prop
   set Subsets : Set (Set α) := {Y | Y ⊆ X ∧ Y.encard = a} with h_sub
   have hiC := base_isCover (Std.le_of_eq hr) ha
-      ((Set.encard_le_coe_iff.1 (ENat.lt_coe_add_one_iff.mp hXb)).1) hX
+      ((Set.encard_le_coe_iff.1 (ENat.lt_natCast_add_one_iff.mp hXb)).1) hX
   obtain ⟨x, hx ⟩ := ENat.ne_top_iff_exists.1 (LT.lt.ne_top hXb)
   rw[←hx] at hXb
   grw [hiC.coverNumber_le, Set.encard_image_le, (set_to_binom_number) X hx.symm,
@@ -995,7 +988,7 @@ lemma rkLE_CoverNumber_le_binomial_contract {M : Matroid α} {C : Set α} {a b :
     have hrelrk := IsNonloop.eRelRk_add_one_eq heC.1 (C \ {e})
     simp only [insert_sdiff_singleton, insert_eq_of_mem heC.2] at hrelrk
     rw [ ←hrelrk, eRelRk.eq_1 ]
-    simp only [ENat.lt_add_left_iff, ne_eq, eRk_eq_top_iff, IsRkFinite.diff_singleton_iff, not_not,
+    simp only [ENat.lt_add_left_iff, ne_eq, eRk_eq_top_iff, IsRkFinite.sdiff_singleton_iff, not_not,
       one_ne_zero, not_false_eq_true, and_true]
     rw [ IsRkFinite ]
     refine eRank_lt_top_iff.mp ?_
@@ -1011,14 +1004,14 @@ lemma rkLE_CoverNumber_le_binomial_contract {M : Matroid α} {C : Set α} {a b :
   have heN : (M／ {e}).Nonempty := by
     rw[←(M／ {e}).ground_nonempty_iff, contract_ground]
     exact (Set.nonempty_of_ssubset (by grind))
-  have ih := rkLE_CoverNumber_le_binomial_contract (M := M ／ {e}) (C := C \ {e}) (a := a) (b := b) ha
+  have ih := rkLE_CoverNumber_le_binomial_contract (M := M ／ {e}) (C := C \ {e}) (a := a) ha
     hb (hM.minor (contract_isMinor M {e})) hsub1
   nth_rw 1 [contract_ground M {e} ] at ih
   grw [rkLE_CoverNumber_from_base (Nat.one_le_iff_ne_zero.mpr ha) hM,
     rkLE_CoverNumber_contract_one heC.1 (mem_of_subset_of_mem (subset_of_ssubset hC) (heC.2))
     (nonempty_of_ssubset' hsub1), ih ]
-  simp only [contract_contract, union_sdiff_self, singleton_union, ge_iff_le, insert_eq_of_mem heC.2,
-    ←mul_assoc]
+  simp only [contract_contract, union_sdiff_self, singleton_union, insert_eq_of_mem heC.right,
+    ← mul_assoc]
   nth_rw 1 [←eRelRk.eq_1, ←ENat.epow_one (x := ↑(b.choose a)),
     ←ENat.epow_add (x :=  ↑(b.choose a)) (y := 1) (z := (M.eRelRk {e} (C \ {e}))),
     ←add_comm (a := (M.eRelRk {e} (C \ {e}))) (b:= 1),
@@ -1078,7 +1071,7 @@ lemma rkLE_coverNumber_line_to_point (hM : M.eRank = 2) {P : Set α} (hP : M.IsP
       rw [removeLoops_eRank_eq M, hM]
     have hrw : (M.E \ P) = M.removeLoops.E \ (P \ M.loops) := by
       rw [removeLoops_ground_eq_diff, ←(sdiff_sdiff_sdiff_cancel_right
-        (le_iff_subset.mpr (hP.isFlat.loops_subset)))]
+         (hP.isFlat.loops_subset))]
     have h2 : (M.removeLoops.RkLE 1) = M.RkLE 1 := by
       refine rkLE_eRk_eq ?_
       simp only [removeLoops_eRk, implies_true]
@@ -1205,7 +1198,7 @@ lemma coverNumber_rkLE_contract_le_rkLE_coverumber (ha : a ≠ 0) :
   grw [coverNumber_le_tsum_coverNumber hT, tsum_le_tsum (g := f) ?_]
   · rw [ENat.tsum_const (⨆ (X : Set α) (_ : (M／C).RkLE a X ∧ X ⊆ (M／C).E),
     (X.coverNumber (M.RkLE a))), mul_comm]
-    simp only [ENat.card_coe_set_eq, contract_ground, ge_iff_le]
+    simp only [ENat.card_coe_set_eq, contract_ground]
     rw [hTcard, contract_ground]
   rw [hf]
   refine (fun F ↦ le_iSup₂_of_le F.1 ⟨(hT.pProp F.1 F.2), hT.subset F.2⟩ (by rfl))
@@ -1309,7 +1302,7 @@ lemma kung_bound  {M : Matroid α} {b : ℕ} [M.RankPos]
       grw [(setOf_point_isCover_rkLE M (X ∪ P)).coverNumber_le, ←points_to_simplification]
       have hnlm := (no_line_minor_iff_of_eRank_le_two hle).1 (hM.minor (restrict_isMinor M))
       rw [←one_add_one_eq_two, Nat.cast_add, Nat.cast_add, ←add_assoc,←Nat.cast_add, ENat.natCast_one,
-        ENat.lt_coe_add_one_iff (n := b + 1)] at hnlm
+        ENat.lt_natCast_add_one_iff (n := b + 1)] at hnlm
       exact le_of_eq_of_le rfl hnlm
     rw [h3] at hb
     simp only [ne_eq, ENat.one_ne_top, not_false_eq_true, add_le_add_iff_left_of_ne_top] at hb
@@ -1385,7 +1378,7 @@ lemma nonspanning_empty_intersection (hXE : X ∩ M.E = ∅) (hX : X.Nonempty ) 
       refine ⟨?_, hT.subset hF⟩
       rw [hXE]
       exact empty_subset (M.closure F)
-    exact Ne.elim (fun a ↦ ((hT.pProp F hF).not_spanning) hcc) hXE
+    exact (fun a ↦ ((hT.pProp F hF).not_spanning) hcc) hXE
   exact coverNumber_empty_eq_top hem
 
 lemma nonspanning_intersection_ground (hX : (X ∩ M.E).Nonempty)
@@ -1400,12 +1393,12 @@ lemma nonspanning_intersection_ground (hX : (X ∩ M.E).Nonempty)
   have hrw : (F ∪ X \ M.E) ∩ M.E = F := by
     refine Subset.antisymm (by simp only [union_inter_distrib_right, sdiff_inter_self, union_empty,
       inter_subset_left] ) (by simp only [subset_inter_iff, subset_union_left, true_and,
-      (hF.subset_ground.subset).trans (inter_subset_right)])
+      hF.subset_ground.trans (inter_subset_right)])
   rw [not_nonspanning_iff (hXE := ?_), restrict_spanning_iff', ←closure_inter_ground, hrw] at hc
   exact ((not_spanning_iff (hXE := by grind )).2 hF)
     ((restrict_spanning_iff (hR := by grind) (by grind)).2 hc.1)
   simp only [restrict_ground_eq, union_subset_iff, sdiff_subset_iff, subset_union_right, and_true]
-  exact (hF.subset_ground.subset).trans (inter_subset_left)
+  exact hF.subset_ground.trans (inter_subset_left)
 
 lemma nonspanning_le_rankCoverNumber {n : ℕ} (hr : M.eRk X = n + 1) :
     X.coverNumber (M ↾ X).Nonspanning ≤ X.coverNumber (M.RkLE n) := by
@@ -1446,7 +1439,7 @@ lemma top_le_nonspanning (hX : X.Nonempty) (hle : M.eRk X ≤ 1) :
   have h2 : (M ↾ X).E ⊆ (M ↾ X).closure T' := by
     grw [hs]
     exact loops_subset_closure (M ↾ X) T'
-  exact Ne.elim (fun a ↦ ((hT1.pProp T' hT').not_spanning) ((spanning_iff_ground_subset_closure
+  exact (fun a ↦ ((hT1.pProp T' hT').not_spanning) ((spanning_iff_ground_subset_closure
     (hT1.subset hT')).2 h2)) hT2
 
 lemma nonspanning_singleton (he : e ∈ M.E) (hM : 2 ≤ M.eRank) : M.Nonspanning {e} := by
@@ -1511,7 +1504,7 @@ lemma nonspanning_image_union (h : NonspanningCover (M ／ C) T (M.E \ C)) (hX :
     rw [not_nonspanning_iff hr] at hc
     refine (contract_spanning_iff hX).mpr ⟨hc, by grind⟩
   rw [←not_spanning_iff (hF.subset_ground)] at hF
-  exact Ne.elim (fun a ↦ hF hcc) h3
+  exact (fun a ↦ hF hcc) h3
 
 lemma nonspanning_image_union_subset (h : NonspanningCover (M ／ C) T (Y \ C))
     (hX : C ⊆ Y) (hY : (Y \ C).Nonempty) : NonspanningCover M ((· ∪ C) '' T) Y := by
@@ -1577,14 +1570,14 @@ lemma nonspanningNumber_set_closure (hY : Y ⊆ M.closure X) (hX : X ⊆ M.E) :
     rw [← hhF']
     by_contra hc
     rw [not_nonspanning_iff, restrict_spanning_iff (by grind)] at hc
-    have hcc : X ∪ Y ⊆ M.closure F' := union_subset (LE.le.subset fun ⦃a⦄ a_1 ↦
-      (closure_subset_closure M (inter_subset_left)) (hc a_1)) (LE.le.subset fun ⦃a⦄ a_1 ↦
-      (closure_subset_closure M (inter_subset_left)) ((LE.le.subset fun ⦃a⦄ a_1 ↦
+    have hcc : X ∪ Y ⊆ M.closure F' := union_subset (fun ⦃a⦄ a_1 ↦
+      (closure_subset_closure M (inter_subset_left)) (hc a_1)) (fun ⦃a⦄ a_1 ↦
+      (closure_subset_closure M (inter_subset_left)) ((fun a_1 ↦
       (closure_subset_closure_of_subset_closure hc) (hY a_1)) a_1))
     rw [←restrict_spanning_iff (hR := by grind), ←not_nonspanning_iff (by grind)  ] at hcc
-    have := (hT.pProp F' hF')
-    exact Ne.elim (fun a ↦ hcc (hT.pProp F' hF')) hTe
-    exact LE.le.subset (hT.subset hF')
+    have := hT.pProp F' hF'
+    exact (fun a ↦ hcc (hT.pProp F' hF')) hTe
+    exact hT.subset hF'
   grw [hcov.coverNumber_le ]
   exact encard_image_le (fun x ↦ x ∩ X) T
 

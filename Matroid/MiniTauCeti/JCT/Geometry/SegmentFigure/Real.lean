@@ -6,13 +6,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
-/-!
-# Segment figures on the real line
-
-Real segment figures are finite unions of bounded closed intervals. Their nonempty
-connected components are single intervals, so a connected real figure is a segment.
--/
-
 @[expose] public section
 
 open Set

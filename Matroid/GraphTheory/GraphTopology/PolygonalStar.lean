@@ -7,8 +7,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 import Matroid.GraphTheory.GraphTopology.Basic
 import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLink
 
-/-! # Local stars in polygonal edges -/
-
 @[expose] public section
 
 open Set Metric Topology
@@ -17,8 +15,6 @@ namespace GraphLike
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- At an interior point of a polygonal edge, the carrier meets a sufficiently small ball in
-exactly two radii. Only this edge needs to be polygonal, and the graphlike may be infinite. -/
 theorem exists_radius_edgeInterior (G : GraphLike X) {e : Set X} (he : e ∈ E(G))
     (hpoly : IsSegmentFigure e) {p : X} (hp : p ∈ G.edgeInterior e) :
     ∃ ρ > 0, ∃ Y : Finset X, ↑Y ⊆ sphere p ρ ∧ Y.card = 2 ∧ ↑Y ⊆ e ∧

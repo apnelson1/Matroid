@@ -6,85 +6,25 @@ public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 public import Matroid.MiniTauCeti.JCT.Topology.Path
 public import Matroid.ForMathlib.Topology.MetricSpace
 
-/-!
-# Polygonal paths
-
-A `PolygonalPath x y` is a finite sequence of points starting at `x` and ending at `y`, thought of
-as the piecewise-linear path that visits them in order. It carries strictly more information than
-the set it traces out (`toSet`) or the path that traverses it (`toPath`): the list of vertices is
-part of the data.
-
-The operations here apply to paths with arbitrary endpoints. The cyclic polygon API, including
-rotation and closed simplicity, is in `Matroid.MiniTauCeti.JCT.Geometry.Polygon.Basic`; its
-correspondence with closed paths is in `Matroid.MiniTauCeti.JCT.Geometry.Polygon.PolygonalPath`.
-
-## Main definitions
-
-* `PolygonalPath x y` : the type of polygonal paths from `x` to `y`. The base case `nil x` has no
-  segments at all, and `direct x y` is the single segment from `x` to `y`.
-* `vertices`, `edges`, `internal`, `length` : the combinatorial data.
-* `ofList` : build a path with at least one segment from its list of internal vertices.
-* `append`, `snoc`, `reverse`, `drop` : concatenation, reversal, and suffixes.
-* `cast` : transport along equalities of the endpoints.
-* `toSet` : the set of points covered, defined by recursion; `toSet_eq_range_toPath` identifies it
-  with the range of the parametrization.
-* `toPath` : the topological path traversing `P`, used only to interface with topology.
-* `breakAt`, `subdivide` : cut at, resp. insert, a point of `toSet` as a vertex. Purely
-  combinatorial, so they are stated before the parametrization and need no topology.
-* `firstTip`, `lastTip` : the far end of the first segment and the near end of the last.
-* `IsSimple` : distinct vertices, and distinct segments meeting only in shared endpoints.
-* `IsTrivial`, `HasNondegenerateEdges` : all vertices equal, resp. no segment is a point.
-
-## Main statements
-
-The characterization to work from is `isSimple_append_iff`:
-```
-(A.append B).IsSimple ↔ A.IsSimple ∧ B.IsSimple ∧ A.toSet ∩ B.toSet ⊆ {y}
-```
-i.e. a concatenation is simple exactly when the two pieces meet only at the point they share.
-`isSimple_cons_iff` is the case `A = direct x y`; the closed analogue is the bridge to
-`Polygon.IsSimple`.
-
-`injective_toPath_iff` connects `IsSimple` to the parametrization, and
-`simpleArc` extracts a specified simple path with the same endpoints whose traced set is
-contained in the original path. `Path.exists_polygonalPath_of_finite_cuts` assembles
-polygonal representatives of finitely many subpaths into a representative of the whole path.
-
-The base case `nil x` has no segments and is the identity for concatenation. `toSet` is defined
-recursively over segments, while `toPath` supplies the topological parametrization; the theorem
-`toSet_eq_range_toPath` connects the two views. Simplicity is defined combinatorially and related to
-injectivity of `toPath` by `injective_toPath_iff`.
--/
-
 @[expose] public section
 
 open Set Function List unitInterval
 
 variable {α : Type*} {a b c x y z : α} {L : List α}
 
-/-- A polygonal path from `x` to `y` : a finite sequence of points beginning at `x` and ending at
-`y`, to be joined consecutively by line segments. -/
 inductive PolygonalPath : α → α → Type _ where
-  /-- The path that stays at `x`, with no segments. -/
   | nil (x : α) : PolygonalPath x x
-  /-- Prepend the segment from `a` to `b` to a path starting at `b`. -/
   | cons (a b : α) {c : α} (as : PolygonalPath b c) : PolygonalPath a c
 
 namespace PolygonalPath
 
-/-- The path consisting of the single segment from `x` to `y`. -/
 def direct (x y : α) : PolygonalPath x y := cons x y (nil y)
 
-/-- Transport a path along equalities of its endpoints. Needed whenever a `Polygon` operation moves
-the base point, since the endpoints then agree only propositionally. -/
 def cast (P : PolygonalPath x y) {x' y' : α} (hx : x = x') (hy : y = y') : PolygonalPath x' y' :=
   hx ▸ hy ▸ P
 
 @[simp] lemma cast_rfl (P : PolygonalPath x y) : P.cast rfl rfl = P := rfl
 
-/-! ### Vertices, edges, length -/
-
-/-- All the vertices of `P`, in order; a nonempty list beginning with `x` and ending with `y`. -/
 def vertices : ∀ {x y : α}, PolygonalPath x y → List α
   | _, _, nil x => [x]
   | _, _, cons a _ as => a :: as.vertices
@@ -96,9 +36,6 @@ def vertices : ∀ {x y : α}, PolygonalPath x y → List α
 
 @[simp] lemma vertices_direct (x y : α) : (direct x y).vertices = [x, y] := rfl
 
-/-- The edges of `P`, as the list of ordered pairs of consecutive vertices. (Compare
-`SimpleGraph.Walk.darts`, which is the same construction for walks in a graph; `Polygon.edgeSet`
-is the corresponding *set* of points.) -/
 def edges : ∀ {x y : α}, PolygonalPath x y → List (α × α)
   | _, _, nil _ => []
   | _, _, cons a b as => (a, b) :: as.edges
@@ -109,7 +46,6 @@ def edges : ∀ {x y : α}, PolygonalPath x y → List (α × α)
     (cons a b P).edges = (a, b) :: P.edges := rfl
 
 @[simp] lemma edges_direct (x y : α) : (direct x y).edges = [(x, y)] := rfl
-/-- The number of segments of `P`. -/
 def length : ∀ {x y : α}, PolygonalPath x y → ℕ
   | _, _, nil _ => 0
   | _, _, cons _ _ as => as.length + 1
@@ -121,7 +57,6 @@ def length : ∀ {x y : α}, PolygonalPath x y → ℕ
 
 @[simp] lemma length_direct (x y : α) : (direct x y).length = 1 := rfl
 
-/-- The vertices of `P` other than its two endpoints. Junk (namely `[]`) when `P = nil x`. -/
 def internal (P : PolygonalPath x y) : List α := P.vertices.tail.dropLast
 
 variable (P : PolygonalPath x y)
@@ -130,7 +65,6 @@ variable (P : PolygonalPath x y)
 
 @[simp] lemma internal_direct (x y : α) : (direct x y).internal = [] := rfl
 
-/-- Note the nondegeneracy hypothesis: `(cons a b (nil b)).internal` is `[]`, not `[b]`. -/
 lemma internal_cons {P : PolygonalPath b c} (h : 0 < P.length) :
     (cons a b P).internal = b :: P.internal := by
   cases P with
@@ -186,7 +120,6 @@ lemma vertices_eq_cons : P.vertices = x :: P.vertices.tail :=
 lemma vertices_eq_concat : P.vertices = P.vertices.dropLast ++ [y] :=
   (List.dropLast_append_getLast? y P.vertices_getLast?).symm
 
-/-- Reassembling the vertex list. -/
 @[grind =]
 lemma cons_internal_concat (h : 0 < P.length) : x :: (P.internal ++ [y]) = P.vertices := by
   have ht : P.vertices.tail ≠ [] := by
@@ -226,8 +159,6 @@ lemma snd_mem_vertices {s : α × α} (hs : s ∈ P.edges) : s.2 ∈ P.vertices 
   rw [P.edges_eq_zip] at hs
   exact List.mem_of_mem_tail (List.of_mem_zip hs |>.2)
 
-/-- A path with no segments is `nil`. Stated for a closed path, which is the only case in which the
-hypothesis can hold. -/
 lemma eq_nil_of_length_eq_zero (P : PolygonalPath x x) (h : P.length = 0) : P = nil x := by
   cases P with
   | nil => rfl
@@ -241,10 +172,6 @@ lemma length_pos_of_ne (h : x ≠ y) : 0 < P.length := by
 lemma length_pos_iff : 0 < P.length ↔ P.vertices.tail ≠ [] := by
   cases P <;> simp
 
-/-! ### Paths from lists -/
-
-/-- The polygonal path from `x` to `y` whose internal vertices are the entries of `L`. Never `nil`:
-`ofList x [] y` is `direct x y`. -/
 def ofList (x : α) (L : List α) (y : α) : PolygonalPath x y := match L with
   | [] => direct x y
   | a :: as => cons x a (ofList a as y)
@@ -264,7 +191,6 @@ def ofList (x : α) (L : List α) (y : α) : PolygonalPath x y := match L with
   | nil => rfl
   | cons a L ih => simp [ofList, ih, Nat.add_comm]
 
-/-- The `eta` rule for polygonal paths with at least one segment. -/
 lemma ofList_internal_self (h : 0 < P.length) : ofList x P.internal y = P := by
   induction P with
   | nil => simp at h
@@ -275,19 +201,16 @@ lemma ofList_internal_self (h : 0 < P.length) : ofList x P.internal y = P := by
     | nil => rfl
     | cons => simp at hP
 
-/-- Paths with at least one segment are equivalent to lists of internal vertices. -/
 def equivList (x y : α) : {P : PolygonalPath x y // 0 < P.length} ≃ List α where
   toFun P := P.1.internal
   invFun L := ⟨ofList x L y, by simp⟩
   left_inv P := Subtype.ext (ofList_internal_self P.1 P.2)
   right_inv L := ofList_internal x L y
 
-/-- Induction on the list of internal vertices, for paths with at least one segment. -/
 lemma list_induction {motive : PolygonalPath x y → Prop} (P : PolygonalPath x y)
     (h : ∀ L, motive (ofList x L y)) (hP : 0 < P.length) : motive P := by
   exact (P.ofList_internal_self hP) ▸ h _
 
-/-- Strong induction on the number of segments. -/
 lemma length_induction {motive : ∀ {x y : α}, PolygonalPath x y → Prop}
     (ih : ∀ {x y : α} (P : PolygonalPath x y),
       (∀ {u v : α} (Q : PolygonalPath u v), Q.length < P.length → motive Q) → motive P)
@@ -296,10 +219,6 @@ lemma length_induction {motive : ∀ {x y : α}, PolygonalPath x y → Prop}
   induction n using Nat.strong_induction_on generalizing x y with
   | ind n hrec => exact ih P fun Q hQ ↦ hrec Q.length (hn ▸ hQ) Q rfl
 
-/-! ### Concatenation, reversal, suffixes -/
-
-/-- Concatenate two polygonal paths, identifying the end of the first with the start of the
-second. `nil` is a two-sided identity. -/
 def append : ∀ {x y z : α}, PolygonalPath x y → PolygonalPath y z → PolygonalPath x z
   | _, _, _, nil _, q => q
   | _, _, _, cons a b as, q => cons a b (as.append q)
@@ -312,17 +231,12 @@ def append : ∀ {x y z : α}, PolygonalPath x y → PolygonalPath y z → Polyg
 @[simp] lemma direct_append (x y : α) (Q : PolygonalPath y z) :
     (direct x y).append Q = cons x y Q := rfl
 
-/-- Append a single segment at the end of `P`. -/
 def snoc (P : PolygonalPath x y) (z : α) : PolygonalPath x z := P.append (direct y z)
 
-/-- Traverse `P` backwards. -/
 def reverse : ∀ {x y : α}, PolygonalPath x y → PolygonalPath y x
   | _, _, nil x => nil x
   | _, _, cons a b as => as.reverse.append (direct b a)
 
-/-- The subpath of `P` from its `i`-th vertex to `y`, with the `i`-th vertex named `u`. The lemmas
-about it assume `u` is indeed the `i`-th vertex and that `i < P.length`; outside that range it is
-junk. -/
 def drop (P : PolygonalPath x y) (u : α) (i : ℕ) : PolygonalPath u y :=
   ofList u ((P.vertices.drop (i + 1)).dropLast) y
 
@@ -366,7 +280,6 @@ lemma append_assoc {w : α} (R : PolygonalPath z w) :
   | nil => rfl
   | cons a b P ih => simp [reverse, ih]
 
-/-- The membership form of `reverse_edges`. -/
 @[grind =]
 lemma mem_reverse_edges {P : PolygonalPath x y} {s : α × α} :
     s ∈ P.reverse.edges ↔ s.swap ∈ P.edges := by
@@ -389,7 +302,6 @@ lemma mem_reverse_edges {P : PolygonalPath x y} {s : α × α} :
 @[simp] lemma reverse_snoc : (P.snoc z).reverse = cons z y P.reverse := by
   simp [snoc, reverse, direct]
 
-/-- Induction peeling off the *last* segment. -/
 lemma snoc_induction {motive : ∀ {x y : α}, PolygonalPath x y → Prop} (nil : ∀ x, motive (nil x))
     (snoc : ∀ {x y : α} (P : PolygonalPath x y) (z : α), motive P → motive (P.snoc z))
     (P : PolygonalPath x y) : motive P := by
@@ -402,9 +314,6 @@ lemma snoc_induction {motive : ∀ {x y : α}, PolygonalPath x y → Prop} (nil 
       exact snoc Q.reverse a ih
   simpa using aux P.reverse
 
-/-- Splitting at a vertex, exactly: no new vertices are created and nothing is dropped. Unlike with
-a one-segment base case, this needs no hypothesis beyond `a` being a vertex — at an endpoint one of
-the two pieces is `nil`. -/
 lemma exists_append_eq_of_mem_vertices (ha : a ∈ P.vertices) :
     ∃ (A : PolygonalPath x a) (B : PolygonalPath a y), P = A.append B := by
   induction P generalizing a with
@@ -441,9 +350,6 @@ lemma drop_vertices (u : α) (i : ℕ) (hu : P.vertices[i]? = some u) (hi : i < 
     | succ i =>
       simpa [drop, Nat.add_assoc] using ih u i (by simpa using hu) (by simpa using hi)
 
-/-! ### Degenerate and nondegenerate paths -/
-
-/-- A path all of whose vertices are equal; equivalently, a path whose image is a single point. -/
 def IsTrivial (P : PolygonalPath x y) : Prop := ∀ z ∈ P.vertices, z = x
 
 @[simp] lemma isTrivial_nil (x : α) : (nil x).IsTrivial := by simp [IsTrivial]
@@ -463,8 +369,6 @@ lemma isTrivial_iff_vertices_eq_replicate :
   · exact List.eq_replicate_iff.mpr ⟨by simp, fun z hz => h z hz⟩
   simpa [h] using hz
 
-/-- No segment of `P` is degenerate, i.e. consecutive vertices are distinct. This is what a
-"normalised" walk is; compare `Polygon.HasNondegenerateEdges`. -/
 def HasNondegenerateEdges (P : PolygonalPath x y) : Prop := ∀ s ∈ P.edges, s.1 ≠ s.2
 
 @[simp] lemma hasNondegenerateEdges_nil (x : α) : (nil x).HasNondegenerateEdges := by
@@ -486,7 +390,6 @@ def HasNondegenerateEdges (P : PolygonalPath x y) : Prop := ∀ s ∈ P.edges, s
   simp only [HasNondegenerateEdges, mem_reverse_edges]
   exact ⟨fun h s hs ↦ (h s.swap (by simpa using hs)).symm, fun h s hs ↦ (h s.swap hs).symm⟩
 
-/-- Remove consecutive equal vertices by recursion, preserving both endpoints. -/
 def eraseDegenerate [DecidableEq α] : ∀ {x y : α}, PolygonalPath x y → PolygonalPath x y
   | _, _, nil x => nil x
   | _, _, cons a b P => if h : a = b then (P.eraseDegenerate).cast h.symm rfl
@@ -537,13 +440,10 @@ lemma eraseDegenerate_eq_self_iff [DecidableEq α] (P : PolygonalPath x y) :
     P.eraseDegenerate.eraseDegenerate = P.eraseDegenerate :=
   P.hasNondegenerateEdges_eraseDegenerate.eraseDegenerate_eq
 
-/-! ### The set of points covered -/
-
 section Segments
 
 variable [AddCommGroup α] [Module ℝ α] {P : PolygonalPath x y}
 
-/-- The set of points covered by `P`. For `nil x` this is `{x}`, not `∅`. -/
 def toSet : ∀ {x y : α}, PolygonalPath x y → Set α
   | _, _, nil x => {x}
   | _, _, cons a b as => segment ℝ a b ∪ as.toSet
@@ -608,10 +508,6 @@ lemma mem_toSet_of_mem_vertices {u : α} (hu : u ∈ P.vertices) : u ∈ P.toSet
     · exact mem_union_left _ (left_mem_segment ℝ _ b)
     exact mem_union_right _ (ih hu)
 
-/-- The trichotomy every recursion over `toSet` splits along: a point of `cons u v P` is the
-initial vertex, an interior point of the initial segment, or a point of the tail.
-
-The forward direction separates membership in the first segment from membership in the tail. -/
 @[grind =]
 lemma mem_toSet_cons_iff {u v w : α} {P : PolygonalPath v w} {a : α} :
     a ∈ (cons u v P).toSet ↔ a = u ∨ a ∈ openSegment ℝ u v ∨ a ∈ P.toSet := by
@@ -653,11 +549,6 @@ lemma toSet_mono_drop (u : α) (i : ℕ) (hu : P.vertices[i]? = some u) (hi : i 
       have hi' : i < P.length := by simpa using hi
       simpa [drop, Nat.add_assoc] using (ih u i (by simpa using hu) hi').trans (subset_union_right)
 
-/-! ### Simple paths -/
-
-/-- `P.IsSimple` says that `P` has distinct vertices and that two distinct segments of `P` meet only
-in endpoints common to both. Exactly parallel to `Polygon.IsSimple`; `nil x` is simple, and
-`direct x x` is not. See `injective_toPath_iff` for the relation to the parametrization. -/
 def IsSimple (P : PolygonalPath x y) : Prop := P.vertices.Nodup ∧ P.edges.Pairwise fun s t =>
     segment ℝ s.1 s.2 ∩ segment ℝ t.1 t.2 ⊆ ({s.1, s.2} ∩ {t.1, t.2} : Set α)
 
@@ -677,8 +568,6 @@ private lemma IsSimple.first_mem_segment {P : PolygonalPath x y} (h : P.IsSimple
     simpa only [mem_inter_iff, mem_insert_iff, mem_singleton_iff, true_or, true_and] using
       (((List.pairwise_cons.mp h.2).1 (s.1, s.2) hs) ⟨left_mem_segment ℝ x b, hx⟩)
 
-/-- The basic recursion for simplicity: prepending a segment keeps a path simple exactly when the
-new segment meets the old path only at the vertex they share. -/
 lemma isSimple_cons_iff {P : PolygonalPath b y} :
     (cons a b P).IsSimple ↔ a ≠ b ∧ P.IsSimple ∧ segment ℝ a b ∩ P.toSet ⊆ {b} := by
   cases P with
@@ -708,9 +597,6 @@ lemma isSimple_cons_iff {P : PolygonalPath b y} :
     obtain rfl : u = b := hSQ ⟨hu.1, Q.segment_subset_toSet hs hu.2⟩
     simp [hQ.first_mem_segment hs hu.2]
 
-/-- The characterization to work from: a concatenation is simple exactly when both pieces are
-simple and they meet only at the point they share. The closed analogue allows the two pieces to
-meet at *both* shared endpoints; see `PolygonalPath.isSimpleLoop_append_iff`. -/
 lemma isSimple_append_iff {A : PolygonalPath x y} {B : PolygonalPath y z} :
     (A.append B).IsSimple ↔ A.IsSimple ∧ B.IsSimple ∧ A.toSet ∩ B.toSet ⊆ {y} := by
   induction A with
@@ -788,8 +674,6 @@ lemma IsSimple.hasNondegenerateEdges (h : P.IsSimple) : P.HasNondegenerateEdges 
     rw [hasNondegenerateEdges_cons]
     exact ⟨isSimple_cons_iff.mp h |>.1, ih h.of_cons⟩
 
-/-- A simple path with distinct endpoints has at least one segment, and a simple path with equal
-endpoints is `nil`. -/
 lemma IsSimple.ne (h : P.IsSimple) (hP : 0 < P.length) : x ≠ y := by
   intro hxy
   have hxnot : x ∉ P.vertices.tail := by
@@ -809,7 +693,6 @@ lemma IsSimple.isTrivial_iff (h : P.IsSimple) : P.IsTrivial ↔ P.length = 0 := 
   | nil => simp
   | cons => simp at hzero
 
-/-- A vertex of a simple path lies on the one or two segments incident to it, and no others. -/
 lemma IsSimple.mem_segment_iff_of_mem_vertices (h : P.IsSimple) {u : α} (hu : u ∈ P.vertices)
     {s : α × α} (hs : s ∈ P.edges) : u ∈ segment ℝ s.1 s.2 ↔ u = s.1 ∨ u = s.2 := by
   refine ⟨?_, fun hends => hends.elim (fun e => e ▸ left_mem_segment ℝ _ _)
@@ -817,8 +700,6 @@ lemma IsSimple.mem_segment_iff_of_mem_vertices (h : P.IsSimple) {u : α} (hu : u
   intro hus
   obtain ⟨A, B, rfl⟩ := P.exists_append_eq_of_mem_vertices hu
   obtain hs | hs := (by simpa using hs)
-  -- `hs'` is not inlinable: its ascription is what fixes the implicit `s` in
-  -- `mem_reverse_edges`, and without it the argument does not elaborate.
   · have hs' : (s.2, s.1) ∈ A.reverse.edges := mem_reverse_edges.mpr hs
     have hu' : u ∈ segment ℝ s.2 s.1 := by simpa [segment_symm] using hus
     rcases ((show A.reverse.IsSimple from isSimple_reverse.mpr
@@ -827,7 +708,6 @@ lemma IsSimple.mem_segment_iff_of_mem_vertices (h : P.IsSimple) {u : α} (hu : u
     exact Or.inl hsu
   exact (isSimple_append_iff.mp h).2.1.first_mem_segment hs hus
 
-/-- A point of a simple path which is not a vertex lies on a unique segment. -/
 lemma IsSimple.existsUnique_edge (h : P.IsSimple) {u : α} (hu : u ∈ P.toSet) (huv : u ∉ P.vertices)
     : ∃! s ∈ P.edges, u ∈ segment ℝ s.1 s.2 := by
   have hP : 0 < P.length := by
@@ -855,12 +735,9 @@ lemma IsSimple.existsUnique_edge (h : P.IsSimple) {u : α} (hu : u ∈ P.toSet) 
         (P.mem_toSet_of_mem_vertices P.first_mem_vertices))).symm
     · simp [eraseDegenerate_cons_of_ne hab, ih]
 
-/-- The last parameter on `[a, b]` whose point belongs to `Q`. The value is `0` if the
-contact set is empty. -/
 noncomputable def lastContactParameter (Q : PolygonalPath x y) (a b : α) : ℝ :=
   sSup {t : ℝ | t ∈ Icc 0 1 ∧ AffineMap.lineMap a b t ∈ Q.toSet}
 
-/-- The point at the last contact parameter along `[a, b]`. -/
 noncomputable def lastContactPoint (Q : PolygonalPath x y) (a b : α) : α :=
   AffineMap.lineMap a b (Q.lastContactParameter a b)
 
@@ -918,7 +795,6 @@ lemma lastContactPoint_mem (Q : PolygonalPath x y) {a b : α}
     Q.lastContactPoint a b ∈ segment ℝ a b ∩ Q.toSet :=
   ⟨Q.lastContactPoint_mem_segment a b, Q.lastContactPoint_mem_toSet hne⟩
 
-/-- After the last contact, the segment has no further point in the path. -/
 lemma segment_lastContactPoint_inter (Q : PolygonalPath x y) {a b : α}
     (hne : (segment ℝ a b ∩ Q.toSet).Nonempty) :
     segment ℝ b (Q.lastContactPoint a b) ∩ Q.toSet = {Q.lastContactPoint a b} := by
@@ -951,11 +827,6 @@ section Break
 
 variable {P : PolygonalPath x y} {a : α} (ha : a ∈ P.toSet)
 
-/-! ### Cutting at, and inserting, a point of the image -/
-
-/-- Split `P` at an arbitrary point `a` of its image, inserting `a` as a vertex of both halves.
-Unlike `exists_append_eq_of_mem_vertices` this creates a new vertex, so
-`(P.breakAt ha).1.append (P.breakAt ha).2` is `P.subdivide ha`, not `P`. -/
 noncomputable def breakAt {x y : α} (P : PolygonalPath x y) {a} (ha : a ∈ P.toSet) :
     PolygonalPath x a × PolygonalPath a y :=
   match P with
@@ -978,7 +849,6 @@ noncomputable def breakAt {x y : α} (P : PolygonalPath x y) {a} (ha : a ∈ P.t
   | nil => rfl
   | cons => simp [breakAt]
 
-/-- `P` with the point `a` of its image inserted as a vertex. -/
 noncomputable def subdivide {x y : α} (P : PolygonalPath x y) {a} (ha : a ∈ P.toSet) :
     PolygonalPath x y := (P.breakAt ha).1.append (P.breakAt ha).2
 
@@ -1067,7 +937,6 @@ lemma vertices_subset_vertices_subdivide : {u | u ∈ P.vertices}
         simpa [subdivide] using ih
           (((mem_toSet_cons_iff.mp ha).resolve_left hau).resolve_left hauv) hw
 
-/-- Subdividing does not change simplicity. -/
 @[simp] lemma isSimple_subdivide_iff : (P.subdivide ha).IsSimple ↔ P.IsSimple := by
   induction P with
   | nil x =>
@@ -1098,8 +967,6 @@ lemma vertices_subset_vertices_subdivide : {u | u ∈ P.vertices}
         rw [isSimple_cons_iff, ih ha', toSet_subdivide]
         exact (isSimple_cons_iff (a := u) (b := v) (P := P)).symm
 
-/-- Cutting a simple path at a point of its image gives two simple paths meeting only at that
-point. This is the open version of the "two arcs" decomposition of a simple closed curve. -/
 lemma IsSimple.breakAt (h : P.IsSimple) (ha : a ∈ P.toSet) :
     (P.breakAt ha).1.IsSimple ∧ (P.breakAt ha).2.IsSimple ∧
       (P.breakAt ha).1.toSet ∩ (P.breakAt ha).2.toSet = {a} := by
@@ -1107,7 +974,6 @@ lemma IsSimple.breakAt (h : P.IsSimple) (ha : a ∈ P.toSet) :
 
 end Break
 
-/-- Traverse a closed path from a point of its image, following the suffix and then the prefix. -/
 noncomputable def rebase (P : PolygonalPath x x) {a : α} (ha : a ∈ P.toSet) :
     PolygonalPath a a := (P.breakAt ha).2.append (P.breakAt ha).1
 
@@ -1127,9 +993,6 @@ lemma rebase_eq (P : PolygonalPath x x) {a : α} (ha : a ∈ P.toSet) :
   simp [rebase, breakAt]
 
 open Classical in
-/-- Extract a simple arc by structural recursion. Simplify the tail, cut it at its last
-contact with the initial segment, and prepend the remaining part of that segment. Equal
-consecutive endpoints are removed, and a nil tail gives a direct path. -/
 noncomputable def simpleArc : ∀ {x y : α}, PolygonalPath x y → PolygonalPath x y
   | _, _, nil x => nil x
   | _, _, cons a b P =>
@@ -1246,16 +1109,10 @@ lemma toSet_simpleArc_subset (P : PolygonalPath x y) : P.simpleArc.toSet ⊆ P.t
 
 end Segments
 
-/-! ### The parametrization -/
-
 section Path
 
 variable [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α] [ContinuousAdd α]
 
-/-- The path traversing the segments of `P` in order. A final segment is traversed on all of
-`[0,1]`, so that the parametrization of a path with at least one segment is never eventually
-constant. The parametrization is an implementation detail: only the topological interface below
-should depend on it. -/
 noncomputable def toPath : ∀ {x y : α}, PolygonalPath x y → Path x y
   | _, _, nil x => Path.refl x
   | _, _, cons x w (nil _) => Path.segment x w
@@ -1273,7 +1130,6 @@ lemma toPath_cons {P : PolygonalPath b c} (h : 0 < P.length) :
 
 variable (P : PolygonalPath x y) (Q : PolygonalPath y z)
 
-/-- The interface between the combinatorial `toSet` and the parametrization. -/
 @[simp] lemma toSet_eq_range_toPath : P.toSet = range P.toPath := by
   induction P with
   | nil => simp [toPath, Path.refl_range]
@@ -1288,8 +1144,6 @@ variable (P : PolygonalPath x y) (Q : PolygonalPath y z)
 lemma isConnected_toSet : IsConnected P.toSet :=
   P.toSet_eq_range_toPath.symm ▸ isConnected_range P.toPath.continuous
 
--- `IsTopologicalAddGroup α` subsumes the section's `[ContinuousAdd α]`, which `toPath` needs;
--- omitting it here is what a `set_option linter.overlappingInstances false` would otherwise hide.
 omit [ContinuousAdd α] in
 lemma isCompact_toSet [IsTopologicalAddGroup α] : IsCompact P.toSet :=
   P.toSet_eq_range_toPath.symm ▸ isCompact_range P.toPath.continuous
@@ -1313,8 +1167,6 @@ lemma isTrivial_iff_toSet_eq_singleton [T1Space α] : P.IsTrivial ↔ P.toSet = 
   rw [h] at hz'
   simpa using hz'
 
-/-- Simplicity is injectivity of the parametrization, except that `nil` is simple while its
-parametrization is constant. -/
 lemma injective_toPath_iff : Injective P.toPath ↔ P.IsSimple ∧ 0 < P.length := by
   induction P with
   | nil x =>
@@ -1355,14 +1207,8 @@ lemma injective_toPath_iff : Injective P.toPath ↔ P.IsSimple ∧ 0 < P.length 
         exact huS
       exact hub (hinter ⟨huS', (Q.toSet_eq_range_toPath.symm ▸ huQ)⟩)
 
-/-! ### Cutting at a point, analytically -/
-
 variable {P : PolygonalPath x y}
 
-/-- The two pieces of `IsSimple.breakAt` are the two *parameter* halves of `P.toPath`.
-
-`IsSimple.breakAt` identifies the pieces combinatorially. Injectivity of `toPath` identifies their
-images with the two parameter intervals cut at `t₀`. -/
 lemma IsSimple.toSet_breakAt_eq [T2Space P.toSet] (hP : P.IsSimple)
     (ha : a ∈ P.toSet) {t₀ : I} (ht₀ : P.toPath t₀ = a) :
     (P.breakAt ha).1.toSet = P.toPath '' Set.Icc (0 : I) t₀ ∧
@@ -1422,9 +1268,6 @@ lemma IsSimple.toSet_breakAt_eq [T2Space P.toSet] (hP : P.IsSimple)
   exact ht'.ne (hinj (hinter.trans ht₀.symm))
 
 omit [ContinuousAdd α] in
-/-- Locally, a simple path looks like the unique segment through the given point. This is the local
-structure lemma the Jordan curve argument runs on; only the uniqueness of the segment is used, so it
-is stated for that hypothesis. -/
 lemma exists_nhds_inter_toSet_eq [IsTopologicalAddGroup α] [T2Space α] {s : α × α}
     (h : ∃! s ∈ P.edges, a ∈ segment ℝ s.1 s.2) (hs : s ∈ P.edges) (has : a ∈ segment ℝ s.1 s.2) :
     ∃ U ∈ nhds a, U ∩ P.toSet = U ∩ segment ℝ s.1 s.2 := by
@@ -1455,8 +1298,6 @@ lemma exists_nhds_inter_toSet_eq [IsTopologicalAddGroup α] [T2Space α] {s : α
 
 end Path
 
-/-- If a finite set of parameter cuts separates a path into polygonal pieces, its whole range
-is represented by a polygonal path with the same endpoints. -/
 lemma _root_.Path.exists_polygonalPath_of_finite_cuts [TopologicalSpace α] [AddCommGroup α]
     [Module ℝ α] (γ : Path x y) {F : Set I} (hF : F.Finite) (hpieces : ∀ s t, s < t →
       (∀ u ∈ Ioo s t, u ∉ F) → ∃ Q : PolygonalPath (γ s) (γ t), Q.toSet = range (γ.subpath s t)) :
@@ -1472,23 +1313,14 @@ lemma _root_.Path.exists_polygonalPath_of_finite_cuts [TopologicalSpace α] [Add
   refine ⟨Q.cast γ.source γ.target, ?_⟩
   simpa only [PolygonalPath.toSet_cast, unitInterval.Icc_eq_univ, image_univ] using hQ
 
-/-! ### First and last edges of a path -/
-
 section Edges
 
 variable {x y : α}
 
-/-! The first and last edges of a path are determined by its vertex list; `firstTip` and `lastTip`
-name their nontrivial endpoints. -/
-
-/-- The far end of the first segment: the second vertex of `P`. Junk (namely `x`) when `P = nil x`,
-which `mem_edges_firstTip` excludes by `0 < P.length`. -/
 def firstTip : ∀ {x y : α}, PolygonalPath x y → α
   | _, _, nil x => x
   | _, _, cons _ b _ => b
 
-/-- The near end of the last segment: the penultimate vertex of `P`. Junk (namely `y`) when
-`P = nil y`. -/
 def lastTip (P : PolygonalPath x y) : α := P.reverse.firstTip
 
 @[simp] lemma firstTip_nil (x : α) : (nil x).firstTip = x := rfl
@@ -1504,7 +1336,6 @@ def lastTip (P : PolygonalPath x y) : α := P.reverse.firstTip
 
 lemma firstTip_reverse (P : PolygonalPath x y) : P.reverse.firstTip = P.lastTip := rfl
 
-/-- Casting does not change the tips. -/
 @[simp] lemma firstTip_cast {x y x' y' : α} (P : PolygonalPath x y) (hx : x = x') (hy : y = y') :
     (P.cast hx hy).firstTip = P.firstTip := by
   subst hx hy
@@ -1521,13 +1352,10 @@ lemma firstTip_append {A : PolygonalPath x y} {B : PolygonalPath y z} (h : 0 < A
   | nil => simp at h
   | cons => rfl
 
-/-- The last tip of a cons is the last tip of the tail, once the tail has a segment.
-Without the length hypothesis this fails: `lastTip (direct a b) = a ≠ b = lastTip (nil b)`. -/
 lemma lastTip_cons {a b c : α} {Q : PolygonalPath b c} (h : 0 < Q.length) :
     (cons a b Q).lastTip = Q.lastTip := by
   rw [lastTip, reverse, firstTip_append (by simpa using h), lastTip]
 
-/-- The first edge of a path of positive length is `(x, P.firstTip)`. -/
 @[grind →]
 lemma mem_edges_firstTip {x y : α} {P : PolygonalPath x y} (h : 0 < P.length) :
     (x, P.firstTip) ∈ P.edges := by
@@ -1535,7 +1363,6 @@ lemma mem_edges_firstTip {x y : α} {P : PolygonalPath x y} (h : 0 < P.length) :
   | nil => simp at h
   | cons _ b Q => simp
 
-/-- The last edge of a path of positive length is `(P.lastTip, y)`. -/
 @[grind →]
 lemma mem_edges_lastTip {x y : α} {P : PolygonalPath x y} (h : 0 < P.length) :
     (P.lastTip, y) ∈ P.edges :=
@@ -1547,7 +1374,6 @@ lemma edges_cast {x y x' y' : α} (P : PolygonalPath x y) (hx : x = x') (hy : y 
   subst hx hy
   rfl
 
-/-- Casting the right factor of an append agrees with casting the append. -/
 @[grind =]
 lemma append_cast_right {x p y : α} (A : PolygonalPath x p) (B : PolygonalPath p y) (heq : y = x) :
     (A.append B).cast rfl heq = A.append (B.cast rfl heq) := by
@@ -1556,23 +1382,18 @@ lemma append_cast_right {x p y : α} (A : PolygonalPath x p) (B : PolygonalPath 
 
 end Edges
 
-/-! ### The edge of a simple path through one of its endpoints -/
-
 section SimpleEdge
 
 variable [AddCommGroup α] [Module ℝ α]
 
-/-- The first segment of a path lies in its traced set. -/
 lemma segment_firstTip_subset_toSet {x y : α} (P : PolygonalPath x y) (h : 0 < P.length) :
     segment ℝ x P.firstTip ⊆ P.toSet :=
   P.segment_subset_toSet (mem_edges_firstTip h)
 
-/-- The last segment of a path lies in it. -/
 lemma segment_lastTip_subset_toSet {x y : α} (P : PolygonalPath x y) (h : 0 < P.length) :
     segment ℝ P.lastTip y ⊆ P.toSet :=
   P.segment_subset_toSet (mem_edges_lastTip h)
 
-/-- In a simple path of positive length the first tip is not the first vertex. -/
 lemma IsSimple.firstTip_ne {x y : α} {P : PolygonalPath x y} (hP : P.IsSimple) (h : 0 < P.length) :
     P.firstTip ≠ x := by
   cases P with
@@ -1580,13 +1401,10 @@ lemma IsSimple.firstTip_ne {x y : α} {P : PolygonalPath x y} (hP : P.IsSimple) 
   | cons a b Q =>
     exact fun hba ↦ (List.nodup_cons.mp hP.vertices_nodup).1 (hba ▸ Q.first_mem_vertices)
 
-/-- In a simple path of positive length the last tip is not the last vertex. -/
 lemma IsSimple.lastTip_ne {x y : α} {P : PolygonalPath x y} (hP : P.IsSimple) (h : 0 < P.length) :
     P.lastTip ≠ y :=
   (isSimple_reverse.mpr hP).firstTip_ne (by simpa using h)
 
-/-- In a simple path, the only edge whose segment contains the first vertex is the first
-edge. -/
 @[grind →]
 lemma eq_first_edge_of_mem_segment {p y : α} {B : PolygonalPath p y} (hB : B.IsSimple) {b : α}
     (hb : (p, b) ∈ B.edges) {s : α × α} (hs : s ∈ B.edges) (hps : p ∈ segment ℝ s.1 s.2) :
@@ -1608,7 +1426,6 @@ lemma eq_first_edge_of_mem_segment {p y : α} {B : PolygonalPath p y} (hB : B.Is
       hpc <| mem_singleton_iff.mp <| hmeet ⟨left_mem_segment ℝ p b,
       Q.segment_subset_toSet hsQ hps⟩
 
-/-- In a simple path, the only edge whose segment contains the last vertex is the last edge. -/
 @[grind →]
 lemma eq_last_edge_of_mem_segment {x p : α} {A : PolygonalPath x p} (hA : A.IsSimple) {a : α}
     (ha : (a, p) ∈ A.edges) {s : α × α} (hs : s ∈ A.edges) (hps : p ∈ segment ℝ s.1 s.2) :
@@ -1627,14 +1444,6 @@ variable [MetricSpace α] [AddCommGroup α] [Module ℝ α] [IsTopologicalAddGro
 
 open Metric
 
-/-- A simple polygonal path meets a small enough ball around its start in its first segment only.
-
-**The radius has to be chosen after the path.** A path may leave a fixed ball around its start and
-return to it; simplicity rules out only a return to the start itself. The proof chooses a radius
-from the positive distance to the compact tail of the path.
-
-The tail of the path is compact and misses the initial vertex by simplicity, so a positive distance
-from the tail supplies a radius for which only the first segment meets the ball. -/
 theorem exists_ball_inter_subset_firstSegment {x y : α} {P : PolygonalPath x y} (hP : P.IsSimple)
     (hxy : x ≠ y) : ∃ ρ > 0, P.toSet ∩ closedBall x ρ ⊆ segment ℝ x P.firstTip := by
   cases P with

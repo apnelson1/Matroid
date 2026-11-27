@@ -8,13 +8,6 @@ import Matroid.ForMathlib.Topology.MetricSpace
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
-/-!
-# Metric stars in segment figures
-
-Local descriptions by straight radii, shrinking their radius, and counting directions.
-The underlying segment-figure theory is independent of these metric descriptions.
--/
-
 @[expose] public section
 
 open Set Metric
@@ -22,15 +15,6 @@ open Set Metric
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {T : Set V} {p : V} {ρ : ℝ}
   {Y : Finset V}
 
-/-- **The star lemma.** About each of its points, a segment figure meets a small enough closed ball
-in a union of straight radii, one for each direction in which the figure leaves the point.
-
-No hypothesis on the ambient space beyond a norm: the radius is chosen below the distance from `p`
-to the finitely many segments not touching it, below the length of each segment ending at `p`, and
-below the distance to the endpoints of a segment through `p`.
-
-`Y` may be empty — at an isolated point of the figure the star is `{p}` — which is why the equality
-is stated with `{p} ∪ ⋃ …` rather than assuming `Y.Nonempty`. -/
 theorem IsSegmentFigure.exists_radius (hT : IsSegmentFigure T) (hp : p ∈ T) :
     ∃ ρ > 0, ∃ Y : Finset V, ↑Y ⊆ sphere p ρ ∧
       closedBall p ρ ∩ T = {p} ∪ ⋃ y ∈ Y, segment ℝ p y := by
@@ -49,9 +33,6 @@ theorem IsSegmentFigure.exists_radius (hT : IsSegmentFigure T) (hp : p ∈ T) :
     obtain ⟨s, hs, hseg⟩ := mem_iUnion₂.mp hp'
     exact hs.2 hseg
   obtain ⟨δ, hδpos, hδle⟩ := exists_pos_le_dist_of_notMem hKclosed (by simpa using hpK)
-  -- Everything below is a statement about an *endpoint* of a segment through `p`, and never about
-  -- which of the two endpoints it is. Ranging over endpoints rather than over pairs is what
-  -- removes the `s.1`/`s.2` duplication from the four facts that follow.
   let ends : Finset V := hSpfin.toFinset.biUnion fun s ↦ ({s.1, s.2} : Finset V).erase p
   have hends_ne : ∀ z ∈ ends, z ≠ p := by
     intro z hz
@@ -117,7 +98,6 @@ theorem IsSegmentFigure.exists_radius (hT : IsSegmentFigure T) (hp : p ∈ T) :
     obtain ⟨s, hsS0, hxseg⟩ := mem_iUnion₂.mp hxsup
     by_cases hpseg : p ∈ segment ℝ s.1 s.2
     · have hsSp : s ∈ Sp := ⟨hsS0, hpseg⟩
-      -- One argument for either endpoint, applied twice below.
       have hcap : ∀ z, z = s.1 ∨ z = s.2 → z ≠ p → x ∈ segment ℝ p z →
           x ∈ ({p} : Set V) ∪ ⋃ y ∈ Y, segment ℝ p y := by
         intro z hz hzp hxz
@@ -153,17 +133,6 @@ theorem IsSegmentFigure.exists_radius (hT : IsSegmentFigure T) (hp : p ∈ T) :
     rw [hsupp]
     exact mem_iUnion₂.mpr ⟨s, hsSp.1, hsub (h1 hxseg)⟩
 
-/-! ### Shrinking the star
-
-The star equation remains valid at every smaller positive radius, with the radius endpoints moved
-by `radialPoint`. The number of endpoints is unchanged. -/
-
-/-- The star survives shrinking the radius, with the same number of radii.
-
-Route: take `Y' := Y.image (radialPoint p · ρ')` and intersect the star equation with
-`closedBall p ρ'`. The radial-point lemmas give the new sphere condition and preserve the
-cardinality.
--/
 theorem exists_radius_of_le {ρ' : ℝ} (hρ : 0 < ρ) (hY : ↑Y ⊆ sphere p ρ)
     (hstar : closedBall p ρ ∩ T = {p} ∪ ⋃ y ∈ Y, segment ℝ p y) (hρ' : 0 < ρ') (hle : ρ' ≤ ρ) :
     ∃ Y' : Finset V, ↑Y' ⊆ sphere p ρ' ∧ Y'.card = Y.card ∧
@@ -228,21 +197,6 @@ theorem exists_radius_of_le {ρ' : ℝ} (hρ : 0 < ρ) (hY : ↑Y ⊆ sphere p �
       exact (convex_closedBall p ρ').segment_subset (mem_closedBall_self hρ'.le)
         (sphere_subset_closedBall (hY'sphere (Finset.mem_image_of_mem _ hyY))) hxseg
 
-/-! ### Counting the radii
-
-`Y` counts
-*directions* out of `p`: by `radialPoint_eq_iff_pos_parallel` two ends give
-the same radius exactly when they are positively parallel. The two bounds apply to a family `U` of
-pieces of `T` meeting only at `p`.
-
-Both are stated about any `Y` satisfying the star equation. -/
-
-/-- **Counting radii from below.** If `T` contains pieces `U i` that pairwise meet only at `p`, each
-leaving `p` along some nondegenerate segment, then there are at least that many radii.
-
-Route: for each `i` pick `z i ≠ p` with `segment ℝ p (z i) ⊆ U i`. Put a point of
-`segment p (z i) \ {p}` into `closedBall ∩ T` via `radialPoint` at `min ρ (dist p z)`, read a radius
-off `hstar`, and inject by shared initial segments on equal images. -/
 theorem le_card_radii_of_pairwise {ι : Type*} [Fintype ι] {U : ι → Set V} (hρ : 0 < ρ)
     (hY : ↑Y ⊆ sphere p ρ) (hstar : closedBall p ρ ∩ T = {p} ∪ ⋃ y ∈ Y, segment ℝ p y)
     (hUT : ∀ i, U i ⊆ T) (hUp : ∀ i, ∃ z ≠ p, segment ℝ p z ⊆ U i)
@@ -317,23 +271,6 @@ theorem le_card_radii_of_pairwise {ι : Type*} [Fintype ι] {U : ι → Set V} (
     _ = (Finset.univ.image f).card := (Finset.card_image_of_injective _ hinj).symm
     _ ≤ Y.card := Finset.card_le_card himg
 
-/-- **Counting radii from above.** If the pieces `U i` cover `T` near `p` and each leaves `p` in a
-single direction, then there are at most that many radii.
-
-"Leaves in a single direction" is `U i ∩ closedBall p ρ ⊆ segment ℝ p (z i)`: near `p` the piece is
-contained in one radius.
-
-**`hUz` is only true for small `ρ`** — a polygonal arc can leave the ball and come back, and two
-cells at a vertex separate only eventually. So shrink first with `exists_radius_of_le`, which keeps
-the count, and apply this at the smaller radius.
-`PolygonalPath.exists_ball_inter_subset_firstSegment`
-supplies the radius for an arc.
-
-Route: every `y ∈ Y` satisfies `segment ℝ p y ⊆ T ∩ closedBall p ρ` by `hstar`, so `y` lies in some
-`U i`, hence on `segment ℝ p (z i)`; since `y ∈ sphere p ρ` and `z i ≠ p`, that forces
-`y = radialPoint p (z i) ρ` (`segment_inter_closedBall_eq_radial` pins the point of a radius at
-distance exactly `ρ`). So `Y ⊆ image (fun i ↦ radialPoint p (z i) ρ)`, and
-`Finset.card_le_card` with `Finset.card_image_le` finishes. -/
 theorem card_radii_le_of_cover {ι : Type*} [Fintype ι] {U : ι → Set V} {z : ι → V} (hρ : 0 < ρ)
     (hY : ↑Y ⊆ sphere p ρ) (hstar : closedBall p ρ ∩ T = {p} ∪ ⋃ y ∈ Y, segment ℝ p y)
     (hcover : T ∩ closedBall p ρ ⊆ {p} ∪ ⋃ i, U i) (hzne : ∀ i, z i ≠ p)
@@ -372,8 +309,6 @@ theorem card_radii_le_of_cover {ι : Type*} [Fintype ι] {U : ι → Set V} {z :
     _ ≤ Finset.univ.card := Finset.card_image_le
     _ = Fintype.card ι := Finset.card_univ
 
-/-- **Exact radius count.** A pairwise family of nondegenerate local pieces that also covers the
-figure near `p`, with each piece confined to one direction, is in bijection with the star radii. -/
 theorem card_radii_eq {ι : Type*} [Finite ι] {U : ι → Set V} {z : ι → V} (hρ : 0 < ρ)
     (hY : ↑Y ⊆ sphere p ρ) (hstar : closedBall p ρ ∩ T = {p} ∪ ⋃ y ∈ Y, segment ℝ p y)
     (hUT : ∀ i, U i ⊆ T) (hUp : ∀ i, ∃ w ≠ p, segment ℝ p w ⊆ U i)
@@ -388,11 +323,6 @@ theorem card_radii_eq {ι : Type*} [Finite ι] {U : ι → Set V} {z : ι → V}
     (card_radii_le_of_cover hρ hY hstar hcover hzne hUz)
     (le_card_radii_of_pairwise hρ hY hstar hUT hUp hmeet)
 
-/-- **The radius endpoints are exactly the sphere section.** Given a star at `p` for any set `S`,
-the finset `Y` is determined: it is `sphere p ρ ∩ S`.
-
-Thus `Y` is exactly the sphere section `sphere p ρ ∩ S`, so the counting bounds depend only on `S`.
--/
 theorem coe_eq_sphere_inter_of_star {S : Set V} (hρ : 0 < ρ) (hYsph : ↑Y ⊆ sphere p ρ)
     (hstar : closedBall p ρ ∩ S = {p} ∪ ⋃ y ∈ Y, segment ℝ p y) :
     (Y : Set V) = sphere p ρ ∩ S := by

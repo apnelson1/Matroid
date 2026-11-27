@@ -4,13 +4,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.ThetaSphere
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
 public import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
 
-/-!
-# Polygonal crosscuts
-
-A polygonal arc across a complementary region of a polygonal circuit splits that region into
-two regions. Two disjoint crosscuts of the same region cannot have alternating endpoints.
--/
-
 open Function Set Topology
 
 public noncomputable section
@@ -18,7 +11,6 @@ public noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [Fact (Module.finrank ℝ V = 2)] {s t s₁ s₂ t₁ t₂ : V}
 
-/-- A polygonal crosscut splits a complementary region of a polygonal circuit into two regions. -/
 theorem IsCircuit.exists_two_regions_crosscut {C A : Set V} (hC : IsCircuit C)
     (hCpoly : IsSegmentFigure C) (hA : IsPrimitiveLink A s t) (hApoly : IsSegmentFigure A)
     {F : Set (OnePoint V)} {q : OnePoint V}
@@ -174,7 +166,6 @@ theorem IsCircuit.exists_two_regions_crosscut {C A : Set V} (hC : IsCircuit C)
     rw [hWfront 0, hfront0]
     exact mem_image_of_mem _ (Or.inr hx.1)
 
-/-- Two disjoint crosscuts of the same polygonal region cannot have alternating endpoints. -/
 theorem IsCircuit.not_alternating_crosscut {C A B : Set V} (hC : IsCircuit C)
     (hCpoly : IsSegmentFigure C) (hA : IsPrimitiveLink A s₁ s₂)
     (hApoly : IsSegmentFigure A) (hB : IsPrimitiveLink B t₁ t₂) (hs₁₂ : s₁ ≠ s₂)

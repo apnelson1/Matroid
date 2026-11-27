@@ -3,14 +3,10 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Separation.Regular
 
-/-! # Compact connected sets -/
-
 @[expose] public section
 
 open Set Topology Filter
 
-/-- A Hausdorff space is totally separated if the complement of one point is
-locally compact and totally disconnected. -/
 theorem totallySeparatedSpace_of_isTotallyDisconnected_compl_singleton
     {X : Type*} [TopologicalSpace X] [T2Space X]
     (p : X) [LocallyCompactSpace ({p}ᶜ : Set X)]
@@ -39,8 +35,6 @@ theorem totallySeparatedSpace_of_isTotallyDisconnected_compl_singleton
       exact ⟨Uᶜ, hU.compl, hxU, by simpa using hyU⟩
     · exact hsep hx hxy)
 
-/-- A decreasing directed intersection of compact closed preconnected sets is preconnected.
-Empty members and an empty intersection are allowed. -/
 theorem isPreconnected_iInter_of_directed_isCompact_isClosed {X ι : Type*}
     [TopologicalSpace X] [NormalSpace X] [Nonempty ι] {C : ι → Set X}
     (hd : Directed (· ⊇ ·) C) (hc : ∀ i, IsCompact (C i))
@@ -64,8 +58,6 @@ theorem isPreconnected_iInter_of_directed_isCompact_isClosed {X ι : Type*}
     exact (hab hx).resolve_left fun hxa ↦
       huv.notMem_of_mem_left (hau hxa) (hi (mem_iInter.mp hx i))
 
-/-- Adjoining one point to a closed totally disconnected set preserves total
-disconnectedness in a T1 space. -/
 theorem IsTotallyDisconnected.insert_of_isClosed {X : Type*} [TopologicalSpace X] [T1Space X]
     {V : Set X} (hV : IsTotallyDisconnected V) (hc : IsClosed V) (x : X) :
     IsTotallyDisconnected (insert x V) := by
@@ -78,8 +70,6 @@ theorem IsTotallyDisconnected.insert_of_isClosed {X : Type*} [TopologicalSpace X
   exact hside.elim (fun h ↦ (subsingleton_singleton (a := x)).anti h)
     (fun h ↦ hV C h hconn)
 
-/-- A filter with a basis of preconnected sets has a preconnected set of cluster points
-in a compact Hausdorff space. -/
 theorem Filter.HasBasis.isPreconnected_setOf_clusterPt {X ι : Type*}
     [TopologicalSpace X] [CompactSpace X] [T2Space X]
     {F : Filter X} {p : ι → Prop} {s : ι → Set X} (hb : F.HasBasis p s)
@@ -100,8 +90,6 @@ theorem Filter.HasBasis.isPreconnected_setOf_clusterPt {X ι : Type*}
   · exact fun _ ↦ isClosed_closure
   · exact fun i ↦ (hc i i.2).closure
 
-/-- A compact totally disconnected subset of a nontrivial connected Hausdorff space
-has empty interior. -/
 theorem IsTotallyDisconnected.interior_eq_empty_of_isCompact {X : Type*}
     [TopologicalSpace X] [T2Space X] [PreconnectedSpace X] [Nontrivial X]
     {V : Set X} (hV : IsTotallyDisconnected V) (hc : IsCompact V) :
@@ -129,8 +117,6 @@ theorem IsTotallyDisconnected.interior_eq_empty_of_isCompact {X : Type*}
   obtain ⟨x, y, hxy⟩ := exists_pair_ne X
   exact hxy (hV univ hsub isPreconnected_univ (mem_univ x) (mem_univ y))
 
-/-- A neighborhood of a component in a compact Hausdorff space contains a clopen
-neighborhood of that component. -/
 theorem exists_isClopen_between_component {X : Type*} [TopologicalSpace X]
     [T2Space X] [CompactSpace X] (x : X) {U : Set X}
     (hU : IsOpen U) (hsub : connectedComponent x ⊆ U) :
@@ -146,8 +132,6 @@ theorem exists_isClopen_between_component {X : Type*} [TopologicalSpace X]
     (fun s : N ↦ s.property.1.isClosed) (hU.mem_nhdsSet.mpr hi)
   exact ⟨s.val, s.property.1, s.property.2, hs⟩
 
-/-- Every component of a proper compact subset of a preconnected Hausdorff space
-meets the frontier of the subset. -/
 theorem IsCompact.component_meets_frontier {X : Type*} [TopologicalSpace X]
     [T2Space X] [PreconnectedSpace X]
     {A : Set X} (hA : IsCompact A) (hproper : A ≠ univ) (x : A) :
@@ -180,8 +164,6 @@ theorem IsCompact.component_meets_frontier {X : Type*} [TopologicalSpace X]
   rw [← hall]
   exact Subtype.coe_image_subset A W
 
-/-- A compact subset with finite frontier in a preconnected Hausdorff space has
-finitely many connected components. -/
 theorem IsCompact.finite_connectedComponents_of_finite_frontier {X : Type*}
     [TopologicalSpace X] [T2Space X] [PreconnectedSpace X] {A : Set X}
     (hA : IsCompact A) (hf : (frontier A).Finite) :
@@ -201,8 +183,6 @@ theorem IsCompact.finite_connectedComponents_of_finite_frontier {X : Type*}
     exact ⟨y, hyf, ConnectedComponents.coe_eq_coe'.mpr hy⟩
   exact Set.finite_univ_iff.mp (heq ▸ hfinite.image ConnectedComponents.mk)
 
-/-- Finite-frontier compact neighborhoods imply local connectedness in a preconnected
-Hausdorff space. No compactness or countability of the whole space is required. -/
 theorem locallyConnectedSpace_of_compact_finite_frontier_basis {X : Type*}
     [TopologicalSpace X] [T2Space X] [PreconnectedSpace X]
     (hb : ∀ (x : X) (U : Set X), U ∈ 𝓝 x →
@@ -226,7 +206,6 @@ theorem locallyConnectedSpace_of_compact_finite_frontier_basis {X : Type*}
     isPreconnected_connectedComponent.image _ continuous_subtypeVal.continuousOn,
     (Subtype.coe_image_subset A _).trans hWU⟩
 
-/-- The finite-frontier neighborhood criterion in a compact Hausdorff space. -/
 theorem locallyConnectedSpace_of_finite_frontier_basis {X : Type*}
     [TopologicalSpace X] [T2Space X] [CompactSpace X] [PreconnectedSpace X]
     (hb : ∀ (x : X) (U : Set X), U ∈ 𝓝 x →
@@ -237,8 +216,6 @@ theorem locallyConnectedSpace_of_finite_frontier_basis {X : Type*}
   obtain ⟨W, ho, hx, hs, hf⟩ := hb x U hU
   exact ⟨W, ho, hx, hs, isClosed_closure.isCompact, hf⟩
 
-/-- Compact Hausdorff preconnected subspaces inherit local connectedness from an ambient
-finite-frontier neighborhood basis at their points. Separation is needed only on the subspace. -/
 theorem IsCompact.locallyConnectedSpace_of_finite_frontier_basis {X : Type*}
     [TopologicalSpace X] {K : Set X} [T2Space K] (hc : IsCompact K)
     (hk : IsPreconnected K)
@@ -257,8 +234,6 @@ theorem IsCompact.locallyConnectedSpace_of_finite_frontier_basis {X : Type*}
   · exact (hf.preimage Subtype.val_injective.injOn).subset
       (continuous_subtypeVal.frontier_preimage_subset W)
 
-/-- Locally compact locally connected regular spaces have arbitrarily small compact
-connected neighborhoods. -/
 theorem exists_isCompact_isConnected_mem_nhds {X : Type*} [TopologicalSpace X]
     [RegularSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X]
     (x : X) {U : Set X} (hU : U ∈ 𝓝 x) :
@@ -273,8 +248,6 @@ theorem exists_isCompact_isConnected_mem_nhds {X : Type*} [TopologicalSpace X]
     hc.of_isClosed_subset isClosed_closure (closure_mono hWV), hw.closure,
     (closure_mono hWV).trans (hVO.trans hOU)⟩
 
-/-- Any two points of a locally compact locally connected preconnected regular space
-lie in a compact connected set. -/
 theorem exists_isCompact_isConnected_pair {X : Type*} [TopologicalSpace X]
     [RegularSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X] [PreconnectedSpace X]
     (a b : X) : ∃ K : Set X, IsCompact K ∧ IsConnected K ∧ a ∈ K ∧ b ∈ K := by
@@ -326,8 +299,6 @@ private theorem exists_minimal_compact_connector_univ {X : Type*} [TopologicalSp
   · exact ⟨L, subset_rfl, h⟩
   · exact ⟨M, h, subset_rfl⟩
 
-/-- A compact Hausdorff preconnected set contains a minimal compact preconnected set
-containing two prescribed endpoints. The endpoints may coincide. -/
 theorem IsCompact.exists_minimal_isPreconnected_pair {X : Type*} [TopologicalSpace X]
     {K : Set X} [T2Space K] (hc : IsCompact K) (hk : IsPreconnected K)
     {a b : X} (ha : a ∈ K) (hb : b ∈ K) :

@@ -10,16 +10,6 @@ import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
 import Matroid.MiniTauCeti.JCT.Topology.Circle
 
-/-!
-# Local stars of polygonal primitive links
-
-Polygonality is a property of the set, expressed by `IsSegmentFigure`. Primitiveness is expressed
-by `IsPrimitiveLink`, independently of any polygonal parametrization. Small neighborhoods have
-one radius at an arc endpoint and two radii at every other point, including a loop's basepoint.
-
-The segment-figure theorem supplies the star. The arc topology determines its radius count.
--/
-
 @[expose] public section
 
 open Set Metric Function unitInterval
@@ -213,9 +203,6 @@ private lemma exists_star_two (hL : IsPrimitiveLink L a b) (hpoly : IsSegmentFig
 
 namespace IsPrimitiveLink
 
-/-- At every point of a polygonal primitive link, all sufficiently small closed balls cut out a
-star. There is one radius at either endpoint of an arc and two everywhere else. In particular,
-every point of a loop has two radii, including its specified basepoint. -/
 theorem exists_local_star (hL : IsPrimitiveLink L a b) (hpoly : IsSegmentFigure L) (hp : p ∈ L) :
     ∃ r₀ > 0, ∀ r, 0 < r → r ≤ r₀ → ∃ Y : Finset V,
       Y.card = (if a ≠ b ∧ p ∈ ({a, b} : Set V) then 1 else 2) ∧
@@ -235,8 +222,6 @@ theorem exists_local_star (hL : IsPrimitiveLink L a b) (hpoly : IsSegmentFigure 
   apply exists_star_two hL hpoly hp
   tauto
 
-/-- Every sufficiently small closed ball about an arc endpoint meets the link in exactly one
-radius. The endpoint on the sphere is unique. -/
 theorem exists_local_star_one (hL : IsPrimitiveLink L a b) (hab : a ≠ b)
     (hpoly : IsSegmentFigure L) :
     ∃ r₀ > 0, ∀ r, 0 < r → r ≤ r₀ → ∃! y,
@@ -254,8 +239,6 @@ theorem exists_local_star_one (hL : IsPrimitiveLink L a b) (hab : a ≠ b)
   exact eq_of_mem_segment_of_mem_sphere a hr hy
     (heq' ▸ (hzseg.symm ▸ right_mem_segment ℝ a z)) hz
 
-/-- Every sufficiently small closed ball about a nonendpoint point, or any point of a loop,
-meets a polygonal primitive link in exactly two radii. -/
 theorem exists_local_star_two (hL : IsPrimitiveLink L a b) (hpoly : IsSegmentFigure L)
     (hp : p ∈ L) (htwo : a = b ∨ p ∉ ({a, b} : Set V)) :
     ∃ r₀ > 0, ∀ r, 0 < r → r ≤ r₀ → ∃ Y : Finset V, Y.card = 2 ∧
@@ -265,7 +248,6 @@ theorem exists_local_star_two (hL : IsPrimitiveLink L a b) (hpoly : IsSegmentFig
   have h : ¬ (a ≠ b ∧ p ∈ ({a, b} : Set V)) := by tauto
   simpa only [ite_eq_right h] using hstar r hr hle
 
-/-- The two-radius neighborhood can be chosen below any prescribed positive scale. -/
 theorem exists_local_star_two_le (hL : IsPrimitiveLink L a b) (hpoly : IsSegmentFigure L)
     (hp : p ∈ L) (htwo : a = b ∨ p ∉ ({a, b} : Set V)) {ε : ℝ} (hε : 0 < ε) :
     ∃ r, 0 < r ∧ r ≤ ε ∧ ∃ Y : Finset V, Y.card = 2 ∧ ↑Y ⊆ sphere p r ∧

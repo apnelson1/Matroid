@@ -11,14 +11,6 @@ import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
 import Matroid.MiniTauCeti.JCT.Topology.PlanarRetract
 
-/-!
-# Compact Janiszewski separation
-
-Two compact subsets of a real normed plane with preconnected intersection cannot jointly
-separate points that neither separates. The complex-plane proof characterizes complementary
-components by continuous logarithms of two-point quotients.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -59,7 +51,6 @@ private theorem mem_component_of_log_of_bounded {K : Set ℂ} (hK : IsClosed K)
     hbounded hfix x
   exact hzero z (add_right_cancel (show g z + x = 0 + x by simpa using hz))
 
-/-- The two-point logarithm criterion for a compact subset of the complex plane. -/
 theorem mem_connectedComponentIn_compl_iff_exists_log {K : Set ℂ} (hK : IsCompact K)
     {x y : ℂ} (hx : x ∉ K) (hy : y ∉ K) :
     y ∈ connectedComponentIn Kᶜ x ↔
@@ -88,7 +79,6 @@ theorem mem_connectedComponentIn_compl_iff_exists_log {K : Set ℂ} (hK : IsComp
     have hyx := mem_component_of_log_of_bounded hK.isClosed hy hx (-F) hlog' hb'
     exact hxy ((connectedComponentIn_eq hyx) ▸ mem_connectedComponentIn hy)
 
-/-- Compact Janiszewski separation in the complex plane, including points in the obstacles. -/
 theorem connectedComponentIn_compl_union {A B : Set ℂ} (hA : IsCompact A)
     (hB : IsCompact B) (hAB : IsPreconnected (A ∩ B)) (x : ℂ) :
     connectedComponentIn (A ∪ B)ᶜ x =
@@ -112,9 +102,6 @@ end Complex
 
 namespace IsCompact
 
-/-- **Compact Janiszewski separation.** For two compact subsets of a real normed plane
-with preconnected intersection, each component of the complement of their union is the
-intersection of the corresponding complementary components. -/
 theorem connectedComponentIn_compl_union {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Fact (Module.finrank ℝ E = 2)]
     {A B : Set E} (hA : IsCompact A) (hB : IsCompact B)
@@ -133,7 +120,6 @@ theorem connectedComponentIn_compl_union {E : Type*}
   rw [← image_inter e.injective]
   exact hAB.image e e.continuous.continuousOn
 
-/-- The pointwise form of compact Janiszewski separation, with no outside-point premises. -/
 theorem mem_connectedComponentIn_compl_union_iff {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Fact (Module.finrank ℝ E = 2)]
     {A B : Set E} (hA : IsCompact A) (hB : IsCompact B)

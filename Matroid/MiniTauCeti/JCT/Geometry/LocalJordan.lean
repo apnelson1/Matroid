@@ -5,13 +5,6 @@ public import Matroid.MiniTauCeti.JCT.Topology.ArcInBall
 public import Matroid.MiniTauCeti.JCT.Topology.JordanCurve
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
 
-/-!
-# Small Jordan circuits through an arc germ
-
-An interior point of an arbitrary planar primitive link lies on arbitrarily small compact
-circuits with the same carrier germ. The original link is not assumed polygonal.
--/
-
 @[expose] public section
 
 open Set Topology TopologicalSpace Filter Function Metric
@@ -19,7 +12,6 @@ open Set Topology TopologicalSpace Filter Function Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] {L : Set E} {x y p : E}
 
-/-- Complete a local arc germ to a compact Jordan circuit in any prescribed neighborhood. -/
 theorem IsPrimitiveLink.exists_small_circuit (hL : IsPrimitiveLink L x y)
     (hp : p ∈ L \ {x, y}) {N : Set E} (hN : N ∈ 𝓝 p) :
     ∃ C, IsCircuit C ∧ IsCompact C ∧ C ⊆ N ∧ p ∈ C ∧ C =ᶠ[𝓝 p] L := by

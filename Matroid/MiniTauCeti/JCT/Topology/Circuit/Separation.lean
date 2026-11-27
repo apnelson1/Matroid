@@ -8,26 +8,16 @@ import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
 import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Intrinsic separation
-
-Two distinct points separate two further points when the latter lie in different connected
-components of their two-point deletion. This relation is defined for arbitrary sets, and its
-transport under homeomorphisms of carriers does not require the circuit conditions.
--/
-
 @[expose] public section
 
 open Set Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set X}
 
-/-- Unoriented separation, defined without choosing a circular order. -/
 def IsCircuit.Separates (S : Set X) (a b c d : X) : Prop :=
   a ∈ S ∧ b ∈ S ∧ a ≠ b ∧ c ∈ S \ {a, b} ∧ d ∈ S \ {a, b} ∧
     connectedComponentIn (S \ {a, b}) c ≠ connectedComponentIn (S \ {a, b}) d
 
-/-- On a circuit, strict clopen separation forces a valid distinct deleted pair. -/
 theorem IsCircuit.separates_iff_cutPoint_separates (hS : IsCircuit S) (a b c d : X) :
     IsCircuit.Separates S a b c d ↔ CutPoint.Separates S {a, b} c d := by
   let : Finite (ConnectedComponents ↥(S \ {a, b})) :=
@@ -43,19 +33,16 @@ theorem IsCircuit.separates_iff_cutPoint_separates (hS : IsCircuit S) (a b c d :
     exact ⟨hvalid.1, hvalid.2.1, hvalid.2.2,
       CutPoint.separates_iff_connectedComponentIn_ne.mp h⟩
 
-/-- Exchanging the two deleted points preserves separation. -/
 theorem IsCircuit.separates_swap_left (a b c d : X) :
     IsCircuit.Separates S a b c d ↔ IsCircuit.Separates S b a c d := by
   simp only [Separates, pair_comm b a]
   tauto
 
-/-- Exchanging the two separated points preserves separation. -/
 theorem IsCircuit.separates_swap_right (a b c d : X) :
     IsCircuit.Separates S a b c d ↔ IsCircuit.Separates S a b d c := by
   simp only [Separates]
   tauto
 
-/-- An embedding preserves and reflects separation, without any circuit hypothesis. -/
 theorem Topology.IsEmbedding.separates_image {f : X → Y} (hf : IsEmbedding f)
     (a b c d : X) :
     IsCircuit.Separates (f '' S) (f a) (f b) (f c) (f d) ↔
@@ -65,12 +52,10 @@ theorem Topology.IsEmbedding.separates_image {f : X → Y} (hf : IsEmbedding f)
   simp only [hf.injective.mem_set_image, ne_eq, hf.injective.eq_iff,
     ← hf.image_connectedComponentIn, (image_injective.mpr hf.injective).eq_iff]
 
-/-- Separation on a carrier is separation on its universe subtype. -/
 theorem IsCircuit.separates_iff_subtype (a b c d : ↥S) :
     IsCircuit.Separates S a b c d ↔ IsCircuit.Separates univ a b c d := by
   simpa using IsEmbedding.subtypeVal.separates_image (S := (univ : Set ↥S)) a b c d
 
-/-- Only the topology of the carrier is needed for transport of carrier points. -/
 theorem IsCircuit.separates_image_iff {f : X → Y}
     (hf : IsEmbedding (fun x : ↥S ↦ f x)) (a b c d : ↥S) :
     IsCircuit.Separates (f '' S) (f a) (f b) (f c) (f d) ↔
@@ -78,7 +63,6 @@ theorem IsCircuit.separates_image_iff {f : X → Y}
   rw [IsCircuit.separates_iff_subtype]
   simpa only [image_univ, ← image_eq_range] using hf.separates_image (S := univ) a b c d
 
-/-- Separation depends only on the topology of the carrier. -/
 theorem separates_iff_of_homeomorph {T : Set Y} (e : ↥S ≃ₜ ↥T) (a b c d : ↥S) :
     IsCircuit.Separates S a b c d ↔ IsCircuit.Separates T (e a) (e b) (e c) (e d) := by
   rw [IsCircuit.separates_iff_subtype, IsCircuit.separates_iff_subtype]
@@ -116,12 +100,10 @@ private theorem IsCircuit.separates_exchange (hS : IsCircuit S) {a b c d : X}
     (show c ∈ F ∪ {c, d} from Or.inr (Or.inl rfl)) hsub
   exact hne (connectedComponentIn_eq (hmax (Or.inr (Or.inr rfl))))
 
-/-- The two pairs in a separation relation can be exchanged. -/
 theorem IsCircuit.separates_comm (hS : IsCircuit S) (a b c d : X) :
     IsCircuit.Separates S a b c d ↔ IsCircuit.Separates S c d a b :=
   ⟨hS.separates_exchange, hS.separates_exchange⟩
 
-/-- Every pair of distinct circuit points is separated by another pair. -/
 theorem IsCircuit.exists_separating_pair (hS : IsCircuit S)
     {a b : X} (ha : a ∈ S) (hb : b ∈ S) (hab : a ≠ b) :
     ∃ c d, IsCircuit.Separates S c d a b := by
@@ -132,7 +114,6 @@ theorem IsCircuit.exists_separating_pair (hS : IsCircuit S)
     (hS.pair_puncture_not_isPreconnected ha hb hab) c
   exact ⟨c, d, hS.separates_exchange ⟨ha, hb, hab, hc, hd, hne⟩⟩
 
-/-- The carrier of an intrinsic circuit is Hausdorff, without an ambient separation assumption. -/
 theorem IsCircuit.t2Space (hS : IsCircuit S) : T2Space ↥S := by
   have hK := isCircuit_iff_subtype.mp hS
   refine ⟨fun x y hxy ↦ ?_⟩

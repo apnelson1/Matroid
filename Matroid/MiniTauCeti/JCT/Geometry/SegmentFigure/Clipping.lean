@@ -4,14 +4,6 @@ public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 public import Matroid.GraphTheory.GraphTopology.Subset
 
-/-!
-# Convex clipping of segment figures
-
-Intersecting a figure with a closed convex set preserves segment figures. For an arbitrary
-convex set the same statement holds after taking closure; the clipped intervals can have
-missing endpoints before closure.
--/
-
 @[expose] public section
 
 open Set
@@ -45,8 +37,6 @@ theorem inter_convex (hS : IsSegmentFigure S) (hC : Convex ℝ C) (hc : IsClosed
 end IsSegmentFigure
 
 omit [T2Space V] in
-/-- Relative closure of a difference is a figure when the left figure is Hausdorff.
-Only the intersection with the right figure enters the common presentation. -/
 theorem IsSegmentFigure.relativeClosure_sdiff [T2Space S] {T : Set V}
     (hS : IsSegmentFigure S) (hT : IsSegmentFigure T) :
     IsSegmentFigure (S ∩ closure (S \ T)) := by
@@ -70,7 +60,6 @@ theorem IsSegmentFigure.relativeClosure_sdiff [T2Space S] {T : Set V}
     tauto
   simpa only [U, Bool.false_eq_true, ↓reduceIte, hdiff] using h
 
-/-- Deleting a figure may remove endpoints, but closing the result restores a segment figure. -/
 theorem IsSegmentFigure.closure_sdiff {T : Set V} (hS : IsSegmentFigure S)
     (hT : IsSegmentFigure T) : IsSegmentFigure (closure (S \ T)) := by
   have hsub : closure (S \ T) ⊆ S := closure_minimal sdiff_subset hS.isClosed

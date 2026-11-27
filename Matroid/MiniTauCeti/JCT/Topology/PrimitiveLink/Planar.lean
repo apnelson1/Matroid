@@ -9,13 +9,6 @@ import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Matroid.MiniTauCeti.JCT.Geometry.LocalJordan
 import Matroid.MiniTauCeti.JCT.Topology.JordanLocalSides
 
-/-!
-# Local sides and crossing symmetry of planar primitive links
-
-Arbitrary primitive links, including loops, have two connected local sides at each interior
-point. At an isolated interior contact, a boundary crossing is symmetric in the two links.
--/
-
 @[expose] public section
 
 open Set Topology TopologicalSpace Filter Function Metric
@@ -23,8 +16,6 @@ open Set Topology TopologicalSpace Filter Function Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] {S T L U : Set E} {a b x y p : E}
 
-/-- An interior point of a planar primitive link has arbitrarily small open neighborhoods
-partitioned into two connected open sides, both incident at every link point in the neighborhood. -/
 theorem IsPrimitiveLink.exists_local_partition_frontier (hL : IsPrimitiveLink L x y)
     (hp : p ∈ L \ {x, y}) {N : Set E} (hN : N ∈ 𝓝 p) :
     ∃ W U V : Set E, IsOpen W ∧ p ∈ W ∧ W ⊆ N ∧
@@ -83,8 +74,6 @@ private theorem exists_component_germ_of_not_crossing {J : Set E}
     rw [← hJ.inside_eq_connectedComponentIn hc hq]
     exact (hz hzS).resolve_right (fun h ↦ hzcl (subset_closure ⟨hzS.1, h⟩))
 
-/-- Boundary crossing at an isolated contact in the interiors of two planar primitive links
-is symmetric. Only the germs of the intersection and of the witnessing frontier are prescribed. -/
 theorem IsPrimitiveLink.exists_reverse_boundaryCrossing
     (hS : IsPrimitiveLink S a b) (hT : IsPrimitiveLink T x y)
     (hpS : p ∈ S \ {a, b}) (hpT : p ∈ T \ {x, y})

@@ -4,7 +4,7 @@ public import Matroid.GraphTheory.HypergraphLike.Hom
 public import Matroid.GraphTheory.HypergraphLike.Subgraph
 public import Matroid.GraphTheory.HypergraphLike.Compatibility
 
-open Set Function HypergraphLike
+open Set Function HypergraphLike Set.Notation
 
 public section
 
@@ -26,9 +26,9 @@ structure GraphModel (ν ι ε : Type*) where
   /-- The predicate whether an incidence is a target. -/
   IsTarget (i : ι) : Prop
   /-- An incidence is used exactly when it is a source or target. -/
-  mem_incs_iff ⦃i⦄ : i ∈ incs ↔ IsSource i ∨ IsTarget i
+  mem_incs_iff' ⦃i⦄ : i ∈ incs ↔ IsSource i ∨ IsTarget i
 
-variable {ν ι ε : Type*}
+variable {ν ι ε : Type*} {G H : GraphModel ν ι ε} {i : ι} {e : ε} {v : ν} {k : ℕ}
 
 namespace GraphModel
 
@@ -40,7 +40,10 @@ instance (G : GraphModel ν ι ε) : HypergraphLike ν ι ε G where
   attach' := G.attach'
   IsSource := G.IsSource
   IsTarget := G.IsTarget
-  mem_incs_iff := G.mem_incs_iff
+  mem_incs_iff := G.mem_incs_iff'
+
+lemma mem_incs_iff (G : GraphModel ν ι ε) ⦃i⦄ : i ∈ I(G) ↔ G.IsSource i ∨ G.IsTarget i :=
+  G.mem_incs_iff' (i := i)
 
 lemma ext' {G H : GraphModel ν ι ε}
     (ha : ∀ (i) (hG : i ∈ G.incs) (hH : i ∈ H.incs), (G.attach' ⟨i, hG⟩ : ν) = H.attach' ⟨i, hH⟩)
@@ -49,7 +52,7 @@ lemma ext' {G H : GraphModel ν ι ε}
     (hi : G.verts = H.verts) (he : G.edges = H.edges) : G = H := by
   have hincs : G.incs = H.incs := by
     ext i
-    rw [G.mem_incs_iff, H.mem_incs_iff, hs, ht]
+    rw [G.mem_incs_iff', H.mem_incs_iff', hs, ht]
   cases G
   cases H
   cases hi
@@ -97,7 +100,7 @@ def empty (ν ι ε : Type*) : GraphModel ν ι ε where
   attach' i := i.prop.elim
   IsSource _ := False
   IsTarget _ := False
-  mem_incs_iff := by simp
+  mem_incs_iff' := by simp
 
 @[simp, grind =] lemma empty_verts {ν ι ε : Type*} : V(empty ν ι ε) = ∅ := by rfl
 @[simp, grind =] lemma empty_edges {ν ι ε : Type*} : E(empty ν ι ε) = ∅ := by rfl
@@ -111,6 +114,116 @@ instance : OrderBot (GraphModel ν ι ε) where
 @[simp, grind =] lemma bot_edges {ν ι ε : Type*} : E((⊥ : GraphModel ν ι ε)) = ∅ := by rfl
 @[simp, grind =] lemma bot_incs {ν ι ε : Type*} : I((⊥ : GraphModel ν ι ε)) = ∅ := by rfl
 
+
+/-! ### Duality -/
+
+@[expose, simps]
+def dual (G : GraphModel ν ι ε) : GraphModel ε ι ν where
+  verts := E(G)
+  edges := V(G)
+  incs := I(G)
+  edgeMap' := G.attach'
+  attach' := G.edgeMap'
+  IsSource := G.IsTarget
+  IsTarget := G.IsSource
+  mem_incs_iff' := by grind [G.mem_incs_iff]
+
+@[grind =]
+lemma verts_dual (G : GraphModel ν ι ε) : V(G.dual) = E(G) := rfl
+
+@[grind =]
+lemma incs_dual (G : GraphModel ν ι ε) : I(G.dual) = I(G) := rfl
+
+@[grind =]
+lemma edges_dual (G : GraphModel ν ι ε) : E(G.dual) = V(G) := rfl
+
+@[simp]
+lemma edgeMap_dual [Nonempty ν] (G : GraphModel ν ι ε) (i : ι) :
+    edgeMap G.dual i = attach G i := rfl
+
+@[simp]
+lemma attach_dual [Nonempty ε] (G : GraphModel ν ι ε) (i : ι) :
+    attach G.dual i = edgeMap G i := rfl
+
+@[simp]
+lemma dual_dual (G : GraphModel ν ι ε) : G.dual.dual = G := rfl
+
+@[simp]
+lemma mem_incVerts_dual : e ∈ incVerts G.dual v ↔ v ∈ incVerts G e := mem_incEdges (G := G)
+
+lemma dual_bijective : Bijective (dual : GraphModel ν ι ε → _) :=
+  ⟨LeftInverse.injective dual_dual, RightInverse.surjective dual_dual⟩
+
+@[simp]
+lemma dual_inj : G.dual = H.dual ↔ G = H := dual_bijective.injective.eq_iff
+
+@[simp]
+lemma degree_dual (G : GraphModel ν ι ε) (e : ε) : degree G.dual e = order G e := rfl
+
+@[simp]
+lemma order_dual (G : GraphModel ν ι ε) (v : ν) : order G.dual v = degree G v := rfl
+
+@[simp]
+lemma isUniform_dual : IsUniform G.dual k ↔ IsRegular G k := Iff.rfl
+
+@[simp]
+lemma isRegular_dual : IsRegular G.dual k ↔ IsUniform G k := Iff.rfl
+
+variable {W J F V I E : Type*}
+
+def comap (f : J → I) (G : GraphModel V I E) : GraphModel V J E where
+  verts := V(G)
+  incs := f ⁻¹' I(G)
+  edges := E(G)
+  edgeMap' j := G.edgeMap' ⟨f j, j.prop⟩
+  attach' j := G.attach' ⟨f j, j.prop⟩
+  IsSource := G.IsSource ∘ f
+  IsTarget := G.IsTarget ∘ f
+  mem_incs_iff' := by grind [G.mem_incs_iff]
+
+def vertexMap (f : V → W) (G : GraphModel V I E) : GraphModel W I E where
+  verts := f '' V(G)
+  incs := I(G)
+  edges := E(G)
+  edgeMap' := G.edgeMap'
+  attach' i := ⟨f (G.attach' i), by use (G.attach' i); simp⟩
+  IsSource := G.IsSource
+  IsTarget := G.IsTarget
+  mem_incs_iff' := by grind [G.mem_incs_iff]
+
+def edgeMap (f : E → F) (G : GraphModel V I E) : GraphModel V I F where
+  verts := V(G)
+  incs := I(G)
+  edges := f '' E(G)
+  edgeMap' i := ⟨f (G.edgeMap' i), by use (G.edgeMap' i); simp⟩
+  attach' := G.attach'
+  IsSource := G.IsSource
+  IsTarget := G.IsTarget
+  mem_incs_iff' := by grind [G.mem_incs_iff]
+
+def induce (X : Set V) (G : GraphModel V I E) : GraphModel V I E := by
+  let S : Set I := Subtype.val '' G.attach' ⁻¹' (V(G) ↓∩ X)
+  have mem_original {i : I} (hi : i ∈ S) : i ∈ I(G) := by
+    obtain ⟨j, _, rfl⟩ := hi
+    exact j.prop
+  refine
+    { verts := X
+      edges := E(G)
+      incs := S
+      edgeMap' i := G.edgeMap' ⟨i, mem_original i.prop⟩
+      attach' i := ⟨G.attach' ⟨i, mem_original i.prop⟩, ?_⟩
+      IsSource i := i ∈ S ∧ G.IsSource i
+      IsTarget i := i ∈ S ∧ G.IsTarget i
+      mem_incs_iff' i := ?_ }
+  · obtain ⟨j, hj, hji⟩ := i.prop
+    obtain rfl : (⟨i.val, mem_original i.prop⟩ : I(G)) = j := Subtype.ext hji.symm
+    exact hj
+  rw [← and_or_left, ← G.mem_incs_iff]
+  exact ⟨fun hi ↦ ⟨hi, mem_original hi⟩, And.left⟩
+
+def restrict (F : Set E) (G : GraphModel V I E) : GraphModel V I E :=
+  (G.dual.induce F).dual
+
 end GraphModel
 
 def HypergraphLike.toModel {Gr : Type*} (G : Gr) [HypergraphLike ν ι ε G] : GraphModel ν ι ε where
@@ -121,7 +234,7 @@ def HypergraphLike.toModel {Gr : Type*} (G : Gr) [HypergraphLike ν ι ε G] : G
   attach' := attach'
   IsSource := IsSource (G := G)
   IsTarget := IsTarget (G := G)
-  mem_incs_iff := mem_incs_iff
+  mem_incs_iff' := mem_incs_iff
 
 def HypergraphLike.toModelIso {Gr : Type*} (G : Gr) [HypergraphLike ν ι ε G] :
     Iso (HypergraphLike.toModel G) G :=

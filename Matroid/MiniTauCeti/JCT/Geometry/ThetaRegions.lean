@@ -13,13 +13,6 @@ import Matroid.MiniTauCeti.JCT.Geometry.StarComponents
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Regions
 
-/-!
-# Polygonal theta regions
-
-Local stars exhaust the complementary components supplied by pair separation.
-Polygonal Jordan separation then supplies the hypotheses of that conditional result.
--/
-
 @[expose] public section
 
 open Set Topology Function Metric
@@ -159,7 +152,6 @@ private theorem component_eq_region (A : Fin 3 → Set V) (hab : a ≠ b)
       ⟨p, hp, mem_ball_self hr⟩
     exact ⟨j.1, hj⟩
 
-/-- Every complementary component is a unique member of the supplied candidate family. -/
 theorem existsUnique_region_eq_component (A : Fin 3 → Set V) (hab : a ≠ b)
     (hA : ∀ i, IsPrimitiveLink (A i) a b) (hpoly : ∀ i, IsSegmentFigure (A i))
     (hmeet : Pairwise fun i j ↦ A i ∩ A j = {a, b}) (W : Fin 3 → Set V)
@@ -178,7 +170,6 @@ theorem existsUnique_region_eq_component (A : Fin 3 → Set V) (hab : a ≠ b)
   obtain ⟨i, hi⟩ := component_eq_region A hab hA hpoly hmeet W hcomp hd hfront hz
   exact ⟨i, hi, fun j hj ↦ hinj (hj.symm.trans hi)⟩
 
-/-- Polygonality makes the supplied candidate components exhaust the complement. -/
 theorem iUnion_regions_eq_compl (A : Fin 3 → Set V) (hab : a ≠ b)
     (hA : ∀ i, IsPrimitiveLink (A i) a b) (hpoly : ∀ i, IsSegmentFigure (A i))
     (hmeet : Pairwise fun i j ↦ A i ∩ A j = {a, b}) (W : Fin 3 → Set V)
@@ -195,7 +186,6 @@ theorem iUnion_regions_eq_compl (A : Fin 3 → Set V) (hab : a ≠ b)
     obtain ⟨i, hi, -⟩ := existsUnique_region_eq_component A hab hA hpoly hmeet W hcomp hfront hz
     exact mem_iUnion.mpr ⟨i, hi ▸ mem_connectedComponentIn hz⟩
 
-/-- Polygonal local stars show that the three candidate components exhaust the complement. -/
 theorem regions_of_pair_separation (A : Fin 3 → Set V) (hab : a ≠ b)
     (hA : ∀ i, IsPrimitiveLink (A i) a b)
     (hpoly : ∀ i, IsSegmentFigure (A i))
@@ -216,7 +206,6 @@ theorem regions_of_pair_separation (A : Fin 3 → Set V) (hab : a ≠ b)
 
 variable {q : V}
 
-/-- Three polygonal primitive links meeting only at their common endpoints bound three regions. -/
 theorem regions (A : Fin 3 → Set V) (hab : a ≠ b)
     (hA : ∀ i, IsPrimitiveLink (A i) a b)
     (hpoly : ∀ i, IsSegmentFigure (A i))
@@ -242,7 +231,6 @@ theorem regions (A : Fin 3 → Set V) (hab : a ≠ b)
   simpa only [hset] using
     hC.exists_complement_regions_of_isSegmentFigure ((hpoly j).union (hpoly k))
 
-/-- A polygonal crosscut splits its prescribed complementary component into two regions. -/
 theorem crosscut_regions {J₁ J₂ A : Set V} (hab : a ≠ b)
     (hJ₁ : IsPrimitiveLink J₁ a b) (hJ₂ : IsPrimitiveLink J₂ a b)
     (hA : IsPrimitiveLink A a b) (hmeet : J₁ ∩ J₂ = {a, b})

@@ -9,20 +9,10 @@ import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
 import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Accessibility from arc nonseparation
-
-A separating compact circuit in a real normed vector space is accessible in every
-relative neighborhood from each component of its complement, provided embedded arcs do not
-separate the ambient space.
--/
-
 @[expose] public section
 
 open Set Topology TopologicalSpace Function unitInterval
 
-/-- Arc nonseparation makes every relative neighborhood of a separating compact circuit
-accessible from each complementary component by a polygonal primitive link. -/
 theorem IsCircuit.accessibility_of_arc_complements
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {C : Set X}
     (hC : IsCircuit C) (hcompact : IsCompact C) (hsep : ¬ IsPreconnected Cᶜ)

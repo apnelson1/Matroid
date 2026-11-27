@@ -6,13 +6,6 @@ public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.Path.Crossing
 
-/-!
-# Crossing parity and endpoint separation for primitive links
-
-The path-level theorem supplies parity. Primitivity discharges the unique-visit condition,
-including loops, and singleton frontier contact yields the endpoint separation criterion.
--/
-
 @[expose] public section
 
 open Set Function Topology Classical
@@ -21,14 +14,12 @@ namespace IsPrimitiveLink
 
 variable {X : Type*} [TopologicalSpace X] {L U : Set X} {x y p : X}
 
-/-- A primitive link avoiding a frontier has both endpoints on the same side. -/
 theorem iff_mem_of_disjoint_frontier (hL : IsPrimitiveLink L x y)
     (hdis : Disjoint L (frontier U)) : x ∈ U ↔ y ∈ U := by
   rcases hL.isConnected.isPreconnected.disjoint_frontier_iff.mp hdis with hi | ho
   · exact iff_of_true (interior_subset (hi hL.left_mem)) (interior_subset (hi hL.right_mem))
   · exact iff_of_false (interior_subset (ho hL.left_mem)) (interior_subset (ho hL.right_mem))
 
-/-- Primitive-link crossing parity depends only on the endpoint sides. -/
 theorem ncard_boundaryCrossings_mod_two [T2Space ↥L]
     (hL : IsPrimitiveLink L x y) (hf : (L ∩ frontier U).Finite)
     (hx : x ∉ frontier U) (hy : y ∉ frontier U) :
@@ -42,7 +33,6 @@ theorem ncard_boundaryCrossings_mod_two [T2Space ↥L]
   · exact (hx (by simpa using boundaryCrossings_subset_frontier L U hs)).elim
   · exact (hy (by simpa using boundaryCrossings_subset_frontier L U hs)).elim
 
-/-- At a unique frontier contact, crossing is equivalent to opposite endpoint sides. -/
 theorem mem_boundaryCrossings_iff_of_inter_eq_singleton [T2Space ↥L]
     (hL : IsPrimitiveLink L x y) (hinter : L ∩ frontier U = {p})
     (hx : x ∉ frontier U) (hy : y ∉ frontier U) :
@@ -68,7 +58,6 @@ theorem mem_boundaryCrossings_iff_of_inter_eq_singleton [T2Space ↥L]
     rw [heq, ncard_empty, ite_eq_right hxy] at hpar
     norm_num at hpar
 
-/-- A single boundary crossing separates the endpoints into different complement components. -/
 theorem not_mem_connectedComponentIn_compl_frontier [T2Space ↥L]
     (hL : IsPrimitiveLink L x y) (hinter : L ∩ frontier U = {p})
     (hx : x ∉ frontier U) (hy : y ∉ frontier U)
@@ -90,8 +79,6 @@ namespace Set.CrossesOnce
 
 variable {X : Type*} [TopologicalSpace X] {S L U : Set X} {x y : X}
 
-/-- A primitive link crossing a separating frontier once has endpoints on opposite sides.
-Only the frontier's local sides at the crossing need be preconnected. -/
 theorem not_iff_mem [T2Space ↥L] (h : CrossesOnce L S) (hL : IsPrimitiveLink L x y)
     (hfront : frontier U = S) (hx : x ∉ S) (hy : y ∉ S)
     (hlocal : ∀ p ∈ L ∩ S, PreconnectedSidesAt U p) :
@@ -103,8 +90,6 @@ theorem not_iff_mem [T2Space ↥L] (h : CrossesOnce L S) (hL : IsPrimitiveLink L
   rw [hcross, hinter]
   exact mem_singleton p
 
-/-- The endpoints of a link crossing once cannot lie in the same component of the frontier
-complement. No global component count is needed. -/
 theorem not_mem_connectedComponentIn_compl [T2Space ↥L]
     (h : CrossesOnce L S) (hL : IsPrimitiveLink L x y)
     (hfront : frontier U = S) (hx : x ∉ S) (hy : y ∉ S)
@@ -124,8 +109,6 @@ namespace IsPrimitiveLink
 
 variable {X : Type*} [TopologicalSpace X] {L U : Set X} {x y p : X}
 
-/-- Opposite endpoint sides and unique frontier contact give a single crossing, without any
-assumption on the local connectedness of the region. -/
 theorem crossesOnce_frontier_of_not_iff_mem [T2Space ↥L]
     (hL : IsPrimitiveLink L x y) (hinter : L ∩ frontier U = {p})
     (hx : x ∉ frontier U) (hy : y ∉ frontier U) (hxy : ¬ (x ∈ U ↔ y ∈ U)) :

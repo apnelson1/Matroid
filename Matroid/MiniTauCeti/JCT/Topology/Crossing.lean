@@ -6,24 +6,12 @@ public import Mathlib.Topology.Connected.Basic
 import Matroid.ForMathlib.Card
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Boundary crossings
-
-Two-sided crossings of a set boundary, their local character, and intersection laws.
--/
-
 @[expose] public section
 
 open Set Function TopologicalSpace Topology Set.Notation Classical
 
 variable {X : Type*} [TopologicalSpace X] {S T U V : Set X} {x p : X}
 
-/-- The points of a set `S` at which the set `U` changes side: points of `S ∩ ∂U` that lie
-in the closure of both `S ∩ int U` and `S ∩ int Uᶜ`.
-
-These are crossings in the two-sided neighborhood sense: either closure condition alone
-would also be satisfied by a tangential touch of `∂U` from one side, but a point lying in both
-closures has points of `S` on both sides of `∂U` arbitrarily close to it. -/
 def boundaryCrossings (S U : Set X) : Set X :=
   {p | p ∈ S ∩ frontier U ∧ p ∈ closure (S ∩ interior U) ∧ p ∈ closure (S ∩ interior Uᶜ)}
 
@@ -64,7 +52,6 @@ lemma boundaryCrossings_compl (S U : Set X) : boundaryCrossings S Uᶜ = boundar
   simp only [boundaryCrossings, mem_ofPred_eq, frontier_compl, compl_compl]
   tauto
 
-/-- Continuous open maps preserve the two-sided neighborhood condition defining crossings. -/
 lemma IsOpenMap.preimage_boundaryCrossings {Y : Type*} [TopologicalSpace Y] {f : X → Y}
     (hfopen : IsOpenMap f) (hfcont : Continuous f) (S U : Set Y) :
     boundaryCrossings (f ⁻¹' S) (f ⁻¹' U) = f ⁻¹' boundaryCrossings S U := by
@@ -78,7 +65,6 @@ private theorem germ_closure {A B : Set X} (h : A =ᶠ[𝓝 p] B) :
   rw [mem_closure_iff_nhdsWithin_neBot, mem_closure_iff_nhdsWithin_neBot,
     nhdsWithin_eq_iff_eventuallyEqSet.mpr h]
 
-/-- Boundary crossings depend only on the germs of the carrier and region at the point. -/
 lemma mem_boundaryCrossings_congr_germs {T V : Set X}
     (hST : S =ᶠ[𝓝 p] T) (hUV : U =ᶠ[𝓝 p] V) :
     p ∈ boundaryCrossings S U ↔ p ∈ boundaryCrossings T V := by
@@ -307,7 +293,6 @@ theorem boundaryCrossings_eq_empty_of_isDiscrete {X : Type*} [TopologicalSpace X
   simpa only [compl_empty] using
     (boundaryCrossings_compl S ∅).trans (boundaryCrossings_empty S)
 
-/-- Inside one region, crossing its intersection with another region means crossing the other. -/
 lemma mem_boundaryCrossings_inter_of_mem_interior {V : Set X}
     (hp : p ∈ interior V) :
     p ∈ boundaryCrossings S (U ∩ V) ↔ p ∈ boundaryCrossings S U := by
@@ -320,8 +305,6 @@ private lemma notMem_boundaryCrossings_of_mem_interior_compl
   fun h ↦ disjoint_interior_frontier.notMem_of_mem_left hp
     (frontier_compl (s := U) ▸ h.1.2)
 
-/-- Away from common frontier points, a crossing of an intersection is a crossing of one
-region in the interior of the other. -/
 lemma mem_boundaryCrossings_inter {V : Set X} (hp : p ∉ frontier U ∩ frontier V) :
     p ∈ boundaryCrossings S (U ∩ V) ↔
       (p ∈ boundaryCrossings S U ∧ p ∈ interior V) ∨
@@ -452,7 +435,6 @@ section FrontierGerms
 
 variable {A : Set X}
 
-/-- Arbitrarily small neighbourhoods of `p` meet both open sides of `U` in preconnected sets. -/
 def PreconnectedSidesAt (U : Set X) (p : X) : Prop :=
   ∀ N ∈ 𝓝 p, ∃ W ∈ 𝓝 p, W ⊆ N ∧
     IsPreconnected (W ∩ interior U) ∧ IsPreconnected (W ∩ interior Uᶜ)
@@ -491,8 +473,6 @@ private theorem closure_side_of_crossing
   · exact find_point hcross.2.1 disjoint_interior_frontier
       ((disjoint_compl_right.mono interior_subset interior_subset).mono_right hout)
 
-/-- Boundary crossings transfer between equal frontier germs when the target region has a
-neighborhood basis with preconnected open sides. No restriction on other intersections is needed. -/
 theorem mem_boundaryCrossings_of_frontier_eventuallyEq
     (hcross : p ∈ boundaryCrossings A U)
     (hfront : frontier U =ᶠ[𝓝 p] frontier V)

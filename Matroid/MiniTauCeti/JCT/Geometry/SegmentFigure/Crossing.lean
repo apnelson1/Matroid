@@ -10,17 +10,10 @@ import Mathlib.Topology.Order.Compact
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 import Matroid.MiniTauCeti.JCT.Geometry.AffineCrossing
 
-/-! # Affine levels of segment figures
-
-Away from finitely many levels, affine fibres are finite and equal the crossing set.
-For a Hausdorff carrier, crossings are finite even at exceptional levels.
--/
-
 @[expose] public section
 
 open Set AffineMap
 
-/-- A Hausdorff segment figure has finitely many crossings at every affine level. -/
 theorem IsSegmentFigure.finite_boundaryCrossings_preimage_Ioi {V : Type*}
     [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace V] [ContinuousConstVAdd V V] [ContinuousSMul ℝ V]
@@ -45,7 +38,6 @@ theorem IsSegmentFigure.finite_boundaryCrossings_preimage_Ioi {V : Type*}
   exact (Topology.IsInducing.subtypeVal.isCompact_preimage' hcompact
     (by simpa using heS)).isClosed
 
-/-- Outside finitely many levels, each fibre is finite and equals the crossing set. -/
 theorem IsSegmentFigure.exists_finite_exceptional_levels {V : Type*} [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace V] [ContinuousConstVAdd V V] [ContinuousSMul ℝ V]
     {S : Set V} (hS : IsSegmentFigure S) (f : V →ᵃ[ℝ] ℝ) (hf : Continuous f) :

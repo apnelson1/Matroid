@@ -4,20 +4,10 @@ public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
 
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Conditional regions of primitive links
-
-Primitive-link accessibility identifies the frontier of a complementary component.
-Separation of the other links supplies a component with prescribed frontier, without asserting
-that these components exhaust the complement.
--/
-
 @[expose] public section
 
 open Set Topology Function
 
-/-- Primitive-link accessibility in every relative neighborhood identifies the frontier
-of a complementary component. -/
 theorem IsClosed.frontier_connectedComponentIn_compl_eq_of_accessibility
     {X : Type*} [TopologicalSpace X]
     [LocallyConnectedSpace X] {C : Set X} (hC : IsClosed C)
@@ -84,7 +74,6 @@ private theorem opposite_region (A : ι → Set X)
   · exact choose_opposite hV hcV hd.symm (hcover ▸ subset_union_right) hfV hSU
   · exact choose_opposite hU hcU hd (hcover ▸ subset_union_left) hfU hSV
 
-/-- The omitted link is determined by the frontier of its region. -/
 theorem injective_regions (A : ι → Set X) (hA : ∀ i, IsPrimitiveLink (A i) a b)
     (hmeet : Pairwise fun i j ↦ A i ∩ A j ⊆ {a, b}) {W : ι → Set X}
     (hf : ∀ i, frontier (W i) = ⋃ j ∈ ({i}ᶜ : Set ι), A j) : Injective W := by
@@ -96,7 +85,6 @@ theorem injective_regions (A : ι → Set X) (hA : ∀ i, IsPrimitiveLink (A i) 
   obtain ⟨k, hki, hxk⟩ := mem_iUnion₂.mp hxj
   exact hx (hmeet (Ne.symm hki) ⟨hxi, hxk⟩)
 
-/-- Each omitted link determines a component bounded by the remaining links. -/
 theorem candidate_regions_of_separation (A : ι → Set X)
     (hA : ∀ i, IsPrimitiveLink (A i) a b)
     (hmeet : Pairwise fun i j ↦ A i ∩ A j ⊆ {a, b})

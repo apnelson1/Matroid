@@ -2,13 +2,6 @@ module
 
 public import Matroid.MiniTauCeti.JCT.Topology.Path
 
-/-!
-# Primitive paths
-
-A **primitive path** is injectively parametrized except that a loop may identify its endpoints.
-In a Hausdorff target, it parametrizes an embedded arc or an embedded loop.
--/
-
 @[expose] public section
 
 open Set Function unitInterval
@@ -23,8 +16,6 @@ private lemma eq_of_eq_of_pair (heq : γ s = γ t) (hp : ({s, t} : Set I) = {0, 
   · simpa [Path.source, Path.target] using heq
   simpa [Path.source, Path.target] using heq.symm
 
-/-- A path is primitive if it is injectively parametrized, except that a loop may identify its
-two endpoints. -/
 def IsPrimitive (γ : Path x y) : Prop := ∀ ⦃s t : I⦄, γ s = γ t → s = t ∨ ({s, t} : Set I) = {0, 1}
 
 lemma IsPrimitive.of_injective (h : Injective γ) : γ.IsPrimitive := fun _ _ hst ↦ Or.inl <| h hst
@@ -35,7 +26,6 @@ lemma IsPrimitive.injective (hγ : γ.IsPrimitive) (hxy : x ≠ y) : Injective �
 lemma isPrimitive_iff_injective (hxy : x ≠ y) : γ.IsPrimitive ↔ Injective γ :=
   ⟨fun h ↦ h.injective hxy, IsPrimitive.of_injective⟩
 
-/-- A primitive path is injective on each of the two half-open parameter intervals. -/
 lemma isPrimitive_iff_injOn : γ.IsPrimitive ↔ InjOn γ (Ico 0 1) ∧ InjOn γ (Ioc 0 1) := by
   refine ⟨fun h ↦ ?_, fun ⟨hco, hoc⟩ s t heq ↦ ?_⟩
   · constructor <;> refine fun s hs t ht heq ↦ (h heq).resolve_right fun hst ↦ ?_ <;>
@@ -58,7 +48,6 @@ lemma IsPrimitive.map (h : γ.IsPrimitive) (hf : ContinuousOn f <| range γ)
     (hinj : InjOn f <| range γ) : (γ.map' hf).IsPrimitive :=
   fun s t hst ↦ h <| hinj (mem_range_self s) (mem_range_self t) hst
 
-/-- Primitivity of a mapped path implies primitivity of the original path. -/
 lemma IsPrimitive.of_map {hf : ContinuousOn f <| range γ} (h : (γ.map' hf).IsPrimitive) :
     γ.IsPrimitive :=
   fun _ _ hst ↦ h <| congrArg f hst
@@ -66,7 +55,6 @@ lemma IsPrimitive.of_map {hf : ContinuousOn f <| range γ} (h : (γ.map' hf).IsP
 lemma isPrimitive_map_iff (hf : ContinuousOn f <| range γ) (hinj : InjOn f <| range γ) :
     (γ.map' hf).IsPrimitive ↔ γ.IsPrimitive := ⟨IsPrimitive.of_map, fun h ↦ h.map hf hinj⟩
 
-/-- Corestricting a path preserves and reflects primitivity. -/
 @[simp]
 lemma isPrimitive_codRestrict_iff {U : Set X} (hU : range γ ⊆ U) :
     (γ.codRestrict hU).IsPrimitive ↔ γ.IsPrimitive :=
@@ -99,8 +87,6 @@ lemma IsPrimitive.finite_preimage (hγ : γ.IsPrimitive)
     (Finite.of_injOn (f := γ) (fun _ ht ↦ ht.left) (hγ.injOn_Ico.mono ?_) hF) <| finite_singleton 1
   exact fun t ht ↦ ⟨t.prop.left, lt_of_le_of_ne t.prop.right ht.right⟩
 
-/-- Away from its endpoints, a primitive path is an open interval chart of its Hausdorff
-carrier. -/
 lemma IsPrimitive.isOpenEmbedding_interior {Q : Path x y} [T2Space ↥(range Q)]
     (hQ : Q.IsPrimitive) :
     Topology.IsOpenEmbedding (fun t : Ioo (0 : I) 1 ↦
@@ -146,8 +132,6 @@ lemma isPrimitive_symm_iff : γ.symm.IsPrimitive ↔ γ.IsPrimitive :=
 
 lemma IsPrimitive.injOn_Ioo : InjOn γ <| Ioo (0 : I) 1 := hγ.injOn_Ico.mono Ioo_subset_Ico_self
 
-/-- A primitive path visits its source only at the start, and also at the end exactly when it
-is a loop. -/
 lemma IsPrimitive.apply_eq_source_iff : γ t = x ↔ t = 0 ∨ t = 1 ∧ y = x := by
   refine ⟨fun h ↦ ?_, by rintro (rfl | ⟨rfl, rfl⟩) <;> simp⟩
   obtain h0 | hp := hγ (h.trans γ.source.symm)
@@ -156,8 +140,6 @@ lemma IsPrimitive.apply_eq_source_iff : γ t = x ↔ t = 0 ∨ t = 1 ∧ y = x :
   · exact .inl rfl
   exact .inr ⟨rfl, γ.target.symm.trans h⟩
 
-/-- A primitive path visits its target only at the end, and also at the start exactly when it
-is a loop. -/
 lemma IsPrimitive.apply_eq_target_iff : γ t = y ↔ t = 1 ∨ t = 0 ∧ x = y := by
   refine ⟨fun h ↦ ?_, by rintro (rfl | ⟨rfl, rfl⟩) <;> simp⟩
   obtain h1 | hp := hγ (h.trans γ.target.symm)
@@ -181,10 +163,6 @@ lemma IsPrimitive.isPathConnected_range_diff_endpoints : IsPathConnected (range 
   rw [hγ.range_diff_endpoints]
   exact γ.isPathConnected_interior
 
-/-! ### Subpaths and halves -/
-
-/-- Every subpath between distinct parameters of a primitive path is primitive, in either
-orientation. -/
 lemma IsPrimitive.subpath (hst : s ≠ t) : (γ.subpath s t).IsPrimitive := by
   wlog hlt : s < t generalizing s t
   · simpa using (this hst.symm <| hst.lt_or_gt.resolve_left hlt).symm
@@ -197,7 +175,6 @@ lemma IsPrimitive.subpath (hst : s ≠ t) : (γ.subpath s t).IsPrimitive := by
   refine hγ.injOn_Ioc.mono ?_
   exact fun u hu ↦ ⟨((bot_lt_iff_ne_bot.2 hs).trans_le hu.left), u.prop.right⟩
 
-/-- A subpath of a primitive path is injective exactly when its endpoint values differ. -/
 lemma IsPrimitive.injective_subpath_iff : (Injective <| γ.subpath s t) ↔ γ s ≠ γ t :=
   ⟨fun h heq ↦ zero_ne_one <| h <| (γ.subpath s t).source.trans <|
     heq.trans (γ.subpath s t).target.symm, fun h ↦ ((hγ.subpath (h <| congrArg γ ·)).injective h)⟩
@@ -205,7 +182,6 @@ lemma IsPrimitive.injective_subpath_iff : (Injective <| γ.subpath s t) ↔ γ s
 lemma IsPrimitive.injective_subpath (hst : γ s ≠ γ t) : Injective <| γ.subpath s t :=
   hγ.injective_subpath_iff.2 hst
 
-/-- The two pieces at any cut meet at the cut point and, for a loop, at the shared endpoint. -/
 lemma IsPrimitive.subpath_range_inter_subpath_range (u : I) :
     (range <| γ.subpath 0 u) ∩ (range <| γ.subpath u 1) = {γ u} ∪ ({x} ∩ {y}) := by
   rw [γ.range_subpath_of_le 0 u u.prop.left, γ.range_subpath_of_le u 1 u.prop.right]
@@ -239,16 +215,10 @@ lemma IsPrimitive.injective_secondHalf : Injective γ.secondHalf :=
 
 end Path
 
-/-! ### Selecting subpaths of two paths -/
-
 namespace Path
 
 variable {a b c : X} {η : Path a b}
 
-/-- If both endpoints of an injective path lie on the range of a primitive path, visited at a
-closed set of parameters, a point of the first path outside that range lies in an excursion
-subarc. A subarc of the second path joins its endpoints, in either parameter direction, and the
-two subpaths meet exactly at those distinct endpoints. -/
 theorem exists_subpaths_inter_eq_pair (hγ : Injective γ) (hη : η.IsPrimitive)
     (hηc : IsClosed (γ ⁻¹' range η)) (hx : x ∈ range η) (hy : y ∈ range η)
     (hc : c ∈ range γ \ range η) :

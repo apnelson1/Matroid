@@ -2,14 +2,6 @@ module
 
 public import Mathlib.Order.CompleteBooleanAlgebra
 
-/-!
-# Extending order isomorphisms between dense subsets
-
-Lower-cut suprema extend an order isomorphism between order-dense subsets of complete
-linear orders. The extension preserves the supplied isomorphism on its domain, is unique
-among monotone extensions, and commutes with identities, composition, and inverses.
--/
-
 @[expose] public section
 
 open Set Function
@@ -20,7 +12,6 @@ section Definition
 
 variable {A B : Type*} [LE A] [LE B] [SupSet B] {s : Set A} {t : Set B}
 
-/-- Extend a supplied order isomorphism of order-dense subsets by taking lower-cut suprema. -/
 noncomputable def extendDense (e : s ≃o t) (x : A) : B :=
   sSup {y | ∃ d : s, d.val ≤ x ∧ (e d).val = y}
 
@@ -80,8 +71,6 @@ section Uniqueness
 variable {A B : Type*} [Preorder A] [@Std.Total A (· ≤ ·)] [CompleteLinearOrder B]
   {s : Set A} {t : Set B}
 
-/-- The lower-cut extension is the unique monotone map agreeing with a supplied map
-whose image is order-dense. -/
 lemma extendDense_unique (e : s ≃o t)
     (ht : ∀ a b : B, a < b → ∃ d ∈ t, a < d ∧ d < b)
     {g : A → B} (hg : Monotone g) (hagree : ∀ d : s, g d.val = (e d).val) :
@@ -125,7 +114,6 @@ lemma extendDense_leftInverse (e : s ≃o t)
     obtain ⟨d, hd, hgd, hdx⟩ := hs _ x h
     exact hgd.not_ge ((hcuts ⟨d, hd⟩).mpr hdx.le)
 
-/-- Order-dense subsets determine their complete linear orders up to order isomorphism. -/
 noncomputable def completion (e : s ≃o t)
     (hs : ∀ a b : A, a < b → ∃ d ∈ s, a < d ∧ d < b)
     (ht : ∀ a b : B, a < b → ∃ d ∈ t, a < d ∧ d < b) : A ≃o B where

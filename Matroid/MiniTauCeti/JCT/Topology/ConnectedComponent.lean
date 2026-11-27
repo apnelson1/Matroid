@@ -7,27 +7,10 @@ import Mathlib.Topology.Separation.Connected
 
 public section
 
-/-!
-# Point sets, frontiers, and counting of connected components
-
-`ConnectedComponents.toSet` extracts the points of a component in its underlying space.
-For a component of a subspace, its image under subtype inclusion is relatively closed;
-`ConnectedComponents.inter_closure_image_toSet` states that fact in the ambient space.
-
-Small facts about `connectedComponentIn` and the frontiers of its components: where the frontier of
-a component lies, when that frontier is nonempty, and when an open set is a component of a
-complement.
-
-`ConnectedComponents.card_eq_two` then counts the components of a set presented as two disjoint
-nonempty open connected pieces.
--/
-
 open Set Topology Function
 
 variable {X ι : Type*} [TopologicalSpace X] {R S T U : Set X} {r x : X}
 
-/-- A preconnected set meeting both of two relatively disjoint open sets cannot
-be covered by them. -/
 theorem IsPreconnected.not_subset_union {W : Set X} (hS : IsPreconnected S)
     (hU : IsOpen U) (hW : IsOpen W) (hd : Disjoint (S ∩ U) (S ∩ W))
     (hSU : (S ∩ U).Nonempty) (hSW : (S ∩ W).Nonempty) : ¬ S ⊆ U ∪ W := by
@@ -35,7 +18,6 @@ theorem IsPreconnected.not_subset_union {W : Set X} (hS : IsPreconnected S)
   obtain ⟨x, hx, hxU, hxW⟩ := hS U W hU hW hsub hSU hSW
   exact hd.notMem_of_mem_left ⟨hx, hxU⟩ ⟨hx, hxW⟩
 
-/-- Every member of a pairwise disjoint open cover is clopen. -/
 theorem isClopen_of_pairwise_disjoint_open_cover {ι : Type*} {U : ι → Set X}
     (ho : ∀ i, IsOpen (U i)) (hd : Pairwise fun i j ↦ Disjoint (U i) (U j))
     (hcover : ⋃ i, U i = univ) (i : ι) : IsClopen (U i) := by
@@ -46,7 +28,6 @@ theorem isClopen_of_pairwise_disjoint_open_cover {ι : Type*} {U : ι → Set X}
   rw [hc]
   exact isOpen_iUnion fun j ↦ ho j.1
 
-/-- Components are relatively closed in the set defining them. -/
 @[simp]
 theorem closure_connectedComponentIn_inter :
     closure (connectedComponentIn U r) ∩ U = connectedComponentIn U r := by
@@ -59,7 +40,6 @@ theorem closure_connectedComponentIn_inter :
       ⟨subset_closure (mem_connectedComponentIn hr), hr⟩ inter_subset_right
   simp [connectedComponentIn_eq_empty hr]
 
-/-- Components of an open set with finitely many components are open. -/
 theorem IsOpen.connectedComponentIn_of_finite (hU : IsOpen U) [Finite (ConnectedComponents ↥U)]
     (r : X) : IsOpen (connectedComponentIn U r) := by
   by_cases hr : r ∈ U
@@ -79,14 +59,12 @@ theorem IsPreconnected.disjoint_frontier_iff (hS : IsPreconnected S) :
   · exact disjoint_interior_frontier.mono_left h
   simpa only [frontier_compl] using disjoint_interior_frontier.mono_left h
 
-/-- The part of a preconnected set's closure that remains in the domain lies in one component. -/
 theorem IsPreconnected.inter_closure_subset_connectedComponentIn (hR : IsPreconnected R)
     (hRS : R ⊆ S) (hx : x ∈ S ∩ closure R) : S ∩ closure R ⊆ _root_.connectedComponentIn S x := by
   have hc : IsPreconnected (S ∩ closure R) :=
     hR.subset_closure (subset_inter hRS subset_closure) inter_subset_right
   exact hc.subset_connectedComponentIn hx inter_subset_left
 
-/-- Localize a cover of a punctured set to a component that avoids the remainder's frontier. -/
 theorem iUnion_eq_connectedComponentIn_sdiff {R : ι → Set X} (hR : ∀ i, IsPreconnected (R i))
     (hcover : (⋃ i, R i) ∪ U = S \ T)
     (hboundary : Disjoint (connectedComponentIn S x) (frontier U))
@@ -111,7 +89,6 @@ theorem iUnion_eq_connectedComponentIn_sdiff {R : ι → Set X} (hR : ∀ i, IsP
   · rintro x ⟨hxF, hxA⟩
     exact (hcover.superset ⟨connectedComponentIn_subset _ _ hxF, hxA⟩).resolve_right (hFW hxF)
 
-/-- Two preconnected pieces attached through one removed point fill its punctured component. -/
 theorem union_eq_connectedComponentIn_sdiff {A U V W : Set X} {q t : X}
     (hU : IsPreconnected U) (hV : IsPreconnected V)
     (hcover : U ∪ V ∪ W = S \ A) (hfront : frontier W ⊆ Sᶜ)
@@ -129,8 +106,6 @@ theorem union_eq_connectedComponentIn_sdiff {A U V W : Set X} {q t : X}
     ⟨t, ht.2, fun htW ↦ (hcover.subset (Or.inr htW)).2 ht.1⟩
   simpa only [hbool] using h
 
-/-- In a locally connected space, the frontier of a connected component of an open set is outside
-that open set. -/
 theorem IsOpen.frontier_connectedComponentIn_subset_compl [LocallyConnectedSpace X]
     (hU : IsOpen U) : frontier (connectedComponentIn U x) ⊆ Uᶜ := by
   intro y hyfr
@@ -144,14 +119,10 @@ theorem IsOpen.frontier_connectedComponentIn_subset_compl [LocallyConnectedSpace
   rw [← ((connectedComponentIn_eq hzV).trans (connectedComponentIn_eq hzK).symm)]
   exact hyV
 
-/-- If `S` is closed, the frontier of every component of `Sᶜ` lies in `S`. -/
 theorem IsClosed.frontier_connectedComponentIn_compl_subset [LocallyConnectedSpace X]
     (hS : IsClosed S) : frontier (connectedComponentIn Sᶜ x) ⊆ S := by
   simpa using hS.isOpen_compl.frontier_connectedComponentIn_subset_compl
 
-/-- A component of a proper set in a preconnected ambient space has nonempty frontier.
-
-No openness or local-connectedness hypothesis is needed for this statement. -/
 theorem frontier_connectedComponentIn_nonempty [PreconnectedSpace X]
     (hx : x ∈ U) (hU : U ≠ Set.univ) : (frontier (connectedComponentIn U x)).Nonempty := by
   rw [nonempty_frontier_iff]
@@ -164,8 +135,6 @@ theorem frontier_connectedComponentIn_nonempty [PreconnectedSpace X]
     rw [hK]
     exact mem_univ y)
 
-/-- A component of the complement of a nonempty set has nonempty frontier in a preconnected
-ambient space. -/
 theorem frontier_connectedComponentIn_compl_nonempty [PreconnectedSpace X]
     (hS : S.Nonempty) (hx : x ∉ S) : (frontier (connectedComponentIn Sᶜ x)).Nonempty := by
   apply frontier_connectedComponentIn_nonempty hx
@@ -175,8 +144,6 @@ theorem frontier_connectedComponentIn_compl_nonempty [PreconnectedSpace X]
   rw [hSc]
   exact mem_univ s
 
-/-- An open connected set disjoint from `K` whose frontier lies in `K` is a connected component of
-the complement of `K`. -/
 theorem eq_connectedComponentIn_of_frontier_subset {W K : Set X} {a : X} (hW : IsOpen W)
     (hWc : IsPreconnected W) (hWK : Disjoint W K) (hfr : frontier W ⊆ K) (ha : a ∈ W) :
     W = connectedComponentIn Kᶜ a := by
@@ -191,11 +158,8 @@ theorem eq_connectedComponentIn_of_frontier_subset {W K : Set X} {a : X} (hW : I
   simp only [mem_sdiff, hzc, true_and, not_not] at hzf
   exact hzf
 
-/-! ### Point sets of connected components -/
-
 namespace ConnectedComponents
 
-/-- The points in a connected component, as the fiber of the component quotient. -/
 @[expose] def toSet (c : ConnectedComponents X) : Set X := mk ⁻¹' {c}
 
 @[simp] lemma mem_toSet (c : ConnectedComponents X) (x : X) :
@@ -227,7 +191,6 @@ lemma disjoint_toSet {c d : ConnectedComponents X} (h : c ≠ d) :
     Disjoint c.toSet d.toSet :=
   disjoint_left.mpr fun _ hc hd ↦ h (hc.symm.trans hd)
 
-/-- A component of a subspace is closed in that subspace, without ambient closedness. -/
 lemma inter_closure_image_toSet {S : Set X} (c : ConnectedComponents ↥S) :
     S ∩ closure (Subtype.val '' c.toSet) = Subtype.val '' c.toSet := by
   apply subset_antisymm
@@ -236,18 +199,6 @@ lemma inter_closure_image_toSet {S : Set X} (c : ConnectedComponents ↥S) :
   · rintro x ⟨y, hy, rfl⟩
     exact ⟨y.2, subset_closure ⟨y, hy, rfl⟩⟩
 
-/-- A set that splits into two disjoint nonempty open connected pieces has exactly two connected
-components.
-
-Three places in this repository compute this by hand from `equivOfIsClopenOfIsConnected`: the two
-sides of a Jordan curve in the plane and on the sphere, and the two sides of a hyperplane
-(`ContinuousLinearMap.connectedComponents_compl_hyperplane_card_eq_two`). What each of them repeats
-is the `Bool`-indexed clopen cover of `↥s` built here.
-
-That equivalence supplies `ConnectedComponents ↥s ≃ Bool` under these same hypotheses; only the
-cardinality is stated, since that is what the callers hold and a promoted definition is a larger
-commitment than a promoted lemma. `IsOpen` is taken in `X` rather than relative to `s` — more than
-the proof needs, and what every call site has. -/
 theorem card_eq_two {s u v : Set X} (hu : IsOpen u) (hv : IsOpen v) (hcu : IsConnected u)
     (hcv : IsConnected v) (hd : Disjoint u v) (huv : u ∪ v = s) :
     Nat.card (ConnectedComponents ↥s) = 2 := by
@@ -287,7 +238,6 @@ theorem card_eq_two {s u v : Set X} (hu : IsOpen u) (hv : IsOpen v) (hcu : IsCon
 
 end ConnectedComponents
 
-/-- The component indexed by a member of a clopen connected partition is that member. -/
 theorem ConnectedComponents.preimage_singleton_equivOfIsClopenOfIsConnected_symm
     {ι : Type*} {U : ι → Set X}
     (hclopen : ∀ i, IsClopen (U i)) (hdisj : Pairwise (Disjoint on U))
@@ -309,22 +259,16 @@ theorem ConnectedComponents.preimage_singleton_equivOfIsClopenOfIsConnected_symm
     exact q.injective (by simpa using
       ConnectedComponents.equivOfIsClopenOfIsConnected_mk hclopen hdisj hcover hconn x hx)
 
-/-! ### Component partitions, restriction, and removal -/
-
-/-- Distinct components of a set are disjoint, including components at outside points. -/
 theorem disjoint_connectedComponentIn_of_ne {U : Set X} {u v : X}
     (hne : connectedComponentIn U u ≠ connectedComponentIn U v) :
     Disjoint (connectedComponentIn U u) (connectedComponentIn U v) :=
   disjoint_left.mpr fun _ hx hy ↦ hne
     ((connectedComponentIn_eq hx).trans (connectedComponentIn_eq hy).symm)
 
-/-- A component of `S \ A` is disjoint from `A`, including components at outside points. -/
 theorem disjoint_connectedComponentIn_sdiff {S A : Set X} {y : X} :
     Disjoint (connectedComponentIn (S \ A) y) A :=
   disjoint_sdiff_left.mono_left (connectedComponentIn_subset _ _)
 
-/-- A nonpreconnected set has a component different from the component at any given point.
-The given point need not belong to the set. -/
 theorem exists_connectedComponentIn_ne {U : Set X} (hU : ¬ IsPreconnected U) (u : X) :
     ∃ v ∈ U, connectedComponentIn U u ≠ connectedComponentIn U v := by
   by_contra! h
@@ -334,8 +278,6 @@ theorem exists_connectedComponentIn_ne {U : Set X} (hU : ¬ IsPreconnected U) (u
       exact mem_connectedComponentIn hv
   exact hU (heq ▸ isPreconnected_connectedComponentIn)
 
-/-- Two distinct components covering a set enumerate its component quotient.
-No ambient openness or separation assumption is needed. -/
 theorem ConnectedComponents.card_eq_two_of_connectedComponentIn_union {U : Set X} {u v : X}
     (hu : u ∈ U) (hv : v ∈ U) (hne : connectedComponentIn U u ≠ connectedComponentIn U v)
     (hcover : connectedComponentIn U u ∪ connectedComponentIn U v = U) :
@@ -355,7 +297,6 @@ theorem ConnectedComponents.card_eq_two_of_connectedComponentIn_union {U : Set X
   · exact Or.inl ((heq _ _).mpr (connectedComponentIn_eq hzu).symm)
   · exact Or.inr ((heq _ _).mpr (connectedComponentIn_eq hzv).symm)
 
-/-- A nonpreconnected set with no three distinct components has exactly two components. -/
 theorem ConnectedComponents.card_eq_two_of_not_isPreconnected {S : Set X}
     (hsep : ¬ IsPreconnected S)
     (hupper : ∀ {p q r : X}, p ∈ S → q ∈ S → r ∈ S →
@@ -378,9 +319,6 @@ theorem ConnectedComponents.card_eq_two_of_not_isPreconnected {S : Set X}
   · exact Or.inl (h ▸ mem_connectedComponentIn hz)
   · exact Or.inr (h ▸ mem_connectedComponentIn hz)
 
-/-- An open set with exactly two components of the same frontier is the disjoint union
-of two open connected regions with that frontier. Finite component count supplies openness,
-so no local connectedness of the ambient space is required. -/
 theorem IsOpen.exists_two_regions_of_card_connectedComponents_eq_two {S F : Set X}
     (hS : IsOpen S) (hcard : Nat.card (ConnectedComponents ↥S) = 2)
     (hfrontier : ∀ p ∈ S, frontier (connectedComponentIn S p) = F) :
@@ -411,7 +349,6 @@ theorem IsOpen.exists_two_regions_of_card_connectedComponents_eq_two {S F : Set 
     exact he.elim (fun h ↦ Or.inl (hmem u h))
       (fun h ↦ Or.inr (hmem v (mem_singleton_iff.mp h)))
 
-/-- Restricting to an intermediate set containing the whole component does not change it. -/
 theorem connectedComponentIn_eq_of_subset_of_subset {T U : Set X} {y : X}
     (hTU : T ⊆ U) (hUT : connectedComponentIn U y ⊆ T) :
     connectedComponentIn T y = connectedComponentIn U y := by
@@ -421,8 +358,6 @@ theorem connectedComponentIn_eq_of_subset_of_subset {T U : Set X} {y : X}
       (mem_connectedComponentIn hy) hUT
   · simp [connectedComponentIn_eq_empty hy]
 
-/-- Adjoining one side of a relative closed separation of `S \ C` to the preconnected
-set `C` preserves preconnectedness. Empty sets are allowed. -/
 theorem isPreconnected_union_inter_of_closed_cover {S C u v : Set X}
     (hS : IsPreconnected S) (hC : IsPreconnected C) (hCS : C ⊆ S)
     (hu : IsClosed u) (hv : IsClosed v) (hcover : S \ C ⊆ u ∪ v)
@@ -490,8 +425,6 @@ theorem isPreconnected_union_inter_of_closed_cover {S C u v : Set X}
   · exact Or.inr (haux hq hp (by simpa [union_comm] using hpq)
       (by simpa [inter_comm p q] using hdisj') hCq)
 
-/-- If `C ⊆ T ⊆ S`, the sets `C` and `S` are preconnected, and `T \ C` is clopen
-in `S \ C`, then `T` is preconnected. -/
 theorem IsPreconnected.of_isClopen_sdiff {S C T : Set X}
     (hS : IsPreconnected S) (hC : IsPreconnected C) (hCT : C ⊆ T) (hTS : T ⊆ S)
     (hT : IsClopen ((Subtype.val : ↥(S \ C) → X) ⁻¹' T)) : IsPreconnected T := by
@@ -510,8 +443,6 @@ theorem IsPreconnected.of_isClopen_sdiff {S C T : Set X}
   · simp [hzC, hzS, hvmem z ⟨hzS, hzC⟩]
   simpa [hzC, hzS] using fun h ↦ hzS (hTS h)
 
-/-- Removing a component outside a preconnected subset preserves preconnectedness.
-Both the subset and the resulting set may be empty. -/
 theorem IsPreconnected.sdiff_connectedComponentIn_sdiff {S A : Set X} {y : X}
     (hS : IsPreconnected S) (hA : IsPreconnected A) (hAS : A ⊆ S) :
     IsPreconnected (S \ _root_.connectedComponentIn (S \ A) y) := by
@@ -586,9 +517,6 @@ private theorem IsPreconnected.sdiff_biUnion_connectedComponentIn_sdiff_of_finit
         tauto
     · simpa only [connectedComponentIn_eq_empty hy, empty_union] using ih
 
-/-- Removing finitely many components outside a preconnected subset preserves preconnectedness.
-Only the set of selected components must be finite: the representative set `F` may be infinite,
-contain outside points, or contain many representatives of the same component. -/
 theorem IsPreconnected.sdiff_biUnion_connectedComponentIn_sdiff {S A F : Set X}
     (hS : IsPreconnected S) (hA : IsPreconnected A) (hAS : A ⊆ S)
     (hF : (_root_.connectedComponentIn (S \ A) '' F).Finite) :
@@ -602,8 +530,6 @@ theorem IsPreconnected.sdiff_biUnion_connectedComponentIn_sdiff {S A F : Set X}
     simpa only [sUnion_image] using congrArg sUnion hGF
   rwa [heq] at h
 
-/-- Removing finitely many components outside a connected subset leaves a connected set,
-since the subset itself remains. -/
 theorem IsPreconnected.isConnected_sdiff_biUnion_connectedComponentIn_sdiff {S A F : Set X}
     (hS : IsPreconnected S) (hA : IsConnected A) (hAS : A ⊆ S)
     (hF : (_root_.connectedComponentIn (S \ A) '' F).Finite) :
@@ -613,8 +539,6 @@ theorem IsPreconnected.isConnected_sdiff_biUnion_connectedComponentIn_sdiff {S A
   simp only [mem_iUnion, not_exists]
   exact fun y _ ↦ disjoint_connectedComponentIn_sdiff.notMem_of_mem_right hx
 
-/-- Removing a component of a singleton puncture leaves a connected set.
-The retained point supplies nonemptiness; the representative may be outside the puncture. -/
 theorem IsPreconnected.isConnected_sdiff_connectedComponentIn_sdiff_singleton {S : Set X}
     {x y : X} (hS : IsPreconnected S) (hx : x ∈ S) :
     IsConnected (S \ _root_.connectedComponentIn (S \ {x}) y) :=
@@ -625,7 +549,6 @@ section ComponentTransport
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {S : Set X} {x : X} {f : X → Y}
 
-/-- An inducing map carries the component of a retained point onto its image component. -/
 theorem Topology.IsInducing.image_connectedComponentIn (hf : IsInducing f) (hx : x ∈ S) :
     f '' connectedComponentIn S x = connectedComponentIn (f '' S) (f x) := by
   refine (hf.continuous.continuousOn.image_connectedComponentIn_subset hx).antisymm ?_
@@ -641,7 +564,6 @@ theorem Topology.IsInducing.image_connectedComponentIn (hf : IsInducing f) (hx :
   rw [← himage]
   exact image_mono hsub
 
-/-- The embedding form is total, including outside points. -/
 theorem Topology.IsEmbedding.image_connectedComponentIn (hf : IsEmbedding f) :
     f '' connectedComponentIn S x = connectedComponentIn (f '' S) (f x) := by
   by_cases hx : x ∈ S

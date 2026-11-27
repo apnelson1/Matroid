@@ -96,7 +96,6 @@ public import Matroid.GraphTheory.Graph.Constructions.Basic
 public import Matroid.GraphTheory.Graph.Constructions.Cycle
 public import Matroid.GraphTheory.Graph.Constructions.Random
 public import Matroid.GraphTheory.Graph.Constructions.Sum
-public import Matroid.GraphTheory.Graph.CycleDichotomy
 public import Matroid.GraphTheory.Graph.Degree.Basic
 public import Matroid.GraphTheory.Graph.Degree.Constructions
 public import Matroid.GraphTheory.Graph.Degree.Defs
@@ -126,7 +125,6 @@ public import Matroid.GraphTheory.Graph.Matrix
 public import Matroid.GraphTheory.Graph.Minor.Defs
 public import Matroid.GraphTheory.Graph.Minor.Topological
 public import Matroid.GraphTheory.Graph.Minor.Walk
-public import Matroid.GraphTheory.Graph.Obstructions
 public import Matroid.GraphTheory.Graph.Relabel
 public import Matroid.GraphTheory.Graph.Simple
 public import Matroid.GraphTheory.Graph.Subdivision
@@ -159,7 +157,6 @@ public import Matroid.GraphTheory.GraphTopology.Circuit
 public import Matroid.GraphTheory.GraphTopology.Cut
 public import Matroid.GraphTheory.GraphTopology.Defs
 public import Matroid.GraphTheory.GraphTopology.Dual
-public import Matroid.GraphTheory.GraphTopology.DualRegion
 public import Matroid.GraphTheory.GraphTopology.Map
 public import Matroid.GraphTheory.GraphTopology.MapGeometry
 public import Matroid.GraphTheory.GraphTopology.MapRestriction
@@ -192,11 +189,7 @@ public import Matroid.GraphTheory.HypergraphLike.Parallel
 public import Matroid.GraphTheory.HypergraphLike.Subgraph
 public import Matroid.GraphTheory.IncidenceHypergraph.Basic
 public import Matroid.GraphTheory.Pseudograph.Basic
-public import Matroid.GraphTheory.Pseudograph.Hom
-public import Matroid.GraphTheory.Pseudograph.Incidence
-public import Matroid.GraphTheory.Pseudograph.OfGraph
-public import Matroid.GraphTheory.Pseudograph.Quotient
--- public import Matroid.GraphTheory.Pseudograph.toGraph
+public import Matroid.GraphTheory.Pseudograph.ToGraph
 public import Matroid.GraphTheory.Walk.Defs
 public import Matroid.GraphTheory.Walk.Map
 public import Matroid.GraphTheory.Walk.Operations

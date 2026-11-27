@@ -9,43 +9,6 @@ import Matroid.MiniTauCeti.JCT.Analysis.Normed.Module.ConnectedBall
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
 
-/-!
-# Region transport and local connectedness of the one-point compactification
-
-`OnePoint.extendSet` extends a set with a specified infinity membership condition.
-An indexed partition into open connected regions transports to `OnePoint X` when one region has
-compact complement. That region receives `∞`. The transport preserves indices, exact preimages,
-and frontiers. In a proper real normed space of rank greater than one, the unbounded complementary
-component selects this region for every bounded removed set, without restricting the index type.
-
-Mathlib gives `OnePoint X` compactness, `T0`/`T1`, normality and connectedness, but not local
-connectedness, which makes the components of an open set open, the property that turns
-"connected component of an open complement" into an open set.
-
-The criterion controls neighborhoods of `∞`, which have the form `{∞} ∪ Lᶜ` for compact closed
-sets `L`. It requires such an `L` containing each compact set and having preconnected complement.
-
-## Main statements
-
-* `OnePoint.infty_mem_closure_image_coe` : `∞` is in the closure of the image of `s` exactly when
-  `s` escapes every compact closed set.
-* `OnePoint.frontier_image_coe_eq_iff` characterizes frontier transport by compactness of
-  the closure.
-* `OnePoint.isConnected_compl_image_coe_of_isCompact` adjoins infinity to a preconnected set with
-  compact complement in a noncompact space.
-* `OnePoint.extendSet` and its set-operation laws work without a topology.
-* `OnePoint.isOpen_extendSet`, `OnePoint.isClosed_extendSet`, and
-  `OnePoint.frontier_extendSet_eq_iff` characterize the topological laws separately.
-* `OnePoint.isConnected_extendSet` gives sufficient conditions for connectedness.
-* `OnePoint.exists_unbounded_region` selects the unique unbounded index with compact complement
-  in a proper real normed space of rank greater than one.
-* `OnePoint.locallyConnectedSpace_of_forall_exists_isPreconnected_compl` : the criterion.
-* `OnePoint.locallyConnectedSpace_of_one_lt_rank` : it applies to a proper real normed space of
-  rank at least two, where a closed ball large enough to swallow `K` has preconnected complement
-  by `isPreconnected_compl_closedBall`. The corresponding instance on `OnePoint V` specializes it
-  to the plane.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -54,7 +17,6 @@ namespace OnePoint
 
 variable {V X ι : Type*} {s t : Set X} {p q : Prop}
 
-/-- Extend a set to the one-point type, including infinity exactly when `p` holds. -/
 def extendSet (s : Set X) (p : Prop) : Set (OnePoint X) :=
   {z | OnePoint.elim z p (fun x ↦ x ∈ s)}
 
@@ -65,7 +27,6 @@ def extendSet (s : Set X) (p : Prop) : Set (OnePoint X) :=
 
 @[simp] theorem preimage_coe_extendSet : ((↑) : X → OnePoint X) ⁻¹' extendSet s p = s := rfl
 
-/-- The finite preimage and infinity membership determine the extended set. -/
 theorem eq_extendSet_iff {u : Set (OnePoint X)} :
     u = extendSet s p ↔ ((↑) : X → OnePoint X) ⁻¹' u = s ∧ (∞ ∈ u ↔ p) := by
   refine ⟨fun h ↦ h ▸ ⟨rfl, Iff.rfl⟩, fun ⟨hpre, hinfty⟩ ↦ ?_⟩
@@ -109,7 +70,6 @@ theorem disjoint_extendSet_iff :
   | coe x => exact h hz ht
   | infty => exact hpq ⟨hz, ht⟩
 
-/-- The extension is nonempty exactly when the set is nonempty or infinity is included. -/
 theorem nonempty_extendSet : (extendSet s p).Nonempty ↔ s.Nonempty ∨ p := by
   refine ⟨fun ⟨z, hz⟩ ↦ ?_, ?_⟩
   · induction z using OnePoint.rec with
@@ -129,8 +89,6 @@ theorem isClosed_extendSet : IsClosed (extendSet s p) ↔ IsClosed s ∧ (¬ p �
   rw [← isOpen_compl_iff, compl_extendSet, isOpen_extendSet]
   simp only [isOpen_compl_iff, compl_compl]
 
-/-- `∞` is in the closure of the image of `s` exactly when `s` escapes every compact closed set —
-those complements are a neighbourhood basis at `∞`. -/
 theorem infty_mem_closure_image_coe :
     (∞ : OnePoint X) ∈ closure ((↑) '' s) ↔ ∀ K : Set X, IsClosed K → IsCompact K → ¬ s ⊆ K := by
   rw [mem_closure_iff_nhds_basis hasBasis_nhds_infty]
@@ -142,13 +100,10 @@ theorem infty_mem_closure_image_coe :
   obtain ⟨x, hx, hxK⟩ := not_subset.mp (h K hK.left hK.right)
   exact ⟨x, mem_image_of_mem _ hx, Or.inl ⟨x, hxK, rfl⟩⟩
 
-/-- In a noncompact space, `∞` is in the closure of the image of the complement of any compact
-set: no compact set covers that complement, or the two together would cover the space. -/
 theorem infty_mem_closure_image_coe_compl [NoncompactSpace X] (hs : IsCompact s) :
     (∞ : OnePoint X) ∈ closure ((↑) '' sᶜ) := infty_mem_closure_image_coe.2 fun _ _ hK hsub ↦
     noncompact_univ X (compl_subset_iff_union.1 hsub ▸ hs.union hK)
 
-/-- The frontier of the image is the image of the frontier exactly when the closure is compact. -/
 theorem frontier_image_coe_eq_iff :
     frontier ((↑) '' s : Set (OnePoint X)) = (↑) '' frontier s ↔ IsCompact (closure s) := by
   refine ⟨fun h ↦ ?_, fun hs ↦ ?_⟩
@@ -174,7 +129,6 @@ theorem frontier_image_coe_eq_iff :
       frontier_subset_closure ·)
   simp [this]
 
-/-- Exact frontier transport depends on the closure on the side that excludes infinity. -/
 theorem frontier_extendSet_eq_iff :
     frontier (extendSet s p) = (↑) '' frontier s ↔
       (p → IsCompact (closure sᶜ)) ∧ (¬ p → IsCompact (closure s)) := by
@@ -185,7 +139,6 @@ theorem frontier_extendSet_eq_iff :
     rw [← frontier_compl s, frontier_image_coe_eq_iff]
   · simp [hp, frontier_image_coe_eq_iff]
 
-/-- Adjoining infinity preserves preconnectedness when infinity is in the closure. -/
 theorem isPreconnected_extendSet (hs : IsPreconnected s)
     (hinfty : p → (∞ : OnePoint X) ∈ closure ((↑) '' s)) :
     IsPreconnected (extendSet s p) := by
@@ -197,21 +150,17 @@ theorem isPreconnected_extendSet (hs : IsPreconnected s)
   | coe x => exact subset_closure (mem_image_of_mem _ hz)
   | infty => exact hinfty hz
 
-/-- Adjoining infinity gives a connected set when it lies in the closure of a preconnected set. -/
 theorem isConnected_extendSet (hs : IsPreconnected s) (hne : s.Nonempty ∨ p)
     (hinfty : p → (∞ : OnePoint X) ∈ closure ((↑) '' s)) :
     IsConnected (extendSet s p) :=
   ⟨nonempty_extendSet.mpr hne, isPreconnected_extendSet hs hinfty⟩
 
-/-- Adjoining infinity to a preconnected set with compact complement gives a connected set. -/
 theorem isConnected_compl_image_coe_of_isCompact [NoncompactSpace X] (hs : IsPreconnected s)
     (hsc : IsCompact sᶜ) : IsConnected (((↑) '' sᶜ : Set (OnePoint X))ᶜ) := by
   rw [← extendSet_true]
   exact isConnected_extendSet hs (Or.inr trivial) fun _ ↦
     compl_compl s ▸ infty_mem_closure_image_coe_compl hsc
 
-/-- An open preconnected partition of a bounded complement has a unique unbounded region,
-and that region has compact complement. The index type need not be finite. -/
 theorem exists_unbounded_region [NormedAddCommGroup V] [NormedSpace ℝ V]
     [ProperSpace V] {K : Set V} (hK : Bornology.IsBounded K) (hdim : 1 < Module.rank ℝ V)
     {W : ι → Set V} (hO : ∀ i, IsOpen (W i)) (hC : ∀ i, IsPreconnected (W i))
@@ -245,13 +194,6 @@ theorem exists_unbounded_region [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 variable [LocallyConnectedSpace X]
 
-/-- If every compact closed set is contained in a compact closed set with preconnected complement,
-then the one-point compactification of a locally connected space is locally connected.
-
-At a point of `X` this is local connectedness of `X` transported along the open embedding. At `∞` a
-neighbourhood contains `{∞} ∪ Kᶜ` with `K` compact and closed, and `{∞} ∪ Lᶜ` for `L ⊇ K` as in the
-hypothesis is an open connected neighbourhood inside it: open because `L` is compact and closed,
-connected because `Lᶜ` is preconnected and `∞` lies in its closure. -/
 theorem locallyConnectedSpace_of_forall_exists_isPreconnected_compl
     (h : ∀ K : Set X, IsCompact K → IsClosed K →
       ∃ L : Set X, IsCompact L ∧ IsClosed L ∧ K ⊆ L ∧ IsPreconnected Lᶜ) :
@@ -279,8 +221,6 @@ theorem locallyConnectedSpace_of_forall_exists_isPreconnected_compl
     simpa only [compl_compl, compl_image_coe] using
       isConnected_compl_image_coe_of_isCompact hLp (by simpa using hLk)
 
-/-- The sphere `OnePoint V` over a proper real normed space of rank at least two is locally
-connected: a closed ball swallowing a compact set has preconnected complement. -/
 theorem locallyConnectedSpace_of_one_lt_rank [NormedAddCommGroup V] [NormedSpace ℝ V]
     [ProperSpace V] (hV : 1 < Module.rank ℝ V) : LocallyConnectedSpace (OnePoint V) :=
   locallyConnectedSpace_of_forall_exists_isPreconnected_compl fun _ hK _ ↦
@@ -288,7 +228,6 @@ theorem locallyConnectedSpace_of_one_lt_rank [NormedAddCommGroup V] [NormedSpace
     ⟨Metric.closedBall 0 r, isCompact_closedBall .., Metric.isClosed_closedBall, hr,
       isPreconnected_compl_closedBall hV _ _⟩
 
-/-- The sphere `OnePoint V` over a plane is locally connected. -/
 instance [NormedAddCommGroup V] [NormedSpace ℝ V] [Fact (Module.finrank ℝ V = 2)] :
     LocallyConnectedSpace (OnePoint V) := by
   have : FiniteDimensional ℝ V := .of_fact_finrank_eq_two

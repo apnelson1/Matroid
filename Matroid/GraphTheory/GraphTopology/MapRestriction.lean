@@ -3,12 +3,6 @@ module
 public import Matroid.GraphTheory.GraphTopology.Map
 public import Matroid.GraphTheory.GraphTopology.Restriction
 
-/-! # Transport and whole-edge restriction
-
-The input set is intersected with the original carrier before taking its image:
-the map need not be injective outside the carrier.
--/
-
 @[expose] public section
 
 open Set Function Topology
@@ -18,7 +12,6 @@ namespace GraphLike
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (G : GraphLike X) (f : X → Y)
   (hf : IsEmbeddingOn f G.carrier)
 
-/-- Transport commutes with maximal-contained restriction. -/
 theorem map_restrict (A : Set X) : (G.restrict A).map f (hf.mono (G.restrict_subset_self A)) =
     (G.map f hf).restrict (f '' (A ∩ G)) := by
   let H := (G.restrict A).map f (hf.mono (G.restrict_subset_self A))

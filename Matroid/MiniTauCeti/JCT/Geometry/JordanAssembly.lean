@@ -8,21 +8,12 @@ import Mathlib.Analysis.Normed.Operator.NNNorm
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-/-!
-# Transporting complementary regions between real normed planes
-
-A continuous linear equivalence transports the bounded-region conclusion for intrinsic
-circuits from the complex plane to any two-dimensional real normed space.
--/
-
 public section
 
 open Set Topology Function Bornology
 
 namespace Jordan
 
-/-- The bounded-region conclusion for complex circuits gives the same conclusion in every
-real normed plane, with no additional structure required from the caller. -/
 theorem bounded_regions_of_complex
     (hcomplex : ∀ {C : Set ℂ}, IsCircuit C → IsCompact C →
       ∃ U : Set ℂ, U ⊆ Cᶜ ∧ IsBounded U ∧ IsConnected U ∧

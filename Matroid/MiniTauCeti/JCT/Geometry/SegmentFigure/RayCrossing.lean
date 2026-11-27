@@ -6,12 +6,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Crossing
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Transverse
 
-/-! # Singleton-ray intervals of segment figures
-
-An infinite area-coordinate image characterizes directions admitting an interval of
-exterior origins whose rays each meet exactly one crossing.
--/
-
 @[expose] public section
 
 open Set Module Function Metric
@@ -36,8 +30,6 @@ private theorem infinite_image_of_crossing {X : Type*} [TopologicalSpace X]
   have hlt : f p < f q := interior_subset hq.2
   exact hlt.ne heq.symm
 
-/-- A direction admits a singleton-ray interval exactly when its area-coordinate image
-is infinite. -/
 theorem exists_singleton_interval_iff_infinite_image
     {S : Set E} (hS : IsSegmentFigure S) {v : E} :
     (∃ q ∈ S, ∃ ε : ℝ, 0 < ε ∧ ∀ d ∈ Ioo 0 ε,
@@ -65,7 +57,6 @@ theorem exists_singleton_interval_iff_infinite_image
       exists_singleton_interval_of_finite_fiber o hp (hpc ▸ hfinite)
     exact ⟨q, hq.2.1.1, ε, hε, hinterval⟩
 
-/-- A contained transverse open segment supplies a singleton-ray interval. -/
 theorem exists_singleton_interval_of_openSegment
     {S : Set E} (hS : IsSegmentFigure S) {a b v : E}
     (hseg : openSegment ℝ a b ⊆ S) (hab : o.areaForm v a ≠ o.areaForm v b) :
@@ -80,7 +71,6 @@ theorem exists_singleton_interval_of_openSegment
   rw [← image_openSegment ℝ (o.areaForm v).toAffineMap a b] at hi
   exact hi.mono (image_mono hseg)
 
-/-- An infinite segment figure admits a transverse direction and a singleton-ray interval. -/
 theorem exists_direction_singleton_interval
     {S : Set E} (hS : IsSegmentFigure S) (hi : S.Infinite) :
     ∃ v : E, v ≠ 0 ∧

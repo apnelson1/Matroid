@@ -11,14 +11,6 @@ import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
 import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Subset
 
-/-!
-# Polygonal replacement of finite families of primitive links
-
-The geometric construction uses sets and preserves primitive links, including loops. Each
-replacement stays in its own prescribed open neighborhood and has the same endpoint incidences.
-Paths are chosen only inside proofs, for cutting and polygonal approximation.
--/
-
 @[expose] public section
 
 open Function Set Topology Metric PolygonalPath
@@ -28,8 +20,6 @@ section
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Replace the two ends of `γ` by radii to `cu` and `cv`, keeping the subpath from its
-last visit to the first closed ball to its first subsequent visit to the second. -/
 noncomputable def Path.radialSet {x y : V} (γ : Path x y) (cu cv : V) (ru rv : ℝ) : Set V :=
   let t := γ.lastVisit (closedBall cu ru)
   let s := γ.firstVisitAfter (closedBall cv rv) t
@@ -238,8 +228,6 @@ lemma Path.radialSet_diff_ball_subset_range {cu cv : V} {ru rv : ℝ}
   rw [γ.range_subpath]
   exact image_subset_range ..
 
-/-- A polygonal primitive link between disjoint closed balls admits a radial replacement.
-For a specified parametrization, the actual replacement is `Path.radialSet`. -/
 theorem IsPrimitiveLink.exists_radial {cu cv : V} {ru rv : ℝ}
     (hballs : Disjoint (closedBall cu ru) (closedBall cv rv)) {x y : V}
     {L : Set V} (hL : IsPrimitiveLink L x y) (hpoly : IsSegmentFigure L)
@@ -437,8 +425,6 @@ private theorem exists_polygonal_arc_family
       · exact hPnear i hwP
     · exact (thickening_mono (hεδ i).le _).trans (hδU i)
 
-/-- A finite family of primitive links meeting only at specified vertices admits polygonal
-primitive replacements in prescribed open neighborhoods. Loops remain primitive loops. -/
 theorem exists_polygonal_primitiveLink_family {ι : Type*} [Finite ι]
     {Z : Set V} [Finite Z] {a b : ι → Z} {L : ι → Set V}
     (hL : ∀ i, IsPrimitiveLink (L i) (a i).1 (b i).1)

@@ -2,8 +2,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.TwoDim
 
-/-! # Lines as fibres of the planar area form -/
-
 @[expose] public section
 
 open Set Module
@@ -14,7 +12,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = 2)] (o : Orientation ℝ E (Fin 2))
 
 open scoped RealInnerProductSpace in
-/-- The vectors with zero area against a nonzero vector are its scalar multiples. -/
 theorem areaForm_eq_zero_iff {v p : E} (hv : v ≠ 0) :
     o.areaForm v p = 0 ↔ ∃ t : ℝ, p = t • v := by
   constructor
@@ -31,14 +28,12 @@ theorem areaForm_eq_zero_iff {v p : E} (hv : v ≠ 0) :
   · rintro ⟨t, rfl⟩
     simp
 
-/-- The kernel of area against a nonzero vector is the line it spans. -/
 theorem areaForm_ker {v : E} (hv : v ≠ 0) :
     LinearMap.ker (o.areaForm v) = Submodule.span ℝ {v} := by
   ext p
   simp only [LinearMap.mem_ker, o.areaForm_eq_zero_iff hv, Submodule.mem_span_singleton]
   exact exists_congr fun t ↦ eq_comm
 
-/-- Each fibre of area against a nonzero vector is an affine line in that direction. -/
 theorem areaForm_eq_iff {v p q : E} (hv : v ≠ 0) :
     o.areaForm v p = o.areaForm v q ↔ ∃ t : ℝ, p = q + t • v := by
   rw [← sub_eq_zero, ← map_sub, o.areaForm_eq_zero_iff hv]

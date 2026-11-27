@@ -6,6 +6,7 @@ Authors: Jun Kwon
 module
 
 public import Matroid.GraphTheory.HypergraphLike.Hierarchy.GraphLike
+public import Matroid.GraphTheory.HypergraphLike.Hom
 public import Matroid.GraphTheory.IncidenceHypergraph.Basic
 
 /-!
@@ -21,7 +22,7 @@ denotes the active vertex, incidence, and edge sets.
 
 @[expose] public section
 
-open Set HypergraphLike
+open Set HypergraphLike HypergraphLike.GraphLike
 
 /-- An incidence based multigraph with two paired incidences for every edge. -/
 structure Pseudograph (V I E : Type*) extends IncidenceHypergraph V I E where
@@ -68,7 +69,6 @@ instance : GraphLike G where
     obtain ⟨i, rfl⟩ := G.edgeMap_range.symm ▸ show e ∈ G.edgeSet from he
     use i, rfl, isTarget_of_mem_incs <| Subtype.coe_prop i
 
-/-- Two pseudographs are equal if their active sets and incidence maps agree. -/
 @[ext]
 lemma ext (hV : V(G) = V(H)) (hI : I(G) = I(H)) (hE : E(G) = E(H))
     (hEdge : ∀ (i) (hiG : i ∈ I(G)) (hiH : i ∈ I(H)), G.edgeMap' ⟨i, hiG⟩ = H.edgeMap' ⟨i, hiH⟩)
@@ -80,5 +80,33 @@ lemma ext (hV : V(G) = V(H)) (hI : I(G) = I(H)) (hE : E(G) = E(H))
   obtain rfl : Gother = Hother :=
     funext fun i ↦ ((huG i (Hother i) (heH i).symm).resolve_left (hnH i)).symm
   rfl
+
+def _root_.HypergraphLike.toPseudograph {Gr : Type*} (G : Gr) [HypergraphLike V I E G]
+    [GraphLike G] [Undirected G] : Pseudograph V I E where
+  vertexSet := V(G)
+  incidenceSet := I(G)
+  edgeSet := E(G)
+  edgeMap' i := (edgeMap' i).val
+  edgeMap'_mem i := (edgeMap' i).prop
+  attach' i := (attach' i).val
+  attach'_mem i := (attach' i).prop
+  edgeMap_range := by
+    ext e
+    refine ⟨?_, fun he ↦ ?_⟩
+    · rintro ⟨i, rfl⟩
+      exact (edgeMap' i).prop
+    obtain ⟨i, hi, _⟩ := exists_isSource_of_mem_edgeSet' he
+    exact ⟨i, hi⟩
+  other' := GraphLike.other'
+  other'_ne := GraphLike.other'_ne
+  edgeMap'_other' i := congrArg Subtype.val (GraphLike.edgeMap'_other' i)
+  edgeMap'_eq i j hij := GraphLike.edgeMap'_eq i j (Subtype.ext hij)
+
+def _root_.HypergraphLike.toPseudographIso {Gr : Type*} (G : Gr) [HypergraphLike V I E G]
+    [GraphLike G] [Undirected G] : HypergraphLike.Iso G (toPseudograph G) :=
+  Iso.ofEquivs (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
+    (fun _ ↦ rfl) (fun _ ↦ rfl)
+    (fun i ↦ ⟨fun _ ↦ isSource_of_mem_incs i.prop, fun _ ↦ i.prop⟩)
+    (fun i ↦ ⟨fun _ ↦ isTarget_of_mem_incs i.prop, fun _ ↦ i.prop⟩)
 
 end Pseudograph

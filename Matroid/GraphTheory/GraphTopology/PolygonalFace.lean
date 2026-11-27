@@ -9,26 +9,6 @@ import Matroid.GraphTheory.GraphTopology.PolygonalStar
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Accessibility
 import Matroid.MiniTauCeti.JCT.Geometry.StarComponents
 
-/-! # Faces along polygonal edges
-
-A face `F ∈ F(G)` whose frontier contains one interior point of a polygonal edge contains the
-whole edge in its frontier. Consequently the frontier of a face of a polygonal graphlike is the
-carrier of a whole-edge restriction, and each polygonal edge has one or two bounding faces.
-
-## Main statements
-
-* `edge_subset_frontier_of_mem` : whole-edge containment for a supplied face. Only the given edge
-  needs to be polygonal.
-* `coe_restrict_frontier`, `coe_restrict_frontier_of_isClosed` : the frontier of a face is made
-  of whole edges and vertices.
-* `isBoundaryEdge_iff`, `boundingFaces_eq`, `boundingFaces_nonempty`,
-  `encard_boundingFaces_le_two` : incidence between polygonal edges and faces.
-* `exists_segment_sdiff_subset_of_mem_frontier` : straight access from the frontier into a face.
-
-The face results are stated in a real inner-product plane, where the sector calculations of
-`StarComponents` are available. Straight access holds in any real normed space.
--/
-
 @[expose] public section
 
 open Function Set Topology Metric
@@ -39,8 +19,6 @@ section Normed
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {G : GraphLike X} {F : Set X}
 
-/-- A point of a segment-figure carrier on the frontier of a face enters that face along a
-straight segment. -/
 theorem exists_segment_sdiff_subset_of_mem_frontier (hpoly : IsSegmentFigure G.carrier)
     {p : X} (hp : p ∈ G.carrier) (hF : F ∈ F(G)) (hpF : p ∈ frontier F) :
     ∃ y : X, y ≠ p ∧ segment ℝ p y \ {p} ⊆ F := by
@@ -55,9 +33,6 @@ section Plane
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [Fact (Module.finrank ℝ X = 2)] {G : GraphLike X} {e F : Set X} {p q : X}
 
-/-- A face whose frontier contains an interior point of a polygonal edge contains the whole
-edge, including its endpoints, in its frontier. Only this edge needs to be polygonal; the
-graphlike may be infinite. -/
 theorem edge_subset_frontier_of_mem (he : e ∈ E(G)) (hpoly : IsSegmentFigure e)
     (hF : F ∈ F(G)) (hp : p ∈ G.edgeInterior e) (hpF : p ∈ frontier F) :
     e ⊆ frontier F := by
@@ -83,8 +58,6 @@ theorem edge_subset_frontier_of_mem (he : e ∈ E(G)) (hpoly : IsSegmentFigure e
   exact (G.edge_subset_iff_inter_edgeInterior_nonempty he
     (isClosed_frontier.preimage continuous_subtypeVal) hUopen).mpr ⟨p, hpF, hp⟩
 
-/-- The frontier of a face of a polygonal graphlike meets the carrier in the carrier of a
-whole-edge restriction: every edge meeting the frontier in an interior point lies in it. -/
 theorem coe_restrict_frontier (hG : G.IsPolygonal) (hF : F ∈ F(G)) :
     (G.restrict (frontier F) : Set X) = frontier F ∩ G.carrier := by
   refine subset_antisymm (subset_inter (G.restrict_subset _) (G.restrict_subset_self _)) ?_
@@ -92,18 +65,14 @@ theorem coe_restrict_frontier (hG : G.IsPolygonal) (hF : F ∈ F(G)) :
   by_cases hxV : x ∈ V(G)
   · rw [coe_restrict]
     exact Or.inl ⟨hxF, hxV⟩
-  · obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem ⟨hxG, hxV⟩
+  · obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem hxG hxV
     exact edge_subset_restrict he (edge_subset_frontier_of_mem he (hG he) hF hxe hxF) hxe.1
 
-/-- For a closed carrier, the frontier of a face of a polygonal graphlike is exactly the carrier
-of its whole-edge restriction. -/
 theorem coe_restrict_frontier_of_isClosed (hG : G.IsPolygonal) (hF : F ∈ F(G))
     (hc : IsClosed G.carrier) :
     (G.restrict (frontier F) : Set X) = frontier F := by
   rw [coe_restrict_frontier hG hF, inter_eq_left.mpr (frontier_subset_carrier_of_mem_faceSet hF hc)]
 
-/-- For a polygonal edge, a face is incident exactly when it contains the whole edge in its
-frontier. -/
 theorem isBoundaryEdge_iff (he : e ∈ E(G)) (hpoly : IsSegmentFigure e) :
     G.IsBoundaryEdge e F ↔ F ∈ F(G) ∧ e ⊆ frontier F := by
   constructor
@@ -113,7 +82,6 @@ theorem isBoundaryEdge_iff (he : e ∈ E(G)) (hpoly : IsSegmentFigure e) :
     obtain ⟨p, hp⟩ := G.edgeInterior_nonempty he
     exact ⟨hF, he, p, hp, hsub hp.1⟩
 
-/-- The bounding faces are the same at all interior points of a polygonal edge. -/
 theorem boundingFaces_eq (he : e ∈ E(G)) (hpoly : IsSegmentFigure e)
     (hp : p ∈ G.edgeInterior e) (hq : q ∈ G.edgeInterior e) :
     G.boundingFaces p = G.boundingFaces q := by
@@ -122,7 +90,6 @@ theorem boundingFaces_eq (he : e ∈ E(G)) (hpoly : IsSegmentFigure e)
     fun ⟨hF, hqF⟩ ↦ ⟨hF, edge_subset_frontier_of_mem he hpoly hF hq hqF hp.1⟩⟩
 
 omit [Fact (Module.finrank ℝ X = 2)] in
-/-- A sector of a star of the carrier avoids the carrier. -/
 private lemma sector_subset_compl_carrier {r : ℝ} {Y : Finset X} {C : Set X} (hYne : Y.Nonempty)
     (hstar : closedBall p r ∩ G.carrier = {p} ∪ ⋃ y ∈ Y, segment ℝ p y)
     (hC : C ∈ sectors p r Y) : C ⊆ G.carrierᶜ := by
@@ -136,7 +103,6 @@ private lemma sector_subset_compl_carrier {r : ℝ} {Y : Finset X} {C : Set X} (
     exact mem_iUnion₂.mpr ⟨y, hy, left_mem_segment ℝ _ y⟩
   · exact hrad
 
-/-- An interior point of a polygonal edge has a bounding face. -/
 theorem boundingFaces_nonempty (he : e ∈ E(G)) (hpoly : IsSegmentFigure e)
     (hp : p ∈ G.edgeInterior e) : (G.boundingFaces p).Nonempty := by
   obtain ⟨r, hr, Y, hY, hcard, _, hstar⟩ := G.exists_radius_edgeInterior he hpoly hp
@@ -151,8 +117,6 @@ theorem boundingFaces_nonempty (he : e ∈ E(G)) (hpoly : IsSegmentFigure e)
   refine ⟨G.faceAt x, hF, closure_mono hCF (mem_closure_of_mem_sectors hr hYne hY hC), ?_⟩
   exact fun h ↦ subset_compl_of_mem_faceSet hF (interior_subset h) (G.edge_subset he hp.1)
 
-/-- An interior point of a polygonal edge has at most two bounding faces: each bounding face
-contains one of the two sectors of a local star. Both sectors may lie in the same face. -/
 theorem encard_boundingFaces_le_two (he : e ∈ E(G)) (hpoly : IsSegmentFigure e)
     (hp : p ∈ G.edgeInterior e) : (G.boundingFaces p).encard ≤ 2 := by
   classical
@@ -175,12 +139,10 @@ theorem encard_boundingFaces_le_two (he : e ∈ E(G)) (hpoly : IsSegmentFigure e
     _ ≤ (sectors p r Y).encard := encard_image_le _ _
     _ = 2 := by rw [← hfin.cast_ncard_eq, hn]; rfl
 
-/-- The finite cardinal form of `encard_boundingFaces_le_two`. -/
 theorem ncard_boundingFaces_le_two (he : e ∈ E(G)) (hpoly : IsSegmentFigure e)
     (hp : p ∈ G.edgeInterior e) : (G.boundingFaces p).ncard ≤ 2 :=
   (encard_le_coe_iff_finite_ncard_le.mp (encard_boundingFaces_le_two he hpoly hp)).2
 
-/-- Some face contains a whole polygonal edge, including its endpoints, in its frontier. -/
 theorem exists_mem_faceSet_edge_subset_frontier (he : e ∈ E(G)) (hpoly : IsSegmentFigure e) :
     ∃ F ∈ F(G), e ⊆ frontier F := by
   obtain ⟨p, hp⟩ := G.edgeInterior_nonempty he

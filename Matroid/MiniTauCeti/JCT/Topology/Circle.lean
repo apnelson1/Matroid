@@ -23,7 +23,6 @@ namespace Circle
 
 variable {x y z : Circle} {a b : ℝ} {s : Set ℝ}
 
-/-- The circle is not contractible because its fundamental group is nontrivial. -/
 theorem not_contractibleSpace : ¬ ContractibleSpace Circle := by
   intro h
   have : ContractibleSpace (AddCircle (1 : ℝ)) :=
@@ -106,9 +105,6 @@ lemma fullPath_eq_path_trans_path (x : Circle) :fullPath x = (path x (-x)).trans
     ofReal_sub, ofReal_one, x.val.arg_neg_eq_arg_sub_pi_iff.mpr h2]
   ring
 
--- lemma fullPath_injOn_Ico (x : Circle) : InjOn (fullPath x) (Ico 0 1) := by
---   sorry
-
 end Circle
 
 open unitInterval AddCircle
@@ -148,7 +144,6 @@ private lemma onCircle_apply_of_lt (P : Path x x) (t : I) (ht : t < 1) :
   rw [Homeomorph.symm_apply_apply,
     liftIco_zero_coe_apply (p := (1 : ℝ)) ⟨t.property.1, ht⟩, P.extend_extends']
 
-/-- Descending a loop to the circle recovers its values along the standard parametrization. -/
 lemma Path.onCircle_apply (P : Path x x) (t : I) :
     P.onCircle (Path.ofCircle (ContinuousMap.id Circle) t) = P t := by
   obtain rfl | ht := eq_or_lt_of_le (show t ≤ 1 from t.property.2)
@@ -191,7 +186,6 @@ lemma Path.ofCircle_injOn (f : C(Circle, α)) (hf : Injective f) :
     InjOn (Path.ofCircle f) (Ico 0 1) :=
   hf.injOn.comp circleParam_bijOn.injOn circleParam_bijOn.mapsTo
 
-/-- Simple-loop witnesses and injective continuous circle-map witnesses have the same ranges. -/
 lemma exists_isSimpleLoop_iff_exists_injective_circle_map :
     (∃ x, ∃ P : Path x x, P.IsSimpleLoop ∧ range P = C) ↔
       ∃ f : C(Circle, α), Injective f ∧ range f = C := by
@@ -201,8 +195,6 @@ lemma exists_isSimpleLoop_iff_exists_injective_circle_map :
   rintro ⟨f, hf, rfl⟩
   exact ⟨f 1, Path.ofCircle f, Path.ofCircle_injOn f hf, Path.range_ofCircle f⟩
 
-/-- Rotate a loop's circle parametrization so that it starts at `P t`. This construction
-preserves the full parametrization when the cut is at either endpoint. -/
 noncomputable def Path.rebase (P : Path x x) (t : I) : Path (P t) (P t) :=
   let g := P.onCircle.comp
     ⟨_, (Homeomorph.mulRight (Path.ofCircle (ContinuousMap.id Circle) t)).continuous⟩

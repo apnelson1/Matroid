@@ -6,57 +6,14 @@ public import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Matroid.MiniTauCeti.JCT.Topology.Order
 
-/-!
-# Unions, intersections, and compact connected subsets of segments
-
-This file collects the facts about `segment` that are needed for polygonal curves, and that belong
-in `Mathlib.Analysis.Convex.Segment`.
-
-## Main statements
-
-The imported `SegmentCover` module supplies affine injectivity and fiber criteria without topology.
-
-* `segment_union_eq_segment`, `affineSegment_union_eq_affineSegment` : splitting a segment at one
-  of its points, in a module and in an affine space respectively.
-* `segment_subset_segment_right` : shortening a segment at its right endpoint.
-* `IsCompact.exists_eq_segment_of_isConnected_of_subset_segment` : a nonempty compact connected
-  subset of a Hausdorff segment is a segment; ambient Hausdorffness is not required.
-* `isCompact_setOf_lineMap_mem_segment`, `convex_setOf_lineMap_mem_segment` : the set of
-  parameters `t ∈ [0,1]` with `lineMap a b t ∈ [c, d]` is compact and convex, hence a closed
-  interval (`exists_eq_Icc_setOf_lineMap_mem_segment`).
-* `segmentIntersectionVertices` : actual intersection endpoints, defined from the extrema of
-  the intersection parameter set. Empty intersections give no vertices.
-* `segment_inter_eq_segment_sInf_sSup` : the intersection is the segment between these actual
-  endpoint images. `segment_inter_segment_eq_segment_of_nonempty` supplies an existential form.
-* `exists_last_mem_segment_inter_segment` : the intersection of `[a, b]` with a segment has a last
-  point along `[a, b]`.
-
-## Implementation notes
-
-No topology on `E` is assumed for the results about intersections: the parameter set
-`{t ∈ [0,1] | lineMap a b t ∈ [c, d]}` is the projection of the intersection of `[0,1]²` with an
-affine subspace of `ℝ × ℝ`, which is closed because `ℝ × ℝ` is finite-dimensional. Everything else
-(compactness, connectedness, the extreme value theorem) then happens in `ℝ`.
-
-`isCompact_setOf_lineMap_mem_segment` is the only place where that argument is made; the
-intersection results below are corollaries of it together with the — purely algebraic — convexity
-of the same set.
--/
-
 @[expose] public section
 
 open Set Function AffineMap Topology Path
 
-/-! ### Splitting a segment -/
-
-/-- Shortening a segment at its right endpoint. The containment half of
-`segment_union_eq_segment`, but with far weaker hypotheses — no order on `𝕜` beyond
-`IsOrderedRing`, since it is only convexity of the target. -/
 lemma segment_subset_segment_right {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [IsOrderedRing 𝕜]
     [AddCommMonoid E] [Module 𝕜 E] {x y z : E} (hz : z ∈ segment 𝕜 x y) :
     segment 𝕜 x z ⊆ segment 𝕜 x y := (convex_segment x y).segment_subset (left_mem_segment 𝕜 x y) hz
 
-/-- Splitting a segment at one of its points. -/
 lemma segment_union_eq_segment {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup E] [Module 𝕜 E] {x y z : E} (hz : z ∈ segment 𝕜 x y) :
     segment 𝕜 x z ∪ segment 𝕜 z y = segment 𝕜 x y := by
@@ -66,7 +23,6 @@ lemma segment_union_eq_segment {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] 
   · simp [image_union, image_segment, ← segment_eq_Icc ht0, ← segment_eq_Icc ht1]
   rw [Icc_union_Icc_eq_Icc ht0 ht1, segment_eq_image_lineMap]
 
-/-- Splitting an affine segment at one of its points. -/
 lemma affineSegment_union_eq_affineSegment {R V P : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [AddCommGroup V] [Module R V] [AddTorsor V P] {x y z : P}
     (hz : z ∈ affineSegment R x y) :
@@ -77,8 +33,6 @@ lemma affineSegment_union_eq_affineSegment {R V P : Type*} [Field R] [LinearOrde
     affineSegment_eq_segment]
   exact Set.ext_iff.mp (segment_union_eq_segment hz) (w -ᵥ x)
 
-/-- Splitting a segment at an *interior* point: the two halves meet only in that point. The
-companion to `segment_union_eq_segment`, which says they cover it. -/
 lemma segment_inter_subsegments_eq_singleton {E : Type*} [AddCommGroup E] [Module ℝ E]
     {u v a : E} (huv : u ≠ v) (ha : a ∈ openSegment ℝ u v) :
     segment ℝ u a ∩ segment ℝ a v = {a} := by
@@ -93,9 +47,6 @@ lemma segment_inter_subsegments_eq_singleton {E : Type*} [AddCommGroup E] [Modul
   obtain rfl : r = 1 := by nlinarith
   simp
 
-/-! ### Compactness -/
-
-/-- A segment is compact as the image of the unit interval. -/
 lemma isCompact_segment {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [ContinuousAdd E] [ContinuousSMul ℝ E] (u v : E) : IsCompact (segment ℝ u v) := by
   rw [← Path.range_segment]
@@ -110,8 +61,6 @@ lemma Path.segment_isEmbedding {V : Type*} [AddCommGroup V] [Module ℝ V] [Topo
   have hinj : Injective f := fun _ _ h ↦ segment_injective_of_ne hab (congrArg Subtype.val h)
   exact IsEmbedding.subtypeVal.comp (hf.isClosedEmbedding hinj).isEmbedding
 
-/-- A compact connected subset of a Hausdorff segment is a segment, including the
-singleton case. Only the segment, not the ambient vector space, must be Hausdorff. -/
 lemma IsCompact.exists_eq_segment_of_isConnected_of_subset_segment {V : Type*}
     [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousAdd V] [ContinuousSMul ℝ V]
     {C : Set V} {a b : V} [T2Space ↥(segment ℝ a b)] (hc : IsCompact C) (hconn : IsConnected C)
@@ -124,11 +73,9 @@ lemma IsCompact.exists_eq_segment_of_isConnected_of_subset_segment {V : Type*}
     (segment_isEmbedding hab).exists_eq_image_Icc_of_isConnected_isCompact
     (by rwa [range_segment]) hconn hc
   refine ⟨Path.segment a b s, Path.segment a b t, Eq.symm ?_⟩
-  simp only [segment_apply] -- this also probably should be an API about segment and Path.segment
+  simp only [segment_apply]
   rw [← image_image, image_subtypeVal_Icc,
     ← segment_eq_Icc (show (s : ℝ) ≤ t from hst), image_segment]
-
-/-! ### Approaching a strict halfspace along an open segment -/
 
 section OrderedRing
 
@@ -174,28 +121,17 @@ theorem openSegment_subset_openSegment_right_of_mem {K V : Type*}
   rw [mul_one]
   exact sub_lt_self 1 hs0
 
-/-! ### Intersections of segments
-
-The parameters of `[a, b]` that land on `[c, d]` form a compact convex subset of `[0, 1]`, i.e. a
-closed subinterval. Both results below read off a consequence of that. -/
-
 section Real
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {a b c d : E}
 
-/-- The parameters of `[a, b]` landing on `[c, d]` form a compact set.
-
-No topology on `E` is needed: the argument takes place in the parameter space `ℝ × ℝ`. -/
 lemma isCompact_setOf_lineMap_mem_segment (a b c d : E) :
     IsCompact {t : ℝ | t ∈ Icc 0 1 ∧ AffineMap.lineMap a b t ∈ segment ℝ c d} := by
-  -- `Φ (t, s) = lineMap a b t - lineMap c d s`, so the pairs of parameters describing the same
-  -- point are the zeros of the affine map `Φ`.
   set Φ : ℝ × ℝ →ᵃ[ℝ] E :=
     (AffineMap.lineMap a b).comp AffineMap.fst - (AffineMap.lineMap c d).comp AffineMap.snd with hΦ
   have hΦ_iff (z : ℝ × ℝ) :
       z ∈ Φ ⁻¹' {0} ↔ AffineMap.lineMap a b z.1 = AffineMap.lineMap c d z.2 := by
     simp [hΦ, sub_eq_zero]
-  -- The zero set is an affine subspace of `ℝ × ℝ`, hence closed.
   have hA : IsCompact ((Icc 0 1 ×ˢ Icc 0 1 : Set (ℝ × ℝ)) ∩ Φ ⁻¹' {0}) := by
     refine (isCompact_Icc.prod isCompact_Icc).inter_right (?_)
     obtain h | ⟨z₀, hz₀⟩ := eq_empty_or_nonempty (Φ ⁻¹' {0})
@@ -215,12 +151,10 @@ lemma isCompact_setOf_lineMap_mem_segment (a b c d : E) :
   exact ⟨fun ⟨ht, s, hs, hts⟩ ↦ ⟨t, ⟨s, ⟨⟨ht, hs⟩, (hΦ_iff (t, s)).mpr hts.symm⟩⟩, rfl⟩,
     fun ⟨t, ⟨s, ⟨⟨ht, hs⟩, hts⟩⟩, heq⟩ ↦ ⟨heq ▸ ht, s, hs, heq ▸ ((hΦ_iff (t, s)).mp hts).symm⟩⟩
 
-/-- The parameters of `[a, b]` landing on `[c, d]` form a convex set. -/
 lemma convex_setOf_lineMap_mem_segment (a b c d : E) :
     Convex ℝ {t : ℝ | t ∈ Icc 0 1 ∧ AffineMap.lineMap a b t ∈ segment ℝ c d} :=
   (convex_Icc 0 1).inter ((convex_segment c d).affine_preimage (AffineMap.lineMap a b))
 
-/-- A nonempty intersection parameter set is the interval between its actual extrema. -/
 lemma eq_Icc_sInf_sSup_setOf_lineMap_mem_segment
     (h : {t : ℝ | t ∈ Icc 0 1 ∧ lineMap a b t ∈ segment ℝ c d}.Nonempty) :
     let T := {t : ℝ | t ∈ Icc 0 1 ∧ lineMap a b t ∈ segment ℝ c d}
@@ -228,8 +162,6 @@ lemma eq_Icc_sInf_sSup_setOf_lineMap_mem_segment
   eq_Icc_of_connected_compact ((convex_setOf_lineMap_mem_segment a b c d).isConnected h)
     (isCompact_setOf_lineMap_mem_segment a b c d)
 
-/-- The parameters of `[a, b]` landing on `[c, d]` form a closed interval, as soon as there is
-one. -/
 lemma exists_eq_Icc_setOf_lineMap_mem_segment
     (h : {t : ℝ | t ∈ Icc 0 1 ∧ AffineMap.lineMap a b t ∈ segment ℝ c d}.Nonempty) :
     ∃ u v : ℝ, u ≤ v ∧
@@ -239,7 +171,6 @@ lemma exists_eq_Icc_setOf_lineMap_mem_segment
     eq_Icc_sInf_sSup_setOf_lineMap_mem_segment h
   exact ⟨sInf T, sSup T, by rw [← nonempty_Icc, ← hIcc]; exact h, hIcc⟩
 
-/-- The points of `[a, b]` lying on `[c, d]`, as an image of the parameter set. -/
 lemma segment_inter_eq_image_setOf_lineMap_mem_segment (a b c d : E) :
     segment ℝ a b ∩ segment ℝ c d =
       AffineMap.lineMap a b '' {t : ℝ | t ∈ Icc 0 1 ∧ AffineMap.lineMap a b t ∈ segment ℝ c d} := by
@@ -247,8 +178,6 @@ lemma segment_inter_eq_image_setOf_lineMap_mem_segment (a b c d : E) :
       Icc 0 1 ∩ AffineMap.lineMap a b ⁻¹' segment ℝ c d from rfl,
     image_inter_preimage, ← segment_eq_image_lineMap]
 
-/-- The endpoint images of the intersection parameter interval.
-Intersecting with the parameter set makes disjoint segments give no vertices. -/
 noncomputable def segmentIntersectionVertices (a b c d : E) : Set E :=
   let T := {t : ℝ | t ∈ Icc 0 1 ∧ lineMap a b t ∈ segment ℝ c d}
   lineMap a b '' ({sInf T, sSup T} ∩ T)
@@ -274,7 +203,6 @@ lemma segmentIntersectionVertices_eq_pair
   change lineMap a b '' ({sInf T, sSup T} ∩ T) = _
   rw [inter_eq_left.mpr (pair_subset hInf.1 hSup.1), image_pair]
 
-/-- The actual extrema of the intersection parameters give its segment endpoints. -/
 lemma segment_inter_eq_segment_sInf_sSup
     (h : (segment ℝ a b ∩ segment ℝ c d).Nonempty) :
     let T := {t : ℝ | t ∈ Icc 0 1 ∧ lineMap a b t ∈ segment ℝ c d}
@@ -286,14 +214,11 @@ lemma segment_inter_eq_segment_sInf_sSup
   exact (congrArg (lineMap a b '' ·) hT).trans (by
     rw [← segment_eq_Icc hle, image_segment])
 
-/-- A nonempty intersection of two segments is a segment. -/
 lemma segment_inter_segment_eq_segment_of_nonempty
     (hne : (segment ℝ a b ∩ segment ℝ c d).Nonempty) :
     ∃ p q, segment ℝ a b ∩ segment ℝ c d = segment ℝ p q := by
   exact ⟨_, _, segment_inter_eq_segment_sInf_sSup hne⟩
 
-/-- The intersection of `[a, b]` with a segment has a *last* point along `[a, b]`: a point `q` of
-the intersection beyond which `[a, b]` never meets the other segment again. -/
 lemma exists_last_mem_segment_inter_segment (h : (segment ℝ a b ∩ segment ℝ c d).Nonempty) :
     ∃ q ∈ segment ℝ a b ∩ segment ℝ c d, Disjoint (openSegment ℝ q b \ {b}) (segment ℝ c d) := by
   set T := {t : ℝ | t ∈ Icc 0 1 ∧ lineMap a b t ∈ segment ℝ c d}
@@ -313,13 +238,10 @@ lemma exists_last_mem_segment_inter_segment (h : (segment ℝ a b ∩ segment �
 
 end Real
 
-/-! ### Endpoints of an open segment -/
-
 section OpenSegment
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {p a b : E}
 
-/-- An interior point of a segment differs from its left endpoint. -/
 @[grind →]
 lemma ne_of_mem_openSegment_left (hab : a ≠ b) (hp : p ∈ openSegment ℝ a b) : a ≠ p := by
   obtain ⟨t, ⟨ht0, _⟩, rfl⟩ := (openSegment_eq_image_lineMap (𝕜 := ℝ) a b).symm ▸ hp
@@ -328,7 +250,6 @@ lemma ne_of_mem_openSegment_left (hab : a ≠ b) (hp : p ∈ openSegment ℝ a b
   · exact hab h'
   exact ht0.ne' ht
 
-/-- An interior point of a segment differs from its right endpoint. -/
 @[grind →]
 lemma ne_of_mem_openSegment_right (hab : a ≠ b) (hp : p ∈ openSegment ℝ a b) : b ≠ p := by
   obtain ⟨t, ⟨_, ht1⟩, rfl⟩ := (openSegment_eq_image_lineMap (𝕜 := ℝ) a b).symm ▸ hp
@@ -337,7 +258,6 @@ lemma ne_of_mem_openSegment_right (hab : a ≠ b) (hp : p ∈ openSegment ℝ a 
   · exact hab h'
   exact ht1.ne ht
 
-/-- Removing the endpoints of a nondegenerate segment leaves its open segment. -/
 lemma segment_sdiff_pair (hab : a ≠ b) : segment ℝ a b \ {a, b} = openSegment ℝ a b := by
   ext x
   refine ⟨fun ⟨hx, hn⟩ ↦ mem_openSegment_of_ne_left_right (fun h ↦ hn (Or.inl h.symm))
@@ -346,20 +266,11 @@ lemma segment_sdiff_pair (hab : a ≠ b) : segment ℝ a b \ {a, b} = openSegmen
   · exact ne_of_mem_openSegment_left hab hx rfl
   exact ne_of_mem_openSegment_right hab hx rfl
 
-/-- A segment carrying an interior point other than its left endpoint is nondegenerate.
-The converse direction to `ne_of_mem_openSegment_left`, which needs `a ≠ b` to start with. -/
 lemma ne_of_mem_openSegment_of_ne (hap : a ≠ p) (hp : p ∈ openSegment ℝ a b) : a ≠ b := by
   rintro rfl
   rw [openSegment_same] at hp
   exact hap (mem_singleton_iff.mp hp).symm
 
-/-- Splitting `[a, b]` at an interior point `p`, at the level of the intersection condition that
-says a segment meets a set only in permitted points.
-
-`T` is the extra set of permitted points, beside the far endpoint. It is `∅` when the condition is
-`PolygonalPath.isSimple_cons_iff` and `{a}` when it is `PolygonalPath.isSimpleLoop_cons_iff`, which
-differ in exactly that way; `hT` is what both instances satisfy. This is the geometric core shared
-by `PolygonalPath.isSimple_subdivide_iff` and `PolygonalPath.isSimpleLoop_subdivide_iff`. -/
 lemma segment_split_inter_subset_iff {S T : Set E} (hap : a ≠ p) (hp : p ∈ openSegment ℝ a b)
     (hT : T ⊆ {a}) : (segment ℝ a p ∩ (segment ℝ p b ∪ S) ⊆ insert p T ∧ segment ℝ p b ∩ S ⊆ {b}) ↔
       segment ℝ a b ∩ S ⊆ insert b T := by

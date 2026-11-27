@@ -5,12 +5,6 @@ public import Matroid.GraphTheory.GraphTopology.Defs
 
 import Matroid.GraphTheory.GraphTopology.Basic
 
-/-! # Embedding transport of graph-like spaces
-
-Only the restriction of the map to the carrier is required to be an embedding.
-Edges are transported by set image; connected components are used only in the construction.
--/
-
 @[expose] public section
 
 open Set Function Topology Set.Notation
@@ -20,7 +14,6 @@ namespace GraphLike
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {S : Set X}
   {G : GraphLike X} {f : X → Y} (hf : IsEmbeddingOn f G.carrier) {e : Set X} (he : e ⊆ G.carrier)
 
-/-- Transport a graph-like space by an embedding of its carrier. -/
 noncomputable def map (G : GraphLike X) (f : X → Y) (hf : IsEmbeddingOn f G.carrier) :
     GraphLike Y where
   carrier := f '' G.carrier
@@ -63,12 +56,10 @@ noncomputable def map (G : GraphLike X) (f : X → Y) (hf : IsEmbeddingOn f G.ca
 
 @[simp] theorem map_vertexSet : (G.map f hf).vertexSet = f '' G.vertexSet := rfl
 
-/-- Transport preserves closure relative to the carrier. -/
 theorem map_image_relative_closure (hS : S ⊆ G.carrier) :
     (G.map f hf).carrier ∩ closure (f '' S) = f '' (G.carrier ∩ closure S) :=
   (hf.image_relative_closure hS).symm
 
-/-- The image edge set consists exactly of the images of original edges. -/
 @[simp] theorem map_edgeSet : E(G.map f hf) = image f '' E(G) := by
   have hcompl : f '' (G.carrier \ V(G)) = (G.map f hf).carrier \ V(G.map f hf) :=
     hf.injOn.image_sdiff_subset G.subset
@@ -81,7 +72,7 @@ theorem map_image_relative_closure (hS : S ⊆ G.carrier) :
   constructor
   · rintro ⟨_, ⟨⟨p, hp, rfl⟩, hpV⟩, rfl⟩
     exact
-      ⟨_, G.componentClosure_mem_edgeSet (⟨hp, (hpV <| mem_image_of_mem f ·)⟩), (hclosure hp).symm⟩
+      ⟨_, G.componentClosure_mem_edgeSet hp (hpV <| mem_image_of_mem f ·), (hclosure hp).symm⟩
   rintro ⟨e, ⟨p, hp, rfl⟩, rfl⟩
   exact ⟨f p, hcompl.subset <| mem_image_of_mem f hp, hclosure hp.left⟩
 
@@ -105,7 +96,6 @@ theorem map_comp (hg : IsEmbeddingOn g (G.map f hf).carrier) :
     (G.map f hf).map g hg = G.map (g ∘ f) (hg.comp_image hf) := by
   refine ext ?_ ?_ <;> simp [image_image]
 
-/-- The homeomorphism between the carriers of a graph-like space and its transport. -/
 noncomputable def mapCarrierHomeomorph (G : GraphLike X) (f : X → Y)
     (hf : IsEmbeddingOn f G.carrier) : G.carrier ≃ₜ (G.map f hf).carrier := hf.homeomorphImage
 
@@ -128,7 +118,6 @@ include hS
 
 omit hS
 
-/-- The exact correspondence of geometric edges under carrier embeddings. -/
 noncomputable def mapEdgeEquiv : ↥E(G) ≃ ↥E(G.map f hf) :=
   Equiv.ofBijective (fun e ↦ {
     val := f '' e.val
@@ -143,7 +132,6 @@ noncomputable def mapEdgeEquiv : ↥E(G) ≃ ↥E(G.map f hf) :=
 
 @[simp] theorem mapEdge_coe (e : E(G)) : (G.mapEdgeEquiv hf e).val = f '' e.val := rfl
 
-/-- Finiteness of vertices and edges is preserved and reflected. -/
 theorem map_finite_iff : (G.map f hf).Finite ↔ G.Finite := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨h.vertexSet_finite.image f, ?_⟩⟩
   · have : _root_.Finite E(G) := Finite.of_equiv ↥E(G.map f hf) (G.mapEdgeEquiv hf).symm

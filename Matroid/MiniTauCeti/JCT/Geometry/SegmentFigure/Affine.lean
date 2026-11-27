@@ -7,16 +7,6 @@ import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Order.Interval.Set.Infinite
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 
-/-!
-# Affine sections and changes of ambient space
-
-Affine sections and injective affine preimages preserve segment figures without topology.
-Affine maps collapsing no nondegenerate contained segment have finite fibers, in arbitrary
-real affine codomains. Finite covers supply construction proofs, while intrinsic criteria
-characterize all finite fibers.
-Every figure also has finite-dimensional span, regardless of its ambient space.
--/
-
 @[expose] public section
 
 open Set AffineSubspace Module
@@ -24,7 +14,6 @@ open Set AffineSubspace Module
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] {a b : V}
   {S : Set V} {T : Set W}
 
-/-- A nonempty affine section of a segment is a segment (possibly a singleton). -/
 theorem segment_inter_affineSubspace_eq_segment (A : AffineSubspace ℝ V)
     (hne : (segment ℝ a b ∩ (A : Set V)).Nonempty) :
     ∃ p q, segment ℝ a b ∩ (A : Set V) = segment ℝ p q := by
@@ -86,7 +75,6 @@ theorem inter_affineSubspace (hS : IsSegmentFigure S) (A : AffineSubspace ℝ V)
   obtain ⟨p, q, hpq⟩ := segment_inter_affineSubspace_eq_segment A h
   exact hpq ▸ isSegmentFigure_segment p q
 
-/-- An injective affine preimage preserves segment figures, even for discontinuous maps. -/
 theorem preimage (hT : IsSegmentFigure T) (f : V →ᵃ[ℝ] W) (hf : Function.Injective f) :
     IsSegmentFigure (f ⁻¹' T) := by
   refine hT.induction_on (by simp) fun a b T _ ih ↦ ?_
@@ -111,7 +99,6 @@ theorem image_iff (f : V →ᵃ[ℝ] W) (hf : Function.Injective f) :
   ⟨fun h ↦ hf.preimage_image S ▸ h.preimage f hf, fun h ↦ h.image f⟩
 
 open Submodule in
-/-- All the ambient linear algebra of a figure occurs in a finite-dimensional span. -/
 theorem finiteDimensional_span (hS : IsSegmentFigure S) : FiniteDimensional ℝ (span ℝ S) := by
   obtain ⟨F, hF, hFS, heq⟩ := hS.exists_finite_convexHull_eq
   suffices hspan : span ℝ S = span ℝ F from hspan ▸ FiniteDimensional.span_of_finite ℝ hF

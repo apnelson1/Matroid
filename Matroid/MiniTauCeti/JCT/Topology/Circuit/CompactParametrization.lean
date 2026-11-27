@@ -10,14 +10,6 @@ import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.CutPointInterval
 
-/-!
-# Ordinary parametrizations of compact separable circuits
-
-Completed two-puncture components carry the separator order with the prescribed endpoints
-as its bounds. Their interval parametrizations give ordinary simple loops and circle
-homeomorphisms. Compactness and separability are required only in this classification.
--/
-
 @[expose] public section
 
 open Set Topology TopologicalSpace Function
@@ -31,8 +23,6 @@ private lemma separates_subtype {K : Type*} [TopologicalSpace K] {E : Set K}
     simp only [mem_preimage, mem_singleton_iff, Subtype.val_inj]
   simpa only [hE, hw] using h.preimage continuous_subtypeVal.continuousOn
 
-/-- Parametrize a compact separable completed two-puncture component, preserving its endpoints.
-Compactness and separability are needed only on this component, not on the whole circuit. -/
 theorem IsCircuit.exists_path_range_closure_component {K : Type*} [TopologicalSpace K]
     (hK : IsCircuit (univ : Set K)) {p q r : K}
     [CompactSpace ↥(closure (connectedComponentIn ({p, q}ᶜ : Set K) r))]
@@ -64,7 +54,6 @@ theorem IsCircuit.exists_path_range_closure_component {K : Type*} [TopologicalSp
   change range (Subtype.val ∘ P) = E
   rw [range_comp, hPrange, image_univ, Subtype.range_coe]
 
-/-- Every compact separable circuit has a simple-loop parametrization at every carrier point. -/
 theorem IsCircuit.exists_isSimpleLoop {X : Type*} [TopologicalSpace X] {S : Set X} {x : X}
     (hS : IsCircuit S) (hcompact : IsCompact S) [SeparableSpace S] (hx : x ∈ S) :
     ∃ P : Path x x, P.IsSimpleLoop ∧ range P = S := by
@@ -105,7 +94,6 @@ theorem IsCircuit.exists_isSimpleLoop {X : Type*} [TopologicalSpace X] {S : Set 
   rw [range_comp, Path.trans_range, Path.symm_range, hPrange, hQrange, hcover]
   simp [K]
 
-/-- A compact separable circuit splits at two distinct points into arcs meeting exactly there. -/
 theorem IsCircuit.exists_two_arcs {X : Type*} [TopologicalSpace X] {C : Set X} {a b : X}
     (hC : IsCircuit C) (hcompact : IsCompact C) [SeparableSpace C]
     (ha : a ∈ C) (hb : b ∈ C) (hab : a ≠ b) :
@@ -130,7 +118,6 @@ theorem IsCircuit.exists_two_arcs {X : Type*} [TopologicalSpace X] {C : Set X} {
       unitInterval.Icc_eq_univ, image_univ, hrange]
   · simpa [ht, pair_comm] using hγ.isPrimitive.subpath_range_inter_subpath_range t
 
-/-- A compact separable intrinsic circuit is exactly a carrier homeomorphic to the circle. -/
 theorem isCircuit_iff_nonempty_homeomorph_circle {X : Type*} [TopologicalSpace X] {S : Set X}
     [CompactSpace S] [SeparableSpace S] : IsCircuit S ↔ Nonempty (S ≃ₜ Circle) := by
   constructor

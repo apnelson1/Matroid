@@ -7,15 +7,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
-/-!
-# Topology of segment figures
-
-Segment figures are compact. Their connected components are unions of generating segments,
-so are themselves segment figures. In a Hausdorff ambient space a finite disjoint union of
-closed intervals maps onto the figure by a quotient map, giving local connectedness and
-finitely many connected components.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -31,7 +22,6 @@ theorem isCompact (hS : IsSegmentFigure S) : IsCompact S :=
 theorem isClosed [T2Space V] (hS : IsSegmentFigure S) : IsClosed S :=
   hS.isCompact.isClosed
 
-/-- A component consists of all generating segments that meet it. -/
 theorem connectedComponentIn (hS : IsSegmentFigure S) (x : V) :
     IsSegmentFigure (connectedComponentIn S x) := by
   obtain ⟨E, hE, hS⟩ := hS
@@ -46,7 +36,6 @@ theorem connectedComponentIn (hS : IsSegmentFigure S) (x : V) :
   rw [connectedComponentIn_eq hzx]
   exact (convex_segment e.fst e.snd).isPreconnected.subset_connectedComponentIn hze (hsub e he) hye
 
-/-- There are finitely many distinct components, including the empty value outside the figure. -/
 theorem finite_range_connectedComponentIn (hS : IsSegmentFigure S) :
     (range (_root_.connectedComponentIn S)).Finite := by
   obtain ⟨E, hE, heq⟩ := hS
@@ -59,8 +48,6 @@ theorem finite_range_connectedComponentIn (hS : IsSegmentFigure S) :
       (fun y hy ↦ heq ▸ mem_biUnion he hy) (left_mem_segment ℝ e.fst e.snd)
   exact Or.inl (connectedComponentIn_eq_empty hx)
 
-/-- Local path connectedness follows from a finite interval presentation. No local convexity
-of the ambient space is needed. -/
 theorem locallyPathConnectedSpace [T2Space V] (hS : IsSegmentFigure S) :
     LocallyPathConnectedSpace S := by
   obtain ⟨E, hE, hS⟩ := hS

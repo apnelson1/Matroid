@@ -5,13 +5,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 
 import Mathlib.Analysis.Real.Cardinality
 
-/-!
-# Finite and countable segment figures
-
-A segment figure is either finite or contains a nondegenerate segment. Consequently a
-countable segment figure is finite. These statements do not require an ambient topology.
--/
-
 @[expose] public section
 
 open Set

@@ -6,14 +6,6 @@ import Mathlib.Order.CountableDenseLinearOrder
 import Matroid.MiniTauCeti.JCT.Order.Completion
 import Matroid.MiniTauCeti.JCT.Topology.Order
 
-/-!
-# Parametrization of compact separable ordered continua
-
-An order isomorphism between dense subsets extends to their complete linear orders.
-Consequently a nontrivial compact separable connected linear order is order isomorphic
-to the unit interval, with its endpoints preserved.
--/
-
 @[expose] public section
 
 open Set Topology Function TopologicalSpace
@@ -35,7 +27,6 @@ private theorem dense_subtype_order {D : Type*} [CompleteLinearOrder D]
         fun h ↦ htop a.val (h.symm ▸ isTop_top) a.property)
     exact ⟨⟨d, hd⟩, had⟩
 
-/-- A compact separable connected linear order with distinct endpoints is the unit interval. -/
 theorem exists_orderIso_unitInterval (K : Type*) [TopologicalSpace K] [LinearOrder K]
     [OrderTopology K] [CompactSpace K] [ConnectedSpace K] [SeparableSpace K]
     [Nontrivial K] : Nonempty (K ≃o unitInterval) := by

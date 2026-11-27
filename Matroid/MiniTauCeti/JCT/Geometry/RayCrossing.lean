@@ -7,12 +7,6 @@ import Matroid.ForMathlib.LinearAlgebra.AffineSpace.AffineMap
 import Matroid.MiniTauCeti.JCT.Analysis.LocallyConvex.Bounded
 import Matroid.MiniTauCeti.JCT.Geometry.AffineCrossing
 
-/-! # Crossings of oriented rays
-
-Ray crossings count points where a set approaches both strict sides of the supporting line.
-The ray includes its origin. Its crossing set is independent of the choice of orientation.
--/
-
 @[expose] public section
 
 noncomputable section
@@ -26,7 +20,6 @@ namespace Orientation
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = 2)]
 
-/-- Crossings of the supporting line restricted to the forward ray, including its origin. -/
 def rayCrossings (o : Orientation ℝ E (Fin 2)) (S : Set E) (z v : E) : Set E :=
   {p | ∃ t : ℝ, 0 ≤ t ∧ p = z + t • v} ∩
     boundaryCrossings S {q | o.areaForm v z < o.areaForm v q}
@@ -65,7 +58,6 @@ theorem mem_rayCrossings_iff {S : Set E} {z v p : E} :
   simp only [map_add, map_smul, Orientation.areaForm_apply_self,
     smul_zero, add_zero]
 
-/-- Orientation reversal exchanges the two strict sides, preserving the crossing set. -/
 @[simp] theorem rayCrossings_neg_orientation (S : Set E) (z v : E) :
     rayCrossings (-o) S z v = rayCrossings o S z v := by
   ext p
@@ -81,13 +73,11 @@ theorem rayCrossings_orientation_eq (o' : Orientation ℝ E (Fin 2))
   · rw [h]
   · rw [h, rayCrossings_neg_orientation]
 
-/-- The initial point is counted exactly when it is a crossing of the supporting line. -/
 theorem origin_mem_rayCrossings_iff (S : Set E) (z v : E) :
     z ∈ o.rayCrossings S z v ↔ z ∈ boundaryCrossings S
       {q | o.areaForm v z < o.areaForm v q} := by
   exact and_iff_right ⟨0, le_rfl, by simp⟩
 
-/-- A set contained in the closed lower half-plane has no crossings of the ray. -/
 theorem rayCrossings_eq_empty_of_one_side {S : Set E} {z v : E}
     (hside : S ⊆ {q | o.areaForm v q ≤ o.areaForm v z}) :
     o.rayCrossings S z v = ∅ := by
@@ -103,7 +93,6 @@ theorem rayCrossings_eq_empty_of_one_side {S : Set E} {z v : E}
   have hcl := hp.2.2.1
   simp only [hopen.interior_eq, hempty, closure_empty, mem_empty_iff_false] at hcl
 
-/-- Advancing the origin removes precisely the half-open interval before the new origin. -/
 theorem rayCrossings_add_smul_of_nonneg (S : Set E) (z v : E) {c : ℝ} (hc : 0 ≤ c) :
     o.rayCrossings S (z + c • v) v = o.rayCrossings S z v \
       ((fun t : ℝ ↦ z + t • v) '' Ico 0 c) := by
@@ -129,7 +118,6 @@ theorem rayCrossings_add_smul_of_nonneg (S : Set E) (z v : E) {c : ℝ} (hc : 0 
     rw [sub_smul]
     abel
 
-/-- Moving the origin backwards adds precisely the preceding half-open interval. -/
 theorem rayCrossings_add_smul_of_nonpos (S : Set E) (z v : E) {c : ℝ} (hc : c ≤ 0) :
     o.rayCrossings S (z + c • v) v = o.rayCrossings S z v ∪
       (((fun t : ℝ ↦ z + t • v) '' Ico c 0) ∩
@@ -173,7 +161,6 @@ theorem mem_boundaryCrossings_halfPlane_of_mem_openSegment {S : Set E} {v a b p 
   (o.areaForm v).toAffineMap.mem_boundaryCrossings_preimage_Ioi_of_mem_openSegment
     (LinearMap.continuous_of_finiteDimensional _) hseg hp hab
 
-/-- Moving the origin across a segment missing the carrier preserves ray crossings. -/
 theorem rayCrossings_add_smul_eq {S : Set E} {z v : E} {c : ℝ}
     (hbase : segment ℝ z (z + c • v) ∩ S = ∅) :
     o.rayCrossings S z v = o.rayCrossings S (z + c • v) v := by
@@ -235,8 +222,6 @@ private theorem last_crossing_interval
   · rintro p rfl
     exact (o.mem_rayCrossings_iff).mpr ⟨⟨d, hd.1.le, by abel⟩, hq⟩
 
-/-- Exterior singleton-ray origins form a preceding interval exactly at a last crossing
-with a preceding gap in the carrier. -/
 theorem singleton_interval_iff
     {S : Set E} {q v : E} {ε : ℝ} (hε : 0 < ε) :
     (∀ d ∈ Ioo 0 ε, q - d • v ∉ S ∧ o.rayCrossings S (q - d • v) v = {q}) ↔
@@ -262,8 +247,6 @@ theorem singleton_interval_iff
   · rintro ⟨hq, hlast, hgap⟩ d hd
     exact ⟨hgap d hd, last_crossing_interval o hq hlast hgap d hd⟩
 
-/-- A finite forward carrier section with a crossing beyond its origin supplies a
-preceding interval of exterior singleton-ray origins. -/
 theorem exists_singleton_interval_of_finite_ray
     {S : Set E} {z v : E}
     (hfinite : (S ∩ {q | ∃ t : ℝ, 0 ≤ t ∧ q = z + t • v}).Finite)
@@ -314,8 +297,6 @@ theorem exists_singleton_interval_of_finite_ray
   exact ⟨z + t • v, ⟨⟨t, ht.1, rfl⟩, ht.2⟩, min ε t, lt_min hε htpos,
     fun d hd ↦ ⟨hgap d hd, last_crossing_interval o hq hlast hgap d hd⟩⟩
 
-/-- A finite supporting fibre supplies a singleton-ray interval at a crossing forward
-of the supplied crossing. -/
 theorem exists_singleton_interval_of_finite_fiber
     {S : Set E} {v p : E}
     (hp : p ∈ boundaryCrossings S {r | o.areaForm v p < o.areaForm v r})
@@ -354,7 +335,6 @@ theorem exists_singleton_interval_of_finite_fiber
     abel
   · simpa [map_sub, map_add, map_smul] using hqcross
 
-/-- Positive rescaling of the direction preserves the crossing set. -/
 theorem rayCrossings_pos_smul (S : Set E) (z v : E)
     {c : ℝ} (hc : 0 < c) : o.rayCrossings S z (c • v) = o.rayCrossings S z v := by
   have hplane : {q | o.areaForm (c • v) z < o.areaForm (c • v) q} =
@@ -371,7 +351,6 @@ theorem rayCrossings_pos_smul (S : Set E) (z v : E)
   · rintro ⟨t, ht, rfl⟩
     exact ⟨t / c, div_nonneg ht hc.le, by rw [smul_smul, div_mul_cancel₀ _ hc.ne']⟩
 
-/-- A bounded set admits an exterior origin with no ray crossings in a prescribed direction. -/
 theorem exists_rayCrossings_eq_empty {S : Set E}
     (hS : Bornology.IsBounded S) (v : E) : ∃ z ∉ S, o.rayCrossings S z v = ∅ := by
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
@@ -387,11 +366,9 @@ namespace Complex
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- Ray crossings in the complex plane use its canonical orientation. -/
 abbrev rayCrossings (S : Set ℂ) (z v : ℂ) : Set ℂ :=
   Complex.orientation.rayCrossings S z v
 
-/-- A bounded longitudinal coordinate supplies a forward ray missing the carrier. -/
 theorem exists_ray_avoiding_of_bddAbove {S : Set ℂ} {v : ℂ} (hv : v ≠ 0)
     (hS : BddAbove ((fun p : ℂ ↦ (p / v).re) '' S)) :
     ∃ z ∉ S, ∀ t : ℝ, 0 ≤ t → z + t • v ∉ S := by

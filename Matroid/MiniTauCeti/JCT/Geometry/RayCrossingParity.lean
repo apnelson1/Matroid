@@ -5,15 +5,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.RayCrossing
 
 import Matroid.MiniTauCeti.JCT.Analysis.InnerProductSpace.TwoDim
 
-/-!
-# Parity of ray crossings
-
-Boundary-crossing evenness compares ray counts across a carrier-disjoint segment.
-Only the two forward carrier sections need be finite. The half-strip coordinates
-stay private. Eventual finiteness gives local parity stability away from the carrier's
-closure; a closed carrier gives local constancy on its complement.
--/
-
 @[expose] public section
 
 noncomputable section
@@ -233,7 +224,6 @@ private theorem carrier_frontier_halfStrip_eq {b : Basis (Fin 2) ℝ E} {x : E} 
     rw [frontier_halfStrip]
     exact Or.inr (Or.inl ⟨by simp [baseCoord], by simpa [heightCoord] using ht⟩)
 
-/-- The crossings of the half-strip boundary are the crossings of the two boundary rays. -/
 private theorem boundaryCrossings_halfStrip_eq (o : Orientation ℝ E (Fin 2))
     {b : Basis (Fin 2) ℝ E} {x : E} {S : Set E}
     (huv : o.areaForm (b 1) (b 0) ≠ 0) (hbase : segment ℝ x (x + b 0) ∩ S = ∅) :
@@ -288,8 +278,6 @@ private theorem boundaryCrossings_halfStrip_eq (o : Orientation ℝ E (Fin 2))
         · exact h
       exact (mem_boundaryCrossings_halfStrip_right_iff o huv hb1 (by rw [hbt]; exact hpos)).mp hcr
 
-/-- Comparing the two parallel boundary rays uses only their finite intersections
-with the carrier. -/
 private theorem rayCrossings_ncard_mod_two_eq_of_basis (o : Orientation ℝ E (Fin 2))
     {b : Basis (Fin 2) ℝ E} {S : Set E} {x : E}
     (hEven : ∀ U : Set E, (S ∩ frontier U).Finite →
@@ -332,8 +320,6 @@ private theorem exists_strip_basis (o : Orientation ℝ E (Fin 2)) {u v : E}
   · simp [coe_basisOfLinearIndependentOfCardEqFinrank]
   · simp [coe_basisOfLinearIndependentOfCardEqFinrank]
 
-/-- Ray-crossing parity agrees across a disjoint segment if both forward ray
-intersections are finite. The direction may be zero or parallel to the segment. -/
 theorem rayCrossings_ncard_mod_two_eq_of_even_boundaryCrossings
     (o : Orientation ℝ E (Fin 2)) {S : Set E} {v x y : E}
     (hEven : ∀ U : Set E, (S ∩ frontier U).Finite →
@@ -356,8 +342,6 @@ theorem rayCrossings_ncard_mod_two_eq_of_even_boundaryCrossings
       (by simpa only [hb1] using hx) (by simpa only [hb1, hy'] using hy)
       (by simpa only [hy'] using hbase) (by simpa only [hb0, hb1] using huv)
 
-/-- Eventual finite forward sections give locally constant parity away from the
-carrier's closure. -/
 theorem eventually_rayCrossings_parity_eq (o : Orientation ℝ E (Fin 2))
     {S : Set E} {v z : E}
     (hEven : ∀ U : Set E, (S ∩ frontier U).Finite → Even (boundaryCrossings S U).ncard)
@@ -376,8 +360,6 @@ theorem eventually_rayCrossings_parity_eq (o : Orientation ℝ E (Fin 2))
     hq ?_).symm
   exact eq_empty_iff_forall_notMem.mpr fun p hp ↦ hqseg p hp.1 (subset_closure hp.2)
 
-/-- Closed carriers with even boundary cuts and finite forward sections have locally constant
-ray-crossing parity on their complements. -/
 theorem isLocallyConstant_rayCrossings_parity_of_even_boundaryCrossings
     (o : Orientation ℝ E (Fin 2)) {S : Set E} {v : E}
     (hEven : ∀ U : Set E, (S ∩ frontier U).Finite → Even (boundaryCrossings S U).ncard)

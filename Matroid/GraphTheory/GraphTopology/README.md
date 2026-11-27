@@ -18,7 +18,7 @@ edge interiors using connectedness and maximality.
 | [Defs](Defs.lean) | `GraphLike`, vertex and geometric edge sets, graph-relative interiors/boundaries, incidence, finiteness, refinement, and faces |
 | [Basic](Basic.lean) | Edge and carrier laws, relatively closed edge remainders, compactness, and containment of connected sets in edges |
 | [Assembly](Assembly.lean) | Primitive-link decomposition, edge recognition, finite sufficient conditions, and label correspondence |
-| [DualRegion](DualRegion.lean) | Cuts of regular open regions on surfaces, compact target circuits on the sphere, and bounded Jordan regions in normed planes |
+| [Dual](Dual.lean) | Geometric duality, region cuts, connectivity after edge deletion, and the sphere bond–cycle matroid isomorphism |
 | [Polygonal](Polygonal.lean) | Polygonality of edges |
 | [StraightLine](StraightLine.lean) | Straightness, geometric incidence, finiteness, and refinement preservation |
 | [SegmentFigure](SegmentFigure.lean) | Finite straight-line presentations of segment figures, prescribed vertices, and common presentations |

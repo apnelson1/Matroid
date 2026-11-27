@@ -4,8 +4,6 @@ public import Matroid.GraphTheory.GraphTopology.Defs
 
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-! # Edges, faces, and finite carriers of graph-like spaces -/
-
 @[expose] public section
 
 open Set Function TopologicalSpace Topology Set.Notation
@@ -29,13 +27,8 @@ instance : IsPartialOrder (GraphLike X) GraphLike.finer where
 
 variable (G)
 
-/-! ## Component sets
-
-Edges are relative closures of the nonempty components of the vertex complement.
--/
-
-@[simp] lemma componentClosure_mem_edgeSet (hx : x ∈ G.carrier \ V(G)) :
-    G.carrier ∩ closure (connectedComponentIn (G.carrier \ V(G)) x) ∈ E(G) := ⟨x, hx, rfl⟩
+@[simp] lemma componentClosure_mem_edgeSet (hxG : x ∈ G.carrier) (hxV : x ∉ V(G)) :
+    G.carrier ∩ closure (connectedComponentIn (G.carrier \ V(G)) x) ∈ E(G) := ⟨x, ⟨hxG, hxV⟩, rfl⟩
 
 @[simp] lemma edgeInterior_componentClosure (x : X) :
     G.edgeInterior (G.carrier ∩ closure (connectedComponentIn (G.carrier \ V(G)) x)) =
@@ -53,8 +46,6 @@ Edges are relative closures of the nonempty components of the vertex complement.
   congr
   nth_rw 2 [← edgeInterior_componentClosure]
   rfl
-
-/-! ## Geometric edges -/
 
 lemma edge_subset (he : e ∈ E(G)) : e ⊆ G.carrier := by
   obtain ⟨c, hc, rfl⟩ := he
@@ -74,7 +65,6 @@ lemma edgeInterior_nonempty (he : e ∈ E(G)) : (G.edgeInterior e).Nonempty := b
   rw [edgeInterior_componentClosure]
   exact ⟨c, mem_connectedComponentIn hc⟩
 
-/-- An interior point identifies the component set of its edge. -/
 lemma edgeInterior_eq_connectedComponentIn (he : e ∈ E(G)) (hx : x ∈ G.edgeInterior e) :
     G.edgeInterior e = connectedComponentIn (G.carrier \ V(G)) x := by
   obtain ⟨p, hp, rfl⟩ := he
@@ -100,7 +90,6 @@ lemma interior_isOpen (he : e ∈ E(G)) : IsOpen (G.carrier ↓∩ G.edgeInterio
   obtain ⟨c, hc, rfl⟩ := he
   simpa only [edgeInterior_componentClosure] using G.interior_isOpen' c hc
 
-/-- Near an interior point of an edge, the whole carrier agrees with that edge. -/
 lemma carrier_eventuallyEq_edge (he : e ∈ E(G)) (hx : x ∈ G.edgeInterior e) :
     G.carrier =ᶠ[𝓝 x] e := by
   obtain ⟨U, hU, hpre⟩ := Topology.IsInducing.subtypeVal.isOpen_iff.mp (G.interior_isOpen he)
@@ -117,41 +106,29 @@ lemma exists_IsPrimitiveLink (he : e ∈ E(G)) :
   obtain ⟨x, y, hb, hl⟩ := G.exists_IsPrimitiveLink' c hc
   exact ⟨x, x.2, y, y.2, (G.edgeBoundary_componentClosure c).trans hb, hl⟩
 
-/-- Every edge interior has an open unit-interval chart in the carrier.
-
-This existence interface supplies a temporary chart for transporting closedness and
-circuit-containment properties. Both circuit consumers discard the chart after that
-transfer; neither returns a parametrization or requires the same chart in a later
-operation. The statement therefore asserts availability without designating a chart. -/
 lemma exists_isOpenEmbedding_edgeInterior (he : e ∈ E(G)) :
     ∃ f : Ioo (0 : unitInterval) 1 → G.carrier, IsOpenEmbedding f ∧
       range f = G.carrier ↓∩ G.edgeInterior e := by
   obtain ⟨a, ha, b, hb, hboundary, hlink⟩ := G.exists_IsPrimitiveLink he
   obtain ⟨P, hP, hPrange⟩ := hlink.restrictSubtype (G.edge_subset he)
-  let f : Ioo (0 : unitInterval) 1 → G.carrier := fun t ↦ P t
-  have hf : IsEmbedding f := IsEmbedding.subtypeVal.comp hP.isOpenEmbedding_interior.isEmbedding
-  have hrange : range f = G.carrier ↓∩ G.edgeInterior e := by
-    change range ((P : unitInterval → G.carrier) ∘ Subtype.val) = _
-    rw [range_comp, Subtype.range_coe]
-    change P.Interior = _
-    rw [← hP.range_diff_endpoints, hPrange]
-    ext z
-    simp only [mem_sdiff, mem_preimage, mem_insert_iff, mem_singleton_iff, Subtype.ext_iff,
-      edgeInterior]
-    have hz : z.val ∈ e ∩ V(G) ↔ z.val = a ∨ z.val = b := by
-      change z.val ∈ G.edgeBoundary e ↔ _
-      rw [hboundary]
-      rfl
-    simp only [mem_inter_iff] at hz
-    tauto
-  exact ⟨f, ⟨hf, hrange.symm ▸ G.interior_isOpen he⟩, hrange⟩
+  suffices hrange : range (P ∘ Subtype.val) = G.carrier ↓∩ G.edgeInterior e from
+    ⟨P ∘ Subtype.val, ⟨IsEmbedding.subtypeVal.comp hP.isOpenEmbedding_interior.isEmbedding,
+      hrange.symm ▸ G.interior_isOpen he⟩, hrange⟩
+  rw [range_comp, Subtype.range_coe]
+  change P.Interior = _
+  rw [← hP.range_diff_endpoints, hPrange]
+  ext ⟨z, hz⟩
+  simp only [mem_sdiff, mem_preimage, mem_insert_iff, Subtype.ext_iff, mem_singleton_iff, not_or,
+    edgeInterior, preimage_sdiff, and_congr_right_iff]
+  clear hP hPrange P hlink ha hb
+  grind [Set.ext_iff.mp hboundary z, edgeBoundary]
 
 lemma edge_isPrimitiveLink (he : e ∈ E(G)) (hb : G.edgeBoundary e = {x, y}) :
     IsPrimitiveLink e x y := by
   obtain ⟨a, _, b, _, hab, hlink⟩ := G.exists_IsPrimitiveLink he
-  obtain ⟨ha, hb⟩ | ⟨ha, hb⟩ := pair_eq_pair_iff.mp (hab.symm.trans hb)
-  · simpa only [ha, hb] using hlink
-  simpa only [ha, hb] using hlink.symm
+  obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := pair_eq_pair_iff.mp (hab.symm.trans hb)
+  · simpa only using hlink
+  simpa only using hlink.symm
 
 lemma edge_isCompact (he : e ∈ E(G)) : IsCompact e := by
   obtain ⟨x, _, y, _, _, h⟩ := G.exists_IsPrimitiveLink he
@@ -179,16 +156,14 @@ lemma edge_inter_subset_vertexSet (he : e ∈ E(G)) (hf : f ∈ E(G)) (hne : e �
   by_contra hxV
   exact (G.edgeInterior_disjoint he hf hne).notMem_of_mem_left ⟨hxe, hxV⟩ ⟨hxf, hxV⟩
 
-/-- A set of edges is recovered as the edges contained in its union. -/
 lemma setOf_edge_subset_sUnion_eq {C : Set (Set X)} (hC : C ⊆ E(G)) :
     {e | e ∈ E(G) ∧ e ⊆ ⋃₀ C} = C := by
-  apply subset_antisymm
-  · rintro e ⟨he, hes⟩
-    obtain ⟨x, hxe, hxV⟩ := G.edgeInterior_nonempty he
-    obtain ⟨f, hf, hxf⟩ := mem_sUnion.mp (hes hxe)
-    by_contra heC
-    exact hxV (G.edge_inter_subset_vertexSet he (hC hf) (fun h ↦ heC (h ▸ hf)) ⟨hxe, hxf⟩)
-  exact fun e he ↦ ⟨hC he, subset_sUnion_of_mem he⟩
+  refine subset_antisymm ?_ fun e he ↦ ⟨hC he, subset_sUnion_of_mem he⟩
+  rintro e ⟨he, hes⟩
+  obtain ⟨x, hxe, hxV⟩ := G.edgeInterior_nonempty he
+  obtain ⟨f, hf, hxf⟩ := mem_sUnion.mp (hes hxe)
+  by_contra heC
+  exact hxV (G.edge_inter_subset_vertexSet he (hC hf) (fun h ↦ heC (h ▸ hf)) ⟨hxe, hxf⟩)
 
 lemma edge_eq_of_edgeInterior_eq (he : e ∈ E(G)) (hf : f ∈ E(G))
     (h : G.edgeInterior e = G.edgeInterior f) : e = f := by
@@ -234,7 +209,6 @@ lemma edge_eq_inter_closure_edgeInterior_of_subset (he : e ∈ E(G)) {S : Set X}
     ((inter_subset_inter_left _ hSG).trans (G.edge_eq_inter_closure_edgeInterior he).subset)
     (fun _ hx ↦ ⟨heS hx, G.edge_subset_closure_edgeInterior he hx⟩)
 
-/-- Removing an edge interior leaves a relatively closed remainder of the carrier. -/
 lemma edge_isClosed_remainder (he : e ∈ E(G)) :
     IsClosed (G.carrier ↓∩ (G.carrier \ G.edgeInterior e)) := by
   convert (G.interior_isOpen he).isClosed_compl using 1
@@ -251,8 +225,6 @@ lemma edge_union_remainder (he : e ∈ E(G)) : e ∪ (G.carrier \ G.edgeInterior
   refine subset_antisymm (union_subset (G.edge_subset he) sdiff_subset) fun x hx ↦ ?_
   exact em (x ∈ G.edgeInterior e) |>.imp (G.edgeInterior_subset_edge e ·) (⟨hx, ·⟩)
 
-/-- Deleting a set disjoint from an edge interior restores the whole edge under
-closure relative to the carrier. No finiteness or ambient separation is needed. -/
 lemma edge_closure_sdiff_of_disjoint_interior (he : e ∈ E(G)) {T : Set X}
     (h : Disjoint (G.edgeInterior e) T) : G.carrier ∩ closure (e \ T) = e := by
   have hs : e \ T ⊆ closure (G.edgeInterior e) :=
@@ -263,42 +235,35 @@ lemma edge_closure_sdiff_of_disjoint_interior (he : e ∈ E(G)) {T : Set X}
   exact subset_antisymm (fun _ hx ↦ ⟨hx.1, closure_minimal hs isClosed_closure hx.2⟩)
     (fun _ hx ↦ ⟨hx.1, closure_mono hi hx.2⟩)
 
-lemma exists_edge_of_mem (hx : x ∈ G.carrier \ V(G)) : ∃ e ∈ E(G), x ∈ G.edgeInterior e := by
-  refine ⟨_, G.componentClosure_mem_edgeSet hx, ?_⟩
+lemma exists_edge_of_mem (hxG : x ∈ G.carrier) (hxV : x ∉ V(G)) :
+    ∃ e ∈ E(G), x ∈ G.edgeInterior e := by
+  refine ⟨_, G.componentClosure_mem_edgeSet hxG hxV, ?_⟩
   rw [edgeInterior_componentClosure]
-  exact mem_connectedComponentIn hx
+  exact mem_connectedComponentIn ⟨hxG, hxV⟩
 
-/-- A compact subset of the carrier avoiding the vertices meets finitely many edges. -/
 lemma finite_edges_meeting {K : Set G} (hK : IsCompact K) (hV : ∀ x ∈ K, x.1 ∉ V(G)) :
     {e | e ∈ E(G) ∧ ∃ x ∈ K, x.1 ∈ e}.Finite := by
-  classical
   obtain ⟨s, hs⟩ := hK.elim_finite_subcover
-    (fun e : E(G) ↦ Subtype.val ⁻¹' G.edgeInterior e.1)
-    (fun e ↦ G.interior_isOpen e.2) (by
-      intro x hx
-      obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem ⟨x.2, hV x hx⟩
+    (fun e : E(G) ↦ Subtype.val ⁻¹' G.edgeInterior e.val)
+    (fun e ↦ G.interior_isOpen e.prop) (fun x hx ↦ by
+      obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem x.prop (hV x hx)
       exact mem_iUnion.mpr ⟨⟨e, he⟩, hxe⟩)
-  refine (s.finite_toSet.image Subtype.val).subset ?_
-  rintro e ⟨he, x, hx, hxe⟩
+  refine (s.finite_toSet.image Subtype.val).subset fun e ⟨he, x, hx, hxe⟩ ↦ ?_
   obtain ⟨f, hf, hxf⟩ := mem_iUnion₂.mp (hs hx)
   exact ⟨f, hf, (G.edge_eq_of_mem_edgeInterior he f.2 ⟨hxe, hV x hx⟩ hxf).symm⟩
 
-lemma finite_edges_meeting_ambient {K : Set X} (hK : IsCompact K)
-    (hKG : K ⊆ G.carrier) (hKV : Disjoint K V(G)) :
-    {e ∈ E(G) | (e ∩ K).Nonempty}.Finite := by
+lemma finite_edges_meeting_ambient {K : Set X} (hK : IsCompact K) (hKG : K ⊆ G.carrier)
+    (hKV : Disjoint K V(G)) : {e ∈ E(G) | (e ∩ K).Nonempty}.Finite := by
   have hpre : IsCompact (Subtype.val ⁻¹' K : Set G) :=
-    IsInducing.subtypeVal.isCompact_preimage' hK (by
-      simpa only [Subtype.range_coe] using hKG)
+    IsInducing.subtypeVal.isCompact_preimage' hK (by simpa only [Subtype.range_coe] using hKG)
   have hf := G.finite_edges_meeting hpre (fun x hx ↦ hKV.notMem_of_mem_left hx)
-  refine hf.subset ?_
-  rintro e ⟨he, x, hxe, hxK⟩
-  exact ⟨he, ⟨x, hKG hxK⟩, hxK, hxe⟩
+  exact hf.subset fun e ⟨he, x, hxe, hxK⟩ ↦ ⟨he, ⟨x, hKG hxK⟩, hxK, hxe⟩
 
 lemma carrier_eq_vertexSet_union_sUnion_edges : G.carrier = V(G) ∪ ⋃₀ E(G) := by
   refine Subset.antisymm (fun x hx ↦ ?_) ?_
   · rw [mem_union, or_iff_not_imp_left]
     intro hxV
-    obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem ⟨hx, hxV⟩
+    obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem hx hxV
     exact mem_sUnion.mpr ⟨e, he, G.edgeInterior_subset_edge e hxe⟩
   rintro x (hx | hx)
   · exact G.subset hx
@@ -320,12 +285,10 @@ lemma isCompact [G.Finite] : IsCompact G.carrier :=
 lemma exists_edge_of_isConnected (hK : IsConnected K) (hsub : K ⊆ G.carrier \ V(G)) :
     ∃ e ∈ E(G), K ⊆ G.edgeInterior e := by
   obtain ⟨x, hx⟩ := hK.nonempty
-  refine ⟨_, G.componentClosure_mem_edgeSet (hsub hx), ?_⟩
+  refine ⟨_, G.componentClosure_mem_edgeSet (hsub hx).left (hsub hx).right, ?_⟩
   rw [edgeInterior_componentClosure]
   exact hK.isPreconnected.subset_connectedComponentIn hx hsub
 
-/-- A connected subset of the carrier avoiding vertices whose closure contains two distinct
-vertices is an entire edge interior, with those vertices as its edge's boundary. -/
 lemma exists_edge_of_isConnected_of_mem_closure (hK : IsConnected K) (hsub : K ⊆ G.carrier \ V(G))
     (hxy : x ≠ y) (hx : x ∈ V(G)) (hy : y ∈ V(G)) (hxK : x ∈ closure K) (hyK : y ∈ closure K) :
     ∃ e ∈ E(G), K = G.edgeInterior e ∧ G.edgeBoundary e = {x, y} := by
@@ -356,7 +319,6 @@ lemma exists_edge_of_isConnected_of_mem_closure (hK : IsConnected K) (hsub : K �
   · exact hzK
   exact False.elim (hz.2 ((pair_subset hx hy) hzB))
 
-/-- Every edge of a refinement lies in a unique original edge. -/
 lemma finer.existsUnique_edge (hGH : G.finer H) (he : e ∈ E(H)) :
     ∃! f : Set X, f ∈ E(G) ∧ H.edgeInterior e ⊆ G.edgeInterior f ∧ e ⊆ f := by
   have h : H.edgeInterior e ⊆ G.carrier \ V(G) := by
@@ -396,26 +358,21 @@ lemma subset_compl_of_mem_faceSet (hF : F ∈ F(G)) : F ⊆ G.carrierᶜ := by
   obtain ⟨x, _, rfl⟩ := hF
   exact connectedComponentIn_subset _ _
 
-/-- The faces whose frontiers contain the given point. -/
 def boundingFaces (G : GraphLike X) (x : X) : Set (Set X) :=
   {F | F ∈ F(G) ∧ x ∈ frontier F}
 
-/-- Every face contains a point. -/
 lemma nonempty_of_mem_faceSet (hF : F ∈ F(G)) : F.Nonempty := by
   obtain ⟨x, hx, rfl⟩ := hF
   exact ⟨x, mem_connectedComponentIn hx⟩
 
-/-- A face is disjoint from the graphlike carrier. -/
 lemma disjoint_carrier_of_mem_faceSet (hF : F ∈ F(G)) : Disjoint F G.carrier :=
   disjoint_left.mpr fun _ hx ↦ subset_compl_of_mem_faceSet hF hx
 
-/-- A point of a face identifies its complementary connected component. -/
 lemma eq_connectedComponentIn_of_mem_faceSet (hF : F ∈ F(G)) (hx : x ∈ F) :
     F = connectedComponentIn G.carrierᶜ x := by
   obtain ⟨y, _, rfl⟩ := hF
   exact connectedComponentIn_eq hx
 
-/-- A face is connected. -/
 lemma isConnected_of_mem_faceSet (hF : F ∈ F(G)) : IsConnected F := by
   obtain ⟨x, hx, rfl⟩ := hF
   exact isConnected_connectedComponentIn_iff.mpr hx
@@ -428,27 +385,23 @@ lemma mem_faceSet_of_mem_faceAt (hx : x ∉ G.carrier) : (G.faceAt x) ∈ F(G) :
 @[simp] lemma faceAt_eq_empty (hx : x ∈ G.carrier) : G.faceAt x = ∅ :=
   connectedComponentIn_eq_empty (not_not.mpr hx)
 
-/-- Membership in a face is equality with the complementary component of the point. -/
 @[simp] lemma mem_iff_of_mem_faceSet (hF : F ∈ F(G)) (hx : x ∉ G.carrier) :
     x ∈ F ↔ G.faceAt x = F := by
   refine ⟨fun hxF ↦ (eq_connectedComponentIn_of_mem_faceSet hF hxF).symm, ?_⟩
   rintro rfl
   exact mem_faceAt hx
 
-/-- An open connected set disjoint from the carrier whose frontier lies in the carrier is a face. -/
 lemma isFace_of_frontier_subset (hK : IsOpen K) (hc : IsConnected K)
     (hd : Disjoint K G.carrier) (hf : frontier K ⊆ G.carrier) : K ∈ F(G) := by
   obtain ⟨a, ha⟩ := hc.nonempty
   exact ⟨a, hd.notMem_of_mem_left ha,
     (eq_connectedComponentIn_of_frontier_subset hK hc.isPreconnected hd hf ha).symm⟩
 
-/-- Faces of a closed carrier in a locally connected space are open. -/
 lemma isOpen_of_mem_faceSet [LocallyConnectedSpace X] (hF : F ∈ F(G)) (hG : IsClosed G.carrier) :
     IsOpen F := by
   obtain ⟨x, _, rfl⟩ := hF
   exact hG.isOpen_compl.connectedComponentIn
 
-/-- The frontier of a face of a closed carrier lies in the carrier. -/
 lemma frontier_subset_carrier_of_mem_faceSet [LocallyConnectedSpace X] (hF : F ∈ F(G))
     (hG : IsClosed G.carrier) : frontier F ⊆ G.carrier := by
   obtain ⟨x, _, rfl⟩ := hF

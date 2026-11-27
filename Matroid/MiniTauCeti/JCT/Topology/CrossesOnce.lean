@@ -2,14 +2,6 @@ module
 
 public import Matroid.MiniTauCeti.JCT.Topology.Crossing
 
-/-!
-# A single crossing between two sets
-
-`Set.StraddlesAt T S p` expresses a local crossing of `S` by `T` at `p`.
-`Set.CrossesOnce T S` additionally requires exactly one intersection.
-The local region is existential, so neither an orientation nor a global side is selected.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -18,8 +10,6 @@ variable {X : Type*} [TopologicalSpace X] {S T C : Set X} {p : X}
 
 namespace Set
 
-/-- `T` straddles `S` at `p`: near `p`, `S` is the frontier of a set whose interior and exterior
-both contain points of `T` arbitrarily close to `p`. -/
 def StraddlesAt (T S : Set X) (p : X) : Prop :=
   ∃ U, frontier U =ᶠ[𝓝 p] S ∧ p ∈ boundaryCrossings T U
 
@@ -37,14 +27,12 @@ lemma of_mem_boundaryCrossings {U : Set X} (hfront : frontier U =ᶠ[𝓝 p] S)
     (hp : p ∈ boundaryCrossings T U) : StraddlesAt T S p :=
   ⟨U, hfront, hp⟩
 
-/-- Straddling depends only on the germs of the crossing set and the frontier-like set. -/
 lemma congr (h : StraddlesAt T S p) {T' S' : Set X}
     (hT : T =ᶠ[𝓝 p] T') (hS : S =ᶠ[𝓝 p] S') : StraddlesAt T' S' p := by
   obtain ⟨U, hU, hp⟩ := h
   exact of_mem_boundaryCrossings (hU.trans hS)
     ((mem_boundaryCrossings_congr_germs hT Filter.EventuallyEqSet.rfl).mp hp)
 
-/-- A region with the same frontier germ and preconnected local sides detects the straddling. -/
 lemma mem_boundaryCrossings (h : StraddlesAt T S p) {V : Set X}
     (hfront : frontier V =ᶠ[𝓝 p] S) (hlocal : PreconnectedSidesAt V p) :
     p ∈ boundaryCrossings T V := by
@@ -53,16 +41,12 @@ lemma mem_boundaryCrossings (h : StraddlesAt T S p) {V : Set X}
 
 end StraddlesAt
 
-/-- `T` meets `S` at exactly one point, where it straddles `S`. Symmetry requires geometric
-assumptions on the sets. The crossing point is existential because no point is selected. -/
 def CrossesOnce (T S : Set X) : Prop :=
   ∃ p, T ∩ S = {p} ∧ StraddlesAt T S p
 
 lemma crossesOnce_iff : CrossesOnce T S ↔ ∃ p, T ∩ S = {p} ∧ StraddlesAt T S p :=
   Iff.rfl
 
-/-- A single crossing is unique contact together with straddling at every contact point.
-The singleton witness records uniqueness without selecting a crossing point. -/
 lemma crossesOnce_iff_forall : CrossesOnce T S ↔
     (∃ p, T ∩ S = {p}) ∧ ∀ p ∈ T ∩ S, StraddlesAt T S p := by
   constructor
@@ -89,12 +73,9 @@ lemma inter_subsingleton (h : CrossesOnce T S) : (T ∩ S).Subsingleton := by
   rw [hp]
   exact subsingleton_singleton
 
-/-- A specified intersection point straddles the frontier-like set. -/
 lemma straddlesAt (h : CrossesOnce T S) (hp : p ∈ T ∩ S) : StraddlesAt T S p :=
   (crossesOnce_iff_forall.mp h).2 p hp
 
-/-- Replacing the second set preserves a single crossing when its intersection and its germ at
-that intersection are unchanged. This permits replacing an edge by a containing circuit. -/
 lemma congr_right (h : CrossesOnce T S) (hinter : T ∩ C = T ∩ S)
     (hgerm : ∀ p ∈ T ∩ S, S =ᶠ[𝓝 p] C) : CrossesOnce T C := by
   obtain ⟨⟨p, hp⟩, hstr⟩ := crossesOnce_iff_forall.mp h
@@ -103,8 +84,6 @@ lemma congr_right (h : CrossesOnce T S) (hinter : T ∩ C = T ∩ S)
   have hq' : q ∈ T ∩ S := hinter ▸ hq
   exact (hstr q hq').congr Filter.EventuallyEqSet.rfl (hgerm q hq')
 
-/-- A global region with locally preconnected sides detects exactly the unique intersection
-as a crossing. This replaces the arbitrary local region in `CrossesOnce`. -/
 lemma boundaryCrossings_eq_inter (h : CrossesOnce T S) {V : Set X}
     (hfront : frontier V = S) (hlocal : ∀ p ∈ T ∩ S, PreconnectedSidesAt V p) :
     boundaryCrossings T V = T ∩ S := by
@@ -118,7 +97,6 @@ end CrossesOnce
 
 end Set
 
-/-- Crossing at a point can be checked in any open chart containing it. -/
 lemma Topology.IsOpenEmbedding.straddlesAt_preimage_iff {Y : Type*} [TopologicalSpace Y]
     {f : X → Y} (hf : IsOpenEmbedding f) {A B : Set Y} :
     StraddlesAt (f ⁻¹' A) (f ⁻¹' B) p ↔ StraddlesAt A B (f p) := by

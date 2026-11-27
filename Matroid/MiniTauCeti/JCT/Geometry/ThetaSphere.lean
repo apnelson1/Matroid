@@ -10,16 +10,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Matroid.MiniTauCeti.JCT.Geometry.ThetaRegions
 import Matroid.MiniTauCeti.JCT.Topology.OnePoint
 
-/-!
-# The polygonal theta-curve theorem
-
-Three simple polygonal arcs with the same two endpoints and no other common points cut the
-one-point compactification of the plane into exactly three regions.
-
-`IsPrimitiveLink.regions` supplies the plane regions. The generic one-point transport preserves
-their indices and frontiers and adds infinity to the unique unbounded region.
--/
-
 open Function Set Topology
 
 namespace IsPrimitiveLink
@@ -29,9 +19,6 @@ public noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {a b : V}
   [Fact (Module.finrank ℝ V = 2)]
 
-/-- **Theta-curve theorem.** Three embedded polygonal arcs with the same two endpoints, meeting
-nowhere else, cut the sphere into exactly three regions.  The region omitted by index `i` is bounded
-by the other two arcs. -/
 theorem exists_three_regions_theta (hab : a ≠ b) (A : Fin 3 → Set V)
     (hA : ∀ i, IsPrimitiveLink (A i) a b) (hpoly : ∀ i, IsSegmentFigure (A i))
     (hmeet : ∀ i j, i ≠ j → A i ∩ A j = {a, b}) :

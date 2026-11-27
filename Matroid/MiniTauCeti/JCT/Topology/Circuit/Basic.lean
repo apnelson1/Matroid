@@ -2,25 +2,12 @@ module
 
 public import Mathlib.Topology.Connected.Basic
 
-/-!
-# Intrinsic circuits
-
-A circuit is a connected set whose singleton punctures are connected and whose punctures at
-any two distinct points are not preconnected. In particular, an empty remainder does not count
-as disconnected. Nontriviality follows from connectedness of the singleton punctures.
-
-This definition imposes no compactness, separability, metrizability, or ambient separation
-hypothesis. An intrinsic circuit need not admit an ordinary-circle parametrization.
--/
-
 @[expose] public section
 
 open Set Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set X} {T : Set Y}
 
-/-- A circuit is connected, remains connected after deleting one point, and is disconnected
-in the sense of non-preconnectedness after deleting any two distinct points. -/
 structure IsCircuit (S : Set X) : Prop where
   isConnected : IsConnected S
   puncture_isConnected ⦃x : X⦄ : x ∈ S → IsConnected (S \ {x})
@@ -38,7 +25,6 @@ lemma nontrivial (hS : IsCircuit S) : S.Nontrivial := by
 
 lemma isPreconnected (hS : IsCircuit S) : IsPreconnected S := hS.isConnected.isPreconnected
 
-/-- Deleting a point outside the circuit leaves it unchanged. -/
 lemma isConnected_sdiff_singleton (hS : IsCircuit S) (x : X) : IsConnected (S \ {x}) := by
   by_cases hx : x ∈ S
   · exact hS.puncture_isConnected hx
@@ -46,7 +32,6 @@ lemma isConnected_sdiff_singleton (hS : IsCircuit S) (x : X) : IsConnected (S \ 
 
 end IsCircuit
 
-/-- An embedding preserves and reflects the intrinsic circuit conditions. -/
 theorem Topology.IsEmbedding.isCircuit_image {f : X → Y} (hf : IsEmbedding f) :
     IsCircuit (f '' S) ↔ IsCircuit S := by
   have hconn (A : Set X) : IsConnected (f '' A) ↔ IsConnected A := by
@@ -73,23 +58,19 @@ theorem Topology.IsEmbedding.isCircuit_image {f : X → Y} (hf : IsEmbedding f) 
   apply hf.isInducing.isPreconnected_image.mp
   simpa only [image_sdiff hf.injective, image_pair] using hpre
 
-/-- The circuit conditions depend only on the topology of the carrier. -/
 theorem isCircuit_iff_subtype : IsCircuit S ↔ IsCircuit (univ : Set ↥S) := by
   simpa using (IsEmbedding.subtypeVal (p := (· ∈ S))).isCircuit_image (S := univ)
 
-/-- Restricting the ambient space to a set containing the circuit preserves its conditions. -/
 theorem isCircuit_preimage_subtypeVal_iff {S T : Set X} (hST : S ⊆ T) :
     IsCircuit ((Subtype.val : ↥T → X) ⁻¹' S) ↔ IsCircuit S := by
   simpa only [Subtype.image_preimage_val, inter_eq_right.mpr hST] using
     (IsEmbedding.subtypeVal.isCircuit_image (S := (Subtype.val : ↥T → X) ⁻¹' S)).symm
 
-/-- An embedding on the carrier preserves and reflects the circuit conditions. -/
 theorem isCircuit_image_iff {f : X → Y} (hf : IsEmbedding (fun x : ↥S ↦ f x)) :
     IsCircuit (f '' S) ↔ IsCircuit S := by
   rw [isCircuit_iff_subtype (S := S)]
   simpa only [image_univ, ← image_eq_range] using hf.isCircuit_image (S := univ)
 
-/-- Homeomorphic carriers have the same circuit conditions. -/
 theorem isCircuit_iff_of_homeomorph (e : ↥S ≃ₜ ↥T) : IsCircuit S ↔ IsCircuit T := by
   rw [isCircuit_iff_subtype (S := S), isCircuit_iff_subtype (S := T)]
   simpa using (e.isEmbedding.isCircuit_image (S := univ)).symm

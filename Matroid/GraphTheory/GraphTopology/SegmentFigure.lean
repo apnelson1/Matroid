@@ -4,12 +4,6 @@ public import Matroid.GraphTheory.GraphTopology.StraightLine
 public import Matroid.GraphTheory.GraphTopology.Assembly
 public import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCutting
 
-/-! # Segment figures as finite straight-line graph-like spaces
-
-Cut a finite segment family at its intersection endpoints and prescribed points, then assemble
-its nondegenerate pieces into geometric edges. Marked points supply the vertices directly.
--/
-
 @[expose] public section
 
 open Set Function Set.Notation
@@ -39,8 +33,6 @@ private theorem segment_decomposition :
     exact disjoint_left.mpr fun x hx hy ↦
       hx.2 (segmentPartitionPieces_pairwise E F hd hf hdf ⟨hx.1, hy.1⟩)
 
-/-- Cut a supplied finite segment cover at intersections and prescribed vertices.
-The carrier is the supplied set, and the geometric edges are the partition pieces. -/
 noncomputable def ofSegments : GraphLike X :=
   (by exact segment_decomposition S E F hE hF hS hFS :
     IsLinkDecomposition S (segmentPartitionVertices E F) (segmentPartitionPieces E F)).toGraphLike
@@ -70,7 +62,6 @@ theorem ofSegments_isStraightLine : (ofSegments S E F hE hF hS hFS).IsStraightLi
   · rw [hx, hy]
   · rw [hx, hy, segment_symm]
 
-/-- Every subfamily of the supplied segments is preserved as vertices and whole edges. -/
 theorem ofSegments_cover {E' : Set (X × X)} (hE' : E' ⊆ E) :
     (⋃ e ∈ E', segment ℝ e.1 e.2) =
       ((⋃ e ∈ E', segment ℝ e.1 e.2) ∩ V(ofSegments S E F hE hF hS hFS)) ∪
@@ -83,8 +74,6 @@ end GraphLike
 
 variable {S F : Set X}
 
-/-- A finite family of figures has a common straight-line presentation preserving each figure
-as vertices and whole edges, including any prescribed finite set of vertices. -/
 theorem IsSegmentFigure.exists_common_straightLineGraphLike
     {ι : Type*} [Finite ι] {S : ι → Set X} [T2Space ↥(⋃ i, S i)]
     (hS : ∀ i, IsSegmentFigure (S i))
@@ -104,7 +93,6 @@ theorem IsSegmentFigure.exists_common_straightLineGraphLike
     GraphLike.ofSegments_cover (⋃ i, S i) (⋃ i, E i) F
       (finite_iUnion hE) hF hUnion hFS (subset_iUnion E i)
 
-/-- A segment figure has a finite straight-line presentation containing prescribed vertices. -/
 theorem IsSegmentFigure.exists_straightLineGraphLike [T2Space S] (hS : IsSegmentFigure S)
     (hF : F.Finite) (hFS : F ⊆ S) :
     ∃ G : GraphLike X, G.Finite ∧ G.IsStraightLine ∧ G.carrier = S ∧
@@ -113,7 +101,6 @@ theorem IsSegmentFigure.exists_straightLineGraphLike [T2Space S] (hS : IsSegment
   exact ⟨GraphLike.ofSegments S E F hE hF hcover hFS, inferInstance,
     GraphLike.ofSegments_isStraightLine .., rfl, subset_segmentPartitionVertices _ _⟩
 
-/-- Segment figures are precisely the carriers of finite straight-line graph-like spaces. -/
 theorem isSegmentFigure_iff_exists_straightLineGraphLike [T2Space S] :
     IsSegmentFigure S ↔
       ∃ G : GraphLike X, G.Finite ∧ G.IsStraightLine ∧ G.carrier = S := by

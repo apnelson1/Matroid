@@ -8,12 +8,6 @@ public import Matroid.MiniTauCeti.JCT.Topology.Crossing
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 
-/-! # Crossings of affine half-spaces
-
-Open segments crossing an affine level supply boundary crossings. Finite segment covers
-with relatively closed nonconstant generators have finitely many crossings at every level.
--/
-
 @[expose] public section
 
 open Set AffineMap
@@ -27,7 +21,6 @@ variable {K V : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup V] [Module K V] [TopologicalSpace V]
   [ContinuousConstVAdd V V] [ContinuousSMul K V] {S : Set V}
 
-/-- An interior point of a transverse open segment is a crossing of its affine level. -/
 theorem mem_boundaryCrossings_preimage_Ioi_of_mem_openSegment
     (f : V →ᵃ[K] K) (hf : Continuous f) {a b p : V}
     (hseg : openSegment K a b ⊆ S) (hp : p ∈ openSegment K a b)
@@ -54,7 +47,6 @@ theorem mem_boundaryCrossings_preimage_Ioi_of_mem_openSegment
       exact ⟨mem_closure_lt_of_openSegment_subset f hpa hbetween.2, hneg b hpb hbetween.1⟩
   exact hf.mem_boundaryCrossings_preimage_Ioi_of_mem_closure (hseg hp) hsides.1 hsides.2
 
-/-- A fibre covered locally by transverse open segments consists exactly of crossings. -/
 theorem boundaryCrossings_eq_fiber_of_local_segments (f : V →ᵃ[K] K) (hf : Continuous f) {c : K}
     (hcover : ∀ p ∈ S, f p = c →
       ∃ a b, openSegment K a b ⊆ S ∧ p ∈ openSegment K a b ∧ f a ≠ f b) :
@@ -67,7 +59,6 @@ theorem boundaryCrossings_eq_fiber_of_local_segments (f : V →ᵃ[K] K) (hf : C
   simpa only [show f p = c from hpc] using
     f.mem_boundaryCrossings_preimage_Ioi_of_mem_openSegment hf hseg hmid hab
 
-/-- A level avoiding all generator endpoint values consists exactly of crossings. -/
 theorem boundaryCrossings_eq_fiber_of_regular_level (f : V →ᵃ[K] K) (hf : Continuous f)
     {E : Set (V × V)} (hpres : S = ⋃ e ∈ E, segment K e.1 e.2) {c : K}
     (hc : ∀ e ∈ E, f e.1 ≠ c ∧ f e.2 ≠ c) :
@@ -88,7 +79,6 @@ theorem boundaryCrossings_eq_fiber_of_regular_level (f : V →ᵃ[K] K) (hf : Co
 
 end OrderedRing
 
-/-- Every crossing lies on a nonconstant generator when these generators are relatively closed. -/
 theorem boundaryCrossings_subset_nonconstant_generators {K V : Type*}
     [Ring K] [LinearOrder K] [IsStrictOrderedRing K] [TopologicalSpace K] [OrderTopology K]
     [AddCommGroup V] [Module K V] [TopologicalSpace V] {S : Set V} {E : Set (V × V)}
@@ -132,7 +122,6 @@ theorem boundaryCrossings_subset_nonconstant_generators {K V : Type*}
       closure_mono inter_subset_left hqe⟩
   exact mem_iUnion₂.mpr ⟨e, ⟨he, hab⟩, hseg, hqc⟩
 
-/-- Finite segment covers with relatively closed nonconstant generators have finite crossings. -/
 theorem finite_boundaryCrossings_of_cover {K V : Type*}
     [Ring K] [LinearOrder K] [IsStrictOrderedRing K] [TopologicalSpace K] [OrderTopology K]
     [AddCommGroup V] [Module K V] [TopologicalSpace V] {S : Set V} {E : Set (V × V)}

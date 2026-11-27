@@ -2,15 +2,7 @@ module
 
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SimpleLoop
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitivePath
-public import Mathlib.Topology.Connected.Clopen -- inefficient import
-
-/-!
-# Primitive polygonal paths
-
-This file owns only polygonal-specific characterizations and consequences of `Path.IsPrimitive`:
-simplicity/length, subdivision, segment uniqueness, append decomposition, polygonal subarcs,
-and local segment structure.
--/
+public import Mathlib.Topology.Connected.Clopen
 
 @[expose] public section
 
@@ -22,8 +14,6 @@ namespace PolygonalPath
 variable {α : Type*} [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α]
   {x y a : α} {P : PolygonalPath x y} [ContinuousAdd α]
 
-/-- Polygonal characterization of topological primitiveness: a positive-length simple arc or a
-simple closed polygonal path. -/
 theorem isPrimitive_iff : P.toPath.IsPrimitive ↔
     (P.IsSimple ∧ 0 < P.length) ∨ ∃ h : y = x, (P.cast rfl h).IsSimpleLoop := by
   constructor
@@ -59,7 +49,6 @@ lemma isPrimitive_iff_isSimple (hxy : x ≠ y) : P.toPath.IsPrimitive ↔ P.IsSi
   rw [Path.isPrimitive_iff]
   simp [hxy, injective_toPath_iff, P.length_pos_of_ne hxy]
 
-/-- Inserting a point of the image as a vertex preserves primitivity. -/
 @[simp]
 lemma isPrimitive_subdivide_iff (ha : a ∈ P.toSet) :
     (P.subdivide ha).toPath.IsPrimitive ↔ P.toPath.IsPrimitive := by
@@ -67,7 +56,6 @@ lemma isPrimitive_subdivide_iff (ha : a ∈ P.toSet) :
   · rw [isPrimitive_iff_isSimpleLoop, isPrimitive_iff_isSimpleLoop, isSimpleLoop_subdivide_iff]
   rw [isPrimitive_iff_isSimple hxy, isPrimitive_iff_isSimple hxy, isSimple_subdivide_iff]
 
-/-- A nonvertex point of a primitive polygonal path lies on a unique polygonal segment. -/
 lemma existsUnique_edge_of_isPrimitive (h : P.toPath.IsPrimitive) (ha : a ∈ P.toSet)
     (hav : a ∉ P.vertices) : ∃! s ∈ P.edges, a ∈ segment ℝ s.1 s.2 := by
   obtain ⟨h, _⟩ | ⟨rfl, h⟩ := isPrimitive_iff.mp h
@@ -75,8 +63,6 @@ lemma existsUnique_edge_of_isPrimitive (h : P.toPath.IsPrimitive) (ha : a ∈ P.
   rw [cast_rfl] at h
   exact IsSimpleLoop.existsUnique_edge h ha hav
 
-/-- Removing the endpoints from a primitive polygonal path gives the image of the open parameter
-interval. -/
 lemma toSet_diff_endpoints_of_isPrimitive (h : P.toPath.IsPrimitive) :
     P.toSet \ {x, y} = P.toPath '' Ioo (0 : I) 1 := by
   rw [toSet_eq_range_toPath]
@@ -87,7 +73,6 @@ lemma toSet_diff_endpoints_nonempty_of_isPrimitive (h : P.toPath.IsPrimitive) :
   rw [toSet_diff_endpoints_of_isPrimitive h]
   exact (nonempty_Ioo.2 (zero_lt_one : (0 : I) < 1)).image _
 
-/-- The open part of a primitive polygonal path is path-connected. -/
 lemma isPathConnected_toSet_diff_endpoints_of_isPrimitive (h : P.toPath.IsPrimitive) :
     IsPathConnected (P.toSet \ {x, y}) := by
   rw [toSet_diff_endpoints_of_isPrimitive h]
@@ -100,14 +85,10 @@ lemma isConnected_toSet_diff_endpoints_of_isPrimitive (h : P.toPath.IsPrimitive)
 lemma injOn_toPath_Ioo_of_isPrimitive (h : P.toPath.IsPrimitive) : InjOn P.toPath (Ioo (0 : I) 1) :=
   h.injOn_Ioo
 
-/-! ### Splitting at an interior polygonal vertex -/
-
 section Append
 
 variable {x p y : α} {A : PolygonalPath x p} {B : PolygonalPath p y}
 
-/-- With a junction distinct from the source, an append is primitive exactly when its pieces
-are simple and meet only at endpoints common to both pieces. -/
 lemma isPrimitive_append_iff (hxp : x ≠ p) :
     (A.append B).toPath.IsPrimitive ↔ A.IsSimple ∧ B.IsSimple ∧
       A.toSet ∩ B.toSet ⊆ ({x, p} : Set α) ∩ {p, y} := by
@@ -157,10 +138,6 @@ lemma isPrimitive_reverse_iff : P.reverse.toPath.IsPrimitive ↔ P.toPath.IsPrim
   have := symm_of_isPrimitive h
   rwa [reverse_reverse] at this
 
-/-! ### Connected subsets and polygonal subarcs -/
-
-/-- A connected subset of a primitive polygonal path that avoids its vertices lies in a
-unique edge segment. -/
 lemma existsUnique_edge_of_isConnected {X : Type*} [TopologicalSpace X] [AddCommGroup X]
     [Module ℝ X] [ContinuousSMul ℝ X] [ContinuousAdd X] {x y : X} (P : PolygonalPath x y)
     (hP : P.toPath.IsPrimitive) [T2Space P.toSet] {K : Set X} (hK : IsConnected K)
@@ -199,7 +176,6 @@ lemma existsUnique_edge_of_isConnected {X : Type*} [TopologicalSpace X] [AddComm
     fun j hj ↦  (P.existsUnique_edge_of_isPrimitive hP (hsub hz) (havoid z hz)).unique
     ⟨hj.1, hj.2 hz⟩ ⟨i.2, hi⟩⟩
 
-/-- Extraction gives a primitive polygonal path whenever its endpoints are distinct. -/
 @[simp] lemma isPrimitive_simpleArc_iff (P : PolygonalPath x y) :
     P.simpleArc.toPath.IsPrimitive ↔ x ≠ y := by
   constructor
@@ -210,7 +186,6 @@ lemma existsUnique_edge_of_isConnected {X : Type*} [TopologicalSpace X] [AddComm
 lemma isPrimitive_simpleArc (P : PolygonalPath x y) (hxy : x ≠ y) :
     P.simpleArc.toPath.IsPrimitive := (P.isPrimitive_simpleArc_iff).mpr hxy
 
-/-- Extraction from a polygonal path lying on an injective path covers that entire path. -/
 theorem _root_.Path.toSet_simpleArc_eq_range {W : Type*} [TopologicalSpace W]
     [AddCommGroup W] [Module ℝ W] [ContinuousSMul ℝ W] [ContinuousAdd W] {x y : W} {γ : Path x y}
     (hinj : Injective γ) [T2Space ↥(range γ)] (P : PolygonalPath x y) (hP : P.toSet ⊆ range γ) :
@@ -220,8 +195,6 @@ theorem _root_.Path.toSet_simpleArc_eq_range {W : Type*} [TopologicalSpace W]
   rw [← toSet_eq_range_toPath]
   exact P.toSet_simpleArc_subset.trans hP
 
-/-- An injective path contained in a primitive polygonal path has a polygonal representative
-with exactly the same range. -/
 lemma exists_polygonalPath_of_injective {X : Type*} [TopologicalSpace X] [AddCommGroup X]
     [Module ℝ X] [ContinuousSMul ℝ X] [ContinuousAdd X] {a b x y : X} (P : PolygonalPath a b)
     (hP : P.toPath.IsPrimitive) [T2Space P.toSet] (γ : Path x y) (hinj : Injective γ)
@@ -262,8 +235,6 @@ namespace PolygonalPath
 variable {α : Type*} [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α]
   {x y a : α} {P : PolygonalPath x y}
 
-/-- Locally, a primitive polygonal arc or circle agrees with its unique segment through a nonvertex
-point. -/
 lemma exists_nhds_inter_toSet_eq_of_isPrimitive [IsTopologicalAddGroup α] [T2Space α]
     (h : P.toPath.IsPrimitive) (ha : a ∈ P.toSet) (hav : a ∉ P.vertices) {s : α × α}
     (hs : s ∈ P.edges) (has : a ∈ segment ℝ s.1 s.2) :

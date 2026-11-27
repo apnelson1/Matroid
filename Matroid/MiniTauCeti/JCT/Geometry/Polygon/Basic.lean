@@ -6,23 +6,6 @@ public import Mathlib.Analysis.Convex.Topology
 public import Matroid.ForMathlib.Logic.Equiv.Fin.Rotate
 public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
-/-!
-# Extra API for `Polygon`
-
-`Mathlib.Geometry.Polygon.Basic` defines `Polygon P n` as a `Fin n`-indexed family of vertices.
-This file adds the API for treating it as a closed polygonal curve:
-
-* the operations `rotate`, `reverse` and `subdivide`, which are exactly the operations that make
-  sense for closed curves but not for paths with distinct endpoints;
-* the predicate `IsSimple`, saying that distinct edges meet only in shared endpoints;
-* the local boundary structure of a simple polygon: nonvertices lie on one edge and vertices lie
-  on two.
-
-`IsSimple` requires at least two vertices and says that distinct edges meet only at shared
-endpoints. Rotation, reversal, and subdivision reindex the cyclic vertex sequence; the incidence
-lemmas describe the resulting boundary.
--/
-
 @[expose] public section
 
 open Set Function
@@ -39,9 +22,6 @@ lemma ext {p q : Polygon P n} (h : ∀ i, p i = q i) : p = q := by
   funext i
   exact h i
 
-/-! ### Reindexing -/
-
-/-- Reindexing a polygon along an equality of vertex counts. -/
 def cast (p : Polygon P n) (h : n = m) : Polygon P m := ⟨fun i => p (i.cast h.symm)⟩
 
 @[simp] lemma cast_apply (p : Polygon P n) (h : n = m) (i : Fin m) :
@@ -55,12 +35,8 @@ lemma cast_vertices (p : Polygon P n) (h : n = m) :
   subst m
   rfl
 
-/-! ### Conversion to and from lists -/
-
-/-- The vertices of a polygon, as a list, starting at index `0`. -/
 def toList (p : Polygon P n) : List P := List.ofFn p.vertices
 
-/-- The polygon whose vertices are the entries of a list, in order. -/
 def ofList (L : List P) : Polygon P L.length := ⟨L.get⟩
 
 @[simp]
@@ -80,12 +56,6 @@ lemma ofList_vertices (L : List P) : (ofList L).vertices = L.get := rfl
 lemma toList_ofList (L : List P) : (ofList L).toList = L := by
   simp [ofList, toList]
 
-/-! ### Rotation
-
-Rotation is the operation that makes the "base point" of a closed curve irrelevant; it has no
-analogue for paths with distinct endpoints. -/
-
-/-- `p.rotate i` is `p` with its vertices relabelled so that vertex `i` comes first. -/
 def rotate (p : Polygon P n) (i : Fin n) : Polygon P n := ⟨fun k => p (i + k)⟩
 
 @[simp] lemma rotate_apply (p : Polygon P n) (i k : Fin n) : p.rotate i k = p (i + k) := rfl
@@ -113,9 +83,6 @@ lemma rotate_surjective (p q : Polygon P n) : (∃ i, p.rotate i = q) ↔ (∃ i
     have := i.neZero
     exact ⟨-i, by simp [rotate_rotate]⟩
 
-/-! ### Reversal -/
-
-/-- `p.reverse` traverses the vertices of `p` in the opposite order. -/
 def reverse (p : Polygon P n) : Polygon P n := ⟨fun k => p k.rev⟩
 
 @[simp] lemma reverse_apply (p : Polygon P n) (k : Fin n) : p.reverse k = p k.rev := rfl
@@ -127,12 +94,6 @@ def reverse (p : Polygon P n) : Polygon P n := ⟨fun k => p k.rev⟩
 @[simp] lemma range_reverse (p : Polygon P n) : range p.reverse.vertices = range p.vertices :=
   subset_antisymm (fun a ⟨i, hk⟩ ↦ ⟨i.rev, hk⟩) (fun a ⟨i, hk⟩ ↦ ⟨i.rev, by simp [hk]⟩)
 
-/-! ### Subdivision
-
-Inserting a point of an edge as a new vertex. This is the tool that reduces statements about
-arbitrary points of `boundary` to statements about vertices. -/
-
-/-- `p.subdivide i a` inserts `a` into the vertex list immediately after vertex `i`. -/
 def subdivide (p : Polygon P n) (i : Fin n) (a : P) : Polygon P (n + 1) :=
   ⟨Fin.insertNth i.succ a p.vertices⟩
 
@@ -151,13 +112,10 @@ lemma range_subdivide (p : Polygon P n) (i : Fin n) (a : P) :
   · exact ⟨i.succ, by simp⟩
   exact ⟨i.succ.succAbove j, by simp [subdivide]⟩
 
-/-! ### Edges and the boundary -/
-
 section Edges
 
 variable [Ring R] [AddCommGroup V] [Module R V] [AddTorsor V P] [PartialOrder R] [IsOrderedRing R]
 
-/-- The set of the two endpoints of the `i`-th edge of a polygon. -/
 def edgeVertices (p : Polygon P n) (i : Fin n) : Set P := {p i, p (finRotate n i)}
 
 omit [IsOrderedRing R] in
@@ -296,8 +254,6 @@ omit [IsOrderedRing R] in
   subst m
   simp
 
-/-! ### Nondegeneracy -/
-
 @[simp] lemma hasNondegenerateEdges_rotate (p : Polygon P n) (i : Fin n) :
     (p.rotate i).HasNondegenerateEdges ↔ p.HasNondegenerateEdges := by
   constructor
@@ -325,13 +281,7 @@ omit [IsOrderedRing R] in
     rw [finRotate_rev_finRotate] at hk
     exact hk.symm
 
-/-! ### Simple polygons -/
-
 variable (R) in
-/-- A polygon is *simple* if it has at least two vertices, its vertices are distinct, and any two
-distinct edges meet only in endpoints common to both. This is the polygonal form of the statement
-that the closed curve traced out by the polygon is injective on `[0, 1)`; see
-`Polygon.isSimple_iff_isSimpleLoop`. -/
 def IsSimple (p : Polygon P n) : Prop :=
   2 ≤ n ∧ Injective p.vertices ∧
     ∀ i j : Fin n, i ≠ j → p.edgeSet R i ∩ p.edgeSet R j ⊆ p.edgeVertices i ∩ p.edgeVertices j
@@ -352,8 +302,6 @@ omit [IsOrderedRing R] in
 lemma IsSimple.neZero (h : p.IsSimple R) : NeZero n := ⟨by have := h.two_le; omega⟩
 
 omit [IsOrderedRing R] in
-/-- Nondegeneracy of the edges is a consequence: it is `Injective p.vertices` together with
-`2 ≤ n`, which is what makes `i ≠ finRotate n i`. -/
 lemma IsSimple.hasNondegenerateEdges (h : p.IsSimple R) : p.HasNondegenerateEdges := by
   intro i
   exact h.injective.ne (finRotate_ne_self_of_two_le h.two_le i).symm
@@ -399,7 +347,6 @@ private lemma IsSimple.reverse (h : p.IsSimple R) : p.reverse.IsSimple R := by
   · exact IsSimple.reverse
 
 omit [IsOrderedRing R] in
-/-- Two distinct *nonadjacent* edges of a simple polygon are disjoint. -/
 lemma IsSimple.edgeSet_disjoint (h : p.IsSimple R) (hij : i ≠ j) (h1 : finRotate n i ≠ j)
     (h2 : finRotate n j ≠ i) : Disjoint (p.edgeSet R i) (p.edgeSet R j) := by
   rw [Set.disjoint_left]
@@ -436,7 +383,6 @@ private lemma IsSimple.three_le_aux (h : p.IsSimple R) : 3 ≤ n := by
   · exact hm.ne_left hend
   · exact hm.ne_right hend
 
-/-- Two *adjacent* edges of a simple polygon meet exactly in their shared vertex. -/
 lemma IsSimple.edgeSet_inter_edgeSet (h : p.IsSimple R) (hne : i ≠ finRotate n i) :
     p.edgeSet R i ∩ p.edgeSet R (finRotate n i) = {p (finRotate n i)} := by
   apply Subset.antisymm
@@ -464,8 +410,6 @@ variable [Ring R] [AddCommGroup V] [Module R V] [AddTorsor V P] [PartialOrder R]
 
 variable {p : Polygon P n} {i j : Fin n} {a : P}
 
-/-- A vertex of a simple polygon lies on exactly two edges: the one it starts and the one it
-ends. This is the statement that is impossible to formulate for a based closed path. -/
 lemma IsSimple.mem_edgeSet_iff_of_vertex (h : p.IsSimple R) :
     p i ∈ p.edgeSet R j ↔ j = i ∨ finRotate n j = i := by
   constructor
@@ -483,7 +427,6 @@ lemma IsSimple.mem_edgeSet_iff_of_vertex (h : p.IsSimple R) :
       exact right_mem_affineSegment R _ _
 
 omit [IsOrderedRing R] in
-/-- A point of the boundary of a simple polygon that is not a vertex lies on a unique edge. -/
 lemma IsSimple.existsUnique_edge (h : p.IsSimple R) (ha : a ∈ p.boundary R)
     (hav : a ∉ range p.vertices) : ∃! i, a ∈ p.edgeSet R i := by
   obtain ⟨i, hi⟩ := (mem_boundary_iff p).mp ha
@@ -496,11 +439,6 @@ lemma IsSimple.existsUnique_edge (h : p.IsSimple R) (ha : a ∈ p.boundary R)
   · exact hav ⟨finRotate n j, hs.symm⟩
 
 end Edges
-
-/-! ### Polygons in a module
-
-Over a module, `edgeSet` agrees with `segment`, which is the form used by the polygonal path API.
--/
 
 section Module
 
@@ -517,12 +455,6 @@ lemma boundary_eq_iUnion_segment (p : Polygon V n) :
 
 end Module
 
-/-! ### Degeneracy bounds
-
-A simple polygon has at least three vertices: `n = 1` is excluded by nondegeneracy of edges and
-`n = 2` by the fact that the two edges of a digon share more than their endpoints. The latter
-needs enough points in `R` to produce an interior point of a segment. -/
-
 section StrictOrdered
 
 variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] [hDense : DenselyOrdered R]
@@ -534,8 +466,6 @@ lemma IsSimple.three_le (h : p.IsSimple R) : 3 ≤ n := by
   exact h.three_le_aux
 
 end StrictOrdered
-
-/-! ### Topology of the boundary -/
 
 section Topology
 
@@ -581,10 +511,6 @@ lemma isConnected_boundary [NeZero n] (p : Polygon V n) : IsConnected (p.boundar
   rw [← heq]
   exact hiter (j - i).val
 
-/-- Near a point of the boundary of a simple polygon which is not a vertex, the boundary looks
-like the unique edge containing that point. This is the local structure lemma that the
-Jordan curve argument runs on; it has nothing to do with simplicity beyond the uniqueness of the
-edge, so it is stated using only that. -/
 lemma exists_nhds_inter_boundary_eq [T2Space V]
     (h : ∃! i, a ∈ p.edgeSet ℝ i) (hi : a ∈ p.edgeSet ℝ i) :
     ∃ U ∈ nhds a, U ∩ p.boundary ℝ = U ∩ p.edgeSet ℝ i := by
@@ -607,8 +533,6 @@ lemma exists_nhds_inter_boundary_eq [T2Space V]
   · rintro ⟨hxC, hxi⟩
     exact ⟨hxC, i, hxi⟩
 
-/-- Near a vertex of a simple polygon, the boundary looks like the union of the two edges at that
-vertex. -/
 lemma IsSimple.exists_nhds_inter_boundary_eq_of_vertex [T2Space V]
     (h : p.IsSimple ℝ) (i : Fin n) :
     ∃ U ∈ nhds (p i), ∃ j, finRotate n j = i ∧

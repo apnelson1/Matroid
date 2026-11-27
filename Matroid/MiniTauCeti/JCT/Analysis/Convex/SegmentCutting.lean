@@ -4,14 +4,6 @@ public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
 import Mathlib.Analysis.Convex.Hull
 
-/-! # Refining and partitioning segment families at marked points
-
-Closed marked parameter sets give segment coverage by consecutive marked points.
-Inserting the actual pairwise intersection endpoints makes distinct pieces meet only at
-vertices. Finite segment families with finitely many relevant marks have finite piece sets.
-The prescribed marks remain vertices, including points outside the original segments.
--/
-
 @[expose] public section
 
 open Set
@@ -113,8 +105,6 @@ theorem segment_eq_of_common_point_avoiding {c d : V} (ha : a ∈ F) (hb : b ∈
     (show (1 : ℝ) ∈ f ⁻¹' F by simpa [f] using hb) hmin hmax hF₁ hF₂ ht ht₂ hxF
   rw [← habim, heq, hcim]
 
-/-- Every point of a segment lies in a subsegment between consecutive marked points.
-Singleton pieces are allowed, so the statement also covers marked points and degenerate segments. -/
 theorem exists_subsegment_avoiding_of_isClosed
     (hF : IsClosed {t : ℝ | t ∈ Icc 0 1 ∧ AffineMap.lineMap a b t ∈ F})
     (ha : a ∈ F) (hb : b ∈ F)
@@ -147,7 +137,6 @@ theorem exists_subsegment_avoiding_of_isClosed
     exact pair_subset_iff.mpr
       ⟨⟨left_mem_segment ℝ _ _, hu⟩, ⟨right_mem_segment ℝ _ _, hv⟩⟩
 
-/-- Finite marked sets have closed parameter sets on every segment. -/
 theorem isClosed_setOf_lineMap_mem_finite (hF : F.Finite) (a b : V) :
     IsClosed {t : ℝ | t ∈ Icc 0 1 ∧ AffineMap.lineMap a b t ∈ F} := by
   obtain rfl | hab := eq_or_ne a b
@@ -158,7 +147,6 @@ theorem isClosed_setOf_lineMap_mem_finite (hF : F.Finite) (a b : V) :
     · simp [ha]
   exact isClosed_Icc.inter (hF.preimage (AffineMap.lineMap_injective ℝ hab).injOn).isClosed
 
-/-- The finite-marked-set specialization of closed-parameter subsegment coverage. -/
 theorem exists_subsegment_avoiding_finite (hF : F.Finite) (ha : a ∈ F) (hb : b ∈ F)
     (hx : x ∈ segment ℝ a b) :
     ∃ u ∈ F, ∃ v ∈ F, x ∈ segment ℝ u v ∧ segment ℝ u v ⊆ segment ℝ a b ∧
@@ -171,7 +159,6 @@ section Cutting
 
 variable {V : Type*} {F : Set V} {x : V}
 
-/-- The prescribed marked points together with all endpoints of a segment family. -/
 def segmentRefinementVertices (E : Set (V × V)) (F : Set V) : Set V :=
   F ∪ Prod.fst '' E ∪ Prod.snd '' E
 
@@ -211,7 +198,6 @@ section Pieces
 
 variable [AddCommMonoid V] [SMul ℝ V]
 
-/-- Nondegenerate subsegments of the original family between consecutive refinement vertices. -/
 def segmentRefinementPieces (E : Set (V × V)) (F : Set V) : Set (Set V) :=
   {d | (∃ a ∈ segmentRefinementVertices E F, ∃ b ∈ segmentRefinementVertices E F,
     a ≠ b ∧ d = segment ℝ a b ∧ d ∩ segmentRefinementVertices E F ⊆ {a, b}) ∧
@@ -270,7 +256,6 @@ theorem segmentRefinementVertices_subset (E : Set (V × V)) (F : Set V) :
   · exact Or.inr (mem_biUnion he (left_mem_segment ℝ _ _))
   · exact Or.inr (mem_biUnion he (right_mem_segment ℝ _ _))
 
-/-- A refinement piece meets the vertices in exactly its two endpoints. -/
 theorem segmentRefinementPieces_inter_vertices {E : Set (V × V)} {d : Set V}
     (hd : d ∈ segmentRefinementPieces E F) :
     ∃ a ∈ segmentRefinementVertices E F, ∃ b ∈ segmentRefinementVertices E F,
@@ -280,7 +265,6 @@ theorem segmentRefinementPieces_inter_vertices {E : Set (V × V)} {d : Set V}
   exact pair_subset_iff.mpr
     ⟨⟨left_mem_segment ℝ a b, ha⟩, ⟨right_mem_segment ℝ a b, hb⟩⟩
 
-/-- Only marked vertices on the original segments need be finite. -/
 theorem finite_segmentRefinementPieces_of_finite_inter {E : Set (V × V)}
     (hB : (segmentRefinementVertices E F ∩ ⋃ e ∈ E, segment ℝ e.1 e.2).Finite) :
     (segmentRefinementPieces E F).Finite := by
@@ -309,7 +293,6 @@ end Module
 
 variable [AddCommGroup V] [Module ℝ V]
 
-/-- Each input segment is covered by its refinement vertices and the pieces it contains. -/
 theorem segmentRefinement_cover {E : Set (V × V)} {e : V × V}
     (hB : IsClosed {t : ℝ | t ∈ Icc 0 1 ∧
       AffineMap.lineMap e.1 e.2 t ∈ segmentRefinementVertices E F}) (he : e ∈ E) :
@@ -331,7 +314,6 @@ theorem segmentRefinement_cover {E : Set (V × V)} {e : V × V}
     obtain ⟨d, hd, hxd⟩ := mem_iUnion₂.mp hx
     exact hd.2 hxd
 
-/-- Finite marked vertices on the covered segment suffice for coverage. -/
 theorem segmentRefinement_cover_of_finite {E : Set (V × V)} {e : V × V}
     (hB : (segmentRefinementVertices E F ∩ segment ℝ e.1 e.2).Finite) (he : e ∈ E) :
     segment ℝ e.1 e.2 = (segment ℝ e.1 e.2 ∩ segmentRefinementVertices E F) ∪
@@ -344,7 +326,6 @@ theorem segmentRefinement_cover_of_finite {E : Set (V × V)} {e : V × V}
   exact ⟨fun ht ↦ ⟨ht.1, ht.2, lineMap_mem_segment ℝ _ _ ht.1⟩,
     fun ht ↦ ⟨ht.1, ht.2.1⟩⟩
 
-/-- All intersection endpoints of ordered pairs from a segment family. -/
 noncomputable def segmentFamilyIntersectionVertices (E : Set (V × V)) : Set V :=
   ⋃ e ∈ E, ⋃ f ∈ E, segmentIntersectionVertices e.1 e.2 f.1 f.2
 
@@ -369,11 +350,9 @@ private theorem segmentFamilyIntersectionVertices_eq_segment {E : Set (V × V)}
     _, mem_biUnion he (mem_biUnion hf (hverts.symm ▸ mem_insert_of_mem _ (mem_singleton _))),
     segment_inter_eq_segment_sInf_sSup hne⟩
 
-/-- The prescribed marks, original endpoints, and all pairwise intersection endpoints. -/
 noncomputable def segmentPartitionVertices (E : Set (V × V)) (F : Set V) : Set V :=
   segmentRefinementVertices E (F ∪ segmentFamilyIntersectionVertices E)
 
-/-- Consecutive subsegments after inserting all pairwise intersection endpoints. -/
 noncomputable def segmentPartitionPieces (E : Set (V × V)) (F : Set V) : Set (Set V) :=
   segmentRefinementPieces E (F ∪ segmentFamilyIntersectionVertices E)
 
@@ -411,7 +390,6 @@ theorem segmentPartitionPieces_subset {E : Set (V × V)} {d : Set V}
     (hd : d ∈ segmentPartitionPieces E F) :
     ∃ e ∈ E, d ⊆ segment ℝ e.1 e.2 := segmentRefinementPieces_subset hd
 
-/-- Finiteness of prescribed marks is needed only on the original segment union. -/
 theorem finite_segmentPartitionPieces {E : Set (V × V)} (hE : E.Finite)
     (hF : (F ∩ ⋃ e ∈ E, segment ℝ e.1 e.2).Finite) :
     (segmentPartitionPieces E F).Finite := by
@@ -421,7 +399,6 @@ theorem finite_segmentPartitionPieces {E : Set (V × V)} (hE : E.Finite)
     ((hF.union (hA.inter_of_left _)).union ((hE.image Prod.fst).inter_of_left _)).union
       ((hE.image Prod.snd).inter_of_left _)
 
-/-- Closed marked parameters suffice even for infinite families and marked sets. -/
 theorem segmentPartition_cover {E : Set (V × V)} {e : V × V}
     (hB : IsClosed {t : ℝ | t ∈ Icc 0 1 ∧
       AffineMap.lineMap e.1 e.2 t ∈ segmentPartitionVertices E F}) (he : e ∈ E) :
@@ -429,7 +406,6 @@ theorem segmentPartition_cover {E : Set (V × V)} {e : V × V}
       ⋃ d ∈ {d ∈ segmentPartitionPieces E F | d ⊆ segment ℝ e.1 e.2}, d :=
   segmentRefinement_cover hB he
 
-/-- Finite marks on this segment suffice for coverage of a finite segment family. -/
 theorem segmentPartition_cover_of_finite {E : Set (V × V)} {e : V × V}
     (hE : E.Finite) (hF : (F ∩ segment ℝ e.1 e.2).Finite) (he : e ∈ E) :
     segment ℝ e.1 e.2 = (segment ℝ e.1 e.2 ∩ segmentPartitionVertices E F) ∪
@@ -440,7 +416,6 @@ theorem segmentPartition_cover_of_finite {E : Set (V × V)} {e : V × V}
     ((hF.union (hA.inter_of_left _)).union ((hE.image Prod.fst).inter_of_left _)).union
       ((hE.image Prod.snd).inter_of_left _)
 
-/-- Every union of input segments is a union of partition vertices and whole pieces. -/
 theorem segmentPartition_cover_biUnion {E E' : Set (V × V)} (hE : E.Finite)
     (hF : F.Finite) (hE' : E' ⊆ E) :
     (⋃ e ∈ E', segment ℝ e.1 e.2) =
@@ -455,7 +430,6 @@ theorem segmentPartition_cover_biUnion {E E' : Set (V × V)} (hE : E.Finite)
   obtain ⟨d, ⟨hd, hde⟩, hxd⟩ := mem_iUnion₂.mp hd
   exact Or.inr (mem_biUnion ⟨hd, fun y hy ↦ mem_biUnion he (hde hy)⟩ hxd)
 
-/-- The partition covers the input segments together with the prescribed marks. -/
 theorem segmentPartition_union {E : Set (V × V)} (hE : E.Finite) (hF : F.Finite) :
     segmentPartitionVertices E F ∪ ⋃₀ segmentPartitionPieces E F =
       F ∪ ⋃ e ∈ E, segment ℝ e.1 e.2 := by
@@ -470,7 +444,6 @@ theorem segmentPartition_union {E : Set (V × V)} (hE : E.Finite) (hF : F.Finite
   obtain ⟨d, hd, hxd⟩ := mem_iUnion₂.mp hd
   exact Or.inr ⟨d, hd.1, hxd⟩
 
-/-- Distinct partition pieces meet only at partition vertices, without finiteness assumptions. -/
 theorem segmentPartitionPieces_pairwise (E : Set (V × V)) (F : Set V) :
     (segmentPartitionPieces E F).Pairwise (fun d d' ↦ d ∩ d' ⊆ segmentPartitionVertices E F) := by
   intro d hd d' hd' hne x hx
@@ -510,8 +483,6 @@ theorem segmentPartitionPieces_pairwise (E : Set (V × V)) (F : Set V) :
   · rw [habline, hlines]
     exact hspan _ _ (hfSub (right_mem_segment ℝ c d))
 
-/-- A finite family has a common subdivision preserving prescribed finite marks.
-The witnesses are `segmentPartitionVertices` and `segmentPartitionPieces`. -/
 theorem exists_segment_partition {E : Set (V × V)} (hE : E.Finite) (hF : F.Finite) :
     ∃ B : Set V, B.Finite ∧ F ⊆ B ∧ B ⊆ F ∪ (⋃ e ∈ E, segment ℝ e.1 e.2) ∧
       ∃ D : Set (Set V), D.Finite ∧

@@ -5,30 +5,11 @@ public import Matroid.MiniTauCeti.JCT.Geometry.DiskMinusRadii
 
 @[expose] public section
 
-/-!
-# Sectors of a star and components of the complement
-
-If a set `S` meets a small closed ball at `p` in a star of straight radii, then the sectors of the
-punctured disk are the local picture of the complement of `S`. This file relates them to the
-*global* components of that complement on the sphere `OnePoint V`.
-
-The main theorem takes a frontier point of a global component, places it in the punctured disk, and
-uses the corresponding local sector component to obtain a subset of the global component.
-
-## Main statements
-
-* `exists_sector_subset_connectedComponentIn_compl` : Euclidean component form.
-* `exists_sector_subset_connectedComponentIn` : a component whose frontier reaches inside the ball
-  contains the image of a whole sector in the one-point compactification.
--/
-
 open Set Metric Topology Filter
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {S : Set V} {p q : V} {ρ : ℝ} {Y : Finset V}
 
-/-- Every point of the figure in the open ball of a two-radius star lies in the closure of
-any sector. This includes the centre and the relative interiors of both radii. -/
 theorem ball_inter_subset_closure_sector_of_card_eq_two [Fact (Module.finrank ℝ V = 2)] (hρ : 0 < ρ)
     (hY : ↑Y ⊆ sphere p ρ) (hcard : Y.card = 2) {C : Set V}
     (hstar : closedBall p ρ ∩ S = {p} ∪ ⋃ y ∈ Y, segment ℝ p y) (hC : C ∈ sectors p ρ Y) :
@@ -43,9 +24,6 @@ theorem ball_inter_subset_closure_sector_of_card_eq_two [Fact (Module.finrank �
     simp [hqp, (show q ≠ y from ((mem_ball.mp hqball).ne <| · ▸ mem_sphere.mp (hY hy)))]⟩)).symm ▸
     hC).right
 
-/-- **Euclidean sector extraction.** If the closed ball at `p` meets `S` in a nonempty star, then
-any component of `Sᶜ` whose frontier reaches a point `q` of the open ball contains a whole sector
-of the punctured disk. -/
 theorem exists_sector_subset_connectedComponentIn_compl (hYne : Y.Nonempty)
     (hstar : closedBall p ρ ∩ S = {p} ∪ ⋃ y ∈ Y, segment ℝ p y)
     (hqball : q ∈ ball p ρ) {w : V}
@@ -76,8 +54,6 @@ theorem exists_sector_subset_connectedComponentIn_compl (hYne : Y.Nonempty)
   exact (isConnected_connectedComponentIn_iff.mpr hzD).isPreconnected.subset_connectedComponentIn
     (mem_connectedComponentIn hzD) hCS
 
-/-- A family with at least as many distinct components as the local star has sectors contains
-every complementary component whose frontier reaches the ball. -/
 theorem exists_eq_connectedComponentIn_of_local_star [Fact (Module.finrank ℝ V = 2)]
     {ι : Type*} [Fintype ι]
     {S : Set V} {p : V} {r : ℝ} {Y : Finset V}
@@ -125,15 +101,6 @@ theorem exists_eq_connectedComponentIn_of_local_star [Fact (Module.finrank ℝ V
   have hxW : x ∈ connectedComponentIn Sᶜ w := hw ▸ hsub i (hi.symm ▸ hx)
   exact (connectedComponentIn_eq (hDK hx)).trans (connectedComponentIn_eq hxW).symm
 
-/-- **Sector extraction.** If the closed ball at `p` meets `S` in a star, then any connected
-component of the complement of `S` on the sphere whose frontier reaches a point `q` of the open ball
-contains the image of a whole sector of the punctured disk.
-
-The point `q` may be any point of `ball p ρ`; the argument uses only this membership.
-
-`hYne` is needed: with `Y = ∅` the "star" is the single point `p`, while
-`diskMinusRadii p ρ ∅` is the full open ball and still contains `p`; hence it need not lie in the
-complement of `S`. -/
 theorem exists_sector_subset_connectedComponentIn (hYne : Y.Nonempty)
     (hstar : closedBall p ρ ∩ S = {p} ∪ ⋃ y ∈ Y, segment ℝ p y)
     (hqball : q ∈ ball p ρ) {w : OnePoint V}

@@ -8,12 +8,6 @@ import Mathlib.Topology.Compactification.OnePoint.Sphere
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.JordanCurve
 
-/-! # Jordan separation on the sphere
-
-A compact intrinsic circuit in any space homeomorphic to the two-dimensional sphere
-has two complementary regions, each with that circuit as its frontier.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -38,8 +32,6 @@ private lemma not_isCircuit_univ_onePoint_plane :
   rw [heq]
   exact hc.isPreconnected.image _ OnePoint.continuous_coe.continuousOn
 
-/-- The two sides have no distinguished order without a choice of pole or orientation,
-so this theorem asserts their existence rather than choosing an ordering. -/
 theorem exists_sides_sphere {X : Type*} [TopologicalSpace X] {J : Set X}
     (hJ : IsCircuit J) (hc : IsCompact J)
     (hX : Nonempty (X ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
@@ -93,7 +85,6 @@ theorem exists_sides_sphere {X : Type*} [TopologicalSpace X] {J : Set X}
   · rw [← e.image_frontier, hA.frontier_insideOnePoint hcA, heA]
   · rw [← e.image_frontier, hA.frontier_outsideOnePoint hcA, heA]
 
-/-- A compact intrinsic circuit on the sphere has exactly two complementary components. -/
 theorem card_connectedComponents_compl_sphere {X : Type*} [TopologicalSpace X] {J : Set X}
     (hJ : IsCircuit J) (hc : IsCompact J)
     (hX : Nonempty (X ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :

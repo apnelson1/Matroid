@@ -10,24 +10,15 @@ import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Real
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
-/-!
-# Maximal segments of a figure
-
-The maximal segments are intrinsic subsets of the figure. Unlike a subdivision, this
-normal form does not split a straight segment at a crossing.
--/
-
 @[expose] public section
 
 open Set
 
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 
-/-- The segment subsets of `S` that are maximal under inclusion. Degenerate segments are allowed. -/
 def maximalSegments (S : Set V) : Set (Set V) :=
   {T | Maximal (fun T ↦ T ⊆ S ∧ (∃ a b, T = segment ℝ a b)) T}
 
-/-- The endpoint-based characterization of membership in the maximal-segment family. -/
 theorem mem_maximalSegments_iff {S T : Set V} :
     T ∈ maximalSegments S ↔ (∃ a b, T = segment ℝ a b) ∧ T ⊆ S ∧
       ∀ a b, T ⊆ segment ℝ a b → segment ℝ a b ⊆ S → segment ℝ a b = T := by
@@ -155,7 +146,6 @@ theorem finite_maximalSegments (hS : IsSegmentFigure S) : (maximalSegments S).Fi
   have hdT := hT.2 ⟨(hDS d hd).2, (hDS d hd).1⟩ habd
   exact subset_antisymm hdT habd ▸ hd
 
-/-- Every segment contained in a figure extends to a maximal segment. -/
 theorem exists_maximalSegment (hS : IsSegmentFigure S) {a b : V}
     (hab : segment ℝ a b ⊆ S) :
     ∃ T ∈ maximalSegments S, segment ℝ a b ⊆ T := by
@@ -176,7 +166,6 @@ theorem sUnion_maximalSegments (hS : IsSegmentFigure S) : ⋃₀ maximalSegments
 
 end IsSegmentFigure
 
-/-- Singleton maximal segments are exactly the isolated points of the figure. -/
 theorem IsSegmentFigure.singleton_mem_maximalSegments_iff [TopologicalSpace V]
     [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] {S : Set V}
     (hS : IsSegmentFigure S) (x : S) :
@@ -224,7 +213,6 @@ theorem IsSegmentFigure.singleton_mem_maximalSegments_iff [TopologicalSpace V]
     have heq : (⟨y, hsegS hy⟩ : S) = x := hsub hy
     exact congrArg Subtype.val heq
 
-/-- Injective affine maps transport the intrinsic maximal-segment family exactly. -/
 theorem maximalSegments_image (S : Set V) (f : V →ᵃ[ℝ] W) (hf : Function.Injective f) :
     maximalSegments (f '' S) = (fun T ↦ f '' T) '' maximalSegments S := by
   ext U

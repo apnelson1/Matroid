@@ -7,29 +7,6 @@ import Mathlib.Analysis.Complex.Arg
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
-/-!
-# A disk with finitely many radii removed
-
-Removing the radii from an open disk in a real inner product plane produces one open connected
-sector between each pair of consecutive radii. A point in the relative interior of a removed radius
-is in the closure of exactly the two adjacent sectors. The sectors are represented as connected
-components of the complement, so their openness, connectedness, and incidence properties can be
-stated directly.
-
-## Main definitions
-
-* `sectors x ρ Y` : the connected components of the disk minus the radii, as a set of subsets.
-
-## Main statements
-
-* `ncard_sectors` : there are exactly `Y.card` of them.
-* `isOpen_of_mem_sectors`, `isConnected_of_mem_sectors`
-* `ncard_sectors_closure_eq_two` : a point interior to a radius lies in the closure of exactly two.
-
-The proof uses polar coordinates after identifying the plane with `ℂ` along an orthonormal basis.
-The angular bookkeeping is private; the public API uses only `diskMinusRadii` and `sectors`.
--/
-
 @[expose] public section
 
 open Set Metric Complex Real Function
@@ -38,11 +15,9 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The disk of radius `ρ` about `x` with the radii to the points of `Y` removed. -/
 def diskMinusRadii (x : V) (ρ : ℝ) (Y : Finset V) : Set V :=
   ball x ρ \ ⋃ y ∈ Y, segment ℝ x y
 
-/-- The sectors: the connected components of `diskMinusRadii`, represented as a set of subsets. -/
 noncomputable def sectors (x : V) (ρ : ℝ) (Y : Finset V) : Set (Set V) :=
   (fun p ↦ connectedComponentIn (diskMinusRadii x ρ Y) p) '' diskMinusRadii x ρ Y
 
@@ -63,7 +38,6 @@ theorem isOpen_diskMinusRadii : IsOpen (diskMinusRadii x ρ Y) :=
   isOpen_ball.sdiff <| Y.finite_toSet.isClosed_biUnion fun _ _ ↦
     closure_openSegment (𝕜 := ℝ) x _ ▸ isClosed_closure
 
-/-- Each sector is open: `diskMinusRadii` is open and the plane is locally connected. -/
 @[grind →]
 theorem isOpen_of_mem_sectors (hC : C ∈ sectors x ρ Y) : IsOpen C := by
   obtain ⟨_, _, rfl⟩ := hC
@@ -74,7 +48,6 @@ theorem isConnected_of_mem_sectors (hC : C ∈ sectors x ρ Y) : IsConnected C :
   obtain ⟨_, hp, rfl⟩ := hC
   exact isConnected_connectedComponentIn_iff.mpr hp
 
-/-- Distinct sectors are disjoint, and they cover the punctured disk. -/
 @[grind =]
 theorem sUnion_sectors : ⋃₀ sectors x ρ Y = diskMinusRadii x ρ Y :=
   (sUnion_subset fun _ ↦ subset_diskMinusRadii_of_mem_sectors).antisymm fun _ hp ↦
@@ -85,13 +58,8 @@ theorem pairwiseDisjoint_sectors : (sectors x ρ Y).PairwiseDisjoint id := by
   exact disjoint_left.2 fun _ hp hq ↦
     hpq <| (connectedComponentIn_eq hp).trans (connectedComponentIn_eq hq).symm
 
-/-! ### Private polar helpers -/
-
 variable [Fact (Module.finrank ℝ V = 2)]
 
-/-- A distance-preserving identification of the plane with `ℂ`, along an arbitrary orthonormal
-basis. Every statement this file exports is invariant under it — only the `private` angular
-bookkeeping below sees the choice — so no orientation is asked for and none is needed. -/
 private noncomputable def toPlane : ℂ ≃ₗᵢ[ℝ] V :=
   Complex.isometryOfOrthonormal <| (stdOrthonormalBasis ℝ V).reindex (finCongr Fact.out)
 
@@ -463,7 +431,6 @@ private lemma pairwiseDisjoint_openSectorIdx (_hρ : 0 < ρ) :
   obtain ⟨_, hθ_eq⟩ := polar_inj hs₁.1 hs₂.1 (abs_sub_lt_two_pi_of_mem_sector hθ₁ hθ₂) heq.symm
   exact (disjoint_Ioo_θ i j hij).ne_of_mem hθ₁ hθ₂ hθ_eq
 
-/-- Every point of `diskMinusRadii` lies in some polar sector. -/
 private lemma exists_mem_openSectorIdx (hρ : 0 < ρ) (hYne : Y.Nonempty) (hY : ↑Y ⊆ sphere x ρ)
     {p : V} (hp : p ∈ diskMinusRadii x ρ Y) :
     ∃ i : Fin (argList x Y).length, p ∈ openSectorIdx x ρ Y i := by
@@ -486,7 +453,7 @@ private lemma exists_mem_openSectorIdx (hρ : 0 < ρ) (hYne : Y.Nonempty) (hY : 
   let θ₀ := (argList x Y).get ⟨0, hlen⟩
   let θLast := (argList x Y).get ⟨(argList x Y).length - 1, Nat.sub_one_lt_of_lt hlen⟩
   obtain hlt0 | hlt0 := em (α < θ₀)
-  · -- below minimum: wrap via α + 2π
+  ·
     let i : Fin (argList x Y).length := ⟨(argList x Y).length - 1, Nat.sub_one_lt_of_lt hlen⟩
     refine ⟨i, ?_⟩
     have hi_last : ¬ ↑i + 1 < (argList x Y).length := by
@@ -502,7 +469,7 @@ private lemma exists_mem_openSectorIdx (hρ : 0 < ρ) (hYne : Y.Nonempty) (hY : 
     grind [polar_add_two_pi]
   push Not at hlt0
   obtain hgt | hgt := em (θLast < α)
-  · -- above maximum: wrap with α itself
+  ·
     let i : Fin (argList x Y).length := ⟨(argList x Y).length - 1, Nat.sub_one_lt_of_lt hlen⟩
     refine ⟨i, ⟨(r, α), ⟨⟨hr0, hrρ⟩, ?_⟩, hpole.symm⟩⟩
     have hi_last : ¬ ↑i + 1 < (argList x Y).length := by
@@ -512,7 +479,6 @@ private lemma exists_mem_openSectorIdx (hρ : 0 < ρ) (hYne : Y.Nonempty) (hY : 
     simp only [θLeft, θRight, hi_last, ↓reduceDIte]
     refine ⟨hgt, ?_⟩
     linarith [hαIoc.2, (argList_get_mem_Ioc (x := x) (Y := Y) ⟨0, hlen⟩).1]
-  -- between min and max: find consecutive gap
   push Not at hgt
   let S := Finset.univ.filter (fun k : Fin (argList x Y).length ↦ (argList x Y).get k < α)
   have hSne : S.Nonempty := ⟨⟨0, hlen⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _,
@@ -593,7 +559,6 @@ private lemma injective_openSectorIdx (hρ : 0 < ρ) : Function.Injective (openS
   obtain ⟨p, hp⟩ := nonempty_openSectorIdx hρ i
   exact (pairwiseDisjoint_openSectorIdx hρ hne).ne_of_mem hp (hij ▸ hp) rfl
 
-/-- **There are exactly `d` sectors.** -/
 @[grind =]
 theorem ncard_sectors (hρ : 0 < ρ) (hYne : Y.Nonempty) (hY : ↑Y ⊆ sphere x ρ) :
     (sectors x ρ Y).ncard = Y.card := by
@@ -632,8 +597,6 @@ private lemma get_eq_arg_unique {i j : Fin (argList x Y).length}
 private abbrev isEndpoint (α : ℝ) (i : Fin (argList x Y).length) : Prop :=
   θLeft x Y i = α ∨ θRight x Y i = α ∨ θRight x Y i = α + 2 * π
 
-/-- On a removed radius (away from the centre), a sector meets `p` in its closure iff that radius
-is one of the two angular endpoints of the sector. -/
 private lemma mem_closure_openSectorIdx_iff (hρ : 0 < ρ) {p : V}
     (hr : 0 < ‖p - x‖) (hrρ : ‖p - x‖ < ρ) (hα : arg (toComplex x p) ∈ argFinset x Y)
     (i : Fin (argList x Y).length) :
@@ -784,7 +747,6 @@ private lemma arg_eq_of_mem_segment_radius (hρ : 0 < ρ) {y p : V}
   have hp' : p ∈ segment ℝ x y := hp.1
   have hpx : p ≠ x := fun h ↦ hp.2 (Or.inl h)
   have hball : p ∈ ball x ρ := by
-    -- interior of segment to a sphere point lies in the open ball
     rw [segment_eq_image_lineMap] at hp'
     obtain ⟨t, ht, rfl⟩ := hp'
     rw [mem_ball, dist_eq_norm_sub, lineMap_sub_left, norm_smul, Real.norm_eq_abs,
@@ -795,9 +757,6 @@ private lemma arg_eq_of_mem_segment_radius (hρ : 0 < ρ) {y p : V}
   exact ⟨norm_sub_pos_iff.mpr hpx, mem_ball_iff_norm.mp hball,
     (((mem_segment_iff_arg hρ hy hball).mp hp').resolve_left hpx)⟩
 
-/-- **Adjacency.** A point in the relative interior of one of the radii lies in the closure of
-exactly two sectors — the two on either side of that radius. For `d = 1` the same sector lies on
-both sides, and the count is one; the theorem assumes `1 < Y.card` to exclude this case. -/
 @[grind →]
 theorem ncard_sectors_closure_eq_two (hρ : 0 < ρ) (hY : ↑Y ⊆ sphere x ρ) (hd : 1 < Y.card)
     {y : V} (hy : y ∈ Y) {p : V}
@@ -826,8 +785,6 @@ theorem ncard_sectors_closure_eq_two (hρ : 0 < ρ) (hY : ↑Y ⊆ sphere x ρ) 
       (Finset.mem_filter.mp (Finset.mem_coe.mp hi)).2)
   rw [hset, ncard_image_of_injective _ (injective_openSectorIdx hρ), ncard_coe_finset, hScard]
 
-/-- If a star has exactly two radii, every sector has any relative-interior point of either radius
-in its closure. -/
 theorem sectors_mem_closure_eq_of_card_eq_two (hρ : 0 < ρ) (hY : ↑Y ⊆ sphere x ρ)
     (hYcard : Y.card = 2) {y : V} (hy : y ∈ Y) {p : V}
     (hp : p ∈ segment ℝ x y \ {x, y}) :
@@ -841,7 +798,6 @@ theorem sectors_mem_closure_eq_of_card_eq_two (hρ : 0 < ρ) (hY : ↑Y ⊆ sphe
     finite_of_ncard_ne_zero (by rw [hall]; norm_num)
   exact eq_of_subset_of_ncard_le hsub (by rw [hn, hall]) hfin
 
-/-- Every sector has the centre in its closure. -/
 theorem mem_closure_of_mem_sectors (hρ : 0 < ρ) (hYne : Y.Nonempty) (hY : ↑Y ⊆ sphere x ρ)
     (hC : C ∈ sectors x ρ Y) : x ∈ closure C := by
   rw [sectors_eq_range_openSectorIdx hρ hYne hY] at hC

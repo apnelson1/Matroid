@@ -3,26 +3,6 @@ module
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Basic
 public import Matroid.MiniTauCeti.JCT.Topology.Path
 
-/-!
-# Closed polygonal paths that are simple
-
-`PolygonalPath.IsSimpleLoop` is the closed counterpart of `PolygonalPath.IsSimple`: the path
-traverses each of its points once, apart from returning to its starting point at the end. It is the
-parametrized notion `InjOn P.toPath (Ico 0 1)`. The polygon dictionary relates it to the
-base-point-free notion `Polygon.IsSimple`.
-
-## Main definitions
-
-* `PolygonalPath.IsSimpleLoop`
-
-## Main statements
-
-* `PolygonalPath.isSimpleLoop_cons_iff`, `PolygonalPath.isSimpleLoop_append_iff` : the recursions
-  for prepending and concatenating closed simple paths.
-* `PolygonalPath.IsSimpleLoop.existsUnique_edge` : a non-vertex point of the image lies on a unique
-  segment. The closed half of the hypothesis of `PolygonalPath.exists_nhds_inter_toSet_eq`.
--/
-
 @[expose] public section
 
 open Set Function unitInterval
@@ -53,8 +33,6 @@ lemma ext_vertices {P Q : PolygonalPath x y} (h : P.vertices = Q.vertices) : P =
       congr
       exact ih h
 
-/-- A closed polygonal path is *closed simple* if it traverses each of its points exactly once,
-apart from returning to its starting point at the end. -/
 def IsSimpleLoop (P : PolygonalPath x x) : Prop := P.toPath.IsSimpleLoop
 
 @[simp] lemma isSimpleLoop_cast_self {x' : α} (P : PolygonalPath x x) (h : x = x') :
@@ -116,9 +94,6 @@ lemma IsSimpleLoop.not_isTrivial {P : PolygonalPath x x} (h : P.IsSimpleLoop) :
   | @cons x b _ P =>
     exact h.first_ne_second (htriv b (by simp [P.first_mem_vertices])).symm
 
-/-- Prepending a segment to a simple path closes it up into a simple closed path exactly when the
-segment meets the path only at its two endpoints. This is `isSimple_cons_iff` with `{b}` replaced
-by `{x, b}`, and is the case `A = direct x b` of `isSimpleLoop_append_iff`. -/
 lemma isSimpleLoop_cons_iff {P : PolygonalPath b x} :
     (cons x b P).IsSimpleLoop ↔ x ≠ b ∧ P.IsSimple ∧ segment ℝ x b ∩ P.toSet ⊆ {x, b} := by
   constructor
@@ -143,9 +118,6 @@ lemma isSimpleLoop_cons_iff {P : PolygonalPath b x} :
     · subst u
       exact hub rfl
 
-/-- A closed path is simple exactly when it is the union of two simple arcs meeting precisely at
-their two shared endpoints. Note the right-hand side is symmetric in `A` and `B`, which is where
-base-point independence comes from. -/
 lemma isSimpleLoop_append_iff {A : PolygonalPath x y} {B : PolygonalPath y x} (hxy : x ≠ y) :
     (A.append B).IsSimpleLoop ↔ A.IsSimple ∧ B.IsSimple ∧ A.toSet ∩ B.toSet = {x, y} := by
   cases A with
@@ -245,8 +217,6 @@ lemma IsSimpleLoop.vertices_dropLast_nodup {P : PolygonalPath x x} (h : P.IsSimp
     have hpa := List.nodup_append'.mp hP
     exact ⟨fun hx => hpa.2.2 hx (by simp), hpa.1⟩
 
-/-- A simple closed polygonal path has at least three segments: `direct x x` is excluded by
-`not_isSimpleLoop_direct`, and a digon by the fact that its two segments coincide. -/
 lemma IsSimpleLoop.three_le_length {P : PolygonalPath x x} (h : P.IsSimpleLoop) :
     3 ≤ P.length := by
   cases P with
@@ -321,7 +291,6 @@ lemma IsSimpleLoop.three_le_length {P : PolygonalPath x x} (h : P.IsSimpleLoop) 
         rw [isSimpleLoop_cons_iff, isSimple_subdivide_iff ha', toSet_subdivide]
         exact (isSimpleLoop_cons_iff (x := x) (b := v) (P := P)).symm
 
-/-- Rebasing preserves closed simplicity, including when the new base point is not a vertex. -/
 @[simp] lemma isSimpleLoop_rebase_iff {P : PolygonalPath x x} {a : α} (ha : a ∈ P.toSet) :
     (P.rebase ha).IsSimpleLoop ↔ P.IsSimpleLoop := by
   rw [rebase, isSimpleLoop_append_comm]
@@ -331,7 +300,6 @@ lemma IsSimpleLoop.rebase {P : PolygonalPath x x} {a : α} (h : P.IsSimpleLoop)
     (ha : a ∈ P.toSet) : (P.rebase ha).IsSimpleLoop :=
   (isSimpleLoop_rebase_iff ha).mpr h
 
-/-- A point of a simple closed path which is not a vertex lies on a unique segment. -/
 lemma IsSimpleLoop.existsUnique_edge {P : PolygonalPath x x} {a : α} (h : P.IsSimpleLoop)
     (ha : a ∈ P.toSet) (hav : a ∉ P.vertices) : ∃! s ∈ P.edges, a ∈ segment ℝ s.1 s.2 := by
   match P with
@@ -362,21 +330,14 @@ lemma IsSimpleLoop.existsUnique_edge {P : PolygonalPath x x} {a : α} (h : P.IsS
         exact haends.elim (fun e => (hax e).elim) (fun e => (hab e).elim)
       · exact hsuniq t ⟨ht, hat⟩
 
-/-! ### The two edges at the base point
-
-At the base point of a simple loop, the first and last edges are the two incident edges. -/
-
-/-- At the base point of a simple loop the first tip is not the base point. -/
 lemma IsSimpleLoop.firstTip_ne {P : PolygonalPath x x} (h : P.IsSimpleLoop) : P.firstTip ≠ x := by
   cases P with
   | nil => exact (not_isSimpleLoop_nil h).elim
   | cons a b Q => exact fun hbx ↦ (isSimpleLoop_cons_iff.mp h).1 hbx.symm
 
-/-- At the base point of a simple loop the last tip is not the base point. -/
 lemma IsSimpleLoop.lastTip_ne {P : PolygonalPath x x} (h : P.IsSimpleLoop) : P.lastTip ≠ x :=
   (isSimpleLoop_reverse.mpr h).firstTip_ne
 
-/-- **The two edges at the base point of a simple loop are distinct.** -/
 lemma IsSimpleLoop.firstTip_ne_lastTip {P : PolygonalPath x x} (h : P.IsSimpleLoop) :
     P.firstTip ≠ P.lastTip := by
   cases P with
@@ -401,9 +362,6 @@ lemma IsSimpleLoop.firstTip_ne_lastTip {P : PolygonalPath x x} (h : P.IsSimpleLo
         exact this ▸ R.fst_mem_vertices (mem_edges_lastTip hRpos)
       exact (List.nodup_cons.mp hQ.vertices_nodup).1 hbR
 
-/-- **At the base point of a simple loop, only the first and last edges contain it.** The loop
-analogue of `eq_first_edge_of_mem_segment`; the disjunction is irreducible, because both edges
-genuinely end at the base point. -/
 lemma IsSimpleLoop.eq_first_or_last_edge_of_mem_segment {P : PolygonalPath x x}
     (h : P.IsSimpleLoop) {s : α × α} (hs : s ∈ P.edges) (hxs : x ∈ segment ℝ s.1 s.2) :
     s = (x, P.firstTip) ∨ s = (P.lastTip, x) := by
@@ -422,7 +380,6 @@ lemma IsSimpleLoop.eq_first_or_last_edge_of_mem_segment {P : PolygonalPath x x}
         eq_last_edge_of_mem_segment hQ (mem_edges_lastTip hQpos) hsQ hxs
       exact Or.inr (hs_eq.trans (by rw [lastTip_cons hQpos]))
 
-/-- A simple loop has no degenerate edge. -/
 @[grind →]
 lemma IsSimpleLoop.hasNondegenerateEdges {x : α} {P : PolygonalPath x x}
     (h : P.IsSimpleLoop) : P.HasNondegenerateEdges := by

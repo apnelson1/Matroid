@@ -5,14 +5,6 @@ public import Mathlib.Analysis.Convex.Between
 import Mathlib.Order.Interval.Set.Infinite
 import Matroid.ForMathlib.LinearAlgebra.AffineSpace.AffineMap
 
-/-! # Affine fibres of segments and finite segment covers
-
-The sufficient segment criteria need only a partial order on the scalar domain.
-Endpoint membership is needed for the exact segment criteria. Over an ordered field,
-nondegenerate segments are infinite and determine the exceptional fibre values of a
-finite segment presentation.
--/
-
 @[expose] public section
 
 open Set AffineSubspace

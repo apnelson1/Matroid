@@ -9,10 +9,6 @@ import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLinkTripod
 import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Three complementary components and a bipartite configuration
--/
-
 @[expose] public section
 
 open Set Topology Function
@@ -291,9 +287,6 @@ private theorem ordered_accesses {x : ℂ} {P : Path x x} (hP : P.IsSimpleLoop)
   · intro i j
     simpa only [hqt i j] using hLU i j
 
-/-- Three distinct components of a compact circuit's complement, with polygonal access to
-every relative open part of the circuit, yield a subdivision of the complete bipartite graph
-with three vertices in each part. -/
 theorem of_three_components {C : Set ℂ}
     (hC : IsCircuit C) (hcompact : IsCompact C) (p : Fin 3 → ℂ) (hp : ∀ i, p i ∉ C)
     (hdistinct : Pairwise fun i j ↦

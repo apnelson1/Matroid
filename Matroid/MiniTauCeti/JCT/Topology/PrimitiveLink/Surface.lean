@@ -12,15 +12,12 @@ import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Neighborhood
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Planar
 
-/-! # Edge interiors and crossings in topological surfaces -/
-
 @[expose] public section
 
 open Set Topology Filter Metric
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- An inverse chart centered at `p` with the whole model space as its domain. -/
 private theorem exists_plane_chart (H : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]
     [ChartedSpace H X] (p : X) :
     ∃ (c : OpenPartialHomeomorph H X), c.source = univ ∧ c 0 = p := by
@@ -67,7 +64,6 @@ variable (H : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]
 
 include H
 
-/-- A single interior crossing of two primitive links in a surface is symmetric. -/
 theorem Set.CrossesOnce.symm_of_isPrimitiveLink {L M : Set X} {a b x y : X}
     (h : CrossesOnce M L) (hL : IsPrimitiveLink L a b) (hM : IsPrimitiveLink M x y)
     (ha : a ∉ M) (hb : b ∉ M) (hx : x ∉ L) (hy : y ∉ L) : CrossesOnce L M := by
@@ -89,8 +85,6 @@ theorem Set.CrossesOnce.symm_of_isPrimitiveLink {L M : Set X} {a b x y : X}
   exact ⟨c 0, (inter_comm L M).trans heq,
     hf.straddlesAt_preimage_iff.mp ((Set.StraddlesAt.of_mem_boundaryCrossings hV hv).congr hgA hgB)⟩
 
-/-- In a surface a link has two connected sides in arbitrarily small neighborhoods of
-each interior point. Both sides approach every link point in that neighborhood. -/
 theorem IsPrimitiveLink.exists_local_partition_surface {L N : Set X} {a b p : X}
     (hL : IsPrimitiveLink L a b) (hp : p ∈ L \ {a, b}) (hN : N ∈ 𝓝 p) :
     ∃ W A B : Set X, IsOpen W ∧ p ∈ W ∧ W ⊆ N ∧ IsOpen A ∧ IsOpen B ∧
@@ -119,8 +113,6 @@ theorem IsPrimitiveLink.exists_local_partition_surface {L N : Set X} {a b p : X}
     have h := hfr ⟨hz, (hWN hz).2.mpr hq⟩
     exact ⟨hfront h.1, hfront h.2⟩
 
-/-- Two local sides of a link label the inside and exterior of a regular open region
-where its frontier is locally contained in the link. -/
 theorem IsPrimitiveLink.frontier_eventuallyEq_and_preconnectedSidesAt {L U : Set X} {a b p : X}
     (hL : IsPrimitiveLink L a b) (hp : p ∈ L \ {a, b})
     (hreg : interior (closure U) = U) (hpF : p ∈ frontier U)

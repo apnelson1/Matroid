@@ -9,14 +9,6 @@ import Matroid.MiniTauCeti.JCT.Topology.Janiszewski
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Neighborhood
 
-/-!
-# Local sides of a Jordan circuit
-
-Compact planar circuits have connected open relative neighborhoods on each prescribed
-complementary component. These assemble into two-sided local partitions, identify the
-canonical sides, and give unconditional endpoint separation for a single crossing.
--/
-
 @[expose] public section
 
 open Set Topology TopologicalSpace Filter Metric
@@ -24,7 +16,6 @@ open Set Topology TopologicalSpace Filter Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] {K W U V : Set E} {p : E}
 
-/-- Two preconnected local pieces must be the restrictions of the two global Jordan regions. -/
 theorem IsCircuit.inter_sides_eq_of_local_partition (hK : IsCircuit K) (hc : IsCompact K)
     (hp : p ∈ K) (hW : W ∈ 𝓝 p) (hU : IsPreconnected U) (hV : IsPreconnected V)
     (hcover : W \ K = U ∪ V) :
@@ -69,7 +60,6 @@ theorem IsCircuit.inter_sides_eq_of_local_partition (hK : IsCircuit K) (hc : IsC
   · exact (hsame (hcover ▸ union_subset hUo hVo) (hK.inside_subset_compl hc)
       (hK.inside_disjoint_outside hc).symm hUne).elim
 
-/-- A local partition into two preconnected pieces gives preconnected canonical sides. -/
 theorem IsCircuit.preconnected_inter_sides_of_local_partition (hK : IsCircuit K)
     (hc : IsCompact K) (hp : p ∈ K) (hW : W ∈ 𝓝 p)
     (hU : IsPreconnected U) (hV : IsPreconnected V) (hcover : W \ K = U ∪ V) :
@@ -79,8 +69,6 @@ theorem IsCircuit.preconnected_inter_sides_of_local_partition (hK : IsCircuit K)
   · exact ⟨hi ▸ hU, ho ▸ hV⟩
   · exact ⟨hi ▸ hV, ho ▸ hU⟩
 
-/-- Open relative neighborhoods on the two Jordan sides assemble into an ambient local
-partition. The two relative neighborhoods may be chosen independently. -/
 theorem IsCircuit.exists_local_partition_of_mem_nhdsWithin (hK : IsCircuit K) (hc : IsCompact K)
     (hp : p ∈ K) {N : Set E} (hN : N ∈ 𝓝 p)
     (hUo : IsOpen U) (hVo : IsOpen V)
@@ -130,8 +118,6 @@ theorem IsCircuit.exists_local_partition_of_mem_nhdsWithin (hK : IsCircuit K) (h
   · exact ⟨hcl (frontier_subset_closure ((hK.frontier_outside hc).symm ▸ hp)) H hH hHV,
       fun hz ↦ hK.outside_subset_compl hc (hVo' (interior_subset hz)).1 hp⟩
 
-/-- Every complementary component of a compact planar circuit has connected open relative
-neighborhoods at each point of the circuit. -/
 theorem IsCircuit.exists_connected_nhdsWithin_compl (hK : IsCircuit K) (hc : IsCompact K)
     (hp : p ∈ K) {q : E} (hq : q ∉ K) {N : Set E} (hN : N ∈ 𝓝 p) :
     ∃ U, IsOpen U ∧ IsConnected U ∧ U ⊆ connectedComponentIn Kᶜ q ∩ N ∧
@@ -203,8 +189,6 @@ theorem IsCircuit.exists_connected_nhdsWithin_compl (hK : IsCircuit K) (hc : IsC
   exact ⟨ball p (min δ ε), ball_mem_nhds p (lt_min hδ hε),
     fun z hz ↦ hCU (hδC ⟨hz.2, hz.1⟩)⟩
 
-/-- A compact planar circuit partitions arbitrarily small open neighborhoods into two
-connected open sides. -/
 theorem IsCircuit.exists_local_partition (hK : IsCircuit K) (hc : IsCompact K)
     (hp : p ∈ K) {N : Set E} (hN : N ∈ 𝓝 p) :
     ∃ W U V : Set E, IsOpen W ∧ p ∈ W ∧ W ⊆ N ∧
@@ -222,8 +206,6 @@ theorem IsCircuit.exists_local_partition (hK : IsCircuit K) (hc : IsCompact K)
     hK.exists_local_partition_of_mem_nhdsWithin hc hp hN hUo hVo hUi hVi hUn hVn
   exact ⟨W, U, V, hWo, hpW, hWN, hUo, hVo, hU, hV, hdis, hcover, hpfr⟩
 
-/-- The canonical Jordan sides have preconnected restrictions in arbitrarily small
-neighborhoods of each circuit point. -/
 theorem IsCircuit.exists_preconnected_inter_sides (hK : IsCircuit K) (hc : IsCompact K)
     (hp : p ∈ K) {N : Set E} (hN : N ∈ 𝓝 p) :
     ∃ W ∈ 𝓝 p, W ⊆ N ∧ IsPreconnected (W ∩ hK.inside hc) ∧
@@ -234,8 +216,6 @@ theorem IsCircuit.exists_preconnected_inter_sides (hK : IsCircuit K) (hc : IsCom
     hK.preconnected_inter_sides_of_local_partition hc hp (hWo.mem_nhds hpW)
       hU.isPreconnected hV.isPreconnected hcover⟩
 
-/-- Crossing a compact planar circuit once places the link endpoints on opposite canonical
-sides. The primitive link may be a loop. -/
 theorem Set.CrossesOnce.not_iff_mem_inside {L : Set E} {x y : E}
     (h : CrossesOnce L K) (hK : IsCircuit K) (hc : IsCompact K)
     (hL : IsPrimitiveLink L x y) (hx : x ∉ K) (hy : y ∉ K) :

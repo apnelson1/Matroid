@@ -40,7 +40,6 @@ private lemma restrict_decomposition :
     simp only [mem_preimage, mem_sdiff, mem_inter_iff, edgeInterior, Set.inclusion]
     exact and_congr_right fun _ ↦ not_congr (and_iff_right (hSA x.2))
 
-/-- Restrict to the vertices and whole edges contained in `A`. -/
 def restrict : GraphLike X :=
   haveI : T2Space ↥((A ∩ V(G)) ∪ ⋃₀ {e ∈ E(G) | e ⊆ A}) :=
     (IsEmbedding.inclusion
@@ -150,7 +149,6 @@ instance restrict_finite [G.Finite] : (G.restrict A).Finite :=
   obtain ⟨e, ⟨he, heA⟩, hx⟩ := mem_sUnion.mp hx
   exact G.edge_subset_restrict he (G.edge_subset_restrict he heA) hx
 
--- A union can complete an edge which neither input contains on its own.
 lemma restrict_union_subset (C : Set X) :
     (G.restrict A : Set X) ∪ G.restrict C ⊆ G.restrict (A ∪ C) :=
   union_subset (G.restrict_mono A subset_union_left) (G.restrict_mono C subset_union_right)
@@ -167,7 +165,7 @@ lemma coe_restrict_inter (C : Set X) :
     (G.restrict_mono _ inter_subset_right)) fun x ⟨hxA, hxC⟩ ↦ ?_
   by_cases hxV : x ∈ V(G)
   · exact Or.inl ⟨⟨G.restrict_subset A hxA, G.restrict_subset C hxC⟩, hxV⟩
-  obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem ⟨G.restrict_subset_self A hxA, hxV⟩
+  obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem (G.restrict_subset_self A hxA) hxV
   have heA := ((G.interior_inter_restrict A he).subset ⟨hxe, hxA⟩).2
   have heC := ((G.interior_inter_restrict C he).subset ⟨hxe, hxC⟩).2
   exact G.edge_subset_restrict he (subset_inter heA heC) hxe.1
@@ -186,14 +184,12 @@ lemma restrict_restrict (C : Set X) : (G.restrict A).restrict C = G.restrict (A 
 
 variable {G A}
 
--- Finiteness concerns the retained vertices and edges, not the point set A.
 lemma isCompact_restrict (hV : (A ∩ V(G)).Finite) (hE : {e ∈ E(G) | e ⊆ A}.Finite) :
     IsCompact ((G : Set X) ↓∩ (G.restrict A : Set X)) := by
   apply IsInducing.subtypeVal.isCompact_preimage'
   · exact hV.isCompact.union (hE.isCompact_sUnion fun e he ↦ G.edge_isCompact he.1)
   simpa only [Subtype.range_coe] using G.restrict_subset_self A
 
--- Closure restores endpoints of surviving edges, including endpoints in C.
 lemma closure_restrict_sdiff (hV : (A ∩ V(G)).Finite) (hE : {e ∈ E(G) | e ⊆ A}.Finite) :
     (G : Set X) ∩ closure ((G.restrict A : Set X) \ G.restrict C) =
       ((A ∩ V(G)) \ C) ∪ ⋃₀ {e ∈ E(G) | e ⊆ A ∧ ¬ e ⊆ C} := by
@@ -254,8 +250,6 @@ lemma restrict_relativeClosure_sdiff_finite (C : Set X) (hV : (A ∩ V(G)).Finit
   rw [G.restrict_finite_iff]
   exact ⟨hV.subset (inter_subset_inter_left _ hsub), hE.subset (fun _ he ↦ ⟨he.1, he.2.trans hsub⟩)⟩
 
-/-! ## Vertex induction -/
-
 variable (G)
 
 private lemma induce_decomposition (U : Set X) :
@@ -279,8 +273,6 @@ private lemma induce_decomposition (U : Set X) :
     · exact fun h x hx ↦ Or.inr (mem_sUnion.mpr ⟨e, ⟨he, h⟩, hx⟩)
   simpa only [hV, hE] using restrict_decomposition G S
 
-/-- The graph induced by the vertices in `U`, retaining every edge whose endpoints
-belong to `U`. The ambient points outside `V(G)` do not affect the selection. -/
 def induce (U : Set X) : GraphLike X :=
   haveI : T2Space ↥((V(G) ∩ U) ∪ ⋃₀ {e ∈ E(G) | G.edgeBoundary e ⊆ U}) :=
     (IsEmbedding.inclusion
@@ -357,7 +349,7 @@ lemma induce_disjoint (hd : Disjoint (V(G) ∩ U) (V(G) ∩ W)) :
   by_cases hxV : x ∈ V(G)
   · exact hd.notMem_of_mem_left ⟨hxV, (G.mem_induce_of_mem_vertexSet hxV).mp hxU⟩
       ⟨hxV, (G.mem_induce_of_mem_vertexSet hxV).mp hxW⟩
-  obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem ⟨G.induce_subset U hxU, hxV⟩
+  obtain ⟨e, he, hxe⟩ := G.exists_edge_of_mem (G.induce_subset U hxU) hxV
   obtain ⟨a, ha, b, -, hab, -⟩ := G.exists_IsPrimitiveLink he
   have haB : a ∈ G.edgeBoundary e := by simp [hab]
   exact hd.notMem_of_mem_left ⟨ha, (G.mem_induce_of_mem_edgeInterior he hxe).mp hxU haB⟩
@@ -418,7 +410,6 @@ lemma induce_disjoint (hd : Disjoint (V(G) ∩ U) (V(G) ∩ W)) :
   rw [GraphLike.carrier_eq_vertexSet_union_sUnion_edges,
     GraphLike.carrier_eq_vertexSet_union_sUnion_edges, hV, hE]
 
-/-- An open separation of the vertices in a compact carrier gives compact vertex-induced sides. -/
 lemma isCompact_induce (hG : IsCompact G.carrier) (hU : IsOpen U) (hW : IsOpen W)
     (hd : Disjoint (↑G ∩ U) (G ∩ W)) (hc : V(G) ⊆ U ∪ W) : IsCompact (G.induce U : Set X) :=
   open Subtype in by
@@ -431,7 +422,7 @@ lemma isCompact_induce (hG : IsCompact G.carrier) (hU : IsOpen U) (hW : IsOpen W
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
   intro z hz
   obtain hzV | hzV := em' <| z.val ∈ V(G)
-  · obtain ⟨e, he, hze⟩ := G.exists_edge_of_mem ⟨z.prop, hzV⟩
+  · obtain ⟨e, he, hze⟩ := G.exists_edge_of_mem z.prop hzV
     exact ⟨val ⁻¹' G.edgeInterior e,
       fun y hy hyK ↦ hz <| (G.mem_induce_of_mem_edgeInterior he hze).mpr <|
       (G.mem_induce_of_mem_edgeInterior he hy).mp hyK, G.interior_isOpen he, hze⟩

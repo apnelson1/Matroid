@@ -6,17 +6,6 @@ public import Mathlib.Basic.Real.Basic
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 
-/-!
-# Segment figures
-
-A segment figure is a finite union of closed real segments. Degenerate segments include
-isolated points, and the empty family represents the empty set. The predicate records the
-underlying set, without choosing a presentation. No topology on the ambient space is required.
-
-The basic operations are finite unions, intersections, and affine images. `induction_on`
-allows arguments by adjoining one segment, without repeatedly unpacking a presentation.
--/
-
 @[expose] public section
 
 open Set
@@ -24,7 +13,6 @@ open Set
 variable {V W ι : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] {S T : Set V}
   {Sι : ι → Set V}
 
-/-- A finite union of closed real segments, allowing degenerate segments. -/
 def IsSegmentFigure (S : Set V) : Prop :=
   ∃ E : Set (V × V), E.Finite ∧ S = ⋃ e ∈ E, segment ℝ e.1 e.2
 
@@ -48,7 +36,6 @@ theorem union (hS : IsSegmentFigure S) (hT : IsSegmentFigure T) : IsSegmentFigur
   obtain ⟨F, hF, rfl⟩ := hT
   exact ⟨E ∪ F, hE.union hF, by rw [biUnion_union]⟩
 
-/-- Induction by adjoining a closed segment to a segment figure. -/
 @[elab_as_elim]
 theorem induction_on {P : Set V → Prop} (empty : P ∅) (hS : IsSegmentFigure S)
     (adjoin : ∀ a b T, IsSegmentFigure T → P T → P (segment ℝ a b ∪ T)) : P S := by
@@ -76,7 +63,6 @@ theorem of_finite (hS : S.Finite) : IsSegmentFigure S := by
 theorem insert (hS : IsSegmentFigure S) (a : V) : IsSegmentFigure (insert a S) := by
   simpa using (isSegmentFigure_singleton a).union hS
 
-/-- Intersections are reduced to intersections of the finitely many generating segments. -/
 @[grind .]
 theorem inter (hS : IsSegmentFigure S) (hT : IsSegmentFigure T) : IsSegmentFigure (S ∩ T) := by
   refine hS.induction_on (by simp) fun a b S _ ih ↦ ?_
@@ -89,7 +75,6 @@ theorem inter (hS : IsSegmentFigure S) (hT : IsSegmentFigure T) : IsSegmentFigur
   obtain ⟨p, q, hpq⟩ := segment_inter_segment_eq_segment_of_nonempty h
   exact hpq ▸ isSegmentFigure_segment p q
 
-/-- Intersecting finitely many figures inside another figure also allows an empty index set. -/
 theorem inter_biInter (hS : IsSegmentFigure S) {I : Set ι} (hI : I.Finite)
     (hSι : ∀ i ∈ I, IsSegmentFigure (Sι i)) : IsSegmentFigure (S ∩ ⋂ i ∈ I, Sι i) := by
   induction I, hI using Set.Finite.induction_on with
@@ -104,13 +89,11 @@ theorem iInter [Finite ι] [Nonempty ι] (hSι : ∀ i, IsSegmentFigure (Sι i))
   simpa only [biInter_univ, inter_eq_right.mpr (iInter_subset Sι i)] using
     (hSι i).inter_biInter (finite_univ : (univ : Set ι).Finite) (fun j _ ↦ hSι j)
 
-/-- No continuity or injectivity is required of an affine image. -/
 theorem image (hS : IsSegmentFigure S) (f : V →ᵃ[ℝ] W) : IsSegmentFigure (f '' S) := by
   refine hS.induction_on (by simp) fun a b S _ ih ↦ ?_
   rw [image_union, image_segment]
   exact (isSegmentFigure_segment _ _).union ih
 
-/-- A figure has a finite subset with exactly the same convex hull. -/
 theorem exists_finite_convexHull_eq (hS : IsSegmentFigure S) :
     ∃ F : Set V, F.Finite ∧ F ⊆ S ∧ convexHull ℝ F = convexHull ℝ S := by
   refine hS.induction_on ⟨∅, finite_empty, Subset.rfl, rfl⟩ fun a b S _ ⟨F, hF, hFS, hFh⟩ ↦ ?_

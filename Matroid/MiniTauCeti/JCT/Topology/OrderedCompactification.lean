@@ -6,14 +6,10 @@ public import Mathlib.Topology.Order.Basic
 import Matroid.MiniTauCeti.JCT.Topology.CompactConnected
 import Matroid.MiniTauCeti.JCT.Topology.Order
 
-/-! # Ordered continua with totally disconnected remainders -/
-
 @[expose] public section
 
 open Set Topology Filter Function
 
-/-- In a compact Hausdorff target, connected images of closed intervals give connected
-cluster sets at every point of an order-topological domain. -/
 theorem isPreconnected_setOf_mapClusterPt_of_Icc {D X : Type*}
     [LinearOrder D] [TopologicalSpace D] [OrderTopology D]
     [TopologicalSpace X] [CompactSpace X] [T2Space X] {f : D → X}
@@ -80,9 +76,6 @@ private theorem isCompact_range_of_ordered_equiv_of_compactSpace {E D X : Type*}
   rw [← hrange]
   exact isCompact_range hf
 
-/-- A continuous bijection to a compact ordered space recovers compactness of an embedded
-space with compact closure when inverse images of closed intervals are connected and its
-missing closure points lie in a closed totally disconnected set. -/
 theorem Topology.IsEmbedding.isCompact_range_of_ordered_equiv {E D X : Type*}
     [TopologicalSpace E] [LinearOrder D] [TopologicalSpace D] [OrderTopology D]
     [CompactSpace D] [TopologicalSpace X] [T2Space X]
@@ -105,10 +98,6 @@ theorem Topology.IsEmbedding.isCompact_range_of_ordered_equiv {E D X : Type*}
       exact hz ⟨w, Subtype.ext hw⟩)
   simpa only [← range_comp, e', Function.comp_def] using hc'.image continuous_subtypeVal
 
-/-- A bounded connected linear order embedded with compact closure in a Hausdorff space
-is compact if its rays are open and its missing closure points lie in a closed totally
-disconnected set.
-No equality with the order topology is assumed. -/
 theorem Topology.IsEmbedding.isCompact_range_of_connected_order {E X : Type*}
     [TopologicalSpace E] [LinearOrder E] [BoundedOrder E] [PreconnectedSpace E]
     [TopologicalSpace X] [T2Space X] {e : E → X}

@@ -8,13 +8,6 @@ import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
 import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
 import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
 
-/-!
-# Tripods with prescribed boundary endpoints
-
-Three polygonal accesses to distinct boundary points of an open connected set contain a tripod
-whose branch point is in the open set. First contact with a closed arc supplies the branch point.
--/
-
 @[expose] public section
 
 open Set Function Topology
@@ -22,8 +15,6 @@ open scoped unitInterval
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Three polygonal accesses from an open path-connected set to distinct points outside it
-admit a tripod with those endpoints and its branch point in the open set. -/
 theorem IsOpen.exists_primitiveLink_tripod {U : Set V} (hU : IsOpen U)
     (hc : IsPathConnected U) {p : V} (hp : p ∈ U) (a : Fin 3 → V)
     (ha : Injective a) (haU : ∀ i, a i ∉ U)

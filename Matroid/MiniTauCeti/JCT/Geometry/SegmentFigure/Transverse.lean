@@ -6,18 +6,6 @@ public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 import Matroid.MiniTauCeti.JCT.Analysis.InnerProductSpace.TwoDim
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
 
-/-!
-# Directions transverse to a segment figure
-
-`o.areaForm v p` is Mathlib's area form on an oriented real inner-product plane.
-Its level sets, for `v ≠ 0`, are the lines parallel to `v`. A direction is transverse to a
-nondegenerate segment precisely when this coordinate differs at the endpoints.
-
-A finite segment figure admits a nonzero direction transverse to every nondegenerate segment
-contained in it, not just the segments of one chosen presentation. Every level set in such
-a direction meets the figure in finitely many points.
--/
-
 @[expose] public section
 
 open Set Function Module

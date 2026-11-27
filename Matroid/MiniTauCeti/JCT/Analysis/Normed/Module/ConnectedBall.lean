@@ -7,30 +7,12 @@ public import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Connected
 
-/-!
-# Connectedness of the complement of a ball
-
-In a real normed space of rank at least two, the complement of a closed ball is path connected.
-This is where the dimension enters: in rank one the complement of a ball falls apart.
-
-## Main statements
-
-* `isPathConnected_compl_closedBall`, and the `isConnected` / `isPreconnected` forms.
-
-The complement of a closed ball is the union of the spheres of radius `> r`, each path connected
-by `isPathConnected_sphere` and each meeting a fixed ray; that union is realised here as the image
-of `sphere 0 1 ×ˢ Ioi r` under `(u, t) ↦ x + t • u`.
-
--/
-
 @[expose] public section
 
 open Set Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- In a real normed space of rank at least two, the complement of a closed ball is
-path connected. -/
 theorem isPathConnected_compl_closedBall (h : 1 < Module.rank ℝ E) (x : E) (r : ℝ) :
     IsPathConnected (closedBall x r)ᶜ := by
   obtain hr | hr := lt_or_ge r 0
@@ -55,12 +37,9 @@ theorem isPathConnected_compl_closedBall (h : 1 < Module.rank ℝ E) (x : E) (r 
   unfold f
   rw [smul_smul, mul_inv_cancel₀ hy0, one_smul, add_sub_cancel]
 
-/-- In a real normed space of rank at least two, the complement of a closed ball is connected. -/
 theorem isConnected_compl_closedBall (h : 1 < Module.rank ℝ E) (x : E) (r : ℝ) :
     IsConnected (closedBall x r)ᶜ := (isPathConnected_compl_closedBall h x r).isConnected
 
-/-- In a real normed space of rank at least two, the complement of a closed ball is
-preconnected. -/
 theorem isPreconnected_compl_closedBall (h : 1 < Module.rank ℝ E) (x : E) (r : ℝ) :
     IsPreconnected (closedBall x r)ᶜ := (isConnected_compl_closedBall h x r).isPreconnected
 

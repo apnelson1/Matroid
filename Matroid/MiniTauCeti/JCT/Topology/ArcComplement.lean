@@ -8,20 +8,12 @@ import Mathlib.Analysis.Complex.Tietze
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Matroid.MiniTauCeti.JCT.Topology.PlanarRetract
 
-/-!
-# The complement of a planar arc
-
-Tietze extension extends the inverse of an arc parametrization to the plane. Composing it with
-the parametrization gives a bounded retraction, whose complement is path connected.
--/
-
 @[expose] public section
 
 open Set Topology
 
 namespace IsArc
 
-/-- The complement of an arc in a real normed plane is path connected. -/
 theorem isPathConnected_compl {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Fact (Module.finrank ℝ E = 2)] {A : Set E} (hA : IsArc A) : IsPathConnected Aᶜ := by
   let : FiniteDimensional ℝ E := .of_fact_finrank_eq_two
@@ -55,7 +47,6 @@ end IsArc
 
 namespace IsPrimitiveLink
 
-/-- A primitive link with distinct endpoints has path-connected complement in the plane. -/
 theorem isPathConnected_compl {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Fact (Module.finrank ℝ E = 2)] {A : Set E} {a b : E}
     (hA : IsPrimitiveLink A a b) (hab : a ≠ b) : IsPathConnected Aᶜ :=

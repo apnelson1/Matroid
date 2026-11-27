@@ -6,37 +6,6 @@ public import Matroid.ForMathlib.List.Basic
 public import Matroid.MiniTauCeti.JCT.Topology.Path
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Basic
 
-/-!
-# Polygons and polygonal paths
-
-This file is the dictionary between `Polygon α n` (a cyclic list of vertices, with no base point)
-and `PolygonalPath x x` (a closed polygonal path, which does have a base point).
-
-`Polygon.IsSimple` describes the cyclic vertex sequence, while
-`PolygonalPath.IsSimpleLoop` describes the parametrized closed path. The dictionary provides:
-
-* `Polygon.IsSimple`, invariant under `Polygon.rotate` and `Polygon.reverse`;
-* `PolygonalPath.IsSimpleLoop`, the parametrized notion used by topology;
-* equivalences between the two notions and the corresponding arc decompositions.
-
-## Main definitions
-
-* `Polygon.toPolygonalPath p i` : traverse `p` starting at vertex `i`.
-* `Polygon.arc p i j` : the arc of `p` from vertex `i` to vertex `j`, in the direction of
-  increasing index.
-* `PolygonalPath.toPolygon` : the polygon underlying a closed polygonal path.
-
-## Main statements
-
-* `Polygon.toSet_toPolygonalPath` : `(p.toPolygonalPath i).toSet = p.boundary ℝ` for every `i`.
-  Everything base-point-free about a closed path factors through this.
-* `Polygon.isSimple_iff_isSimpleLoop` : `p.IsSimple ℝ ↔ (p.toPolygonalPath i).IsSimpleLoop`,
-  for any (equivalently, every) `i`.
-* `Polygon.boundaryArcs` : cut the boundary traversal at two boundary points.
-  For a simple polygon and distinct cut points, these are simple arcs meeting exactly there.
-
--/
-
 @[expose] public section
 
 open Set Function unitInterval
@@ -46,11 +15,6 @@ namespace PolygonalPath
 variable {α : Type*} [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α]
   [ContinuousAdd α] {x y b : α}
 
-/-! ### From closed polygonal paths to polygons -/
-
-/-- The polygon underlying a closed polygonal path: its vertex list with the repeated final vertex
-removed. For `nil x` this is the empty polygon, which is the reason `Polygon P 0` is worth
-allowing. -/
 def toPolygon (P : PolygonalPath x x) : Polygon α P.vertices.dropLast.length :=
   Polygon.ofList P.vertices.dropLast
 
@@ -152,9 +116,6 @@ namespace Polygon
 variable {α : Type*} [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α]
   [ContinuousAdd α] {n : ℕ} {p : Polygon α n} {i j : Fin n} {a b : α}
 
-/-! ### From polygons to polygonal paths -/
-
-/-- The vertices of `p`, listed cyclically starting at vertex `i`. -/
 def cycleFrom (p : Polygon α n) (i : Fin n) : List α := List.ofFn fun k : Fin n => p (i + k)
 
 omit [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α]
@@ -244,7 +205,6 @@ private lemma cycleFrom_reverse_append (p : Polygon α n) (i : Fin n) :
     let _ := i.neZero
     simp
 
-/-- The closed polygonal path that traverses `p` once, starting and ending at vertex `i`. -/
 def toPolygonalPath (p : Polygon α n) (i : Fin n) : PolygonalPath (p i) (p i) :=
   PolygonalPath.ofList (p i) (p.cycleFrom i).tail (p i)
 
@@ -265,8 +225,6 @@ omit [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ
   omega
 
 omit [TopologicalSpace α] [ContinuousSMul ℝ α] [ContinuousAdd α] in
-/-- The key bridge lemma: the set traced out by the closed path is the boundary of the polygon,
-whichever vertex is used as a base point. -/
 @[simp] lemma toSet_toPolygonalPath (p : Polygon α n) (i : Fin n) :
     (p.toPolygonalPath i).toSet = p.boundary ℝ := by
   have hn : 0 < n := Nat.zero_lt_of_lt i.isLt
@@ -287,8 +245,6 @@ lemma toPolygonalPath_rotate (p : Polygon α n) (i j : Fin n) :
 
 omit [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α]
   [ContinuousAdd α] in
-/-- Reversing a polygon reverses the closed path through it. The `cast` is needed because the two
-sides are indexed by `p.reverse i.rev` and by `p i`, which agree only up to `Fin.rev_rev`. -/
 lemma toPolygonalPath_reverse (p : Polygon α n) (i : Fin n) (h : p.reverse i.rev = p i) :
     p.reverse.toPolygonalPath i.rev = (p.toPolygonalPath i).reverse.cast h.symm h.symm := by
   apply PolygonalPath.ext_vertices
@@ -296,8 +252,6 @@ lemma toPolygonalPath_reverse (p : Polygon α n) (i : Fin n) (h : p.reverse i.re
     PolygonalPath.reverse_vertices, toPolygonalPath_vertices]
   simpa [cycleFrom, h] using cycleFrom_reverse_append p i
 
-/-- The arc of `p` from vertex `i` to vertex `j`, traversed in the direction of increasing index.
-For `i = j` this is `nil`, which is what makes `arc_length` hold unconditionally. -/
 def arc (p : Polygon α n) (i j : Fin n) : PolygonalPath (p i) (p j) :=
   if h : i = j then (PolygonalPath.nil (p i)).cast rfl (congrArg p h) else
     PolygonalPath.ofList (p i) ((p.cycleFrom i).tail.take ((j - i : Fin n).val - 1)) (p j)
@@ -330,8 +284,6 @@ omit [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ
 
 omit [AddCommGroup α] [Module ℝ α] [TopologicalSpace α] [ContinuousSMul ℝ α]
   [ContinuousAdd α] in
-/-- Cutting a polygon at two vertices gives two arcs whose concatenation is the whole closed
-path. -/
 lemma arc_append_arc (p : Polygon α n) (i j : Fin n) (hij : i ≠ j) :
     (p.arc i j).append (p.arc j i) = p.toPolygonalPath i := by
   let _ := i.neZero
@@ -446,10 +398,6 @@ private lemma PolygonalPath.isSimpleLoop_iff_pairwise {P : PolygonalPath a a} :
         obtain ⟨t, ht, hut⟩ := (Q.mem_toSet_iff hQlen).mp hu.2
         exact (he.1 t ht ⟨hu.1, hut⟩).1
 
-/-! ### Simplicity -/
-
-/-- The bridge between the cyclic and the parametrized notions of a simple closed curve. The
-right-hand side does not depend on `i`, by `isSimpleLoop_toPolygonalPath_congr`. -/
 lemma isSimple_iff_isSimpleLoop (p : Polygon α n) (i : Fin n) :
     p.IsSimple ℝ ↔ (p.toPolygonalPath i).IsSimpleLoop := by
   rw [PolygonalPath.isSimpleLoop_iff_pairwise, edges_toPolygonalPath]
@@ -511,13 +459,10 @@ lemma isSimple_iff_exists_isSimpleLoop (p : Polygon α n) :
   · rintro ⟨i, hi⟩
     exact (isSimple_iff_isSimpleLoop p i).mpr hi
 
-/-- Closed simplicity does not depend on the base point. -/
 lemma isSimpleLoop_toPolygonalPath_congr (p : Polygon α n) (i j : Fin n) :
     (p.toPolygonalPath i).IsSimpleLoop ↔ (p.toPolygonalPath j).IsSimpleLoop := by
   rw [← isSimple_iff_isSimpleLoop p i, ← isSimple_iff_isSimpleLoop p j]
 
-/-- A simple polygon is the union of two simple arcs meeting exactly at the two vertices where it
-was cut. -/
 lemma IsSimple.arcs (h : p.IsSimple ℝ) (hij : i ≠ j) :
     (p.arc i j).IsSimple ∧ (p.arc j i).IsSimple ∧
       (p.arc i j).toSet ∩ (p.arc j i).toSet = {p i, p j} := by
@@ -527,7 +472,6 @@ lemma IsSimple.arcs (h : p.IsSimple ℝ) (hij : i ≠ j) :
   exact hloop
 
 omit [TopologicalSpace α] [ContinuousSMul ℝ α] [ContinuousAdd α] in
-/-- Traverse the polygon boundary starting at a specified boundary point. -/
 noncomputable def boundaryPath (p : Polygon α n) {a : α} (ha : a ∈ p.boundary ℝ) :
     PolygonalPath a a :=
   let hn : 0 < n := by
@@ -541,8 +485,6 @@ omit [TopologicalSpace α] [ContinuousSMul ℝ α] [ContinuousAdd α] in
   rw [boundaryPath, PolygonalPath.toSet_rebase, toSet_toPolygonalPath]
 
 omit [TopologicalSpace α] [ContinuousSMul ℝ α] [ContinuousAdd α] in
-/-- Cut the traversal based at `a` at `b`. These arcs are defined for every polygon boundary,
-including repeated vertices, self-intersections, and equal cut points. -/
 noncomputable def boundaryArcs (p : Polygon α n) {a b : α}
     (ha : a ∈ p.boundary ℝ) (hb : b ∈ p.boundary ℝ) :
     PolygonalPath a b × PolygonalPath b a :=
@@ -627,8 +569,6 @@ lemma toPolygonalPath_toPolygon (P : PolygonalPath x x) (h : 0 < P.length) :
     show P.toPolygon 0 = x from toPolygon_apply_zero P h]
   exact P.vertices_eq_concat.symm
 
-/-- A closed polygonal path is a simple loop exactly when the polygon underlying it is simple. Both
-sides are false for `nil x`, whose polygon is the empty one. -/
 @[simp] lemma isSimple_toPolygon (P : PolygonalPath x x) :
     P.toPolygon.IsSimple ℝ ↔ P.IsSimpleLoop := by
   by_cases hP : P.length = 0

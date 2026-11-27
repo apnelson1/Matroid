@@ -9,12 +9,6 @@ import Matroid.MiniTauCeti.JCT.Geometry.RayCrossingParity
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
 import Matroid.MiniTauCeti.JCT.Topology.Path.Crossing
 
-/-! # Ray-crossing parity of polygonal primitive loops
-
-Transversality supplies finite fibers, while supplied-path parity gives boundary evenness.
-Compactness supplies the separate closedness premise for complement local constancy.
--/
-
 @[expose] public section
 
 attribute [local instance] Complex.finrank_real_complex_fact
@@ -23,7 +17,6 @@ open Set Complex
 
 namespace Path.IsSimpleLoop
 
-/-- A polygonal primitive loop has locally constant crossing parity in a transverse direction. -/
 theorem isLocallyConstant_rayCrossings_parity {a v : ℂ} {P : Path a a}
     (hP : P.IsSimpleLoop) (hS : IsSegmentFigure (range P))
     (htrans : ∀ x y, x ≠ y → segment ℝ x y ⊆ (range P) →

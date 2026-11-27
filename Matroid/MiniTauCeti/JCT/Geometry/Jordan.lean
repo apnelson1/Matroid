@@ -17,16 +17,6 @@ import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Regions
 
-/-!
-# The Jordan curve theorem for intrinsic circuits
-
-A compact circuit in the plane has two complementary components with common frontier equal to
-the circuit. Polygonal Jordan separation and polygonal approximation supply the nonplanarity of
-K₃,₃ used to exclude a connected complement and three distinct complementary components.
-
-`IsCircuit.jordanCurveTheorem` selects the bounded component in any real normed plane.
--/
-
 public section
 
 open Set Topology Function Bornology
@@ -88,15 +78,12 @@ theorem bounded_jordan {C : Set ℂ} (hC : IsCircuit C) (hc : IsCompact C) :
     (Bornology.unbounded_connectedComponentIn_compl_eq hc.isBounded
       (by rw [Complex.rank_real_complex]; norm_num)) (hC.jordan hc)
 
-/-- A compact intrinsic circuit in a real normed plane bounds a connected bounded region;
-the rest of its complement is connected, and the circuit is the frontier of both regions. -/
 theorem jordanCurveTheorem {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Fact (Module.finrank ℝ E = 2)] {C : Set E} (hC : IsCircuit C) (hc : IsCompact C) :
     ∃ U : Set E, U ⊆ Cᶜ ∧ IsBounded U ∧ IsConnected U ∧
       IsConnected (Cᶜ \ U) ∧ frontier U = C ∧ frontier (Cᶜ \ U) = C :=
   Jordan.bounded_regions_of_complex (fun hC hc ↦ hC.bounded_jordan hc) hC hc
 
-/-- A compact circuit in a real normed plane is the frontier of every complementary component. -/
 theorem frontier_connectedComponentIn_compl {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Fact (Module.finrank ℝ E = 2)]
     {C : Set E} {p : E} (hC : IsCircuit C) (hc : IsCompact C) (hp : p ∉ C) :

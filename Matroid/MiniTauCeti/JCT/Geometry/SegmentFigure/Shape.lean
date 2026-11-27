@@ -12,14 +12,6 @@ import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Maximal
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Real
 
-/-!
-# Convex and collinear segment figures
-
-A nonempty convex segment figure is a single segment. Convexity cannot produce a filled
-triangle inside a finite union of segments: segments joining an off-line point to a
-nondegenerate segment would require infinitely many supporting lines.
--/
-
 @[expose] public section
 
 open Set
@@ -83,7 +75,6 @@ theorem convex_iff (hS : IsSegmentFigure S) :
   · exact convex_empty
   · exact convex_segment a b
 
-/-- A connected collinear figure is a segment, independently of its ambient dimension. -/
 theorem exists_segment_of_isConnected [TopologicalSpace V] [IsTopologicalAddGroup V]
     [ContinuousSMul ℝ V] [T2Space V] (hS : IsSegmentFigure S) (hconn : IsConnected S)
     (hcol : Collinear ℝ S) : ∃ a b, S = segment ℝ a b := by

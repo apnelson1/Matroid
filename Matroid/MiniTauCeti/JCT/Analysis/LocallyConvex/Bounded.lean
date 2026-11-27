@@ -2,8 +2,6 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.Bounded
 
-/-! # Scalar contacts and avoiding rays of bounded sets -/
-
 @[expose] public section
 
 open Set Filter Topology
@@ -26,7 +24,6 @@ private theorem bounded_scalar_tail {S : Set V} (hS : Bornology.IsVonNBounded �
     simpa only [smul_smul, inv_mul_cancel₀ hc0, one_smul] using this
   exact hw (this ▸ mem_singleton v)
 
-/-- A nonzero scalar orbit meets a bounded set only at bounded scalar parameters. -/
 theorem Bornology.IsVonNBounded.isBounded_preimage_smul {S : Set V}
     (hS : Bornology.IsVonNBounded 𝕜 S)
     {v : V} (hv : v ≠ 0) :
@@ -42,7 +39,6 @@ section OrderedBounded
 variable {𝕜 V : Type*} [NormedField 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [IsOrderBornology 𝕜] [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [T1Space V]
 
-/-- A bounded set admits a disjoint forward ray in every prescribed direction. -/
 theorem Bornology.IsVonNBounded.exists_ray_avoiding [Nontrivial V] {S : Set V}
     (hS : Bornology.IsVonNBounded 𝕜 S) (v : V) :
     ∃ z ∉ S, ∀ t : 𝕜, 0 ≤ t → z + t • v ∉ S := by

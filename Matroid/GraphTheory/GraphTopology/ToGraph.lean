@@ -6,8 +6,6 @@ public import Matroid.GraphTheory.GraphTopology.Cut
 
 import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
 
-/-! # Graphs associated with graph-like spaces -/
-
 @[expose] public section
 
 open Set Function TopologicalSpace Set.Notation Graph WList
@@ -85,8 +83,6 @@ lemma isEdgeCut_iff_toGraph (hV : V(G).Finite) : G.IsEdgeCut B ↔ G.toGraph.IsE
 
 lemma isBond_iff_toGraph (hV : V(G).Finite) : G.IsBond B ↔ G.toGraph.IsBond B := by
   simp only [IsBond, Graph.IsBond, Minimal, isEdgeCut_iff_toGraph hV]
-
-/-! ### Cycles of the underlying graph and intrinsic circuits -/
 
 variable {C : Set (Set X)}
 
@@ -169,9 +165,6 @@ lemma isCircuitSet_of_toGraph_isCycleSet (hC : G.toGraph.IsCycleSet C) : G.IsCir
     isCircuit_sUnion_of_isCyclicWalk hW,
     (G.setOf_edge_subset_sUnion_eq hW.isWalk.edgeSet_subset).symm⟩
 
-/- A connected subset covered by finitely many edges and two endpoint vertices connects those
-vertices in the underlying graph restricted to those edges. The cover hypothesis is shaped to the
-circle-minus-an-edge argument below. -/
 private lemma connBetween_of_isPreconnected {K : Set X} {F : Set (Set X)} {a b : X}
     (hK : IsPreconnected K) (hF : F.Finite) (hFE : F ⊆ E(G))
     (ha : a ∈ K) (hb : b ∈ K) (haV : a ∈ V(G)) (hbV : b ∈ V(G))

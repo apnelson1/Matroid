@@ -15,23 +15,6 @@ import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 
-/-!
-# The polygonal Jordan curve theorem
-
-A polygonal circuit has exactly two complementary components, and every complementary component
-has the whole circuit as its frontier. The public statements use `IsCircuit` and
-`IsSegmentFigure`. The proofs choose a simple loop internally.
-
-The upper bound propagates frontier membership through two-radius stars, then counts sectors
-at one fixed point. For the lower bound, ray-crossing parity is locally constant on the
-complement, but both a one-crossing ray and a ray missing the figure exist. Thus their starting
-points lie in distinct components. The parity argument uses evenness of boundary crossings,
-not an existing Jordan separation theorem.
-
-Finiteness is also stated separately: an upper bound on `Nat.card` alone would not exclude
-infinitely many components. The present result does not classify boundedness of the components.
--/
-
 @[expose] public section
 
 attribute [local instance] Complex.finrank_real_complex_fact
@@ -42,7 +25,6 @@ namespace Path.IsSimpleLoop
 
 variable {x z : ℂ} {P : Path x x}
 
-/-- Every complementary component of a polygonal primitive loop has the whole loop as frontier. -/
 private theorem frontier_connectedComponentIn_compl_eq (hP : P.IsSimpleLoop)
     (hpoly : IsSegmentFigure (range P)) (hz : z ∉ (range P)) :
     frontier (connectedComponentIn (range P)ᶜ z) = (range P) := by
@@ -117,20 +99,14 @@ private theorem finite_card_connectedComponents_compl (hP : P.IsSimpleLoop)
   exact ⟨Finite.of_surjective f hf, (Nat.card_le_card_of_surjective f hf).trans (by
     simpa only [Nat.card_coe_set_eq] using hn.le)⟩
 
-/-- A polygonal primitive loop has finitely many complementary components. -/
 private theorem finite_connectedComponents_compl (hP : P.IsSimpleLoop)
     (hpoly : IsSegmentFigure (range P)) : Finite (ConnectedComponents ↥(range P)ᶜ) :=
   (hP.finite_card_connectedComponents_compl hpoly).1
 
-/-- A polygonal primitive loop has at most two complementary components.
-Use `finite_connectedComponents_compl` as well: `Nat.card` is zero on infinite types. -/
 private theorem card_connectedComponents_compl_le_two (hP : P.IsSimpleLoop)
     (hpoly : IsSegmentFigure (range P)) : Nat.card (ConnectedComponents ↥(range P)ᶜ) ≤ 2 :=
   (hP.finite_card_connectedComponents_compl hpoly).2
 
-/-- **Polygonal Jordan curve theorem.** The complement of a polygonal primitive loop in the
-complex plane has exactly two connected components. Together with
-`frontier_connectedComponentIn_compl_eq`, each of these components has frontier `(range P)`. -/
 private theorem card_connectedComponents_compl_eq_two (hP : P.IsSimpleLoop)
     (hS : IsSegmentFigure (range P)) : Nat.card (ConnectedComponents ↥(range P)ᶜ) = 2 := by
   have hL := hP.isPrimitive.isPrimitiveLink
@@ -168,8 +144,6 @@ private theorem exists_complement_regions_complex (hP : P.IsSimpleLoop)
       (hP.card_connectedComponents_compl_eq_two hpoly)
       (fun _ hp ↦ hP.frontier_connectedComponentIn_compl_eq hpoly hp)
 
-/-- A polygonal simple loop separates a real normed plane into two open connected regions
-with the loop as their common frontier. -/
 private theorem exists_complement_regions {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Fact (Module.finrank ℝ E = 2)] {x : E} {P : Path x x}
     (hP : P.IsSimpleLoop) (hpoly : IsSegmentFigure (range P)) :
@@ -202,8 +176,6 @@ private theorem exists_complement_regions {E : Type*} [NormedAddCommGroup E] [No
 
 variable {p : ℂ}
 
-/-- Every neighborhood of a point of a polygonal primitive loop contains a ball whose
-intersection with each open side of a complementary component is connected. -/
 private theorem exists_ball_connected_sides (hP : P.IsSimpleLoop)
     (hpoly : IsSegmentFigure (range P))
     (hz : z ∉ (range P)) (hp : p ∈ (range P)) {N : Set ℂ} (hN : N ∈ 𝓝 p) :
@@ -303,7 +275,6 @@ namespace IsCircuit
 
 variable {C : Set ℂ} {z p : ℂ}
 
-/-- A polygonal circuit is the frontier of every complementary component. -/
 theorem frontier_connectedComponentIn_compl_of_isSegmentFigure (hC : IsCircuit C)
     (hpoly : IsSegmentFigure C) (hz : z ∉ C) :
     frontier (connectedComponentIn Cᶜ z) = C := by
@@ -311,22 +282,18 @@ theorem frontier_connectedComponentIn_compl_of_isSegmentFigure (hC : IsCircuit C
   obtain ⟨P, hP, rfl⟩ := hC.exists_isSimpleLoop hpoly.isCompact hx
   exact hP.frontier_connectedComponentIn_compl_eq hpoly hz
 
-/-- The complement of a polygonal circuit has finitely many components. -/
 theorem finite_connectedComponents_compl_of_isSegmentFigure (hC : IsCircuit C)
     (hpoly : IsSegmentFigure C) : Finite (ConnectedComponents ↥Cᶜ) := by
   obtain ⟨x, hx⟩ := hC.nonempty
   obtain ⟨P, hP, rfl⟩ := hC.exists_isSimpleLoop hpoly.isCompact hx
   exact hP.finite_connectedComponents_compl hpoly
 
-/-- A polygonal circuit has exactly two complementary components. -/
 theorem card_connectedComponents_compl_of_isSegmentFigure (hC : IsCircuit C)
     (hpoly : IsSegmentFigure C) : Nat.card (ConnectedComponents ↥Cᶜ) = 2 := by
   obtain ⟨x, hx⟩ := hC.nonempty
   obtain ⟨P, hP, rfl⟩ := hC.exists_isSimpleLoop hpoly.isCompact hx
   exact hP.card_connectedComponents_compl_eq_two hpoly
 
-/-- Near a point of a polygonal circuit, both local sides of a complementary component
-are connected. The circuit has no supplied parametrization. -/
 theorem exists_ball_connected_sides_of_isSegmentFigure (hC : IsCircuit C)
     (hpoly : IsSegmentFigure C) (hz : z ∉ C) (hp : p ∈ C)
     {N : Set ℂ} (hN : N ∈ 𝓝 p) :
@@ -336,7 +303,6 @@ theorem exists_ball_connected_sides_of_isSegmentFigure (hC : IsCircuit C)
   obtain ⟨P, hP, rfl⟩ := hC.exists_isSimpleLoop hpoly.isCompact hp
   exact hP.exists_ball_connected_sides hpoly hz hp hN
 
-/-- Polygonal Jordan separation stated for the circuit set, without a chosen traversal. -/
 theorem exists_complement_regions_of_isSegmentFigure {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Fact (Module.finrank ℝ E = 2)]
     {C : Set E} (hC : IsCircuit C) (hpoly : IsSegmentFigure C) :
@@ -353,8 +319,6 @@ namespace Set.CrossesOnce
 
 variable {C L : Set ℂ} {x y : ℂ}
 
-/-- A primitive link crossing a polygonal circuit once has endpoints in different complementary
-components. The link itself need not be polygonal. -/
 theorem not_mem_connectedComponentIn_compl_of_isSegmentFigure
     (h : CrossesOnce L C) (hC : IsCircuit C) (hpoly : IsSegmentFigure C)
     (hL : IsPrimitiveLink L x y) (hx : x ∉ C) (hy : y ∉ C) :
@@ -370,8 +334,6 @@ end Set.CrossesOnce
 
 namespace IsCircuit
 
-/-- With unique contact, crossing a polygonal circuit is equivalent to having endpoints
-in different complementary components. -/
 theorem crossesOnce_iff_not_mem_connectedComponentIn_compl_of_isSegmentFigure
     {C L : Set ℂ} {x y p : ℂ} (hC : IsCircuit C) (hpoly : IsSegmentFigure C)
     (hL : IsPrimitiveLink L x y) (hinter : C ∩ L = {p}) (hx : x ∉ C) (hy : y ∉ C) :

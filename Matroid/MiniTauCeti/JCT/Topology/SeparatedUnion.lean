@@ -6,7 +6,6 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 
 open Set Topology Set.Notation
 
-/-- Adjoining a closed set along finitely many points preserves relative total separation. -/
 lemma isTotallySeparated_preimage_union_of_finite_inter
     {X : Type*} [TopologicalSpace X] [T2Space X] {S K Z : Set X}
     (hS : IsClosed S) (hK : IsClosed K) (hSK : (S ∩ K).Finite) (hZ : Z ⊆ S)
@@ -65,8 +64,6 @@ lemma isTotallySeparated_preimage_union_of_finite_inter
     · exact hOP.notMem_of_mem_left (not_not.mp fun h ↦ hzU.2 ⟨hzK, h⟩)
         (not_not.mp fun h ↦ hzV.2 ⟨hzK, h⟩)
 
-/-- In a totally separated set, a point can be separated from any compact subset avoiding it by
-disjoint open sets covering the whole set. -/
 lemma IsTotallySeparated.exists_separation_of_isCompact {Y : Type*} [TopologicalSpace Y]
     {V F : Set Y} (hV : IsTotallySeparated V) (hF : IsCompact F) (hFV : F ⊆ V) {p : Y}
     (hpV : p ∈ V) (hpF : p ∉ F) :

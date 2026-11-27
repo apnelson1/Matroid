@@ -10,8 +10,6 @@ import Matroid.MiniTauCeti.JCT.Topology.Path
 
 open Set AffineMap
 
-/-- A segment joining two closed sets contains a subsegment meeting each set only at its
-corresponding endpoint. The subsegment may be a singleton when the sets overlap. -/
 theorem IsClosed.exists_segment_inter_eq_singleton {E : Type*} [TopologicalSpace E]
     [AddCommGroup E] [Module ℝ E] [ContinuousAdd E] [ContinuousSMul ℝ E]
     {A B : Set E} (hA : IsClosed A) (hB : IsClosed B) {a b : E} (ha : a ∈ A) (hb : b ∈ B) :

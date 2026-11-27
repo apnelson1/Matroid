@@ -8,22 +8,6 @@ import Matroid.MiniTauCeti.JCT.Topology.Order
 
 @[expose] public section
 
-/-!
-# Cut-point separation and rooted orders
-
-`Separates T D a b` retains both endpoints in `T \ D` and distinguishes them by a
-relatively clopen set. `separationOrder` uses this strict separation to order an
-arbitrary connected space from a root. If every other point separates two fixed
-endpoints, `separatorLinearOrder` is linear and has those endpoints as its bounds.
-
-The connectedness argument does not require a separation axiom: adjoining a deleted
-point to either clopen side gives a connected set (`isConnected_insert`). This gives
-the nesting of cuts, the order laws, and the component-membership formula.
-T₁ is used only for openness of order rays; compactness then identifies
-the resulting order topology with the original topology. The unrestricted rooted
-relation is a preorder; preconnectedness supplies antisymmetry.
--/
-
 open Set Topology
 
 
@@ -31,12 +15,10 @@ namespace CutPoint
 
 variable {K : Type*} [TopologicalSpace K] {T D U V : Set K} {a b x y z : K}
 
-/-- A clopen separation of `T \ D` with both endpoints retained. -/
 def Separates (T D : Set K) (a b : K) : Prop :=
   a ∈ T \ D ∧ b ∈ T \ D ∧ ∃ U : Set K,
     IsClopen ((Subtype.val : ↥(T \ D) → K) ⁻¹' U) ∧ a ∈ U ∧ b ∉ U
 
-/-- Ward's separation relation rooted at `a`. -/
 def separationLE (a x y : K) : Prop :=
   x = a ∨ x = y ∨ Separates univ {x} a y
 
@@ -59,7 +41,6 @@ lemma Separates.ne (h : Separates T D a b) : a ≠ b := by
 lemma Separates.left_notMem (h : Separates T D a b) : a ∉ D := h.1.2
 lemma Separates.right_notMem (h : Separates T D a b) : b ∉ D := h.2.1.2
 
-/-- A connected subset containing the separated endpoints must meet the deleted set. -/
 lemma Separates.not_subset (h : Separates T D a b) {S : Set K}
     (hS : IsPreconnected S) (ha : a ∈ S) (hb : b ∈ S) : ¬ S ⊆ T \ D := by
   intro hsub
@@ -70,7 +51,6 @@ lemma Separates.not_subset (h : Separates T D a b) {S : Set K}
   exact hbU (hpre.subset_isClopen hU ⟨⟨a, hsub ha⟩, ha, haU⟩
     (show (⟨b, hsub hb⟩ : ↥(T \ D)) ∈ Subtype.val ⁻¹' S from hb))
 
-/-- Separation implies distinct components, with no finiteness assumption. -/
 lemma Separates.connectedComponentIn_ne (h : Separates T D a b) :
     connectedComponentIn (T \ D) a ≠ connectedComponentIn (T \ D) b := by
   intro he
@@ -100,8 +80,6 @@ lemma separates_iff_connectedComponentIn_ne
       have hz' : z = ⟨b, hb⟩ := Subtype.ext he
       exact hbV (hz' ▸ hz)
 
-/-- Adjoining the deleted point to a clopen side gives a connected set.
-No separation axiom on the ambient space is required. -/
 lemma isConnected_insert [PreconnectedSpace K]
     (hU : IsClopen ((Subtype.val : ↥({x}ᶜ : Set K) → K) ⁻¹' U)) :
     IsConnected (insert x U) := by
@@ -188,7 +166,6 @@ lemma Separates.trans_of_ne (hxy : Separates univ {x} a y)
     exact (congrArg (fun S : Set K ↦ IsClopen ((Subtype.val : ↥S → K) ⁻¹' U))
       (compl_eq_univ_sdiff {x})).mp hU
 
-/-- Without connectedness the rooted relation is still a preorder. -/
 @[instance_reducible]
 def separationPreorder (a : K) : Preorder K where
   le := separationLE a
@@ -208,7 +185,6 @@ lemma Separates.trans [PreconnectedSpace K] (hxy : Separates univ {x} a y)
     (hyz : Separates univ {y} a z) : Separates univ {x} a z :=
   hxy.trans_of_ne hyz (fun hxz ↦ hxy.antisymm (hxz ▸ hyz))
 
-/-- The partial order defined by separation from a fixed root. -/
 @[instance_reducible]
 def separationOrder [PreconnectedSpace K] (a : K) : PartialOrder K where
   __ := separationPreorder a
@@ -246,7 +222,6 @@ private lemma Separates.compare [PreconnectedSpace K] (hx : Separates univ {x} a
     exact separates_of_side hyV haV hxV hxy hV
   · exact Or.inl (separates_of_side hxU haU hyU hxy.symm hU)
 
-/-- The rooted order is linear when every other point separates the two endpoints. -/
 @[instance_reducible]
 noncomputable def separatorLinearOrder [PreconnectedSpace K] (a b : K)
     (hsep : ∀ z : K, z ≠ a → z ≠ b → Separates univ {z} a b) : LinearOrder K where
@@ -353,8 +328,6 @@ private lemma isOpen_of_puncture [T1Space K] (hxU : x ∉ U)
   have hopen := isOpen_compl_singleton.isOpenMap_subtypeVal _ hU
   simpa only [Subtype.image_preimage_coe, inter_eq_right.mpr hsub] using hopen
 
-/-- The order rays are open already under T₁, without compactness.
-This is the coarser-topology direction used for noncompact completed circuit components. -/
 lemma separatorLinearOrder_isOpen_rays [PreconnectedSpace K] [T1Space K]
     (a b : K)
     (hsep : ∀ z : K, z ≠ a → z ≠ b → Separates univ {z} a b) :

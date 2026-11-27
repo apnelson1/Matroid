@@ -8,18 +8,6 @@ import Matroid.GraphTheory.GraphTopology.SegmentFigure
 import Matroid.GraphTheory.GraphTopology.Subset
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
-/-!
-# Closed subsets of segment figures
-
-Relatively closed preconnected subsets of a Hausdorff figure are figures. More generally,
-a subset is a figure exactly when it is relatively closed and has finitely many connected
-components. The ambient vector space need not be Hausdorff.
-
-The proof uses a finite straight-line graph-like presentation and its edge remainders,
-then applies the order-topological gap theorem. A component may meet one edge in two
-separated pieces.
--/
-
 @[expose] public section
 
 open Set Topology unitInterval Topology.IsInducing
@@ -33,8 +21,6 @@ local instance : IsTopologicalAddGroup V where
 
 namespace IsSegmentFigure
 
-/-- A compact preconnected subset of a Hausdorff segment is a figure. In the nonempty
-case the underlying result gives a single segment, not merely a finite union. -/
 theorem of_isCompact_isPreconnected_subset_segment {a b : V} [T2Space ↥(segment ℝ a b)]
     (hc : IsCompact C) (hconn : IsPreconnected C) (hsub : C ⊆ segment ℝ a b) :
     IsSegmentFigure C := by
@@ -47,8 +33,6 @@ section
 
 variable [T2Space S]
 
-/-- Relatively closed preconnected subsets of a Hausdorff figure are figures.
-Only the figure, not the ambient vector space, must be Hausdorff. The empty set is allowed. -/
 theorem of_isClosed_preimage_isPreconnected (hS : IsSegmentFigure S) (hCS : C ⊆ S)
     (hc : IsClosed (Subtype.val ⁻¹' C : Set S)) (hconn : IsPreconnected C) : IsSegmentFigure C := by
   obtain ⟨G, hfin, hstraight, rfl, _⟩ :=
@@ -56,14 +40,11 @@ theorem of_isClosed_preimage_isPreconnected (hS : IsSegmentFigure S) (hCS : C �
   let := hfin
   exact GraphLike.isSegmentFigure_of_isClosed_isPreconnected hstraight hCS hc hconn
 
-/-- Ambient closedness implies the relative closedness needed by the subset theorem. -/
 theorem of_isClosed_isPreconnected (hS : IsSegmentFigure S) (hCS : C ⊆ S) (hc : IsClosed C)
     (hconn : IsPreconnected C) : IsSegmentFigure C :=
   hS.of_isClosed_preimage_isPreconnected hCS (hc.preimage continuous_subtypeVal) hconn
 
 open ConnectedComponents in
-/-- A subset of a Hausdorff figure is a figure exactly when it is relatively closed and
-has finitely many connected components. -/
 theorem iff_isClosed_preimage_finite_connectedComponents (hS : IsSegmentFigure S) (hCS : C ⊆ S) :
     IsSegmentFigure C ↔ IsClosed (Subtype.val ⁻¹' C : Set S) ∧ Finite (ConnectedComponents C) := by
   refine ⟨fun h ↦ ⟨(subtypeVal.isCompact_preimage' h.isCompact
@@ -90,8 +71,6 @@ theorem iff_isClosed_preimage_finite_connectedComponents (hS : IsSegmentFigure S
 
 end
 
-/-- In a Hausdorff ambient space the relative characterization is equivalently stated
-using ambient closedness. -/
 theorem iff_isClosed_finite_connectedComponents [T2Space V] (hS : IsSegmentFigure S) (hCS : C ⊆ S) :
     IsSegmentFigure C ↔ IsClosed C ∧ Finite (ConnectedComponents C) :=
   ⟨fun h ↦ ⟨h.isClosed, h.finite_connectedComponents⟩,

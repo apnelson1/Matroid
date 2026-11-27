@@ -6,15 +6,6 @@ public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
 
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Components of intrinsic circuits
-
-Deleting two distinct members leaves exactly two connected components; every other two-point
-deletion is connected. The proof uses component removal in arbitrary spaces, without a separation
-axiom or a parametrization.
-The covering argument follows Khanfir–Seguin, *Flimsy Spaces*, Proposition 3.5.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -23,8 +14,6 @@ namespace IsCircuit
 
 variable {X : Type*} [TopologicalSpace X] {A B S : Set X} {a b u v : X}
 
-/-- Counterfactual step: a hypothetical third component supplies the connected sets
-used to contradict the pair-puncture axiom in the covering theorem. -/
 private lemma puncture_sdiff_component_connected (hS : IsCircuit S) (ha : a ∈ S) (hb : b ∈ S)
     (hab : a ≠ b) (hu : u ∈ S \ {a, b}) (hv : v ∈ S \ {a, b})
     (hne : connectedComponentIn (S \ {a, b}) u ≠ connectedComponentIn (S \ {a, b}) v)
@@ -121,7 +110,6 @@ private lemma puncture_sdiff_component_connected (hS : IsCircuit S) (ha : a ∈ 
     have heq : E = D := hEDsub.antisymm hDE
     simpa only [heq] using hremoveE
 
-/-- A two-point deletion is connected exactly when it does not delete two distinct members. -/
 lemma isConnected_sdiff_pair_iff (hS : IsCircuit S) :
     IsConnected (S \ {a, b}) ↔ ¬ (a ∈ S ∧ b ∈ S ∧ a ≠ b) := by
   refine ⟨fun hc ⟨ha, hb, hab⟩ ↦ hS.pair_puncture_not_isPreconnected ha hb hab hc.isPreconnected,
@@ -135,8 +123,6 @@ lemma isConnected_sdiff_pair_iff (hS : IsCircuit S) :
   obtain rfl : a = b := Classical.byContradiction fun hne ↦ hbad ⟨ha, hb, hne⟩
   simpa using hS.isConnected_sdiff_singleton a
 
-/-- Two distinct components cover the two-point deletion. Their existence already forces
-the deleted points to be distinct members of the circuit. -/
 lemma connectedComponentIn_union_connectedComponentIn (hS : IsCircuit S) (hu : u ∈ S \ {a, b})
     (hv : v ∈ S \ {a, b})
     (hne : connectedComponentIn (S \ {a, b}) u ≠ connectedComponentIn (S \ {a, b}) v) :
@@ -176,7 +162,6 @@ lemma connectedComponentIn_union_connectedComponentIn (hS : IsCircuit S) (hu : u
   simp only [mem_sdiff, mem_union, mem_insert_iff, mem_singleton_iff]
   tauto
 
-/-- The relative complement of a puncture component is the component at any point in it. -/
 lemma sdiff_connectedComponentIn_pair_eq (hS : IsCircuit S) (hu : u ∈ S \ {a, b})
     (hv : v ∈ (S \ {a, b}) \ connectedComponentIn (S \ {a, b}) u) :
     (S \ {a, b}) \ connectedComponentIn (S \ {a, b}) u = connectedComponentIn (S \ {a, b}) v := by
@@ -188,7 +173,6 @@ lemma sdiff_connectedComponentIn_pair_eq (hS : IsCircuit S) (hu : u ∈ S \ {a, 
   exact ⟨fun hz ↦ ((congrArg (z ∈ ·) hcover).mpr hz.1).resolve_left hz.2,
     fun hz ↦ ⟨connectedComponentIn_subset _ _ hz, fun hzC ↦ hd.notMem_of_mem_left hzC hz⟩⟩
 
-/-- The other component of a two-point deletion is connected. -/
 lemma isConnected_sdiff_connectedComponentIn_pair (hS : IsCircuit S) (ha : a ∈ S) (hb : b ∈ S)
     (hab : a ≠ b) (hu : u ∈ S \ {a, b}) :
     IsConnected ((S \ {a, b}) \ connectedComponentIn (S \ {a, b}) u) := by
@@ -197,7 +181,6 @@ lemma isConnected_sdiff_connectedComponentIn_pair (hS : IsCircuit S) (ha : a ∈
   rw [hS.sdiff_connectedComponentIn_pair_eq hu ⟨hv, fun h ↦ hne (connectedComponentIn_eq h)⟩]
   exact isConnected_connectedComponentIn_iff.mpr hv
 
-/-- Deleting two distinct members of a circuit leaves exactly two connected components. -/
 theorem card_connectedComponents_sdiff_pair (hS : IsCircuit S) (ha : a ∈ S) (hb : b ∈ S)
     (hab : a ≠ b) : Nat.card (ConnectedComponents ↥(S \ {a, b})) = 2 := by
   let U := S \ {a, b}
@@ -209,7 +192,6 @@ theorem card_connectedComponents_sdiff_pair (hS : IsCircuit S) (ha : a ∈ S) (h
     (hS.connectedComponentIn_union_connectedComponentIn hu hv hne)
 
 open scoped Classical in
-/-- The exact count, including repeated points and points outside the circuit. -/
 theorem card_connectedComponents_sdiff_pair_eq (hS : IsCircuit S) (a b : X) :
     Nat.card (ConnectedComponents ↥(S \ {a, b})) =
       if a ∈ S ∧ b ∈ S ∧ a ≠ b then 2 else 1 := by
@@ -219,15 +201,12 @@ theorem card_connectedComponents_sdiff_pair_eq (hS : IsCircuit S) (a b : X) :
   · let := isConnected_iff_connectedSpace.mp (hS.isConnected_sdiff_pair_iff.mpr h)
     exact Nat.card_unique
 
-/-- Every two-point deletion has finitely many components, without restrictions on the points. -/
 theorem finite_connectedComponents_sdiff_pair (hS : IsCircuit S) (a b : X) :
     Finite (ConnectedComponents ↥(S \ {a, b})) := by
   apply Nat.finite_of_card_ne_zero
   rw [hS.card_connectedComponents_sdiff_pair_eq a b]
   split_ifs <;> decide
 
-/-- Adjoining one deleted endpoint to a component of a two-point puncture
-preserves connectedness. -/
 lemma isConnected_insert_connectedComponentIn_pair (hS : IsCircuit S) (ha : a ∈ S) :
     IsConnected (insert a (connectedComponentIn (S \ {a, b}) u)) := by
   obtain hu | hu := em' (u ∈ S \ {a, b})
@@ -249,8 +228,6 @@ lemma isConnected_insert_connectedComponentIn_pair (hS : IsCircuit S) (ha : a �
   · simp [ha, hab, haC]
   simp [hza, and_assoc]
 
-/-- Adjoining both deleted endpoints to a component of a two-point puncture
-preserves connectedness. -/
 lemma isConnected_union_pair_connectedComponentIn (hS : IsCircuit S) (ha : a ∈ S) (hb : b ∈ S)
     (hu : u ∈ S \ {a, b}) : IsConnected (connectedComponentIn (S \ {a, b}) u ∪ {a, b}) := by
   have haC := hS.isConnected_insert_connectedComponentIn_pair (b := b) (u := u) ha
@@ -286,13 +263,11 @@ private lemma isPreconnected_sdiff (hS : IsCircuit S) (hAS : A ⊆ S) (hA : IsPr
   · exact ⟨hx.1, disjoint_connectedComponentIn_sdiff.notMem_of_mem_right (Or.inl rfl)⟩
   exact ⟨hy.1, disjoint_connectedComponentIn_sdiff.notMem_of_mem_right (Or.inr rfl)⟩
 
-/-- A subset of a circuit is preconnected exactly when its relative complement is preconnected. -/
 lemma isPreconnected_sdiff_iff (hS : IsCircuit S) (hAS : A ⊆ S) :
     IsPreconnected (S \ A) ↔ IsPreconnected A := by
   refine ⟨fun h ↦ ?_, hS.isPreconnected_sdiff hAS⟩
   simpa only [sdiff_sdiff_cancel_left hAS] using hS.isPreconnected_sdiff sdiff_subset h
 
-/-- Two preconnected subsets with proper union have preconnected intersection. -/
 lemma isPreconnected_inter (hS : IsCircuit S) (hAS : A ⊆ S) (hBS : B ⊆ S) (hA : IsPreconnected A)
     (hB : IsPreconnected B) (hproper : A ∪ B ≠ S) : IsPreconnected (A ∩ B) := by
   obtain ⟨z, hzS, hz⟩ := not_subset.mp <| fun h ↦ hproper ((union_subset hAS hBS).antisymm h)
@@ -302,7 +277,6 @@ lemma isPreconnected_inter (hS : IsCircuit S) (hAS : A ⊆ S) (hBS : B ⊆ S) (h
   rw [← hS.isPreconnected_sdiff_iff (inter_subset_left.trans hAS)]
   simpa only [sdiff_inter] using h
 
-/-- The carrier of an intrinsic circuit is T1, without an ambient separation assumption. -/
 lemma t1Space (hS : IsCircuit S) : T1Space ↥S := by
   have hU := isCircuit_iff_subtype.mp hS
   refine t1Space_iff_specializes_imp_eq.mpr fun x y hxy ↦ by_contra fun hne ↦ ?_
@@ -313,7 +287,6 @@ lemma t1Space (hS : IsCircuit S) : T1Space ↥S := by
   · exact subset_closure (by simp)
   exact hxy.mem_closure
 
-/-- A circuit contained in another circuit is the whole circuit. -/
 theorem eq_of_subset {T : Set X} (hS : IsCircuit S) (hT : IsCircuit T) (hTS : T ⊆ S) : T = S := by
   classical
   by_contra hne

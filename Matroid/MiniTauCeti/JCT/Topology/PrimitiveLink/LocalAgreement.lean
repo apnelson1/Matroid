@@ -10,8 +10,6 @@ open Set Topology Filter Function unitInterval
 
 variable {X : Type*} [TopologicalSpace X] {L M : Set X} {x y a b p : X}
 
-/-- Primitive links which agree by inclusion near a common interior point agree there as sets.
-Only the carrier of the second link needs to be Hausdorff. -/
 theorem IsPrimitiveLink.local_agreement [T2Space M] (hL : IsPrimitiveLink L x y)
     (hM : IsPrimitiveLink M a b) (hpL : p ∈ L \ {x, y})
     (hpM : p ∈ M \ {a, b}) (hLM : L ≤ᶠ[𝓝 p] M) : L =ᶠ[𝓝 p] M := by

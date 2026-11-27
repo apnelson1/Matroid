@@ -4,13 +4,6 @@ public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Piecewise
 
-/-!
-# Continuous complex logarithms
-
-Paths in a complement supply logarithms of two-point quotients. Logarithms on two closed
-sets glue when their intersection is preconnected.
--/
-
 @[expose] public section
 
 open Set Topology
@@ -18,8 +11,6 @@ open scoped unitInterval
 
 namespace Complex
 
-/-- A path from `y` to `x` avoiding `K` supplies a continuous logarithm of
-`z ↦ (z - x) / (z - y)` on `K`, without local connectedness assumptions on `K`. -/
 theorem exists_log_div_of_joinedIn {K : Set ℂ} {x y : ℂ} (h : JoinedIn Kᶜ y x) :
     ∃ f : C(K, ℂ), ∀ z : K, exp (f z) = (z.val - x) / (z.val - y) := by
   let γ := h.somePath
@@ -49,8 +40,6 @@ theorem exists_log_div_of_joinedIn {K : Set ℂ} {x y : ℂ} (h : JoinedIn Kᶜ 
     (congr_fun (isCoveringMap_exp.liftHomotopy_lifts H f₀ H₀) (1, z))
   simpa [F, H, γ] using he
 
-/-- Two continuous logarithms on a preconnected space differ by a constant whose
-exponential is one. This also includes the empty space. -/
 theorem exists_const_add_of_exp_eq {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
     {f g : X → ℂ} (hf : Continuous f) (hg : Continuous g)
     (he : ∀ z, exp (f z) = exp (g z)) :
@@ -70,8 +59,6 @@ theorem exists_const_add_of_exp_eq {X : Type*} [TopologicalSpace X] [Preconnecte
       simp only [Function.comp_apply, exp_add, hc, mul_one]
       exact he z
 
-/-- Continuous logarithms on two closed sets glue if their intersection is preconnected.
-No connectedness or local connectedness of the two sets is required. -/
 theorem exists_log_union {X : Type*} [TopologicalSpace X] {A B : Set X}
     (hA : IsClosed A) (hB : IsClosed B) (hAB : IsPreconnected (A ∩ B))
     {g : X → ℂ} (fA : C(A, ℂ)) (fB : C(B, ℂ))

@@ -4,13 +4,6 @@ public import Matroid.Binary.SymmDiff
 public import Matroid.GraphTheory.GraphTopology.ToGraph
 public import Matroid.Graphic
 
-/-! # Matroids on the geometric edges of graphlike spaces
-
-Finite cycles and finite topological bonds define finitary matroids. The dual of the latter
-is the topological cycle matroid; its circuits need not be intrinsic circuit supports for a
-noncompact carrier.
--/
-
 @[expose] public section
 
 open Set WList Set.Notation Graph
@@ -19,16 +12,12 @@ namespace GraphLike
 
 variable {X : Type*} [TopologicalSpace X] {G : GraphLike X} {B C I : Set (Set X)}
 
-/-- The matroid of finite cycles of the underlying graph. -/
 def finiteCycleMatroid (G : GraphLike X) : Matroid (Set X) := G.toGraph.cycleMatroid
 
-/-- The finitary matroid whose circuits are the finite topological bonds. -/
 noncomputable def finiteBondMatroid (G : GraphLike X) : Matroid (Set X) :=
   Matroid.ofSymmDiff E(G) {F | G.IsEdgeCut F}
     (fun _ _ hF hD _ _ ↦ hF.symmDiff hD)
 
-/-- The dual of the finite topological bond matroid. Without further hypotheses on the
-carrier, its matroid circuits are not asserted to be intrinsic circuit supports. -/
 noncomputable def topologicalCycleMatroid (G : GraphLike X) : Matroid (Set X) :=
   G.finiteBondMatroid✶
 
@@ -83,8 +72,6 @@ lemma topologicalCycleMatroid_isCocircuit_of_isCompact (hG : IsCompact G.carrier
 lemma IsEdgeCut.finiteCycleMatroid_dual_cyclic (hB : G.IsEdgeCut B) :
     (G.finiteCycleMatroid✶).Cyclic B := hB.toGraph.cycleMatroid_dual_cyclic
 
-/-- With finitely many vertices, the only difference between the two bond matroids is
-whether infinite bonds are retained. -/
 theorem finiteBondMatroid_eq_dual_iff (hV : V(G).Finite) :
     G.finiteBondMatroid = G.finiteCycleMatroid✶ ↔ ∀ B, G.IsBond B → B.Finite := by
   constructor
@@ -108,7 +95,6 @@ lemma finiteBondMatroid_eq_dual (G : GraphLike X) [G.Finite] :
     G.topologicalCycleMatroid = G.finiteCycleMatroid := by
   rw [topologicalCycleMatroid, finiteBondMatroid_eq_dual, Matroid.dual_dual]
 
-/-- Finite matroid circuits are exactly finite intrinsic circuit supports. -/
 theorem finiteCycleMatroid_isCircuit_iff :
     G.finiteCycleMatroid.IsCircuit C ↔ G.IsCircuitSet C ∧ C.Finite := by
   rw [finiteCycleMatroid_isCircuit]

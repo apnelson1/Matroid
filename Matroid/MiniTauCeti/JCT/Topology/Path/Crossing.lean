@@ -7,14 +7,6 @@ import Matroid.ForMathlib.Parity
 import Matroid.MiniTauCeti.JCT.Topology.Circle
 import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
-/-!
-# Boundary crossings of paths
-
-A path with finite boundary contact and unique visits to crossing points has crossing parity
-determined by its endpoint sides. Repeated tangencies are allowed. The carrier is Hausdorff;
-the ambient space need not be.
--/
-
 @[expose] public section
 
 open Set Function TopologicalSpace Topology unitInterval Set.Notation Classical
@@ -62,8 +54,6 @@ private lemma piece_subset_side (hT : ∀ s : I, s ∈ T ↔ P s ∈ frontier U)
   apply (isPreconnected_Ioo.image P P.continuous.continuousOn).disjoint_frontier_iff.mp
   exact piece_disjoint_frontier hT hg (by rw [hgrange]; exact subset_union_left) k
 
-/-- The side of `interior U` on which the piece of the path between two consecutive cut points
-lies. -/
 private noncomputable def pieceIn (P : Path x y) (g : Fin (n + 2) → I) (k : Fin (n + 1)) :
     Bool :=
   if P '' Ioo (g k.castSucc) (g k.succ) ⊆ interior U then true else false
@@ -222,8 +212,6 @@ private lemma pieceIn_eq_true_iff_endpoint_mem
 
 end Cut
 
-/-- A path with finite boundary intersection and unique visits to boundary points has crossing
-parity equal to the discrepancy between its endpoint sides. -/
 private theorem ncard_boundaryCrossings_mod_two_of_injOn_frontier [T2Space ↥S] (P : Path x y)
     (hPrange : range P = S) (hfin : (S ∩ frontier U).Finite)
     (hPinj : InjOn P (P ⁻¹' frontier U)) (hx : x ∉ frontier U) (hy : y ∉ frontier U) :
@@ -417,8 +405,6 @@ private theorem regularized_frontier {X : Type*} [TopologicalSpace X]
   simpa only [Subtype.image_preimage_coe] using
     hfin.isDiscrete.image Topology.IsInducing.subtypeVal
 
-/-- Finite boundary contact and unique visits to crossing points determine the parity of
-crossings from the endpoint sides, allowing repeated tangencies. -/
 theorem Path.ncard_boundaryCrossings_mod_two {X : Type*} [TopologicalSpace X]
     {S U : Set X} {x y : X} [T2Space ↥S] (P : Path x y)
     (hP : range P = S) (hf : (S ∩ frontier U).Finite)
@@ -484,7 +470,6 @@ theorem Path.ncard_boundaryCrossings_mod_two {X : Type*} [TopologicalSpace X]
     hside hxs hx, hside hys hy] at he
   exact he
 
-/-- A supplied simple loop with Hausdorff range has even boundary-crossing parity. -/
 theorem Path.IsSimpleLoop.even_ncard_boundaryCrossings {X : Type*} [TopologicalSpace X]
     {x : X} {P : Path x x} {U : Set X} [T2Space ↥(range P)] (hP : P.IsSimpleLoop)
     (hfin : (range P ∩ frontier U).Finite) : Even (boundaryCrossings (range P) U).ncard := by

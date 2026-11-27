@@ -3,12 +3,6 @@ module
 public import Matroid.MiniTauCeti.JCT.Topology.ArcComplement
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
-/-!
-# Nonseparation inside a planar ball
-
-A compact arc wholly contained in a ball does not separate that ball.
--/
-
 @[expose] public section
 
 open Set Topology Metric Function
@@ -16,7 +10,6 @@ open Set Topology Metric Function
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] {A : Set E} {c a b : E} {r : ℝ}
 
-/-- A planar arc contained in an open ball has path-connected complement in that ball. -/
 theorem IsArc.isPathConnected_ball_sdiff (hA : IsArc A) (hAr : A ⊆ ball c r) :
     IsPathConnected (ball c r \ A) := by
   have hr : 0 < r := by
@@ -53,7 +46,6 @@ theorem IsArc.isPathConnected_ball_sdiff (hA : IsArc A) (hAr : A ⊆ ball c r) :
     intro hwA
     exact hw ⟨e w, hwA, e.left_inv hwS⟩
 
-/-- A primitive link with distinct endpoints cannot separate a ball containing it. -/
 theorem IsPrimitiveLink.isPathConnected_ball_sdiff (hA : IsPrimitiveLink A a b)
     (hab : a ≠ b) (hAr : A ⊆ ball c r) : IsPathConnected (ball c r \ A) :=
   (hA.isArc hab).isPathConnected_ball_sdiff hAr

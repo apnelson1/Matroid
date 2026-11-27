@@ -3,19 +3,12 @@ module
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.LocalAgreement
 public import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
 
-/-!
-# Sublinks in neighborhoods
-
-An interior point of a primitive link has arbitrarily small subarcs with the same carrier germ.
--/
-
 @[expose] public section
 
 open Set Topology TopologicalSpace Filter Function unitInterval
 
 variable {X : Type*} [TopologicalSpace X] {L K : Set X} {x y p : X}
 
-/-- Shrink a primitive link about an interior point, retaining its ambient set germ. -/
 theorem IsPrimitiveLink.exists_sublink_mem_nhds [T2Space L]
     (hL : IsPrimitiveLink L x y) (hp : p ∈ L \ {x, y})
     {N : Set X} (hN : N ∈ 𝓝 p) :
@@ -55,8 +48,6 @@ theorem IsPrimitiveLink.exists_sublink_mem_nhds [T2Space L]
   obtain ⟨s, hs, rfl⟩ := hz
   exact (hsmall hs).1
 
-/-- A compact separable circuit has a complementary subarc avoiding a prescribed point,
-with the remaining circuit contained in any prescribed neighborhood of that point. -/
 theorem IsCircuit.exists_complementary_sublink (hK : IsCircuit K) (hc : IsCompact K)
     [SeparableSpace K] (hp : p ∈ K) {N : Set X} (hN : N ∈ 𝓝 p) :
     ∃ D a b, IsPrimitiveLink D a b ∧ a ≠ b ∧ D ⊆ K ∧ p ∉ D ∧ K \ D ⊆ N := by
