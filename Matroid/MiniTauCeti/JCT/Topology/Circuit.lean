@@ -1,4 +1,5 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Parametrization
+public meta import Mathlib.Tactic.Linter.DocPrime
+public meta import Mathlib.Tactic.Linter.Style
+

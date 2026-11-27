@@ -1,8 +1,8 @@
 module
 
 public import Matroid.GraphTheory.Graph.Degree.Max
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+
+import Matroid.GraphTheory.Graph.Connected.Subgraph
 
 @[expose] public section
 

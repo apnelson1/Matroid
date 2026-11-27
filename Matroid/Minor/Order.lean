@@ -1,8 +1,8 @@
 module
 
-public import Matroid.Loop
-public import Matroid.Minor.Contract
 public import Mathlib.Combinatorics.Matroid.Minor.Order
+public import Matroid.Minor.Contract
+public import Matroid.Minor.Delete
 
 @[expose] public section
 
@@ -39,9 +39,9 @@ lemma IsMinor.exists_contract_indep_delete_coindep (h : N ≤m M) :
     rw [← h_eq', dual_coindep_iff, delete_indep_iff, hJ.contract_indep_iff, union_comm] at hD
     rw [← h_eq', dual_contract_delete, ← contract_delete_comm _ hJD₁.symm, delete_indep_iff,
       hD₁.indep.contract_indep_iff] at hI
-    refine ⟨J ∪ D, I ∪ D₁, hD.1.2, hI.1.2, by tauto_set, ?_⟩
+    refine ⟨J ∪ D, I ∪ D₁, hD.1.2, hI.1.2, by grind, ?_⟩
     rw [← dual_inj, dual_contract_delete, eq_comm, dual_contract, dual_dual] at h_eq
-    rw [h_eq, ← h_eq', delete_delete, contract_delete_contract _ _ _ _ (by tauto_set), union_comm I]
+    rw [h_eq, ← h_eq', delete_delete, contract_delete_contract _ _ _ _ (by grind), union_comm I]
   intro M' C hC
   obtain ⟨I, hI⟩ := M'.exists_isBasis C
   refine ⟨_, _, disjoint_sdiff_right, hI.indep, ?_, hI.contract_eq_contract_delete.symm⟩

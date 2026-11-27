@@ -282,7 +282,7 @@ lemma NumConnected.eConn_union_le_of_eConn_le_eConn_le_ge {w : Matroid α → Se
     (hQ : Q.eConn ≤ k) {b c : Bool} (hwt : k ≤ (P.inter Q b c).eConn + w M (P b ∩ Q c)) :
     (P.union Q b c).eConn ≤ k := by
   by_contra! hlt
-  have hk : k ≠ ⊤ := by enat_to_nat!
+  have hk : k ≠ ⊤ := by basify
   have hsm := P.eConn_inter_add_eConn_union_le Q b c
   grw [hP, hQ] at hsm
   obtain hle | hlt' := le_or_gt k (P.inter Q b c).eConn

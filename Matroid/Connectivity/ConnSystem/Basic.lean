@@ -1,9 +1,7 @@
 module
 
-public import Matroid.ForMathlib.Data.Set.IndexedPartition
 public import Mathlib.Data.Set.Card
-public import Batteries.CodeAction.Basic
-public import Batteries.CodeAction.Misc
+public import Matroid.ForMathlib.Data.Set.IndexedPartition
 
 @[expose] public section
 

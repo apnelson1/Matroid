@@ -1,10 +1,11 @@
 module
 
 public import Matroid.MiniTauCeti.JCT.Topology.Crossing
-public import Matroid.MiniTauCeti.JCT.Topology.Circle
-public import Matroid.ForMathlib.Parity
-public import Mathlib.Topology.Path
-public import Mathlib.Data.Finset.Sort
+public import Matroid.MiniTauCeti.JCT.Topology.Path
+
+import Matroid.ForMathlib.Parity
+import Matroid.MiniTauCeti.JCT.Topology.Circle
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Boundary crossings of paths

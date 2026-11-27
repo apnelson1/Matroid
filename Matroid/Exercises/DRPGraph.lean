@@ -40,7 +40,7 @@ Suggestions:
 
 **Arithmetic:**
 - `omega` - for linear arithmetic on `ℕ`/`ℤ`.
-- `enat_to_nat!; omega` - for arithmetic on `ℕ∞` (extended naturals).
+- `basify; omega` - for arithmetic on `ℕ∞` (extended naturals).
 - `norm_num` - numeric computations.
 
 **Working with definitions:**

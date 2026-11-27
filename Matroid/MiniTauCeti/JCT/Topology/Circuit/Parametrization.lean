@@ -1,7 +1,10 @@
 module
 
+public import Mathlib.Analysis.Complex.Circle
 public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
-public import Matroid.MiniTauCeti.JCT.Topology.Circle
+public import Matroid.MiniTauCeti.JCT.Topology.Path
+
+import Matroid.MiniTauCeti.JCT.Topology.Circle
 
 /-!
 # Circuits from supplied parametrizations

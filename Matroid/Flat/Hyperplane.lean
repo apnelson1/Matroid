@@ -1,7 +1,9 @@
 module
 
 public import Matroid.Flat.Lattice
-public import Matroid.ForMathlib.Matroid.Circuit
+
+import Matroid.ForMathlib.Matroid.Circuit
+import Matroid.Minor.Contract
 
 @[expose] public section
 
@@ -245,7 +247,7 @@ lemma mem_dual_closure_iff_forall_isCircuit (he : e ∈ M.E := by grind) :
     e ∈ M✶.closure X ↔ ∀ C, M.IsCircuit C → e ∈ C → (X ∩ C).Nonempty := by
   wlog hXE : X ⊆ M.E generalizing X with aux
   · rw [← closure_inter_ground, dual_ground, aux inter_subset_right]
-    refine ⟨fun h C hC heC ↦ (h C hC heC).mono (by tauto_set), fun h C hC heC ↦ ?_⟩
+    refine ⟨fun h C hC heC ↦ (h C hC heC).mono (by grind), fun h C hC heC ↦ ?_⟩
     rw [inter_assoc, inter_eq_self_of_subset_right hC.subset_ground]
     exact h C hC heC
   rw [← dual_dual M]

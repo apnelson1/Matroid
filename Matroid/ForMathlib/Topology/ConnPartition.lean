@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2 -- inefficient import
+public import Mathlib.Order.BourbakiWitt
+public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Matroid.ForMathlib.Partition.Set
 
 @[expose] public section

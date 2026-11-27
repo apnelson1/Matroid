@@ -1,18 +1,18 @@
 module
 
-public import Matroid.Graphic
-public import Matroid.GraphTheory.Graph.Constructions.Sum
-public import Matroid.GraphTheory.Graph.Constructions.Cycle
-public import Matroid.GraphTheory.Graph.Connected.Ear
 public import Matroid.Connectivity.Fan.Cyclic
+public import Matroid.GraphTheory.Graph.Constructions.Cycle
+public import Matroid.GraphTheory.Graph.Constructions.Sum
+public import Matroid.Graphic
 
+import Matroid.ForMathlib.Fin
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
 
 @[expose] public section
 
 variable {α β : Type*} {M : Matroid α} {X Y C K T : Set α} {e f g x y : α} {b c d : Bool}
      {n i j : ℕ} {F : List α} {J : Bool → ZMod n → α} {G : Graph α β}
-
-
 
 open Set Option WList Function
 

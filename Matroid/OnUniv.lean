@@ -1,7 +1,8 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Circuit -- inefficient import
-public import Matroid.Sum
+public import Mathlib.Combinatorics.Matroid.Sum
+
+import Matroid.Sum
 
 @[expose] public section
 

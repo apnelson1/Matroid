@@ -5,9 +5,9 @@ Authors: Jun Kwon, Thomas Waring
 -/
 module
 
-public import Mathlib.Data.Set.Lattice.Indexed
-public import Mathlib.Data.Set.Pairwise.Basic
-public import Mathlib.Data.Set.SymmDiff
+public import Mathlib.Data.Set.BooleanAlgebra
+
+import Mathlib.Data.Set.Pairwise.Basic
 
 /-!
 # General interface for graph-like structures

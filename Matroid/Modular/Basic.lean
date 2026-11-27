@@ -1,10 +1,12 @@
 module
 
-public import Matroid.Flat.Lattice
-public import Matroid.Simple
-public import Matroid.ForMathlib.Card
-public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.ForMathlib.GCongr
+public import Matroid.Constructions.Project
+public import Matroid.Loop
+public import Matroid.Rank.Nat
+
+import Mathlib.Tactic.Have
+import Matroid.ForMathlib.Set
+import Matroid.Sum
 
 @[expose] public section
 

@@ -1,6 +1,9 @@
 module
 
-public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Group.Real
+
+import Mathlib.Tactic.FinCases
 
 /-!
 # The normed space `Fin 1 → ℝ`

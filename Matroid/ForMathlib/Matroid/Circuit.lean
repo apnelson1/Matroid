@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Circuit
 public import Matroid.ForMathlib.Matroid.Closure
 
 @[expose] public section

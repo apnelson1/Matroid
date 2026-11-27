@@ -1,7 +1,8 @@
 module
 
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Conditional regions of primitive links

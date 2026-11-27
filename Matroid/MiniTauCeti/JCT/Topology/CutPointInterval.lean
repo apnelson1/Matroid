@@ -1,8 +1,9 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.CutPoint
-public import Matroid.MiniTauCeti.JCT.Topology.OrderInterval
 public import Mathlib.Topology.Path
+public import Matroid.MiniTauCeti.JCT.Topology.CutPoint
+
+import Matroid.MiniTauCeti.JCT.Topology.OrderInterval
 
 /-!
 # Recognizing intervals by endpoint separation

@@ -1,11 +1,10 @@
 module
 
-public import Matroid.ForMathlib.Card
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Order.OrderClosed
+
+import Matroid.ForMathlib.Card
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Boundary crossings

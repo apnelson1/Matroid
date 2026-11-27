@@ -1,7 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
-public import Matroid.MiniTauCeti.JCT.Analysis.InnerProductSpace.TwoDim
+public import Mathlib.Analysis.InnerProductSpace.TwoDim
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Matroid.MiniTauCeti.JCT.Analysis.InnerProductSpace.TwoDim
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
 
 /-!
 # Directions transverse to a segment figure

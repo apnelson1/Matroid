@@ -1,7 +1,12 @@
 module
 
-public import Matroid.Representation.Projective
-public import Matroid.ForMathlib.LinearAlgebra.Vandermonde
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Matroid.Representation.StandardRep
+public import Matroid.Uniform.Minor
+
+import Matroid.ForMathlib.LinearAlgebra.Vandermonde
+import Matroid.Representation.Minor
+import Matroid.Representation.Projective
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Bool.Basic
+import Mathlib.Data.Bool.Basic
 
 @[expose] public section
 

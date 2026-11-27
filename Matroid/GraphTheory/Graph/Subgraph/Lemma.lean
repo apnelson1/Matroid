@@ -1,8 +1,10 @@
 module
 
-public import Matroid.GraphTheory.Graph.Subgraph.Delete
-public import Matroid.GraphTheory.Graph.Subgraph.Union
-public import Matroid.GraphTheory.Graph.Subgraph.Inter
+public import Matroid.GraphTheory.Graph.Subgraph.Compatible
+
+import Matroid.GraphTheory.Graph.Subgraph.Delete
+import Matroid.GraphTheory.Graph.Subgraph.Inter
+import Matroid.GraphTheory.Graph.Subgraph.Union
 
 @[expose] public section
 

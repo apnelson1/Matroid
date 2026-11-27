@@ -74,7 +74,7 @@ lemma splitter_no_triangle_minor {N : Matroid α} (hM : M.TutteConnected 3) (h4 
 --           = contract_ground, = subset_def, = mem_sdiff, = mem_singleton_iff, #524e])] at hg₁
 --         rw [union_singleton, encard_insert_of_notMem (by grind only [→ IsCircuit.subset_ground,
 --           = contract_ground, = subset_def, = mem_sdiff, = mem_singleton_iff, #524e])]
---         enat_to_nat!
+--         basify
 --         lia
 --       · simp only [union_singleton, mem_insert_iff, true_or]
 --   · have h : Disjoint {e} M.E := by grind only [= disjoint_left, = mem_singleton_iff]

@@ -1,7 +1,13 @@
 module
 
-public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Algebra.Order.Archimedean.Defs
+public import Mathlib.Order.BourbakiWitt
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import Mathlib.Topology.Order.MonotoneConvergence
 public import Matroid.ForMathlib.Order.Misc
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Additional infinite-sum lemmas

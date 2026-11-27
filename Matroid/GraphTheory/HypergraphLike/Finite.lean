@@ -1,7 +1,9 @@
 module
 
+public import Mathlib.Basic.Finite.Defs
 public import Matroid.GraphTheory.HypergraphLike.Basic
-public import Mathlib.Data.Set.Finite.Basic
+
+import Mathlib.Data.Set.Finite.Basic
 
 /-!
 # Finite hypergraph-like objects

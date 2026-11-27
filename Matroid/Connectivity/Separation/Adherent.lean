@@ -1,7 +1,9 @@
 module
 
 public import Matroid.Connectivity.Separation.Internal
-public import Matroid.Connectivity.Separation.Infinite
+
+import Matroid.Connectivity.Separation.Infinite
+import Matroid.ForMathlib.Data.Set.Subsingleton
 
 @[expose] public section
 

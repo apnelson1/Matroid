@@ -1,8 +1,12 @@
 module
 
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
-public import Matroid.MiniTauCeti.JCT.Topology.PlanarRetract
-public import Mathlib.Analysis.Complex.Tietze
+
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Matroid.MiniTauCeti.JCT.Topology.PlanarRetract
 
 /-!
 # The complement of a planar arc

@@ -1,11 +1,13 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Path
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
-public import Matroid.MiniTauCeti.JCT.Topology.OnePoint
-public import Matroid.MiniTauCeti.JCT.Geometry.Jordan
-public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.Jordan
+
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Matroid.MiniTauCeti.JCT.Analysis.Normed.Module.ConnectedBall
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.OnePoint
 
 /-!
 # Complementary regions of compact circuits

@@ -2,7 +2,7 @@ module
 
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SimpleLoop
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitivePath
-public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Connected.Clopen -- inefficient import
 
 /-!
 # Primitive polygonal paths

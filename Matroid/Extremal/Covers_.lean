@@ -1031,7 +1031,7 @@ end Matroid
 --   have hcon := hT.pProp F hF
 --   apply nonspanning_of_eRk_ne (hXE := by simp only [restrict_ground_eq, hT.subset hF])
 --   simp only [restrict_eRk_eq M (hT.subset hF), eRank_restrict, ne_eq, hr]
---   enat_to_nat!
+--   basify
 --   grind
 
 -- lemma top_le_nonspanning (hX : X.Nonempty) (hle : M.eRk X ≤ 1) :

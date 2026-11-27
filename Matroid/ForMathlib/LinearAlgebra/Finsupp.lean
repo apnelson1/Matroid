@@ -1,6 +1,9 @@
 module
 
-public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.InvariantBasisNumber
+
+import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 

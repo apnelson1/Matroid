@@ -1,8 +1,12 @@
 module
 
-public import Matroid.Connectivity.Separation.Tutte
-public import Matroid.ForMathlib.List.Basic
-public import Matroid.ForMathlib.Parity
+public import Matroid.Triangle
+
+import Matroid.Connectivity.Skew
+import Matroid.ForMathlib.Bool
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
 
 @[expose] public section
 attribute [-grind] Disjoint.mono_left List.Nodup.getElem_inj List.eq_or_mem_of_mem_cons

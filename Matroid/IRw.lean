@@ -5,6 +5,7 @@ Authors: Jun Kwon
 -/
 module
 
+public import Matroid.ForMathlib.Matroid.Closure
 public import Matroid.Transport
 
 /-!

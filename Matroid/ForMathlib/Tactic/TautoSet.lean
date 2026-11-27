@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.Tactic.TautoSet
+public meta import Mathlib.Tactic.Linter.DocPrime
+public meta import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

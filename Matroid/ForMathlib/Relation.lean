@@ -1,8 +1,10 @@
 module
 
+public import Batteries.Data.List.Basic
 public import Mathlib.Data.Set.Pairwise.Basic
 public import Mathlib.Order.Closure
-public import Mathlib.Data.List.Chain
+
+import Mathlib.Data.List.Chain
 
 @[expose] public section
 

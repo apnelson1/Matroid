@@ -1,7 +1,9 @@
 module
 
-public import Mathlib.Data.Set.Lattice.Image
-public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Bounded
+
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
 
 @[expose] public section
 

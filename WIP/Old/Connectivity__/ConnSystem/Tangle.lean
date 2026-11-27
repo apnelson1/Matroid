@@ -227,7 +227,7 @@ lemma small_of_encard_le {μ : ConnSystem α ℕ∞} {k : ℕ∞} (T : Tangle μ
   obtain rfl | ⟨k, rfl⟩ := k.eq_zero_or_exists_eq_add_one
   · rw [show X = ∅ by simpa using hX]
     exact T.empty_small hμ.conn_empty
-  have hfin : X.Finite := by rw [← encard_lt_top_iff]; enat_to_nat!
+  have hfin : X.Finite := by rw [← encard_lt_top_iff]; basify
   induction X, hfin using Finite.induction_on with
   | empty => apply T.empty_small hμ.conn_empty
   | @insert e X heX hfin ih =>

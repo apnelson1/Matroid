@@ -1,9 +1,7 @@
 module
 
 public import Matroid.Connectivity.Connected
-public import Matroid.Connectivity.Minor
-public import Matroid.ForMathlib.Data.Set.IndexedPartition
-public import Matroid.Bool
+public import Matroid.Connectivity.Nat
 
 @[expose] public section
 

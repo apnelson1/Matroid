@@ -1,7 +1,10 @@
 module
 
 public import Matroid.Extension.ModularCut
-public import Matroid.ForMathlib.Other
+
+import Matroid.Flat.Hyperplane
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Other
 
 @[expose] public section
 

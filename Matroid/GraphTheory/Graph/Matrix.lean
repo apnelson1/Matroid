@@ -1,9 +1,7 @@
 module
 
-public import Matroid.GraphTheory.Graph.Basic
-public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
-public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.Algebra.Notation.Support
+public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Matroid.GraphTheory.Graph.Walk.Cycle
 
 @[expose] public section

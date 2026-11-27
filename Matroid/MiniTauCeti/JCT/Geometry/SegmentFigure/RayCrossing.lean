@@ -1,8 +1,10 @@
 module
 
 public import Matroid.MiniTauCeti.JCT.Geometry.RayCrossing
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Crossing
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Transverse
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Crossing
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Transverse
 
 /-! # Singleton-ray intervals of segment figures
 

@@ -1,9 +1,11 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.Complex.Arg
-public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+
+import Mathlib.Analysis.Complex.Arg
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 /-!
 # A disk with finitely many radii removed

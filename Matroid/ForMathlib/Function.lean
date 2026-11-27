@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Data.Set.Subset -- inefficient import
-public import Matroid.ForMathlib.Relation
+public import Mathlib.Data.Set.Notation
+public import Mathlib.Data.Set.Pairwise.Basic
 
 @[expose] public section
 

@@ -1,12 +1,12 @@
 module
 
-public import Matroid.Modular.Flat
-public import Matroid.Connectivity.Extension
-public import Matroid.Extension.Minor
-public import Matroid.Extension.ProjectionBy
-public import Matroid.Constructions.Project
-public import Matroid.ForMathlib.Matroid.Closure
+public import Matroid.Connectivity.Basic
 public import Matroid.ForMathlib.Data.ENat.Iterate
+public import Matroid.ForMathlib.Data.Set.IndexedPartition
+
+import Matroid.Connectivity.Extension
+import Matroid.Connectivity.Minor
+import Matroid.Extension.Minor
 
 @[expose] public section
 

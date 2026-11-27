@@ -1,10 +1,12 @@
 module
 
-public import Matroid.Rank.Nat
-public import Matroid.ForMathlib.PreimageVal
 public import Matroid.ForMathlib.Logic_Embedding_Set
-public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.ForMathlib.Tactic.IRw
+public import Matroid.OnUniv
+public import Matroid.Rank.Nat
+
+import Mathlib.Data.Set.Subset
+import Matroid.ForMathlib.PreimageVal
+import Matroid.ForMathlib.Tactic.IRw
 
 @[expose] public section
 

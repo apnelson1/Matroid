@@ -1,8 +1,10 @@
 module
 
-public import Mathlib.Data.Set.Finite.Lattice -- inefficient import
-public import Mathlib.Data.Set.Notation -- inefficient import
-public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Basic.Finite.Defs
+public import Mathlib.Order.CompleteLattice.Defs
+
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Order.Preorder.Finite
 
 @[expose] public section
 

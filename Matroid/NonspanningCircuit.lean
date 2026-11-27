@@ -1,9 +1,11 @@
 module
 
-public import Matroid.Circuit
-public import Matroid.Closure
-public import Matroid.Rank.ENat
-public import Matroid.ForMathlib.Tactic.ENatToNat
+public import Mathlib.Combinatorics.Matroid.Rank.ENat
+public import Matroid.Invariant
+
+import Mathlib.Tactic.Basify
+import Matroid.ForMathlib.ENat
+import Matroid.Rank.ENat
 
 @[expose] public section
 

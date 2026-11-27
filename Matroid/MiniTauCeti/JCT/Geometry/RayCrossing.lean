@@ -1,8 +1,11 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Analysis.InnerProductSpace.TwoDim
-public import Matroid.MiniTauCeti.JCT.Geometry.AffineCrossing
-public import Matroid.MiniTauCeti.JCT.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.InnerProductSpace.TwoDim
+public import Matroid.MiniTauCeti.JCT.Topology.Crossing
+
+import Matroid.ForMathlib.LinearAlgebra.AffineSpace.AffineMap
+import Matroid.MiniTauCeti.JCT.Analysis.LocallyConvex.Bounded
+import Matroid.MiniTauCeti.JCT.Geometry.AffineCrossing
 
 /-! # Crossings of oriented rays
 

@@ -1,6 +1,5 @@
 module
 
-public import Matroid.Parallel.Basic
 public import Matroid.Simple
 
 @[expose] public section

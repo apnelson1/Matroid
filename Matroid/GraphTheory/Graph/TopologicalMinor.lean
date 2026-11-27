@@ -1,9 +1,9 @@
 module
 
 public import Matroid.GraphTheory.Graph.Relabel
-public import Matroid.GraphTheory.Graph.Map
 public import Matroid.GraphTheory.Graph.Simple
-public import Matroid.GraphTheory.Graph.WList.Operations
+
+import Matroid.ForMathlib.List.Basic
 
 /-!
 # Topological minors

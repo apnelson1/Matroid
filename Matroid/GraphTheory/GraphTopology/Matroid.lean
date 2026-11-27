@@ -1,7 +1,7 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.ToGraph
 public import Matroid.Binary.SymmDiff
+public import Matroid.GraphTheory.GraphTopology.ToGraph
 public import Matroid.Graphic
 
 /-! # Matroids on the geometric edges of graphlike spaces

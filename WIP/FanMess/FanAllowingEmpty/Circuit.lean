@@ -487,7 +487,7 @@ lemma IsFan.indep_of_ssubset_cojoints (hF : M.IsFan F b c) {I : Set α}
       exact (finite_range _).subset <| image_subset_range ..
     have hcon := (Fin.encard_setOf_bodd F.length !b).le
     grw [h2, Bool.toNat_le] at hcon
-    enat_to_nat!; lia
+    basify; lia
   have hss : F.get '' {i | i.1.bodd = !b} ⊆ {e | e ∈ F} := by grind
   rw [indep_iff_forall_subset_not_isCircuit (hI.subset.trans (hss.trans hF.subset_ground))]
   refine fun C hCI hC ↦ ?_
@@ -589,7 +589,7 @@ lemma IsFan.length_ge_four_of_eq_ground [M.Simple] [M✶.Simple] (hF : M.IsFan F
   have hle := encard_le_encard hFE.symm.subset
   grw [← eRank_add_eRank_dual, F.encard_toSet_le, ← M.eRk_le_eRank {F[0], F[1]},
     ← M✶.eRk_le_eRank {F[0], F[1]}, hr, hr1] at hle
-  enat_to_nat!; lia
+  basify; lia
 
 /-- If `F` is a fan whose ends are joints, and `C` is a circuit containing the first but not
 the second element of `F`, then `M` has a circuit containing the first element of `F`,
@@ -721,7 +721,7 @@ lemma IsFan.eConn_le_two (h : M.IsFan F b c) : M.eConn {e | e ∈ F} ≤ 2 := by
     ← eRk_add_eRk_dual_eq _ _ h.subset_ground,
     ← ENat.mul_le_mul_left_iff (a := 2) (by simp) (by simp), mul_add, h.eRk_le,
     h.dual.eRk_le, h.nodup.encard_toSet_eq]
-  cases b with cases c with (simp; enat_to_nat!; lia)
+  cases b with cases c with (simp; basify; lia)
 
 /-- If the head is spanned by the tail in the appropriate dual of `b`, then the fan
 has connectivity one. -/
@@ -763,8 +763,8 @@ lemma IsFan.eConn_eq_zero_of_mem_closure_mem_closure (h : M.IsFan F b (!b)) (hni
   obtain h2 | h3 := le_or_gt F.length 2
   · grw [eRk_le_encard, eRk_le_encard, encard_toSet_le, encard_toSet_le] at hr
     simp only [length_dropLast, ENat.natCast_sub, Nat.cast_one, length_tail] at hr
-    enat_to_nat! <;> lia
+    basify <;> lia
   grw [(h.tail hnil).dual.eRk_le, (h.dropLast (by lia)).eRk_le] at hr
   simp only [length_dropLast, ENat.natCast_sub, Nat.cast_one, Bool.toNat_false,
     Bool.not_false, Bool.not_true, length_tail] at hr
-  enat_to_nat! <;> lia
+  basify <;> lia

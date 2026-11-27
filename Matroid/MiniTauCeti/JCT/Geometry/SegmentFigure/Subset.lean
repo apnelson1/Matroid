@@ -1,8 +1,12 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.Subset
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Real
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Matroid.GraphTheory.GraphTopology.SegmentFigure
+import Matroid.GraphTheory.GraphTopology.Subset
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
 /-!
 # Closed subsets of segment figures

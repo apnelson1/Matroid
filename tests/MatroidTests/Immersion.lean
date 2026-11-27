@@ -1,5 +1,7 @@
 module
 
+public import Matroid.GraphTheory.Graph.Immersion.Composition
+public import Matroid.GraphTheory.Graph.Immersion.TopologicalMinor
 public import Matroid.GraphTheory.Graph.Immersion.Relation
 
 /-!

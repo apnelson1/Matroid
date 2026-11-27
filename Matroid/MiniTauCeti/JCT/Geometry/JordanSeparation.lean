@@ -1,12 +1,14 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
+public import Mathlib.Analysis.Complex.Basic
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentAvoidance
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.Analysis.Complex.Convex
+
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentAvoidance
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
 
 /-!
 # A finite obstruction to a connected circuit complement

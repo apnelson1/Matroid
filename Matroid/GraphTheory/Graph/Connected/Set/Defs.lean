@@ -1,9 +1,10 @@
 module
 
 public import Matroid.GraphTheory.Graph.Connected.Vertex.Defs
-public import Matroid.ForMathlib.Partition.Set
+public import Matroid.GraphTheory.Graph.Subgraph.Delete
+
+
 import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
 
 
 @[expose] public section

@@ -1,10 +1,8 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Minor.Restrict -- inefficient import
-public import Matroid.ForMathlib.Finset
-public import Matroid.ForMathlib.Function
-public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.Rank.Nat
+public import Mathlib.Combinatorics.Matroid.Minor.Restrict
+
+import Matroid.ForMathlib.Function
 
 @[expose] public section
 

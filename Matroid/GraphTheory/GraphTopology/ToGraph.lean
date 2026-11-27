@@ -1,11 +1,10 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.Basic
-public import Matroid.GraphTheory.GraphTopology.Cut
-public import Matroid.GraphTheory.GraphTopology.Circuit
-public import Matroid.GraphTheory.Graph.Finite
-public import Matroid.GraphTheory.Graph.Connected.Bond
 public import Matroid.GraphTheory.Graph.AcyclicSet
+public import Matroid.GraphTheory.GraphTopology.Circuit
+public import Matroid.GraphTheory.GraphTopology.Cut
+
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
 
 /-! # Graphs associated with graph-like spaces -/
 

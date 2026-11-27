@@ -1,9 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
+
+import Mathlib.Analysis.Normed.Operator.NNNorm
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Transporting complementary regions between real normed planes

@@ -1,10 +1,13 @@
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Matroid.MiniTauCeti.JCT.Analysis.Normed.Module.ConnectedBall
-public import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Matroid.MiniTauCeti.JCT.Analysis.Normed.Module.ConnectedBall
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
 
 /-!
 # Region transport and local connectedness of the one-point compactification

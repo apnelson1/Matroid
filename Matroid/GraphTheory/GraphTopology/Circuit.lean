@@ -1,8 +1,13 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.Basic
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Compact
-public import Matroid.MiniTauCeti.JCT.Topology.SeparatedUnion
+public import Matroid.GraphTheory.GraphTopology.Defs
+
+import Matroid.GraphTheory.GraphTopology.Basic
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Compact
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
+import Matroid.MiniTauCeti.JCT.Topology.CompactConnected
+import Matroid.MiniTauCeti.JCT.Topology.Order
+import Matroid.MiniTauCeti.JCT.Topology.SeparatedUnion
 
 /-! # Intrinsic circuits in graphlike spaces and their edge sets -/
 

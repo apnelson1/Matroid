@@ -1,7 +1,14 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
-public import Matroid.MiniTauCeti.JCT.Geometry.AffineCrossing
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.Crossing
+
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import Mathlib.Topology.Order.Compact
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
+import Matroid.MiniTauCeti.JCT.Geometry.AffineCrossing
 
 /-! # Affine levels of segment figures
 

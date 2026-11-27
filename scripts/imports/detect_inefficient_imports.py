@@ -88,6 +88,15 @@ def resolve_mathlib_import(import_name):
     return None
 
 def get_transitive_imports(lean_file_path, source_import, is_module):
+    try:
+        with open(lean_file_path, 'r', encoding='utf-8') as f:
+            return compose_imports(f, source_import, is_module)
+    except Exception as e:
+        # A failed read must not turn into a successful test of a partial list.
+        raise RuntimeError(f"Error reading imported file {lean_file_path}") from e
+
+
+def compose_imports(dependency_lines, source_import, is_module):
     """Replace one import step, respecting visibility along both import edges.
 
     Ordinary imports see only public dependencies. `all` and `public` compose
@@ -95,25 +104,20 @@ def get_transitive_imports(lean_file_path, source_import, is_module):
     Legacy files ignore module-system restrictions and use plain imports.
     """
     imports = []
-    try:
-        with open(lean_file_path, 'r', encoding='utf-8') as f:
-            for _, dependency, _, dependency_is_module in header_imports(f):
-                public = not dependency_is_module or bool(dependency["public"])
-                if is_module and not source_import["all"] and not public:
-                    continue
-                modifiers = ""
-                all_modifier = ""
-                if is_module:
-                    if source_import["public"] and public:
-                        modifiers += "public "
-                    if source_import["meta"] or dependency["meta"]:
-                        modifiers += "meta "
-                    if source_import["all"] and dependency["all"]:
-                        all_modifier = "all "
-                imports.append(f"{modifiers}import {all_modifier}{dependency['name']}")
-    except Exception as e:
-        # A failed read must not turn into a successful test of a partial list.
-        raise RuntimeError(f"Error reading imported file {lean_file_path}") from e
+    for _, dependency, _, dependency_is_module in header_imports(dependency_lines):
+        public = not dependency_is_module or bool(dependency["public"])
+        if is_module and not source_import["all"] and not public:
+            continue
+        modifiers = ""
+        all_modifier = ""
+        if is_module:
+            if source_import["public"] and public:
+                modifiers += "public "
+            if source_import["meta"] or dependency["meta"]:
+                modifiers += "meta "
+            if source_import["all"] and dependency["all"]:
+                all_modifier = "all "
+        imports.append(f"{modifiers}import {all_modifier}{dependency['name']}")
     return imports
 
 def check_compilation(file_path):

@@ -118,7 +118,7 @@ lemma isTutteSeparation_iff_add_one_le_encard (hP : P.eConn ≠ ⊤) :
 lemma isTutteSeparation_of_lt_encard (h : ∀ i, P.eConn < (P i).encard) : P.IsTutteSeparation := by
   have hP : P.eConn ≠ ⊤ := by
     specialize h true
-    enat_to_nat!
+    basify
   rw [isTutteSeparation_iff_add_one_le_encard hP]
   exact fun i ↦ Order.add_one_le_of_lt (h i)
 
@@ -303,7 +303,7 @@ lemma tutteConnected_iff_forall_exists_encard_le (hk : k ≠ ⊤) : M.TutteConne
   rw [tutteConnected_iff_forall]
   intro P hPk hP
   obtain ⟨i, hi⟩ := h hPk
-  rw [isTutteSeparation_iff_lt_encard (by enat_to_nat!)] at hP
+  rw [isTutteSeparation_iff_lt_encard (by basify)] at hP
   exact (hP i).not_ge hi
 
 lemma TutteConnected.encard_eq_or_encard_compl_eq (h : M.TutteConnected (k + 1))
@@ -376,8 +376,8 @@ lemma exists_of_tutteConnected_of_not_tutteConnected_add_one (hM : M.TutteConnec
 
 lemma TutteConnected.exists_subsingleton_of_isTutteSeparation (hM : M.TutteConnected (2 + 1))
     (hP : P.eConn ≤ 1) : ∃ i, (P i).Subsingleton := by
-  have hP' : ¬ P.IsTutteSeparation := hM.not_isTutteSeparation (P := P) (by enat_to_nat!; lia)
-  simp_rw [isTutteSeparation_iff_add_one_le_encard (by enat_to_nat!),
+  have hP' : ¬ P.IsTutteSeparation := hM.not_isTutteSeparation (P := P) (by basify; lia)
+  simp_rw [isTutteSeparation_iff_add_one_le_encard (by basify),
     not_forall, not_le] at hP'
   obtain ⟨i, hlt⟩ := hP'
   refine ⟨i, encard_le_one_iff_subsingleton.1 ?_⟩
@@ -401,14 +401,14 @@ lemma TutteConnected.girth_ge (h : M.TutteConnected (k + 1)) (hlt : 2 * k ≤ M.
   intro C hC hCcard
   have hle : M.eConn C + 1 ≤ k := by
     grw [hC.eConn_add_one_eq, ← Order.le_of_lt_add_one hCcard, eRk_le_encard]
-  have hCfin : C.Finite := by rw [← encard_lt_top_iff]; enat_to_nat!
+  have hCfin : C.Finite := by rw [← encard_lt_top_iff]; basify
   have h' := Or.imp Eq.le Eq.le <| h.encard_eq_or_encard_compl_eq (X := C) hle
   nth_grw 1 [M.eConn_le_eRk, ← hC.eRk_add_one_eq, or_iff_right
     ((by simpa using M.isRkFinite_of_finite hCfin))] at h'
   have aux := encard_sdiff_add_encard_of_subset hC.subset_ground
   grw [← encard_sdiff_add_encard_of_subset hC.subset_ground] at hlt
   have := M.eConn_le_encard C
-  enat_to_nat! <;> lia
+  basify <;> lia
 
 lemma TutteConnected.girth_ge_of_exists_eConn_ge (h : M.TutteConnected (k + 1))
     (hP : ∃ (P : M.Separation), k ≤ P.eConn) : k + 1 ≤ M.girth := by
@@ -458,7 +458,7 @@ lemma TutteConnected.isUniform_of_encard_le (h : M.TutteConnected (k + 1))
   · refine aux h.dual (by simpa) (X := M.E \ X) sdiff_subset ?_ ?_
     · rwa [dep_dual_iff, codep_compl_iff, nonspanning_compl_dual_iff, and_comm]
     have := encard_sdiff_add_encard_of_subset hXE
-    enat_to_nat!
+    basify
     omega
   have hXconn : M.eConn X + 1 ≤ k := by grw [eConn_le_eRk, hnot.1.eRk_add_one_le_encard, hXcard]
   refine h.not_isTutteSeparation (P := M.ofSetSep X true) (by simpa) ?_
@@ -477,7 +477,7 @@ lemma IsCircuit.exists_eq_unifOn_of_isCocircuit_of_tutteConnected {C : Set α} (
     rw [← ENat.add_one_eq_add_one_iff, hC.eConn_add_one_eq, ← ENat.add_one_eq_add_one_iff,
       hC'.eRk_add_one_eq, hCk]
   have hcard := hM.encard_eq_or_encard_compl_eq (X := C) (by simp [hCconn])
-  have hfin : M✶.IsRkFinite C := by grw [← eRk_lt_top_iff, eRk_le_encard]; enat_to_nat!
+  have hfin : M✶.IsRkFinite C := by grw [← eRk_lt_top_iff, eRk_le_encard]; basify
   rw [← ENat.add_one_eq_add_one_iff, hC.eConn_add_one_eq, ← ENat.add_one_eq_add_one_iff,
     ← hC'.eRk_add_one_eq, or_iff_right (by simpa [add_assoc]), hCconn] at hcard
   have hEcard : M.E.encard = 2 * (k + 1) := by
@@ -492,10 +492,10 @@ lemma IsCircuit.exists_eq_unifOn_of_isCocircuit_of_tutteConnected {C : Set α} (
   have hrank : M.eRank = k + 1 := by
     rw [← Coindep.delete_eRank_eq (X := M.E \ C), delete_compl, eRank_restrict,
       ← ENat.add_one_eq_add_one_iff, ← hCk, hC.eRk_add_one_eq]
-    exact indep_of_card_lt_girth (by enat_to_nat! <;> lia) sdiff_subset
+    exact indep_of_card_lt_girth (by basify <;> lia) sdiff_subset
   have hfin : M.Finite := by
     rw [finite_iff, ← encard_lt_top_iff]
-    enat_to_nat!
+    basify
   obtain ⟨E, r, hrE, rfl, hr⟩ := (M.isUniform_of_eRank_lt_girth (hrank ▸ hgirth)).exists_eq_unifOn
   refine ⟨E, r, ?_, by simpa using hEcard, rfl⟩
   rwa [unifOn_eRank_eq' hrE] at hrank
@@ -513,13 +513,13 @@ lemma TutteConnected.eConn_union_le_of_eConn_le_eConn_le_card_ge (hM : M.TutteCo
     {P Q : M.Separation} (hP : P.eConn ≤ k) (hQ : Q.eConn ≤ k) {b c : Bool}
     (hcard : k ≤ (P b ∩ Q c).encard) : (P.union Q b c).eConn ≤ k := by
   by_contra! hcon
-  have hk : k ≠ ⊤ := by enat_to_nat!
+  have hk : k ≠ ⊤ := by basify
   have hsm := P.eConn_inter_add_eConn_union_le Q b c
   obtain hle | hlt := le_or_gt k (P.inter Q b c).eConn
   · grw [hP, hQ, ← hle, ENat.add_le_add_iff_left hk] at hsm
     exact hcon.not_ge hsm
   refine hM.not_isTutteSeparation (Order.add_one_le_of_lt hlt) ?_
-  rw [isTutteSeparation_iff_add_one_le_encard (by enat_to_nat!)]
+  rw [isTutteSeparation_iff_add_one_le_encard (by basify)]
   rintro (rfl | rfl)
   · grw [Order.add_one_le_of_lt hlt, P.inter_apply_false,
       ← show P (!b) ∩ Q (!c) ⊆ P (!b) ∪ Q !c by grind, ← P.union_apply_false,
@@ -580,7 +580,7 @@ lemma TutteConnected.eConn_union_le_of_eConn_le_eConn_le_card_ge (hM : M.TutteCo
   --   · rwa [add_right_comm, WithTop.add_le_add_iff_right
   --       (M.isRkFinite_of_finite hfin).eRk_lt_top.ne] at hle
   -- grw [hC.eRk_eq_encard, ← encard_sdiff_add_encard_of_subset hCE, ← contract_ground] at hnt
-  -- enat_to_nat! <;> omega
+  -- basify <;> omega
 
 
 

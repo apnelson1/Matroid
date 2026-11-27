@@ -1,8 +1,9 @@
 module
 
 public import Mathlib.LinearAlgebra.Vandermonde
-public import Matroid.ForMathlib.LinearAlgebra.LinearIndepOn
-public import Mathlib.RingTheory.FiniteType
+
+import Mathlib.RingTheory.FiniteType
+import Matroid.ForMathlib.LinearAlgebra.LinearIndepOn
 
 @[expose] public section
 

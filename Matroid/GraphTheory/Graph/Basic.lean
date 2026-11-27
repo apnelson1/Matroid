@@ -1,11 +1,12 @@
 module
 
-public import Mathlib.Combinatorics.Graph.Lattice
-public import Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Data.Set.Card.Arithmetic
+public import Mathlib.Combinatorics.Graph.Subgraph
+public import Mathlib.Data.Set.Card
 public import Matroid.ForMathlib.Partition.Set
-public import Matroid.ForMathlib.ENat
-public import Mathlib.Tactic.ENatToNat
+
+import Mathlib.Data.ENat.Lattice
+import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Basic Graph Theory

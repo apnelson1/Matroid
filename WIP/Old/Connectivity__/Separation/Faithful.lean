@@ -171,7 +171,7 @@ lemma faithful_iff_eConn_induce_eq {hNM : N ≤m M} (hConn : (P.induce hNM.subse
   suffices aux (N' M' : Matroid α) (C : Set α) (P' : M'.Separation) (hC : C ⊆ M'.E)
       (hm : N' ≤m M' ／ C) (hP' : P'.eConn < ⊤) (hPconn : P'.eConn ≤ (P'.contract C).eConn)
       (i : Bool) : M'.Skew (P' i) (C \ P' i)
-  · have hPtop : P.eConn < ⊤ := by enat_to_nat!
+  · have hPtop : P.eConn < ⊤ := by basify
     refine ⟨fun C hC hNC i ↦ ?_, fun D hD hND i ↦ ?_⟩
     · refine aux N M C P hC hNC hPtop ?_ i
       have hrw : (P.induce hNM.subset) = (P.contract C).induce hNC.subset :=

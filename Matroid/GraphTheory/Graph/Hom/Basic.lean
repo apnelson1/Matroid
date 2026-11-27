@@ -5,9 +5,10 @@ Authors: Jun Kwon
 -/
 module
 
-public import Mathlib.Data.Set.Card
 public import Mathlib.Combinatorics.Graph.Subgraph
-public import Matroid.ForMathlib.Tactic.IRw
+public import Mathlib.Data.Set.Card
+
+import Matroid.ForMathlib.Tactic.IRw
 
 /-!
 # Graph homomorphisms, embeddings and isomorphisms

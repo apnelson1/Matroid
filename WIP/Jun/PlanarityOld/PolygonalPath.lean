@@ -1,9 +1,9 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2 -- inefficient import
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.UniformSpace.Path
 public import Mathlib.Topology.Separation.Connected
-public import Mathlib.Geometry.Polygon.Basic -- inefficient import
+public import Mathlib.Geometry.Polygon.Basic
 public import Matroid.ForMathlib.List.Basic
 public import Matroid.GraphTheory.Graph.Planarity.Topology.Path
 

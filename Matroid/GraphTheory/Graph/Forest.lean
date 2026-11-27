@@ -1,11 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Distance
-public import Matroid.GraphTheory.Graph.Connected.Subgraph
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Matroid.ForMathlib.Topology.ENat
 public import Matroid.GraphTheory.Graph.Connected.Bond
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+public import Matroid.GraphTheory.Graph.Distance
 
+import all Matroid.GraphTheory.Graph.Connected.Subgraph
 
 @[expose] public section
 

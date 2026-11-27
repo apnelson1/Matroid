@@ -1,9 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Connected.Basic
+public import Mathlib.Tactic.NormNum.Basic
+public import Matroid.ForMathlib.Set
 public import Matroid.GraphTheory.Graph.Minor.Defs
+
+
 import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
 
 
 @[expose] public section

@@ -1,9 +1,15 @@
 module
 
-public import Matroid.ForMathlib.Other
-public import Matroid.Flat.LowRank
-public import Matroid.Flat.Hyperplane
 public import Matroid.Equiv
+public import Matroid.Flat.LowRank
+
+import Mathlib.Data.Set.Subset
+import Mathlib.Tactic.ENatToNat
+import Matroid.Flat.Hyperplane
+import Matroid.ForMathlib.Other
+import Matroid.ForMathlib.Partition.Rep
+import Matroid.ForMathlib.PreimageVal
+import Matroid.Minor.Order
 
 @[expose] public section
 

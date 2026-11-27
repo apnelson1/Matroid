@@ -1,6 +1,11 @@
 module
 
+public import Matroid.Connectivity.Separation.Minor
 public import Matroid.Connectivity.Separation.Tutte
+
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Matroid.Circuit
 
 @[expose] public section
 
@@ -729,7 +734,7 @@ lemma TutteConnected.of_isMinor {t : ℕ∞} (h : M.TutteConnected (k + t + 1)) 
 --     (he : ¬ (M.remove b {e}).TutteConnected (k + 1 + 1)) (hnt : 2 * k + 1 < M.E.encard) :
 --     ∃ (P : (M.remove b {e}).Separation), P.eConn = k ∧ P.IsTutteSeparation ∧
 --       ∀ j, e ∉ (M.bDual b).closure (P j) := by
---   have hconn : (M.remove b {e}).TutteConnected (k + 1) := h.removeElem (by enat_to_nat!; lia) b e
+--   have hconn : (M.remove b {e}).TutteConnected (k + 1) := h.removeElem (by basify; lia) b e
 --   obtain ⟨P, hPconn, hP⟩ := hconn.exists_of_not_tutteConnected_add_one he
 --   simp only [ne_eq, ENat.one_ne_top, not_false_eq_true, add_left_inj_of_ne_top] at hPconn
 --   refine ⟨P, hPconn, hP, fun j hcl ↦ ?_⟩

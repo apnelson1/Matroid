@@ -1,6 +1,9 @@
 module
 
-public import Matroid.Connectivity.Minor
+public import Matroid.Connectivity.Basic
+
+import Matroid.Connectivity.Minor
+import Matroid.ForMathlib.Topology.ENat
 
 @[expose] public section
 

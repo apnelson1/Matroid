@@ -5,9 +5,10 @@ Authors: Jun Kwon
 -/
 module
 
-public import Mathlib.Init
-public import Lean.Meta.Tactic.Simp
-public import Batteries.Logic
+public meta import Mathlib.Tactic.Linter.DocPrime
+public meta import Lean.Meta.Tactic.Simp.Types
+public meta import Mathlib.Tactic.TypeStar
+public meta import Mathlib.Tactic.Linter.Style
 
 /-!
 # Simproc for pulling `Eq.rec` / `▸` through function application spines

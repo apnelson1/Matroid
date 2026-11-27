@@ -1,10 +1,10 @@
 module
 
 public import Mathlib.Data.Set.Card
-public import Mathlib.Tactic.Linarith
-public import Matroid.ForMathlib.ENat
-public import Matroid.ForMathlib.Set
-public import Matroid.ForMathlib.Tactic.ENatToNat
+
+import Matroid.ForMathlib.ENat
+import Matroid.ForMathlib.Set
+import Matroid.ForMathlib.Tactic.ENatToNat
 
 @[expose] public section
 

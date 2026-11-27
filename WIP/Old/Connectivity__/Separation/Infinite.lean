@@ -113,12 +113,12 @@ lemma CyclicallyConnected.encard_le (h : M.CyclicallyConnected ⊤) :
     M.E.encard ≤ 2 * M.eRank + 1 := by
   by_contra! hlt
   obtain ⟨D, hDE, hD⟩ :=
-    exists_subset_encard_eq (k := M.eRank + 1) (s := M.E) (by enat_to_nat!; omega)
+    exists_subset_encard_eq (k := M.eRank + 1) (s := M.E) (by basify; omega)
   have hle' : M.eRank + 1 ≤ (M.E \ D).encard := by
     rw [← encard_sdiff_add_encard_of_subset hDE] at hlt
     eomega
   obtain ⟨D', hD'E, hD'⟩ := exists_subset_encard_eq hle'
-  have hrt : ¬ M.RankInfinite := by rw [← eRank_eq_top_iff]; enat_to_nat!
+  have hrt : ¬ M.RankInfinite := by rw [← eRank_eq_top_iff]; basify
   refine (h.inter_nonempty_of_dep_dep ?_ ?_).not_disjoint (disjoint_sdiff_right.mono_right hD'E)
   · rw [← not_indep_iff]
     exact fun hi ↦ hrt <| by simpa [hD] using hi.encard_le_eRank
@@ -153,7 +153,7 @@ lemma unifOn_tutteConnected_top_iff {E : Set α} {k : ℕ} (hkE : k ≤ E.encard
       sdiff_subset, tutteDegen_iff]
   intro X hX
   have hcard := encard_sdiff_add_encard_of_subset hX
-  enat_to_nat!; lia
+  basify; lia
 
 /-- For finite `r`, a rank-`r` uniform matroid is `k`-Tutte-connected if and only if either
 it has size `2r-1, 2r` or `2r+1`, or `k` is at most the rank and at most the corank. -/
@@ -218,7 +218,7 @@ lemma IsUniform.tutteConnected_iff [M.Tame] (h : M.IsUniform) :
     grw [← hle', ← P.union_eq, encard_union_le, ← h1.eRk_eq_encard, ← h2.eRk_eq_encard] at hr
     have hconn := M.eConn_add_eRank_eq (X := P true)
     rw [P.eConn_eq, P.compl_eq, Bool.not_true] at hconn
-    enat_to_nat! <;> omega
+    basify <;> omega
   rwa [← hC.eRk_add_one_eq, (h.spanning_of_dep hC.dep).eRk_eq, ENat.add_one_le_add_one_iff]
 
 /-- Every tame, infinitely Tutte-connected matroid is finite. -/
@@ -230,7 +230,7 @@ lemma TutteConnected.finite_of_tame [M.Tame] (hM : M.TutteConnected ⊤) : M.Fin
     exact ⟨(aux hM.dual (by infer_instance)).ground_finite⟩
   grw [finite_iff, ← encard_lt_top_iff, hM.cyclicallyConnected.encard_le]
   have := M.eRank_lt_top
-  enat_to_nat!
+  basify
 
 lemma tutteConnected_top_iff_of_tame [M.Tame] : M.TutteConnected ⊤ ↔
     M.IsUniform ∧ M.Finite ∧ M.E.encard ≤ 2 * M.eRank + 1 ∧ 2 * M.eRank ≤ M.E.encard + 1 := by
@@ -273,7 +273,7 @@ lemma SparsePaving.tutteConnected_of_eRank_gt_eRank_dual_ge (h : M.SparsePaving)
     simp only [cyclicallyConnected_dual_iff] at h''
     exact ⟨h'', h'⟩
   rw [← eRank_add_eRank_dual]
-  enat_to_nat!
+  basify
   omega
 
 lemma SparsePaving.tutteConnected_of_eRank_ge_eRank_dual_gt (h : M.SparsePaving)

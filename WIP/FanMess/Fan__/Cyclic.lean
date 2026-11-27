@@ -475,7 +475,7 @@ lemma IsCyclicFan.eRk_eq (hF : M.IsCyclicFan F b) : 2 * M.eRk {e | e ∈ F} = F.
   simp only [hF.even, Bool.toNat_false, Nat.cast_zero, add_zero] at h1 h2
   have heq := M.eRk_add_eRk_dual_eq _ hF.isFan.subset_ground
   rw [hF.eConn_eq, zero_add, hF.isFan.nodup.encard_toSet_eq] at heq
-  enat_to_nat!; lia
+  basify; lia
 
 lemma IsCyclicFan.two_mul_div2 (hF : M.IsCyclicFan F b) : 2 * F.length.div2 = F.length := by
   nth_rw 1 [eq_comm, ← bodd_add_div2 F.length, hF.even, Bool.toNat_false, zero_add]
@@ -502,7 +502,7 @@ lemma IsFan.isCyclicFan_of_tutteConnected_three_of_mem_closure (h : M.IsFan F b 
   rw [show (3 : ℕ∞) = 2 + 1 from rfl] at hM
   have hle := h.eConn_le_one_of_mem_closure hcl
   have hne : M.Nonempty := ⟨F[0], h.subset_ground (by simp)⟩
-  obtain h0 | hconn : M.eConn {e | e ∈ F} = 0 ∨ M.eConn {e | e ∈ F} = 1 := by enat_to_nat! <;> lia
+  obtain h0 | hconn : M.eConn {e | e ∈ F} = 0 ∨ M.eConn {e | e ∈ F} = 1 := by basify <;> lia
   · exact (hM.connected (by simp)).eq_ground_of_eConn_eq_zero h0 ⟨F[0], by simp⟩ h.subset_ground
   obtain h1 | h1 := hM.encard_eq_or_encard_compl_eq (by grw [hle, one_add_one_eq_two])
     h.subset_ground

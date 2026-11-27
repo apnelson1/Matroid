@@ -1,7 +1,8 @@
 module
 
 public import Matroid.Axioms.Closure
-public import Matroid.Flat.Basic
+
+import Matroid.Flat.Basic
 
 @[expose] public section
 

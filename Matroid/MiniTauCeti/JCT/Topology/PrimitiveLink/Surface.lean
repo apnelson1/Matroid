@@ -1,8 +1,16 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Planar
-public import Matroid.ForMathlib.Topology.RegularOpen
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Matroid.MiniTauCeti.JCT.Topology.CrossesOnce
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import Matroid.ForMathlib.Topology.RegularOpen
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Neighborhood
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Planar
 
 /-! # Edge interiors and crossings in topological surfaces -/
 

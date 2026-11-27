@@ -1,6 +1,7 @@
 module
 
 public import Matroid.GraphTheory.Graph.Bipartite
+public import Matroid.GraphTheory.Graph.Connected.Minor
 
 @[expose] public section
 
@@ -185,11 +186,11 @@ lemma directSum_deleteVerts (G₁ : Graph α₁ β₁) (G₂ : Graph α₂ β₂
 
 lemma directSum_deleteVerts_left (G₁ : Graph α₁ β₁) (G₂ : Graph α₂ β₂) (X : Set α₁) :
     (G₁.directSum G₂) - (.inl '' X) = (G₁ - X).directSum G₂ := by
-  simp [directSum_deleteVerts]
+  simp [directSum_deleteVerts, Sum.inl_injective]
 
 lemma directSum_deleteVerts_right (G₁ : Graph α₁ β₁) (G₂ : Graph α₂ β₂) (X : Set α₂) :
     (G₁.directSum G₂) - (.inr '' X) = G₁.directSum (G₂ - X) := by
-  simp [directSum_deleteVerts]
+  simp [directSum_deleteVerts, Sum.inr_injective]
 
 lemma directSum_map_swap (G₁ : Graph α₁ β₁) (G₂ : Graph α₂ β₂) :
     ((G₁.directSum G₂).map Sum.swap).edgeMap Sum.swap (by simp +contextual) = G₂.directSum G₁ :=

@@ -1,8 +1,9 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.StraightLine
 public import Matroid.GraphTheory.GraphTopology.Restriction
-public import Matroid.GraphTheory.GraphTopology.SegmentFigure
+public import Matroid.GraphTheory.GraphTopology.StraightLine
+
+import Matroid.GraphTheory.GraphTopology.SegmentFigure
 
 /-! # Geometry of whole-edge restrictions
 

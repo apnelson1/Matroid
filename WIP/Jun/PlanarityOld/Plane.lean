@@ -1,9 +1,8 @@
 module
 
-public import Mathlib.Geometry.Polygon.Basic -- inefficient import
-public import Mathlib.Analysis.InnerProductSpace.l2Space -- inefficient import
-public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine -- inefficient import
-public import Mathlib.Geometry.Convex.Cone.Basic -- inefficient import
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 
 open Set RealInnerProductSpace Metric Topology
 

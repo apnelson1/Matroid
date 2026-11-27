@@ -1,13 +1,13 @@
 module
 
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Logic.Function.CompTypeclasses
+public import Matroid.Extension.ProjectBy
 
-public import Matroid.Extension.Minor
-public import Matroid.ForMathlib.Matroid.Map
-public import Matroid.Order.Quotient
-public import Matroid.Rank.Cardinal
-public import Matroid.ForMathlib.Data.Set.Sum
+import Mathlib.Logic.Function.CompTypeclasses
+import Matroid.ForMathlib.Data.Set.Sum
+import Matroid.ForMathlib.Function
+import Matroid.ForMathlib.Logic_Embedding_Set
+import Matroid.Minor.Order
+import Matroid.Rank.Cardinal
 
 @[expose] public section
 

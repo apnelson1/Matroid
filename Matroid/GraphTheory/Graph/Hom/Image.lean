@@ -1,7 +1,9 @@
 module
 
 public import Matroid.GraphTheory.Graph.Hom.Basic
-public import Matroid.GraphTheory.Graph.Subgraph.Delete
+public import Matroid.GraphTheory.Graph.Subgraph.Defs
+
+import Mathlib.Data.Set.Subset
 
 /-!
 # Images and surjective graph homomorphisms

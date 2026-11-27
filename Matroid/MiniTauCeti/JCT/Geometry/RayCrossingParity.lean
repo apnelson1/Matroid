@@ -1,11 +1,9 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.RayCrossing
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Matroid.MiniTauCeti.JCT.Geometry.RayCrossing
+
+import Matroid.MiniTauCeti.JCT.Analysis.InnerProductSpace.TwoDim
 
 /-!
 # Parity of ray crossings

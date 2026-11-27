@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Combinatorics.Matroid.Closure
 public import Mathlib.Combinatorics.Matroid.Sum
-public import Matroid.ForMathlib.Matroid.Map
-public import Matroid.ForMathlib.Set
+
+import Matroid.ForMathlib.Matroid.Map
+import Matroid.ForMathlib.Set
 
 @[expose] public section
 

@@ -1,10 +1,12 @@
 module
 
-public import Mathlib.Order.Int.ConditionallyCompleteOrder
-public import Mathlib.Order.Interval.Set.Fin
-public import Matroid.ForMathlib.Parity
+public import Mathlib.Algebra.Order.Ring.Nat
+public import Mathlib.Data.List.Rotate
+public import Mathlib.Data.Nat.Bits
 public import Mathlib.Order.Circular.ZMod
-public import Mathlib.Logic.Equiv.Fin.Basic
+
+import Mathlib.Order.Interval.Set.Fin
+import Matroid.ForMathlib.Parity
 
 @[expose] public section
 

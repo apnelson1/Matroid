@@ -5,8 +5,9 @@ Authors: Jun Kwon
 -/
 module
 
-public import Matroid.ForMathlib.Tactic.IRw
 public import Mathlib.SetTheory.Cardinal.Defs
+
+import Matroid.ForMathlib.Tactic.IRw
 
 /-!
 # Ordinary equivalences as an `irw` transport system

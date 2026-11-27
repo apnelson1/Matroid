@@ -1,6 +1,9 @@
 module
 
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Order.BourbakiWitt
+public import Mathlib.Topology.MetricSpace.Defs
+
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Separating points and compact sets from closed sets

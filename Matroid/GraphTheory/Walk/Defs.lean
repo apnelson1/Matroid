@@ -5,9 +5,13 @@ Authors: Jun Kwon
 -/
 module
 
-public import Mathlib.Data.Set.Card
-public import Matroid.GraphTheory.HypergraphLike.Subgraph
+public import Mathlib.Data.Multiset.AddSub
 public import Matroid.GraphTheory.HypergraphLike.Hierarchy.Directed
+
+import Mathlib.Algebra.GroupWithZero.Nat
+import Mathlib.Algebra.NeZero
+import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+import Mathlib.Algebra.Order.SuccPred
 
 /-!
 # Walks in a graph

@@ -1,7 +1,6 @@
 module
 
 public import Matroid.GraphTheory.Graph.WList.Defs
-public import Matroid.ForMathlib.List.Basic
 
 /-!
 Walk lists: concatenation, reversal, maps, and sublist relations.

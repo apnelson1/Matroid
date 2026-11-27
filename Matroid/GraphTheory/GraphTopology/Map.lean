@@ -1,7 +1,9 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.Basic
 public import Matroid.ForMathlib.Topology.IsEmbeddingOn
+public import Matroid.GraphTheory.GraphTopology.Defs
+
+import Matroid.GraphTheory.GraphTopology.Basic
 
 /-! # Embedding transport of graph-like spaces
 

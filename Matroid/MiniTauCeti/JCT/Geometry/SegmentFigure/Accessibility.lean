@@ -1,7 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
-public import Matroid.MiniTauCeti.JCT.Topology.OnePoint
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Mathlib.Analysis.Normed.Module.Convex
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
 
 /-! # Straight access to complementary components of segment figures -/
 

@@ -1,14 +1,15 @@
 module
 
-public import Matroid.Rank.Skew
-import Mathlib.Tactic.TautoSet
+public import Mathlib.Combinatorics.Matroid.Minor.Order
+
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Matroid.ForMathlib.ENat
+import Matroid.Minor.Order
 
 @[expose] public section
 
 variable {α ι : Type*} {M : Matroid α} {A B C X Y I J : Set α} {e f : α} {k : ℕ∞}
   {μ : Matroid α → Set α → ℕ∞}
-
--- set_option linter.style.longLine false
 
 open Set Function
 
@@ -73,8 +74,7 @@ lemma StronglyPreservable.exists_finite_counterexample_of_lt_sum' {ι : Type*} [
     have hNM : N ≤ M := contract_delete_isMinor ..
     have hNE : N.E = U ∪ V := by
       rw [hN_def, delete_ground, contract_ground]
-      have := hB.subset_ground
-      tauto_set
+      grind
     refine ⟨N, hNM, ?_, ?_⟩
     · grw [finite_iff, hNE, finite_union, ← encard_lt_top_iff, ← encard_lt_top_iff, hUcard, hVcard]
       simpa using h_lt.trans_le le_top
@@ -98,7 +98,7 @@ lemma StronglyPreservable.exists_finite_counterexample_of_lt_sum' {ι : Type*} [
   have hNM : N ≤m M := contract_delete_isMinor ..
   refine ⟨N, hNM, ⟨(hPfin.union hQfin).subset ?_⟩, ?_⟩
   · rw [hN, delete_ground, contract_ground]
-    tauto_set
+    grind
   grw [hg hNM]
   refine h_lt.trans_le <| Finset.sum_le_sum fun i _ ↦ hVY _ _ sdiff_subset _ sdiff_subset ?_ ?_ <;>
   exact disjoint_sdiff_left.mono_right <| subset_iUnion ..

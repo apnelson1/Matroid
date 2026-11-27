@@ -1,6 +1,11 @@
 module
 
+public import Mathlib.Data.ENat.Lattice
 public import Matroid.GraphTheory.Graph.Degree.Basic
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Matroid.ForMathlib.Tactic.ENatToNat
+import Matroid.ForMathlib.Topology.ENat
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Matroid.GraphTheory.Graph.WList.Basic
 
+import Matroid.ForMathlib.List.Basic
+
 /-!
 Cutting, removing, and decomposing walk lists.
 -/

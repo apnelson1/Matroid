@@ -1,6 +1,5 @@
 module
 
-public import Matroid.ForMathlib.Function
 public import Matroid.GraphTheory.Graph.Hom.Image
 
 /-!

@@ -92,7 +92,7 @@ lemma IsFan.exists_extend_of_not_tutteConnected_remove (h : M.IsFan F b c) (h5 :
   obtain hl | hr := hM.encard_eq_or_encard_compl_eq (k := 2) (by grw [h1, one_add_one_eq_two])
     h.subset_ground
   · rw [h.nodup.encard_toSet_eq] at hl
-    enat_to_nat! <;> lia
+    basify <;> lia
   obtain ⟨x, hxF, hE⟩ : ∃ a, a ∉ F ∧ M.E = insert a {e | e ∈ F} := by
     obtain h0 | ⟨a, h1⟩ := encard_le_one_iff_eq.1 (hr.trans_le h1)
     · exact False.elim <| hssu.ne <| (sdiff_eq_empty.1 h0).antisymm' h.subset_ground
@@ -113,6 +113,6 @@ lemma IsFan.exists_extend_of_not_tutteConnected_remove (h : M.IsFan F b c) (h5 :
     (((h.tail (by lia)).tail (by grind)).bDual b).eRk_le (by grind), ← eRk_le_eRank _ {e | e ∈ F},
     (show M.IsFan F b b by simpa using h).eRk_eq]
   · suffices (F.length : ℕ∞) - 1 - 1 < F.length by simpa
-    enat_to_nat! <;> lia
+    basify <;> lia
   rw [parallel_iff_eq]
   grind [h.nodup.getElem_inj_iff]

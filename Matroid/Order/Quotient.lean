@@ -1,6 +1,10 @@
 module
 
+public import Matroid.Flat.Lattice
 public import Matroid.Order.Weak
+
+import Matroid.Flat.Hyperplane
+import Matroid.ForMathlib.Matroid.Circuit
 -- import Matroid.Constructions.Truncate
 
 @[expose] public section

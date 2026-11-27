@@ -1,10 +1,10 @@
 module
 
-public import Mathlib.Data.ENat.Pow
-public import Mathlib.RingTheory.Binomial
-public import Mathlib.Data.Set.PowersetCard
 public import Mathlib.Data.Set.Card
-public import Matroid.ForMathlib.ENat
+
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Data.Nat.Cast.Order.Ring
+import Matroid.ForMathlib.ENat
 
 @[expose] public section
 

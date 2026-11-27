@@ -1,7 +1,12 @@
 module
 
-public import Matroid.Connectivity.Nat
-public import Matroid.Order.Quotient
+public import Matroid.Connectivity.ConnSystem.Matroid
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Matroid.Connectivity.Nat
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Function
+import Matroid.ForMathlib.Topology.ENat
 
 @[expose] public section
 

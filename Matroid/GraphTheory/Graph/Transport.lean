@@ -5,6 +5,7 @@ Authors: Jun Kwon
 -/
 module
 
+public import Matroid.ForMathlib.Tactic.IRw
 public import Matroid.GraphTheory.Graph.Hom.Basic
 
 /-!

@@ -1,7 +1,8 @@
 module
 
 public import Matroid.GraphTheory.Graph.Connected.Defs
-public import Matroid.ForMathlib.ENat
+
+import Matroid.ForMathlib.ENat
 
 @[expose] public section
 

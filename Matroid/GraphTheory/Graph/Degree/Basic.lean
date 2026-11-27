@@ -1,11 +1,17 @@
 module
 
-public import Matroid.GraphTheory.Graph.Finite
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-public import Matroid.ForMathlib.Topology.ENat
-public import Matroid.ForMathlib.Tactic.ENatToNat
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import Mathlib.Topology.Instances.ENat
+public import Matroid.GraphTheory.Graph.Finite
+
+import Mathlib.Algebra.BigOperators.WithTop
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Order.T5
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.ENat
+import Matroid.ForMathlib.Tactic.ENatToNat
+import Matroid.ForMathlib.Topology.ENat
 
 
 @[expose] public section

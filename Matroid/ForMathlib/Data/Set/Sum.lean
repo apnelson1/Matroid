@@ -1,7 +1,9 @@
 module
 
-public import Mathlib.Data.Set.Image
-public import Mathlib.Data.Sum.Basic
+public import Mathlib.Data.Set.Operations
+
+import Mathlib.Data.Set.Image
+import Mathlib.Data.Sum.Basic
 
 @[expose] public section
 

@@ -1,9 +1,12 @@
 module
 
-public import Matroid.ForMathlib.Other
 public import Matroid.Minor.Rank
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Cases
+
+import Mathlib.Algebra.Order.Ring.Int
+import Mathlib.Tactic.Cases
+import Mathlib.Tactic.Linarith.Frontend
+import Matroid.ForMathlib.ENat
+import Matroid.ForMathlib.Set
 
 @[expose] public section
 

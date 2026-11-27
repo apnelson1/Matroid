@@ -1,7 +1,10 @@
 module
 
 public import Matroid.Flat.Basic
-public import Matroid.ForMathlib.Partition.Rep
+public import Matroid.ForMathlib.Partition.Set
+
+import Matroid.ForMathlib.ENat
+import Matroid.ForMathlib.Partition.Rep
 
 @[expose] public section
 

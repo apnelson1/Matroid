@@ -1,6 +1,6 @@
 module
 
-public import Matroid.Rank.ENat
+public import Mathlib.Combinatorics.Matroid.Rank.ENat
 
 @[expose] public section
 

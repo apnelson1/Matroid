@@ -1,6 +1,10 @@
 module
 
-public import Matroid.Connectivity.Separation.Minor
+public import Matroid.Connectivity.Separation.Basic
+
+import Matroid.Connectivity.Minor
+import Matroid.Connectivity.Separation.Minor
+import Matroid.Rank.Skew
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
+import Mathlib.Analysis.Convex.Hull
+
 /-! # Refining and partitioning segment families at marked points
 
 Closed marked parameter sets give segment coverage by consecutive marked points.

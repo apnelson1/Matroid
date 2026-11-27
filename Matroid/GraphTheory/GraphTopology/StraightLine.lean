@@ -1,7 +1,10 @@
 module
 
 public import Matroid.GraphTheory.GraphTopology.Polygonal
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Mathlib.Analysis.Convex.Topology
+import Matroid.GraphTheory.GraphTopology.Basic
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
 /-! # Straight-line graph-like spaces
 

@@ -1,8 +1,12 @@
 module
 
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
-public import Matroid.ForMathlib.Topology.MetricSpace
+
+import Mathlib.Analysis.Normed.Module.Convex
+import Matroid.ForMathlib.Topology.MetricSpace
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
 /-!
 # Metric stars in segment figures

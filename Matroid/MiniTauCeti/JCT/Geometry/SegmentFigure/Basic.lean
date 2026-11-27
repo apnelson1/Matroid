@@ -1,6 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Basic.Real.Basic
+
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 
 /-!
 # Segment figures

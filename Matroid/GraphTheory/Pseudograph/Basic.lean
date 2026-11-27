@@ -5,9 +5,8 @@ Authors: Jun Kwon
 -/
 module
 
-public import Matroid.GraphTheory.IncidenceHypergraph.Basic
 public import Matroid.GraphTheory.HypergraphLike.Hierarchy.GraphLike
-public import Matroid.GraphTheory.HypergraphLike.Hierarchy.Directed
+public import Matroid.GraphTheory.IncidenceHypergraph.Basic
 
 /-!
 # Incidence graphs

@@ -1,9 +1,13 @@
 module
 
+public import Matroid.MiniTauCeti.JCT.Topology.CrossesOnce
 public import Matroid.MiniTauCeti.JCT.Topology.JordanCurve
-public import Matroid.MiniTauCeti.JCT.Topology.Janiszewski
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Neighborhood
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
+
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.Janiszewski
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Neighborhood
 
 /-!
 # Local sides of a Jordan circuit

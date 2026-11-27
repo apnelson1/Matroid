@@ -1,6 +1,6 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.Basic
+public import Matroid.GraphTheory.GraphTopology.Defs
 
 /-! # Recognizing geometric edges
 

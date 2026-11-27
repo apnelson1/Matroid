@@ -1,8 +1,12 @@
 module
 
-public import Matroid.Connectivity.Separation.Tutte
-public import Matroid.ForMathlib.List.Basic
-public import Matroid.ForMathlib.Parity
+public import Matroid.Triangle
+
+import Matroid.Connectivity.Skew
+import Matroid.ForMathlib.Bool
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
 
 @[expose] public section
 attribute [-grind] Disjoint.mono_left List.Nodup.getElem_inj List.eq_or_mem_of_mem_cons
@@ -473,7 +477,7 @@ lemma IsFan.eRk_le (h : M.IsFan F b c) :
     obtain rfl | rfl := b
     · grw [eRk_insert_le_add_one, mul_add, ih, Bool.toNat_false, Bool.not_false, Bool.toNat_true]
       simp only [Nat.cast_zero, add_zero, mul_one, Nat.cast_one]
-      enat_to_nat! <;> lia
+      basify <;> lia
     match F with
     | [] =>
       grw [eRk_le_encard]

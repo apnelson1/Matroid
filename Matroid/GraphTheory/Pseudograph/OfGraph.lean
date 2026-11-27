@@ -1,6 +1,7 @@
 module
 
-public import Matroid.GraphTheory.Pseudograph.Hom
+public import Matroid.GraphTheory.Graph.Hom.Basic
+public import Matroid.GraphTheory.HypergraphLike.Graph.Hom
 public import Matroid.GraphTheory.Pseudograph.Quotient
 
 /-!

@@ -6,7 +6,8 @@ Authors: Jun Kwon
 module
 
 public import Matroid.GraphTheory.HypergraphLike.Degree
-public import Mathlib.Data.Set.Finite.Lattice
+
+import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # Hypergraph-like structures with two incidences per edge

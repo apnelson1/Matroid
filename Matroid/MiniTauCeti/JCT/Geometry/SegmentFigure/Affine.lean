@@ -1,9 +1,11 @@
 module
 
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
-public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-public import Mathlib.Algebra.Module.Submodule.Union
-public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
+
+import Mathlib.Algebra.Module.Submodule.Union
+import Mathlib.Order.Interval.Set.Infinite
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 
 /-!
 # Affine sections and changes of ambient space

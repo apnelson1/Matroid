@@ -1,9 +1,5 @@
 import Matroid.GraphTheory.HypergraphLike.Basic
 import Matroid.GraphTheory.GraphTopology.Defs
-import Mathlib.Algebra.Group.Defs
-import Mathlib.Combinatorics.Quiver.Basic
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Order.Cover
 import Mathlib.GroupTheory.Generators
 
 open Set Function

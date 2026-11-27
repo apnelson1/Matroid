@@ -1,9 +1,9 @@
 module
 
-public import Matroid.GraphTheory.Graph.Walk.Path
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Data.ENat.Lattice
 public import Matroid.GraphTheory.Graph.Map
+
+import Matroid.GraphTheory.Graph.Subgraph.Delete
 
 
 @[expose] public section

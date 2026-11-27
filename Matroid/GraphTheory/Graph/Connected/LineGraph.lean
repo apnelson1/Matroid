@@ -1,6 +1,9 @@
 module
 
-public import Matroid.GraphTheory.Graph.Connected.MixedLineGraph
+public import Matroid.GraphTheory.Graph.Connected.Set.Defs
+public import Matroid.GraphTheory.Graph.Finite
+
+import Matroid.GraphTheory.Graph.Connected.MixedLineGraph
 
 @[expose] public section
 

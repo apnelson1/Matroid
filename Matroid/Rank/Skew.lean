@@ -1,8 +1,11 @@
 module
 
-public import Matroid.Rank.Nullity
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import Mathlib.Topology.Instances.ENat
 public import Matroid.Connectivity.Skew
-public import Matroid.ForMathlib.Topology.ENat
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Matroid.ForMathlib.Topology.ENat
 
 @[expose] public section
 

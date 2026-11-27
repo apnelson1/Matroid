@@ -3,7 +3,7 @@ module
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Basic
 public import Matroid.ForMathlib.List.Basic
 public import Mathlib.Topology.UniformSpace.Path
-public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.Module.Convex -- inefficient import
 
 /-!
 # Approximating paths by polygonal paths

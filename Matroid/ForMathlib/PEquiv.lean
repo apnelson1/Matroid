@@ -6,7 +6,8 @@ Authors: Jun Kwon
 module
 
 public import Mathlib.Basic.PEquiv
-public import Mathlib.Data.Set.Card
+public import Mathlib.Logic.Equiv.Set
+public import Mathlib.Logic.Embedding.Basic
 
 /-!
 # Partial equivalences from embeddings

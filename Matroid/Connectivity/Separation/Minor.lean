@@ -1,7 +1,8 @@
 module
 
 public import Matroid.Connectivity.Separation.Basic
-public import Matroid.Bool
+
+import Matroid.Connectivity.Minor
 
 @[expose] public section
 

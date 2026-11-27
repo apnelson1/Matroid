@@ -1,7 +1,14 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.ThetaRegions
-public import Matroid.MiniTauCeti.JCT.Topology.OnePoint
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Matroid.MiniTauCeti.JCT.Geometry.ThetaRegions
+import Matroid.MiniTauCeti.JCT.Topology.OnePoint
 
 /-!
 # The polygonal theta-curve theorem

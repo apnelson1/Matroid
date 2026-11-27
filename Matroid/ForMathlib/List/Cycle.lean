@@ -1,11 +1,8 @@
 module
 
 public import Mathlib.Data.List.Cycle
-public import Mathlib.Data.List.Fold
-public import Mathlib.Data.List.SplitBy
-public import Matroid.ForMathlib.List.SplitBy
-public import Mathlib.Data.PNat.Defs
-public import Mathlib.Tactic.Simproc.VecPerm
+
+import Mathlib.Data.List.Fold
 
 @[expose] public section
 

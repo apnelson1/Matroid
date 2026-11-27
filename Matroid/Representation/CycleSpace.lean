@@ -1,10 +1,10 @@
 module
 
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.LinearAlgebra.Projectivization.Basic -- inefficient import
-public import Matroid.Representation.Minor
-public import Matroid.ForMathlib.Data.Finsupp.ZModTwo
-public import Matroid.ForMathlib.LinearAlgebra.Finsupp
+public import Matroid.Representation.StandardRep
+
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Matroid.ForMathlib.Data.Finsupp.ZModTwo
 
 @[expose] public section
 

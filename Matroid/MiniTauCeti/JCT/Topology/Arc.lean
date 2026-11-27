@@ -1,7 +1,8 @@
 module
 
-public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.AddCircle.Defs
 public import Matroid.MiniTauCeti.JCT.Topology.Path
+
 
 @[expose] public section
 

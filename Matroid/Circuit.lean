@@ -1,13 +1,14 @@
 module
 
-public import Matroid.ForMathlib.Card
 public import Mathlib.Combinatorics.Matroid.Rank.ENat
-public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.Sum
-public import Matroid.ForMathlib.Set
+public import Mathlib.Combinatorics.Matroid.Sum
 public import Matroid.Invariant
-public import Batteries.CodeAction.Basic
-public import Batteries.CodeAction.Misc
+
+import Mathlib.Data.Set.Subset
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Set
+import Matroid.Sum
 
 
 @[expose] public section

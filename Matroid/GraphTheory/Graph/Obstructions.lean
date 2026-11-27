@@ -1,8 +1,8 @@
 module
 
 public import Matroid.GraphTheory.Graph.TopologicalMinor
-public import Matroid.GraphTheory.Graph.Walk.Cycle
-public import Mathlib.Logic.Equiv.Fin.Basic
+
+import Mathlib.Logic.Equiv.Fin.Basic
 
 @[expose] public section
 

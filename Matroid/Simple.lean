@@ -1,10 +1,13 @@
 module
 
-public import Matroid.Parallel.Basic
+public import Matroid.ForMathlib.ENat
+public import Matroid.ForMathlib.Partition.Rep
+public import Matroid.ForMathlib.PreimageVal
+public meta import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Basify
 public import Matroid.Minor.Iso
-public import Matroid.ForMathlib.Card
-public import Matroid.Closure
-public import Matroid.ForMathlib.Tactic.ENatToNat
+public import Matroid.Parallel.Basic
+
 
 @[expose] public section
 

@@ -5,8 +5,10 @@ Authors: Jun Kwon
 -/
 module
 
+public import Mathlib.Data.Set.Card
 public import Matroid.GraphTheory.HypergraphLike.Finite
-public import Mathlib.Data.Set.Card.Arithmetic
+
+import Mathlib.Data.Set.Card.Arithmetic
 
 /-!
 # Degree and order of hypergraph-like structures

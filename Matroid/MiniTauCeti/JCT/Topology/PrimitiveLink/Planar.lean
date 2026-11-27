@@ -1,7 +1,13 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.LocalJordan
-public import Matroid.MiniTauCeti.JCT.Topology.JordanLocalSides
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Matroid.MiniTauCeti.JCT.Topology.Crossing
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Matroid.MiniTauCeti.JCT.Geometry.LocalJordan
+import Matroid.MiniTauCeti.JCT.Topology.JordanLocalSides
 
 /-!
 # Local sides and crossing symmetry of planar primitive links

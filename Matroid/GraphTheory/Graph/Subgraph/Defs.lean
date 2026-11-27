@@ -1,10 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Constructions.Basic
-public import Matroid.ForMathlib.Set
 public import Matroid.ForMathlib.Function
+public import Matroid.GraphTheory.Graph.Constructions.Basic
+public import Matroid.GraphTheory.Graph.Subgraph.Basic
+
+
 import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
 
 @[expose] public section
 

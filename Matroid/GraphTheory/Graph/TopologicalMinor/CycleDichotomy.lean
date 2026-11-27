@@ -1,7 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Degree.Max
-public import Matroid.GraphTheory.Graph.TopologicalMinor.Obstructions
+public import Matroid.GraphTheory.Graph.Forest
+public import Matroid.GraphTheory.Graph.TopologicalMinor
+
+import Matroid.ForMathlib.List.Basic
+import Matroid.GraphTheory.Graph.Degree.Max
+import Matroid.GraphTheory.Graph.TopologicalMinor.Obstructions
 
 /-!
 # The combinatorial K₃,₃ / K₅ dichotomy around a cycle

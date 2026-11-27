@@ -1,7 +1,10 @@
 module
 
-public import Matroid.Extension.ProjectBy
 public import Matroid.Extension.Guts
+
+import Matroid.Connectivity.ConnSystem.Matroid
+import Matroid.Extension.Minor
+import Matroid.ForMathlib.Matroid.Basic
 
 @[expose] public section
 

@@ -1,10 +1,14 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Separation
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Parametrization
+public import Mathlib.Analysis.Complex.Circle
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
-public import Mathlib.Topology.DenseEmbedding
-public import Matroid.MiniTauCeti.JCT.Topology.CutPointInterval
+
+import Matroid.MiniTauCeti.JCT.Topology.Circle
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Parametrization
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Separation
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.CutPointInterval
 
 /-!
 # Ordinary parametrizations of compact separable circuits

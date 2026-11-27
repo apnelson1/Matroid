@@ -1,11 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Subgraph.Union
-public import Matroid.GraphTheory.Graph.Walk.Cycle
 public import Matroid.ForMathlib.Partition.Rep
 public import Matroid.GraphTheory.Graph.Map
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+
+import Matroid.GraphTheory.Graph.Subgraph.Delete
+import Matroid.GraphTheory.Graph.Subgraph.Union
+import Mathlib.Tactic.Basify
 
 
 @[expose] public section
@@ -673,3 +673,55 @@ lemma edgeMap_simple_iff_of_injOn {φ : β → β'} {hφ} (hφ' : InjOn φ E(G))
   refine fun hl ↦ ⟨fun h e f x y he hf ↦ hφ' he.edge_mem hf.edge_mem <| h e rfl he f rfl hf, ?_⟩
   rintro h _ _ x y e rfl he f rfl hf
   rw [h he hf]
+
+end Map
+
+section Walk
+
+variable {p q : WList α β}
+
+lemma IsWalk.eq_of_vertex_eq [G.Simple] (hp : G.IsWalk p) (hq : G.IsWalk q)
+    (heq : p.vertex = q.vertex) : p = q := by
+  induction q generalizing p with
+  | nil x => cases p <;> simp_all
+  | cons x e w IH =>
+    induction p with | nil u => simp_all | cons u e w ih =>
+    simp_all only [cons_isWalk_iff, and_self, cons_vertex, List.cons.injEq, cons.injEq, and_true,
+      true_and, forall_const, List.ne_cons_self, IsEmpty.forall_iff]
+    exact hp.unique_edge hq.1
+
+lemma IsWalk.vertexAttach_inj [G.Simple] (hp : G.IsWalk p) (hq : G.IsWalk q)
+    (heq : hp.vertexAttach = hq.vertexAttach) : p = q := by
+  apply congr_arg (List.map Subtype.val) at heq
+  replace heq : p.vertex = q.vertex := by
+    simpa [vertexAttach, p.vertex.unattach_attachWith, q.vertex.unattach_attachWith] using heq
+  exact hp.eq_of_vertex_eq hq heq
+
+lemma IsPath.vertexAttach_nodup (hp : G.IsPath p) : hp.isWalk.vertexAttach.Nodup :=
+  List.nodup_attachWith .. |>.mpr hp.nodup
+
+lemma IsTrail.edgeAttach_nodup (hp : G.IsTrail p) : hp.isWalk.edgeAttach.Nodup :=
+  List.nodup_attachWith .. |>.mpr hp.edge_nodup
+
+lemma IsTrail.length_le_encard (hp : G.IsTrail p) : p.length ≤ E(G).encard := by
+  obtain eqTop | neTop := em $ E(G).encard = ⊤
+  · simp_all
+  simp only [encard_eq_top_iff, not_infinite] at neTop
+  have : Fintype E(G) := neTop.fintype
+  rw [← hp.isWalk.edgeAttach_length, ← Set.coe_fintypeCard]
+  basify
+  exact hp.edgeAttach_nodup.length_le_card
+
+lemma IsTrail.edge_encard_eq_length (hp : G.IsTrail p) : E(p).encard = p.length := by
+  classical
+  rw [← p.length_edge, ← p.edgeSet_finite.cast_ncard_eq]
+  basify
+  change {e | e ∈ p.edge}.ncard = p.edge.length
+  rw [← p.edge.toFinset_card_of_nodup hp.edge_nodup, ←p.edge.coe_toFinset, ncard_coe_finset]
+
+lemma IsTrail.edge_ncard_eq_length (hp : G.IsTrail p) : E(p).ncard = p.length := by
+  have := hp.edge_encard_eq_length
+  rw [← p.edgeSet_finite.cast_ncard_eq] at this
+  norm_cast at this
+
+end Walk

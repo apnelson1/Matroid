@@ -1,10 +1,11 @@
 module
 
-public import Matroid.Representation.Uniform
-public import Matroid.Representation.FundamentalMatrix
-public import Matroid.Representation.CycleSpace
+public import Mathlib.Algebra.Field.ZMod
 public import Matroid.Binary.Crossing
-public import Matroid.Order.Quotient
+public import Matroid.Representation.FundamentalMatrix
+
+import Matroid.Representation.CycleSpace
+import Matroid.Representation.Uniform
 
 @[expose] public section
 

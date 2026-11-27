@@ -1,8 +1,10 @@
 module
 
 public import Matroid.GraphTheory.Graph.Immersion.Embedding
-public import Matroid.GraphTheory.Graph.Immersion.Composition
-public import Matroid.GraphTheory.Graph.Immersion.TopologicalMinor
+public import Matroid.GraphTheory.Graph.Subdivision
+
+import Matroid.GraphTheory.Graph.Immersion.Composition
+import Matroid.GraphTheory.Graph.Immersion.TopologicalMinor
 
 /-!
 # Immersion relations

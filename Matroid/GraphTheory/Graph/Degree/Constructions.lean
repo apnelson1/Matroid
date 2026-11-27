@@ -2,6 +2,8 @@ module
 
 public import Matroid.GraphTheory.Graph.Degree.Defs
 
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+
 @[expose] public section
 
 variable {α β : Type*} {x y z a b u v w : α} {e f : β} {G H : Graph α β} {P C : WList α β}

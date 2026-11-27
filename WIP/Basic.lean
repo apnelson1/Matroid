@@ -1,9 +1,9 @@
 module
 
-public import Mathlib.Data.Set.Defs
-public import Mathlib.Logic.Equiv.Basic
-public import Mathlib.Combinatorics.Matroid.Minor.Order
-public import Mathlib.Combinatorics.Matroid.Map
+public import Mathlib.Data.Set.Defs -- inefficient import
+public import Mathlib.Logic.Equiv.Basic -- inefficient import
+public import Mathlib.Combinatorics.Matroid.Minor.Order -- inefficient import
+public import Mathlib.Combinatorics.Matroid.Map -- inefficient import
 public import Matroid.ForMathlib.Set
 public import Matroid.Connectivity.Separation.Two
 public import Matroid.Connectivity.Fan.Cyclic

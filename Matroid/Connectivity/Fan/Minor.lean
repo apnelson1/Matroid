@@ -1,9 +1,10 @@
 module
 
 public import Matroid.Connectivity.Fan.Basic
-public import Matroid.Connectivity.Triangle
-public import Matroid.Connectivity.Separation.Vertical
-public import Mathlib.Order.Interval.Set.Fin
+public import Matroid.Connectivity.Skew
+
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
 
 @[expose] public section
 

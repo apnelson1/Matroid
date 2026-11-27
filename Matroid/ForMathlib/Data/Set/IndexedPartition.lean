@@ -1,12 +1,22 @@
 module
 
-public import Matroid.ForMathlib.Data.Set.Subsingleton
-public import Matroid.ForMathlib.Set
+public import Mathlib.Data.PFun
+public import Mathlib.Data.Set.BooleanAlgebra
+
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Tactic.NthRewrite
+import Matroid.ForMathlib.Data.Set.Subsingleton
+import Matroid.ForMathlib.Set
+
+/-
+Comments were present when importing `Mathlib.Tactic.NthRewrite`, but this module is now imported differently as `import Mathlib.Tactic.NthRewrite`.
+Decide if the following original comments still apply:
+```
 -- import Mathlib.Tactic.DepRewrite
 public import Mathlib.Tactic.NthRewrite
-public import Mathlib.Data.PFun
-public import Batteries.CodeAction.Basic
-public import Batteries.CodeAction.Misc
+```
+-/
 
 @[expose] public section
 

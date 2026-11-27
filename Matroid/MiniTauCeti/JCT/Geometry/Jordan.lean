@@ -1,13 +1,21 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.JordanAssembly
-public import Matroid.MiniTauCeti.JCT.Geometry.JordanSeparation
-public import Matroid.MiniTauCeti.JCT.Geometry.JordanThreeComponents
-public import Matroid.MiniTauCeti.JCT.Geometry.K33
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Accessibility
-public import Matroid.MiniTauCeti.JCT.Topology.ArcComplement
-public import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Regions
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Matroid.MiniTauCeti.JCT.Geometry.JordanAssembly
+import Matroid.MiniTauCeti.JCT.Geometry.JordanSeparation
+import Matroid.MiniTauCeti.JCT.Geometry.JordanThreeComponents
+import Matroid.MiniTauCeti.JCT.Geometry.K33
+import Matroid.MiniTauCeti.JCT.Topology.ArcComplement
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Accessibility
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Regions
 
 /-!
 # The Jordan curve theorem for intrinsic circuits

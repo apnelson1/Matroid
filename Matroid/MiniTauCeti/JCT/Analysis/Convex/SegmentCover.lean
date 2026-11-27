@@ -1,8 +1,9 @@
 module
 
-public import Matroid.ForMathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Analysis.Convex.Between
-public import Mathlib.Order.Interval.Set.Infinite
+
+import Mathlib.Order.Interval.Set.Infinite
+import Matroid.ForMathlib.LinearAlgebra.AffineSpace.AffineMap
 
 /-! # Affine fibres of segments and finite segment covers
 

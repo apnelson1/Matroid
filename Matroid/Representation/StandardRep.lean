@@ -1,7 +1,6 @@
 module
 
 public import Matroid.Representation.Map
-public import Matroid.Flat.Hyperplane
 
 @[expose] public section
 

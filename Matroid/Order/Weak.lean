@@ -1,7 +1,10 @@
 module
 
-public import Matroid.Minor.Rank
-public import Matroid.Flat.Hyperplane
+public import Mathlib.Combinatorics.Matroid.Minor.Contract
+public import Mathlib.Combinatorics.Matroid.Rank.ENat
+public import Matroid.ForMathlib.Matroid.Closure
+
+import Matroid.Loop
 
 @[expose] public section
 

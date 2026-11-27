@@ -1,6 +1,8 @@
 module
 
-public import Matroid.Graphic
+public import Matroid.GraphTheory.Graph.AcyclicSet
+
+import Matroid.Graphic
 
 @[expose] public section
 

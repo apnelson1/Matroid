@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Combinatorics.Matroid.Minor.Contract
-public import Matroid.ForMathlib.Matroid.Grind
+
+import Matroid.ForMathlib.Matroid.Grind
 
 @[expose] public section
 

@@ -1,12 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Order
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 public import Mathlib.Analysis.Convex.Between
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import Mathlib.Topology.UnitInterval
+public import Mathlib.Analysis.Convex.PathConnected
+
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Matroid.MiniTauCeti.JCT.Topology.Order
 
 /-!
 # Unions, intersections, and compact connected subsets of segments

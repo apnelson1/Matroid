@@ -1,10 +1,8 @@
 module
 
-public import Matroid.Bool
-public import Matroid.Simple
 public import Matroid.Uniform.Finite
-public import Matroid.ForMathlib.ENat
--- import Matroid.Connectivity.Separation.Tutte
+
+import Matroid.ForMathlib.Card
 
 @[expose] public section
 

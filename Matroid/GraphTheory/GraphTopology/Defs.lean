@@ -1,7 +1,6 @@
 module
 
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-! # Graph-like spaces
 

@@ -1,7 +1,6 @@
 module
 
 public import Matroid.Representation.StandardRep
-public import Matroid.Uniform.Basic
 
 @[expose] public section
 

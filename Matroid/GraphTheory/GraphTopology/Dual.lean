@@ -1,7 +1,9 @@
 module
 
 public import Matroid.GraphTheory.GraphTopology.Basic
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
+public import Matroid.MiniTauCeti.JCT.Topology.CrossesOnce
+
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 
 /-!
 # Directed geometric duality

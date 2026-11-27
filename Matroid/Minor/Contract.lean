@@ -1,8 +1,14 @@
 module
 
-public import Matroid.Minor.Delete
 public import Mathlib.Combinatorics.Matroid.Minor.Contract
-public import Matroid.ForMathlib.Matroid.Constructions
+public import Matroid.Closure
+public import Matroid.Loop
+
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Matroid.Constructions
+import Matroid.ForMathlib.Set
+import Matroid.Minor.Delete
+import Matroid.Sum
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
 
+import Matroid.MiniTauCeti.JCT.Topology.Order
+
 @[expose] public section
 
 open Set Topology Filter Function unitInterval

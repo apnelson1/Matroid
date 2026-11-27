@@ -1,8 +1,13 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Accessibility from arc nonseparation

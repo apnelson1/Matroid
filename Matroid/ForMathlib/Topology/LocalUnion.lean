@@ -1,6 +1,9 @@
 module
 
-public import Mathlib.Topology.Neighborhoods
+public import Mathlib.Basic.Finite.Defs
+public import Mathlib.Topology.Defs.Filter
+
+import Mathlib.Topology.Neighborhoods
 
 /-!
 # Local structure of finite unions

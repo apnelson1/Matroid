@@ -1,7 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
-public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Normed.Group.AddTorsor
+public import Mathlib.Analysis.Normed.Module.Basic
+
+import Mathlib.Analysis.Normed.Affine.AddTorsor
+import Mathlib.Analysis.Normed.Module.Convex
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
 /-!
 # The point at a given distance along a ray

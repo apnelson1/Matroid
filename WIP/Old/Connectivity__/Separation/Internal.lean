@@ -92,7 +92,7 @@ lemma InternallyConnected.exists_of_eConn_eq (hconn : M.InternallyConnected (k +
   refine Or.imp id (fun h ↦ ⟨h, ?_⟩) hle
   clear hle hi hk
   wlog h0 : M✶.nullity (P i) = 0 generalizing M P with aux
-  · have h0' : M.nullity (P i) = 0 := by enat_to_nat!; lia
+  · have h0' : M.nullity (P i) = 0 := by basify; lia
     simpa [or_comm] using aux (P := P.dual) (by simpa) (by simpa) (by simpa [add_comm])
       (by simpa using h0')
   have hrw : (P i).encard = P.eConn + 1 := by

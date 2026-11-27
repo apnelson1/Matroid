@@ -1,6 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
 /-!
 # Segment figures on the real line

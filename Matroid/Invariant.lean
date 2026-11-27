@@ -1,8 +1,8 @@
 module
 
-public import Matroid.ForMathlib.Matroid.Map
-public import Matroid.ForMathlib.Matroid.Dual
 public import Matroid.ForMathlib.Matroid.Closure
+
+import Matroid.ForMathlib.Matroid.Map
 
 @[expose] public section
 

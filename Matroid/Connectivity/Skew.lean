@@ -1,10 +1,10 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Matroid.Modular.Basic
-public import Matroid.ForMathlib.Set
-public import Matroid.Constructions.Truncate
 public import Matroid.Triangle
+
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Matroid.Basic
 
 @[expose] public section
 
@@ -793,7 +793,7 @@ lemma Skew.closure_union_right_inter_left {S : Set α} (h : M.Skew X Y) (hS : S 
   refine subset_antisymm ?_ <| inter_subset_inter_left _ <| M.closure_mono subset_union_left
   rw [← M.restrict_closure_eq hS, ← h.symm.contract_restrict_eq, restrict_closure_eq',
     contract_closure_eq, inter_eq_self_of_subset_left hS, contract_ground]
-  tauto_set
+  grind
 
 lemma Skew.closure_union_left_inter_right {S : Set α} (h : M.Skew X Y) (hS : S ⊆ Y) :
     M.closure (S ∪ X) ∩ Y = M.closure S ∩ Y :=
@@ -869,7 +869,7 @@ lemma IsSkewFamily.project {Xs : η → Set α} {C : Set α} (h : M.IsSkewFamily
   have hmut := h.isMutualBasis_of_indep hIC (union_subset hI.subset hC) fun i ↦ ?_
   · refine ⟨⟨_, hI.indep.isMutualBasis_of_forall_subset_closure (fun i ↦ ?_)⟩, ?_⟩
     · rw [project_closure, ← closure_subset_closure_iff_subset_closure, ← hmut.closure_inter_eq]
-      refine M.closure_subset_closure <| by tauto_set
+      refine M.closure_subset_closure <| by grind
     exact fun i j hij ↦ (h.2 hij).trans (by simp [loops])
   exact (subset_iUnion ..).trans (hI.subset_closure.trans (by simp))
 

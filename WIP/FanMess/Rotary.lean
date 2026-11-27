@@ -449,7 +449,7 @@ lemma IsFan.isRotaryFan_of_tutteConnected_three_of_mem_closure (h : M.IsFan F b 
   rw [show (3 : ℕ∞) = 2 + 1 from rfl] at hM
   have hle := h.eConn_le_one_of_mem_closure hcl
   have hne : M.Nonempty := ⟨F[0], h.subset_ground (by simp)⟩
-  obtain h0 | hconn : M.eConn {e | e ∈ F} = 0 ∨ M.eConn {e | e ∈ F} = 1 := by enat_to_nat! <;> lia
+  obtain h0 | hconn : M.eConn {e | e ∈ F} = 0 ∨ M.eConn {e | e ∈ F} = 1 := by basify <;> lia
   · exact (hM.connected (by simp)).eq_ground_of_eConn_eq_zero h0 (by simp [h.ne_nil])
       h.subset_ground
   obtain h1 | h1 := hM.encard_eq_or_encard_compl_eq (by grw [hle, one_add_one_eq_two])

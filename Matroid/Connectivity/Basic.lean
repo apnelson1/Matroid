@@ -1,10 +1,15 @@
 module
 
-public import Matroid.Rank.Skew
-public import Matroid.ForMathlib.Matroid.Map
-public import Matroid.ForMathlib.ENat
-public import Matroid.Uniform.Basic
-public import Matroid.Triangle
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import Mathlib.Topology.Instances.ENat
+public import Matroid.Connectivity.Skew
+
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Function
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Topology.ENat
+import Matroid.Rank.Skew
 
 @[expose] public section
 

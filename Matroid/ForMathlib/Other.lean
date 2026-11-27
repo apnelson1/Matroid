@@ -1,6 +1,8 @@
 module
 
-public import Matroid.ForMathlib.PartialEquiv
+public import Mathlib.Data.Set.Card
+
+import Mathlib.Logic.Equiv.PartialEquiv
 
 @[expose] public section
 

@@ -1,8 +1,13 @@
 module
 
 public import Matroid.Connectivity.Separation.Abstract
-public import Matroid.Triangle
-public import Matroid.Constructions.Small
+
+import Matroid.Connectivity.Separation.Minor
+import Matroid.Constructions.Small
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Data.Set.Subsingleton
+import Matroid.ForMathlib.Matroid.Circuit
+import Matroid.ForMathlib.Tactic.ENatToNat
 
 @[expose] public section
 

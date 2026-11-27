@@ -2,6 +2,9 @@ module
 
 public import Matroid.Uniform.Finite
 
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Other
+
 @[expose] public section
 
 variable {α : Type*} {M : Matroid α} {E I B X Y C : Set α} {k : ℕ} {e f : α} {a b b' n : ℕ}

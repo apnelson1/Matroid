@@ -1,9 +1,6 @@
 module
 
-public import Mathlib.Combinatorics.Graph.Basic
-public import Matroid.GraphTheory.Graph.Degree.Max
-public import Matroid.GraphTheory.Graph.Walk.Cycle
-public import Matroid.GraphTheory.Graph.Constructions.Basic
+import Matroid.GraphTheory.Graph.Simple
 
 open Set Graph
 

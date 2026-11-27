@@ -1,9 +1,11 @@
 module
 
-public import Matroid.Minor.Rank
-public import Mathlib.Combinatorics.Matroid.Constructions -- inefficient import
+public import Matroid.Bool
 public import Matroid.Equiv
-public import Matroid.ForMathlib.Other
+public import Matroid.Minor.Order
+
+import Matroid.ForMathlib.Card
+import Matroid.Minor.Rank
 
 @[expose] public section
 

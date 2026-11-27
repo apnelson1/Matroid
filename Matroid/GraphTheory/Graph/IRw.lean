@@ -5,7 +5,10 @@ Authors: Jun Kwon
 -/
 module
 
-public import Matroid.GraphTheory.Graph.Walk.Iso
+public import Matroid.GraphTheory.Graph.Hom.Basic
+public import Matroid.GraphTheory.Graph.Simple
+
+import Matroid.GraphTheory.Graph.Walk.Iso
 -- public import Mathlib.Combinatorics.Graph.Simple
 
 /-!

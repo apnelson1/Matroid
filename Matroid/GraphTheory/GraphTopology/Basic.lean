@@ -1,7 +1,8 @@
 module
 
 public import Matroid.GraphTheory.GraphTopology.Defs
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-! # Edges, faces, and finite carriers of graph-like spaces -/
 

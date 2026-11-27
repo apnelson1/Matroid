@@ -1,8 +1,13 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLinkReplacement
-public import Matroid.MiniTauCeti.JCT.Geometry.ThetaRegions
-public import Matroid.MiniTauCeti.JCT.Topology.Crossing
+public import Mathlib.Analysis.Complex.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLinkReplacement
+import Matroid.MiniTauCeti.JCT.Geometry.ThetaRegions
+import Matroid.MiniTauCeti.JCT.Topology.Crossing
 
 public section
 

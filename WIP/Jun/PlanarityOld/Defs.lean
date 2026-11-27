@@ -110,7 +110,7 @@ lemma girth_edgeConn_bound_of_connected (h : G.matroidalDual H) {k g : ℕ} (hk 
   have h2 := hk.minDegreeGE hVG |>.le_encard_edgeSet
   have h3 := h.bound_face_encard_of_girth hGF hH.pre
   replace hG := G.girth_ne_top hGF
-  enat_to_nat!
+  basify
   nlinarith
 
 lemma girth_edgeConn_bound_of_connected' (h : G.matroidalDual H) {k g : ℕ} (hk : G.EdgeConnGE k)
@@ -121,7 +121,7 @@ lemma girth_edgeConn_bound_of_connected' (h : G.matroidalDual H) {k g : ℕ} (hk
   have h2 := hk.minDegreeGE hVG |>.le_encard_edgeSet
   have h3 := h.bound_face_encard_of_girth hGF hH.pre
   replace hG := G.girth_ne_top hGF
-  enat_to_nat!
+  basify
   nlinarith
 
 lemma not_matroidalDual_K5 [Nonempty α] (G : Graph α _) : ¬ (CompleteGraph 5).matroidalDual G := by

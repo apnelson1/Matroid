@@ -1,7 +1,9 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.Basic
+public import Matroid.GraphTheory.GraphTopology.Defs
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Matroid.GraphTheory.GraphTopology.Basic
 
 /-! # Polygonal graph-like spaces -/
 

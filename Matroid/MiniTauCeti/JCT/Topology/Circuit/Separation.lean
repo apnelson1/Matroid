@@ -1,7 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
+public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
 public import Matroid.MiniTauCeti.JCT.Topology.CutPoint
+
+import Mathlib.Topology.Separation.Connected
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Intrinsic separation

@@ -1,8 +1,10 @@
 module
 
-public import Matroid.BaseExchange
+public import Matroid.ForMathlib.Matroid.Circuit
 public import Matroid.NonspanningCircuit
-public import Matroid.Uniform.Basic
+public import Matroid.BaseExchange
+public import Matroid.Minor.Contract
+
 
 @[expose] public section
 

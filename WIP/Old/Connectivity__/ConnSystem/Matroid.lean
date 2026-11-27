@@ -42,9 +42,9 @@ lemma TutteConnected.Entangled (h : M.TutteConnected (k + 1)) : M.eConnSystem.En
   ⟨fun T T' ↦ Tangle.ext fun X hX ↦ ?_⟩
   have hle : M.eConn X ≤ j := hX.conn_le
   obtain ⟨b, h'⟩ := h.exists_encard_eq (P := M.ofSetSep X true hX.subset_ground)
-    (by simp only [eConn_ofSetSep]; enat_to_nat!; lia)
+    (by simp only [eConn_ofSetSep]; basify; lia)
   have hsmall (T₀ : Tangle M.eConnSystem j) : T₀.Small ((M.ofSetSep X true hX.subset_ground) b) :=
-    T₀.small_of_encard_le (by simp) (by enat_to_nat!) (by cases b <;> simp_all) (by simp)
+    T₀.small_of_encard_le (by simp) (by basify) (by cases b <;> simp_all) (by simp)
   cases b
   · exact False.elim <| hX.compl_large.not_small <| hsmall _
   apply hsmall

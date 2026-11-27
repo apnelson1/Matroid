@@ -1,5 +1,6 @@
 module
 
+public import Matroid.ForMathlib.Relation
 public import Matroid.ForMathlib.Partition.Induce
 
 @[expose] public section

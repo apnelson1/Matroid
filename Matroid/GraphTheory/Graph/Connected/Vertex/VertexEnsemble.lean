@@ -1,8 +1,9 @@
 module
 
 public import Matroid.GraphTheory.Graph.Connected.Set.Defs
+
+
 import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
 
 
 @[expose] public section

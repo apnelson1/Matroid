@@ -1,7 +1,8 @@
 module
 
-public import Matroid.Minor.Rank
-public import Matroid.Flat.LowRank
+public import Matroid.Rank.Nat
+
+import Matroid.Flat.Basic
 
 @[expose] public section
 

@@ -2,7 +2,8 @@ module
 
 public import Matroid.Tame
 public import Matroid.Uniform.Minor
-public import Matroid.ForMathlib.Data.Set.Subsingleton
+
+import Matroid.Connectivity.Skew
 
 @[expose] public section
 

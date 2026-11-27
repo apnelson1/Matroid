@@ -5,13 +5,10 @@ Authors: Peter Nelson, Junyan Xu
 -/
 module
 
-public import Mathlib.Combinatorics.Matroid.Closure
-public import Mathlib.Combinatorics.Matroid.Map
 public import Mathlib.Combinatorics.Matroid.Rank.Cardinal
-public import Matroid.ForMathlib.Card
 public import Matroid.Rank.Nat
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Order
+
+import Matroid.ForMathlib.Matroid.Grind
 
 @[expose] public section
 

@@ -1,8 +1,14 @@
 module
 
-public import Matroid.BaseExchange
 public import Matroid.Extension.ProjectBy
-public import Matroid.Order.Quotient
+public import Matroid.Flat.Hyperplane
+public import Matroid.ForMathlib.FinDiff
+public import Matroid.Simple
+
+import Matroid.BaseExchange
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Matroid.Circuit
+import Matroid.ForMathlib.Matroid.Constructions
 
 @[expose] public section
 

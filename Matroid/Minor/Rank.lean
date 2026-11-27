@@ -1,10 +1,15 @@
 module
 
-public import Matroid.Minor.Order
+public import Matroid.Bool
+public import Matroid.Rank.ENat
 public import Matroid.Rank.Nat
 public import Matroid.Rank.Nullity
-public import Matroid.ForMathlib.ENat
-public import Matroid.Bool
+
+import Mathlib.Tactic.Have
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.ENat
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.Minor.Order
 
 @[expose] public section
 
@@ -249,8 +254,8 @@ lemma eRelRk_add_cancel (M : Matroid α) (hXY : X ⊆ Y) (hYZ : Y ⊆ Z) :
   obtain ⟨J, hJ, rfl⟩ := hI.exists_isBasis'_inter_eq_of_superset hXY
   obtain ⟨J, hK, rfl⟩ := hJ.exists_isBasis'_inter_eq_of_superset hYZ
   rw [hJ.eRelRk_eq_encard_diff_of_subset hXY hI, hK.eRelRk_eq_encard_diff_of_subset hYZ hJ,
-    hK.eRelRk_eq_encard_diff_of_subset (hXY.trans hYZ), ← encard_union_eq (by tauto_set),
-    union_comm, ← sdiff_self_inter, sdiff_union_sdiff_cancel' (by tauto_set) (by tauto_set)]
+    hK.eRelRk_eq_encard_diff_of_subset (hXY.trans hYZ), ← encard_union_eq (by grind),
+    union_comm, ← sdiff_self_inter, sdiff_union_sdiff_cancel' (by grind) (by grind)]
   rwa [inter_assoc, inter_eq_self_of_subset_right hXY] at hI
 
 lemma eRelRk_eq_zero_iff (hY : Y ⊆ M.E := by grind) :

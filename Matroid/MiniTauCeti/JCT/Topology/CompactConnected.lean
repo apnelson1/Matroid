@@ -1,9 +1,7 @@
 module
 
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Order.Zorn
+public import Mathlib.Topology.Separation.Regular
 
 /-! # Compact connected sets -/
 

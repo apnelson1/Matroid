@@ -1418,7 +1418,7 @@ lemma nonspanning_le_rankCoverNumber {n : ℕ} (hr : M.eRk X = n + 1) :
   apply nonspanning_of_eRk_ne (hXE := by simp only [restrict_ground_eq, hT.subset hF])
   simp only [restrict_eRk_eq M (hT.subset hF), eRank_restrict, ne_eq, hr]
   unfold RkLE at hcon
-  enat_to_nat!
+  basify
   grind
 
 lemma top_le_nonspanning (hX : X.Nonempty) (hle : M.eRk X ≤ 1) :

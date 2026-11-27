@@ -1,9 +1,6 @@
 module
 
 public import Matroid.Representation.StandardRep
-public import Matroid.Order.Quotient
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic -- inefficient import
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs -- inefficient import
 
 @[expose] public section
 

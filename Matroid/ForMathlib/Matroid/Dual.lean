@@ -1,7 +1,8 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Closure -- inefficient import
-public import Matroid.ForMathlib.Matroid.Grind
+public import Mathlib.Combinatorics.Matroid.Map
+
+import Matroid.ForMathlib.Matroid.Grind
 
 @[expose] public section
 

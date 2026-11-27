@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Order.Hom.CompleteLattice
+public import Mathlib.Order.CompleteBooleanAlgebra
 
 /-!
 # Extending order isomorphisms between dense subsets

@@ -1,9 +1,11 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
-public import Matroid.MiniTauCeti.JCT.Analysis.Normed.Module.ConnectedBall
-public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.Dimension.Basic
+
+import Mathlib.Analysis.Normed.Module.Connected
+import Matroid.MiniTauCeti.JCT.Analysis.Normed.Module.ConnectedBall
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Bounded regions and unbounded complementary components

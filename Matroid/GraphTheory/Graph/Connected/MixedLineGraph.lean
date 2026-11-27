@@ -1,9 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Connected.Basic
+public import Matroid.ForMathlib.Tactic.ENatToNat
+public import Matroid.GraphTheory.Graph.Connected.Defs
 public import Matroid.GraphTheory.Graph.Degree.Basic
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+
+import Matroid.ForMathlib.Card
+import Matroid.GraphTheory.Graph.Degree.Constructions
 
 
 @[expose] public section

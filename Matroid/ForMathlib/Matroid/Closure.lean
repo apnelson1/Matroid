@@ -1,9 +1,10 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Closure -- inefficient import
 public import Matroid.ForMathlib.Matroid.Dual
-public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.ForMathlib.Data.Set.Subsingleton
+public import Matroid.ForMathlib.Matroid.Grind
+
+import Matroid.ForMathlib.Data.Set.Subsingleton
+import Matroid.ForMathlib.Matroid.Basic
 
 @[expose] public section
 

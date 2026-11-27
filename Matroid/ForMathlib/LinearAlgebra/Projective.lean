@@ -2,8 +2,8 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Independence
 public import Mathlib.LinearAlgebra.Projectivization.Subspace
-public import Matroid.ForMathlib.LinearAlgebra.LinearIndepOn
-public import Matroid.ForMathlib.LinearAlgebra.Submodule
+
+import Matroid.ForMathlib.LinearAlgebra.Submodule
 
 @[expose] public section
 

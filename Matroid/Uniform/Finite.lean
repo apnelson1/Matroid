@@ -2,6 +2,10 @@ module
 
 public import Matroid.Uniform.Basic
 
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Matroid.Constructions
+import Matroid.ForMathlib.Other
+
 @[expose] public section
 
 namespace Matroid

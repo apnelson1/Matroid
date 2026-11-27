@@ -1,9 +1,13 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.RayCrossingParity
-public import Matroid.MiniTauCeti.JCT.Topology.Path.Crossing
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.RayCrossing
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.Path
+
+import Matroid.MiniTauCeti.JCT.Geometry.RayCrossingParity
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
+import Matroid.MiniTauCeti.JCT.Topology.Path.Crossing
 
 /-! # Ray-crossing parity of polygonal primitive loops
 

@@ -1,5 +1,7 @@
 module
 
+public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+public import Matroid.GraphTheory.GraphTopology.Basic
 public import Matroid.GraphTheory.GraphTopology.Assembly
 
 @[expose] public section

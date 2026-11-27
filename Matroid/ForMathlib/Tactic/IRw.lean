@@ -5,18 +5,9 @@ Authors: Jun Kwon
 -/
 module
 
-public import Mathlib.Logic.Equiv.Set
-public import Mathlib.Logic.Equiv.Prod
-public import Mathlib.Logic.Equiv.Sum
-public import Mathlib.Logic.Equiv.Option
-public import Mathlib.Data.Set.Image
-public import Mathlib.Data.Set.Function
-public import Mathlib.Data.Subtype
-public meta import Mathlib.Lean.Meta.Simp
-public meta import Lean.Elab.Tactic.Rewrite
-public meta import Lean.Meta.Tactic.Replace
 public meta import Lean.Meta.Tactic.Grind.Main
-public meta import Lean.Meta.Tactic.Grind.RegisterCommand
+public import Mathlib.Logic.Equiv.Set
+
 
 namespace IRw.SupportGrind
 

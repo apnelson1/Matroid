@@ -1,9 +1,11 @@
 module
 
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Cardinality
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Connected.TotallyDisconnected
+
+import Mathlib.Topology.Algebra.Module.LocallyConvex
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 
 /-!
 # Topology of segment figures

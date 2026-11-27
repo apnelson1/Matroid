@@ -1,5 +1,6 @@
 module
 
+public import Matroid.ForMathlib.LinearAlgebra.LinearIndepOn
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Matroid.Representation.Basic

@@ -1,8 +1,15 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Analysis.Complex.Logarithm
-public import Matroid.MiniTauCeti.JCT.Topology.PlanarRetract
-public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Matroid.MiniTauCeti.JCT.Analysis.Complex.Logarithm
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
+import Matroid.MiniTauCeti.JCT.Topology.PlanarRetract
 
 /-!
 # Compact Janiszewski separation

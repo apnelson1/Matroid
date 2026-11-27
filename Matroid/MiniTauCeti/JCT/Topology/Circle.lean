@@ -1,10 +1,13 @@
 module
 
-public import Mathlib.Analysis.CStarAlgebra.Unitary.Connected
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Topology.Covering.FundamentalGroupCircle
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Homotopy.Contractible
 public import Matroid.MiniTauCeti.JCT.Topology.Path
+
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Topology.Covering.FundamentalGroupCircle
 
 @[expose] public section
 

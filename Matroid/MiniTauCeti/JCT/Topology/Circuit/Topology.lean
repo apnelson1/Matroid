@@ -1,13 +1,13 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitivePath
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Perfect
-public import Mathlib.Topology.Separation.Connected
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Order.Compact
+public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitivePath
+
+import Mathlib.Topology.Separation.Connected
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.Order
 
 /-!
 # Relative topology of intrinsic circuits

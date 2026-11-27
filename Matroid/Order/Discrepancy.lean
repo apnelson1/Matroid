@@ -232,7 +232,7 @@ lemma discrepancy_ground_dual (hQ : M₂ ≤q M₁) :
   · simp only [BasisPair.encard_sdiff, dual_ground]
     convert rfl.le using 2
     have : B.right ⊆ N₁.E := B.right_isBase.subset_ground
-    tauto_set
+    grind
   · exact sdiff_subset_sdiff_right B.subset
   · rw [← h.dual.ground_eq, isBasis'_iff_isBasis, isBasis_ground_iff, ← dual_isBase_iff _,
       dual_dual, ← isBasis_ground_iff, ← isBasis'_iff_isBasis]

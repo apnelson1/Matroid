@@ -1,9 +1,11 @@
 module
 
+public import Matroid.GraphTheory.Graph.Subgraph.Delete
+public import Matroid.GraphTheory.Graph.Subgraph.Inter
 public import Matroid.GraphTheory.Graph.Subgraph.Lemma
-public import Mathlib.Order.Atoms
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+public import Matroid.GraphTheory.Graph.Subgraph.Union
+
+
 
 @[expose] public section
 

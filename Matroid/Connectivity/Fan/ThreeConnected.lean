@@ -1,8 +1,12 @@
 module
 
 public import Matroid.Connectivity.Fan.Cyclic
-public import Matroid.Connectivity.Separation.Tutte
-public import Matroid.Connectivity.Splitter.TutteTriangle
+
+import Matroid.Connectivity.Fan.Circuit
+import Matroid.Connectivity.Splitter.TutteTriangle
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
 
 @[expose] public section
 

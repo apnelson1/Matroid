@@ -1,11 +1,11 @@
 module
 
 public import Matroid.Constructions.Relax
-public import Matroid.Uniform.Finite
 public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.Closure
-public import Matroid.ForMathlib.Matroid.Closure
-public import Matroid.ForMathlib.Tactic.TautoSet
+public import Matroid.ForMathlib.Matroid.Constructions
+public import Matroid.ForMathlib.Tactic.ENatToNat
+public import Matroid.Uniform.Finite
+
 
 @[expose] public section
 

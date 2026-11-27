@@ -1,6 +1,16 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Maximal
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Maximal
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Real
 
 /-!
 # Convex and collinear segment figures

@@ -1,10 +1,10 @@
 module
 
-public import Matroid.GraphTheory.Graph.Walk.Cycle
-public import Matroid.GraphTheory.Graph.Forest
-public import Mathlib.Combinatorics.Graph.Basic
 public import Mathlib.Logic.Equiv.Fin.Rotate
-public import Matroid.ForMathlib.Fin
+public import Matroid.GraphTheory.Graph.Forest
+
+import Matroid.ForMathlib.Fin
+import Matroid.ForMathlib.List.Basic
 
 @[expose] public section
 

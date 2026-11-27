@@ -1,7 +1,7 @@
 module
 
+public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Matroid.GraphTheory.GraphTopology.Map
-public import Matroid.MiniTauCeti.JCT.Topology.OnePoint
 
 /-! # Graphlike spaces in the one-point compactification -/
 

@@ -1,14 +1,12 @@
 module
 
+public import Matroid.BaseExchange
 public import Matroid.Constructions.Truncate
-public import Matroid.ForMathlib.FinDiff
-public import Mathlib.Combinatorics.Matroid.Sum -- inefficient import
-public import Matroid.Simple
-public import Matroid.Bool
-public import Matroid.ForMathlib.Tactic.ENatToNat
-public import Matroid.Minor.Iso
-public import Matroid.ForMathlib.Card
-public import Matroid.ForMathlib.Set
+
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Matroid.Circuit
+import Matroid.ForMathlib.Tactic.ENatToNat
 
 @[expose] public section
 

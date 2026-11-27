@@ -1,7 +1,6 @@
 module
 
 public import Matroid.Extension.ExtendBy
-public import Matroid.Order.Discrepancy
 
 @[expose] public section
 

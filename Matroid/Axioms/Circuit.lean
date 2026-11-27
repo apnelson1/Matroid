@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.IndepAxioms -- inefficient import
-public import Matroid.ForMathlib.Finset
-public import Matroid.Circuit
+public import Mathlib.Combinatorics.Matroid.Circuit
 
 @[expose] public section
 

@@ -1,8 +1,9 @@
 module
 
 public import Matroid.Simple
-public import Matroid.Extension.ModularCut
-public import Matroid.ForMathlib.Function
+
+import Matroid.ForMathlib.Function
+import Matroid.ForMathlib.Other
 
 @[expose] public section
 

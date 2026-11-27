@@ -1,9 +1,13 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLinkTripod
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.Complex.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLinkTripod
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Three complementary components and a bipartite configuration

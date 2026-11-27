@@ -1,9 +1,8 @@
 module
 
-public import Mathlib.Algebra.Order.Ring.Nat
-public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
-public import Mathlib.Data.Finset.Card
 public import Mathlib.Order.Interval.Finset.Nat
+
+import Mathlib.Algebra.Order.Ring.Nat
 
 @[expose] public section
 

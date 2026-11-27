@@ -1,11 +1,9 @@
--- import Mathlib.Data.Set.Finite.Basic -- inefficient import
 module
 
-public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Finset.CastCard
-public import Mathlib.Data.Finset.Insert
-public import Mathlib.Data.Finset.Powerset -- inefficient import
-public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Data.Finset.Union
+
+import Mathlib.Algebra.Ring.Int.Defs
 
 @[expose] public section
 

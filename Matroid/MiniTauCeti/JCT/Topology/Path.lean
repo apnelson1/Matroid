@@ -1,8 +1,16 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Order
-public import Mathlib.Analysis.InnerProductSpace.PiL2 -- inefficient import
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Subpath
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Logic.Equiv.PartialEquiv
+import Mathlib.Tactic.Bound
+import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Matroid.MiniTauCeti.JCT.Topology.Order
 
 @[expose] public section
 

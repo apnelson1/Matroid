@@ -5,9 +5,10 @@ Authors: Jun Kwon
 -/
 module
 
-public import Mathlib.Order.Extension.Linear
-public import Matroid.GraphTheory.Graph.Subgraph.Basic
-public import Mathlib.Order.Sym2
+public import Mathlib.Combinatorics.Graph.Subgraph
+
+import Mathlib.Order.Extension.Linear
+import Matroid.GraphTheory.Graph.Subgraph.Basic
 
 public section
 

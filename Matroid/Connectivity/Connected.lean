@@ -1,10 +1,14 @@
 module
 
-public import Matroid.Minor.Rank
-public import Matroid.Modular.Basic
-public import Matroid.Triangle
-public import Matroid.ForMathlib.Data.Set.Finite
-public import Mathlib.Tactic.Cases
+public import Mathlib.Combinatorics.Matroid.Minor.Order
+public import Mathlib.Combinatorics.Matroid.Rank.ENat
+public import Mathlib.Combinatorics.Matroid.Sum
+public import Matroid.ForMathlib.Partition.Set
+
+import Mathlib.Tactic.Cases
+import Matroid.Flat.Hyperplane
+import Matroid.ForMathlib.Card
+import Matroid.Parallel.Basic
 
 @[expose] public section
 

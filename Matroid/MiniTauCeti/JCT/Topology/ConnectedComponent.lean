@@ -2,8 +2,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Separation.Connected
+
+import Mathlib.Topology.Separation.Connected
 
 public section
 

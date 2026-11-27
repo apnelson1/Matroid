@@ -1,9 +1,17 @@
 module
 
+public import Matroid.Connectivity.ConnSystem.Matroid
 public import Matroid.Connectivity.Fan.Basic
-public import Matroid.Connectivity.Triangle
-public import Matroid.Connectivity.Separation.Vertical
-public import Matroid.ForMathlib.Fin
+
+import Mathlib.Algebra.Order.Interval.Set.SuccPred
+import Mathlib.Order.Interval.Set.Fin
+import Matroid.Connectivity.Minor
+import Matroid.ForMathlib.Bool
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Fin
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
+import Matroid.ForMathlib.Tactic.ENatToNat
 
 @[expose] public section
 

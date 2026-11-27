@@ -5,13 +5,13 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.LinearAlgebra.Dimension.DivisionRing
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+public import Mathlib.Topology.Connected.PathConnected
+
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Tactic.Bound
 
 /-!
 # Connected components of the complement of a hyperplane

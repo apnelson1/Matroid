@@ -325,7 +325,7 @@ lemma IsCyclicFan.eRk_eq [NeZero n] {J} (h : M.IsCyclicFan n J) : M.eRk (⋃ i, 
   rw [restrict_ground_eq, h'.encard_iUnion_range, eRank_restrict, ← eRk_ground,
     dual_ground, restrict_ground_eq] at hr
   have := hFF' ▸ aux' _ hF'
-  enat_to_nat!; lia
+  basify; lia
 
 /-- The joints of a cyclic fan are independent. -/
 lemma IsCyclicFan.indep [NeZero n] {J} (h : M.IsCyclicFan n J) : M.Indep (range (J false)) := by

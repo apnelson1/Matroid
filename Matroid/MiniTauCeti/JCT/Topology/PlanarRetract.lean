@@ -1,13 +1,17 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
-public import Matroid.MiniTauCeti.JCT.Topology.Circle
-public import Matroid.MiniTauCeti.JCT.Topology.Homotopy.Contractible
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Topology.Piecewise
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Topology.Connected.PathConnected
+
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Operator.NNNorm
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Matroid.MiniTauCeti.JCT.Topology.Circle
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.ExteriorComponent
+import Matroid.MiniTauCeti.JCT.Topology.Homotopy.Contractible
 
 /-!
 # Complements of bounded planar retracts

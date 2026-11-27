@@ -1,14 +1,13 @@
 module
 
 public import Matroid.Axioms.Circuit
-public import Matroid.Minor.Contract
 public import Matroid.GraphTheory.Graph.AcyclicSet
-public import Matroid.GraphTheory.Graph.Minor.Walk
-public import Matroid.GraphTheory.Graph.Connected.Minor
-public import Matroid.Connectivity.Skew
-public import Matroid.Connectivity.ConnSystem.Matroid
 public import Matroid.GraphTheory.Graph.Matrix
-public import Matroid.Binary.Representation
+public import Matroid.GraphTheory.Graph.Minor.Defs
+public import Matroid.Representation.StandardRep
+
+import Matroid.GraphTheory.Graph.Connected.Minor
+import Matroid.GraphTheory.Graph.Minor.Walk
 
 @[expose] public section
 

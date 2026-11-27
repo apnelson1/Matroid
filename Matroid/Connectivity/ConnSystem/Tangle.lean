@@ -1,7 +1,9 @@
 module
 
 public import Matroid.Connectivity.ConnSystem.Basic
-public import Matroid.Connectivity.Separation.Basic
+
+import Mathlib.Tactic.Basify
+import Matroid.ForMathlib.ENat
 
 @[expose] public section
 

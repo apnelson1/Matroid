@@ -1,10 +1,14 @@
 module
 
-public import Matroid.GraphTheory.Graph.Subgraph.Basic
-public import Mathlib.Data.PFun
+public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.Sym.Card
-public import Mathlib.Order.Interval.Set.Nat
+public import Mathlib.Data.PFun
+public import Matroid.GraphTheory.Graph.Basic
+
+import Mathlib.Data.Sym.Card
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Order.Interval.Set.Nat
+import Matroid.GraphTheory.Graph.Subgraph.Basic
 
 @[expose] public section
 

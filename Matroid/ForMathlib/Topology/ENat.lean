@@ -1,12 +1,17 @@
 module
 
-public import Matroid.ForMathlib.Topology.Summable
+public import Mathlib.Algebra.Order.Quantale
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Set.Card
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.Order.T5
-public import Matroid.ForMathlib.ENat
-public import Matroid.ForMathlib.Card
-public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Matroid.ForMathlib.Order.Misc
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Order.T5
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.ENat
+import Matroid.ForMathlib.Topology.Summable
 
 @[expose] public section
 

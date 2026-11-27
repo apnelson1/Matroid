@@ -1,7 +1,9 @@
 module
 
-public import Mathlib.Data.Set.Image
+public import Mathlib.Data.Set.Basic
 public import Mathlib.Data.Set.Notation
+
+import Mathlib.Data.Set.Image
 
 @[expose] public section
 

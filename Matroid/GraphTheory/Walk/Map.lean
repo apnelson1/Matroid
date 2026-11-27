@@ -6,7 +6,6 @@ Authors: Jun Kwon
 module
 
 public import Matroid.GraphTheory.Walk.Operations
-public import Mathlib.Data.List.Basic
 
 /-!
 # Relabeling walks

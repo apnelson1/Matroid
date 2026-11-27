@@ -1,6 +1,10 @@
 module
 
-public import Matroid.Connectivity.Separation.Vertical
+public import Matroid.Connectivity.Separation.Tutte
+
+import Matroid.Connectivity.Separation.Vertical
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Data.Set.Subsingleton
 
 @[expose] public section
 

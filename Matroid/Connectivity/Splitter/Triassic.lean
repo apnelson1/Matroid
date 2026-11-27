@@ -1,8 +1,16 @@
 module
 
-public import Matroid.Connectivity.Fan.ThreeConnected
-public import Matroid.Connectivity.Fan.Wheel
-public import Matroid.Connectivity.Splitter.Cretaceous
+public import Matroid.Connectivity.Fan.Cyclic
+
+import Matroid.Connectivity.Fan.ThreeConnected
+import Matroid.Connectivity.Separation.Infinite
+import Matroid.Connectivity.Splitter.Cretaceous
+import Matroid.Connectivity.Splitter.TutteTriangle
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
+import Matroid.GraphTheory.Graph.Constructions.Cycle
+import Matroid.GraphTheory.Graph.Minor.Defs
+import Matroid.Uniform.Minor
 
 @[expose] public section
 

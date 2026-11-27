@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Data.Set.Subsingleton
 
 /-!
 # Intrinsic circuits

@@ -1,8 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Matroid.MiniTauCeti.JCT.Topology.Order
+public import Mathlib.Topology.Order.Basic
+
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.Order
 
 @[expose] public section
 

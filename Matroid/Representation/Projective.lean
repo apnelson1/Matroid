@@ -1,11 +1,12 @@
 module
 
-public import Matroid.Representation.Minor
-public import Matroid.Rank.Cardinal
 public import Mathlib.FieldTheory.Finite.GaloisField
-public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Matroid.ForMathlib.LinearAlgebra.Projective
-public import Matroid.Uniform.Minor
+public import Matroid.Representation.StandardRep
+
+import Mathlib.LinearAlgebra.Projectivization.Cardinality
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.Rank.Cardinal
 
 @[expose] public section
 

@@ -1,7 +1,11 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.Basic
-public import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLink
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Matroid.GraphTheory.GraphTopology.Defs
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Matroid.GraphTheory.GraphTopology.Basic
+import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLink
 
 /-! # Local stars in polygonal edges -/
 

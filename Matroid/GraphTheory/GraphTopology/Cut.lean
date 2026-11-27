@@ -1,7 +1,8 @@
 module
 
-public import Matroid.ForMathlib.Set
 public import Matroid.GraphTheory.GraphTopology.Restriction
+
+import Matroid.ForMathlib.Set
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 public import Mathlib.Order.Preorder.Finite
 

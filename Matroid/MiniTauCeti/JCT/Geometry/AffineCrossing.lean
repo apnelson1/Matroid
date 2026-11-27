@@ -1,7 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.Order.Basic
 public import Matroid.MiniTauCeti.JCT.Topology.Crossing
+
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
 
 /-! # Crossings of affine half-spaces
 

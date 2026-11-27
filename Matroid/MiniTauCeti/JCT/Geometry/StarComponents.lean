@@ -1,7 +1,7 @@
 module
 
+public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Matroid.MiniTauCeti.JCT.Geometry.DiskMinusRadii
-public import Matroid.MiniTauCeti.JCT.Topology.OnePoint
 
 @[expose] public section
 

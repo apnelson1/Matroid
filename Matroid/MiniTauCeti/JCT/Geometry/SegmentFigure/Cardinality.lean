@@ -1,7 +1,9 @@
 module
 
+public import Mathlib.Data.Set.Countable
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
-public import Mathlib.Analysis.Real.Cardinality
+
+import Mathlib.Analysis.Real.Cardinality
 
 /-!
 # Finite and countable segment figures

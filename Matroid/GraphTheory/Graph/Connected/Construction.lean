@@ -1,7 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Connected.Menger
-public import Matroid.GraphTheory.Graph.Connected.Bond
+public import Matroid.GraphTheory.Graph.Connected.Defs
+public import Matroid.GraphTheory.Graph.Finite
+
+import Matroid.ForMathlib.Data.Set.Subsingleton
+import Matroid.GraphTheory.Graph.Connected.Bond
+import Matroid.GraphTheory.Graph.Connected.Menger
 
 @[expose] public section
 

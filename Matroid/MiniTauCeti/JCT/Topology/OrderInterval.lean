@@ -1,11 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Order
-public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.UnitInterval
-public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Order.CompleteLatticeIntervals
-public import Matroid.MiniTauCeti.JCT.Order.Completion
+
+import Mathlib.Order.CountableDenseLinearOrder
+import Matroid.MiniTauCeti.JCT.Order.Completion
+import Matroid.MiniTauCeti.JCT.Topology.Order
 
 /-!
 # Parametrization of compact separable ordered continua

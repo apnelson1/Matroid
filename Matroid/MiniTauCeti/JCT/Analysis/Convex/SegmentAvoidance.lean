@@ -1,7 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
-public import Matroid.MiniTauCeti.JCT.Topology.Path
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+import Matroid.MiniTauCeti.JCT.Topology.Path
 
 @[expose] public section
 

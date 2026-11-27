@@ -1,8 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.JordanCurve
-public import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
+
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.JordanCurve
 
 /-! # Jordan separation on the sphere
 

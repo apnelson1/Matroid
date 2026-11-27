@@ -1,8 +1,9 @@
 module
 
-public import Mathlib.Data.ENat.Lattice -- inefficient import
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Data.Nat.Cast.Order.Basic
+public import Mathlib.Data.ENat.Lattice
+
+import Mathlib.Data.Nat.Cast.Order.Basic
+import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
-public import Mathlib.Order.Minimal -- inefficient import
+public import Mathlib.Order.BoundedOrder.Basic
+
+import Mathlib.Order.BooleanAlgebra.Set
 
 @[expose] public section
 

@@ -1,10 +1,13 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.PolygonalStar
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Matroid.GraphTheory.GraphTopology.Polygonal
 public import Matroid.GraphTheory.GraphTopology.Restriction
-public import Matroid.MiniTauCeti.JCT.Geometry.StarComponents
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Accessibility
+
+import Matroid.GraphTheory.GraphTopology.PolygonalStar
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Accessibility
+import Matroid.MiniTauCeti.JCT.Geometry.StarComponents
 
 /-! # Faces along polygonal edges
 

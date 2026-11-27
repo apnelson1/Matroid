@@ -1,8 +1,11 @@
 module
 
-public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Finsupp.Pi
-public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+public import Mathlib.LinearAlgebra.Quotient.Defs
+
+import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 

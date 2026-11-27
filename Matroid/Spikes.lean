@@ -1,7 +1,6 @@
 module
 
-public import Matroid.Axioms.Circuit
-public import Matroid.Uniform.Basic
+public import Matroid.Constructions.Truncate
 
 @[expose] public section
 

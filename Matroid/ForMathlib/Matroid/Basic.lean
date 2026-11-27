@@ -1,9 +1,8 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Basic
-public import Mathlib.Combinatorics.Matroid.Closure
 public import Matroid.ForMathlib.Matroid.Grind
-public import Mathlib.Tactic.Have
+
+import Mathlib.Tactic.Have
 
 @[expose] public section
 

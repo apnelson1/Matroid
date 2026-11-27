@@ -1,8 +1,6 @@
 module
 
 public import Mathlib.Topology.Order.Compact
-public import Mathlib.Order.UpperLower.Closure
-public import Mathlib.Topology.Connected.Clopen
 
 /-!
 # Order topology and connected subsets of embedded linear orders

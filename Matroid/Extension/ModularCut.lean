@@ -1,11 +1,10 @@
 module
 
-public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.ForMathlib.Matroid.Map
-public import Matroid.Closure
-public import Matroid.Modular.Basic
-public import Matroid.Minor.Contract
+public import Matroid.Flat.Lattice
 public import Matroid.ForMathlib.Data.Set.Finite
+public import Matroid.ForMathlib.Matroid.Map
+public import Matroid.Modular.Basic
+
 
 
 @[expose] public section

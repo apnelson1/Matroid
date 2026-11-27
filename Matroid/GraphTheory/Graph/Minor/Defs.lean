@@ -1,10 +1,9 @@
 module
 
-public import Matroid.ForMathlib.Partition.Rep
-public import Matroid.GraphTheory.Graph.Map
+public import Mathlib.Combinatorics.Graph.Lattice
 public import Matroid.GraphTheory.Graph.Connected.Basic
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+
+
 
 
 @[expose] public section

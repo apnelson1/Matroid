@@ -5,7 +5,6 @@ Authors: Jun Kwon
 -/
 module
 
-public import Mathlib.Data.ENat.Basic
 public import Matroid.GraphTheory.HypergraphLike.Degree
 public import Matroid.GraphTheory.HypergraphLike.Subgraph
 public import Matroid.GraphTheory.HypergraphLike.Compatibility

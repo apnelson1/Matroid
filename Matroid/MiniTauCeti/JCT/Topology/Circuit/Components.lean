@@ -1,7 +1,10 @@
 module
 
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.Connected.Clopen
 public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 
 /-!
 # Components of intrinsic circuits

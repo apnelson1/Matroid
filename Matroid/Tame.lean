@@ -1,7 +1,8 @@
 module
 
 public import Matroid.Uniform.Paving
-public import Matroid.Connectivity.Skew
+
+import Mathlib.Data.Set.Subset
 
 @[expose] public section
 

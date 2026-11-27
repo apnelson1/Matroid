@@ -1,8 +1,11 @@
 module
 
-public import Matroid.GraphTheory.GraphTopology.RestrictionGeometry
-public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
+public import Matroid.GraphTheory.GraphTopology.Restriction
+public import Matroid.GraphTheory.GraphTopology.StraightLine
+
+import Matroid.GraphTheory.GraphTopology.RestrictionGeometry
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+import Matroid.MiniTauCeti.JCT.Topology.Order
 
 /-! # Subsets and differences of straight-line graph-like spaces
 

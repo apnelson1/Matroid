@@ -1,14 +1,12 @@
 module
 
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Algebra.Group.Indicator
-public import Mathlib.Data.Nat.Bits
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.Ring.Parity
-public import Mathlib.Order.Basic
-public import Matroid.ForMathlib.Bool
 public import Mathlib.Data.Set.Card
-public import Mathlib.Algebra.Order.Interval.Set.SuccPred
+
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Group.Indicator
+import Mathlib.Algebra.Order.Interval.Set.SuccPred
+import Mathlib.Data.ZMod.Basic
+import Matroid.ForMathlib.Bool
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.ContinuousOn
 
 /-! # Topological embeddings on a set
 

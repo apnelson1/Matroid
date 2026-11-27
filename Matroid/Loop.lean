@@ -1,11 +1,10 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Loop -- inefficient import
-public import Mathlib.Tactic.TautoSet
 public import Matroid.Circuit
-public import Matroid.ForMathlib.Finset
-public import Matroid.ForMathlib.Matroid.Closure
 public import Matroid.OnUniv
+
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.Sum
 
 @[expose] public section
 
@@ -302,7 +301,7 @@ lemma eRk_union_eq_of_subset_coloops (X : Set α) (hK : K ⊆ M.coloops) :
   have := hI.subset
   rw [← eRk_union_closure_left_eq, ← hI.closure_eq_closure, eRk_union_closure_left_eq,
     Indep.eRk_eq_encard, hI.eRk_eq_encard, ← union_sdiff_self, encard_union_eq disjoint_sdiff_right,
-      show K \ I = K \ X by tauto_set]
+      show K \ I = K \ X by grind]
   rw [union_indep_iff_indep_of_subset_coloops hK]
   exact hI.indep
 

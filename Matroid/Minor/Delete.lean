@@ -1,10 +1,11 @@
 module
 
-public import Matroid.Loop
-public import Matroid.ForMathlib.Matroid.Dual
-public import Matroid.ForMathlib.Matroid.Closure
 public import Mathlib.Combinatorics.Matroid.Minor.Delete
+public import Matroid.Circuit
 public import Matroid.Closure
+
+import Matroid.Loop
+import Matroid.Sum
 
 @[expose] public section
 

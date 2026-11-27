@@ -1,8 +1,12 @@
 module
 
 public import Matroid.Extension.Parallel
-public import Matroid.ForMathlib.Topology.ENat
-public import Matroid.Uniform.Paving
+public import Matroid.Uniform.Finite
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Order.T5
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Topology.ENat
 
 @[expose] public section
 
@@ -231,7 +235,7 @@ lemma isFiniteUniform_two_four_of_encard_ground_le_four_simple_simple_dual (hME 
 --   obtain hr1' | hr2' := le_or_gt M✶.eRank 1
 --   · exact False.elim <| hU <| by simpa using (isFiniteRankUniform_of_eRank_le_one hr1').isUniform
 --   have hrr := M.eRank_add_eRank_dual
---   obtain ⟨h2, h2'⟩ : M.eRank = 2 ∧ M✶.eRank = 2 := by enat_to_nat! <;> lia
+--   obtain ⟨h2, h2'⟩ : M.eRank = 2 ∧ M✶.eRank = 2 := by basify <;> lia
 --   have hsp : M.IsSparsePaving := by
 --     grw [isSparsePaving_iff, isPaving_iff_girth_ge, isPaving_iff_girth_ge, h2, h2',
 --       two_le_girth_iff, two_le_girth_iff]
@@ -267,7 +271,7 @@ lemma isFiniteUniform_two_four_of_encard_ground_le_four_simple_simple_dual (hME 
 --   have hne : M.Nonempty := ⟨by rw [← encard_pos, hME]; simp⟩
 --   by_cases hU : M.IsUniform
 --   · obtain ⟨a, b, n, hM, ha, hb, hn⟩ := hU.exists_isFiniteUniform_of_finite
---     obtain rfl : n = 4 := by enat_to_nat!; lia
+--     obtain rfl : n = 4 := by basify; lia
 --     obtain rfl | a := a
 --     · simpa [ha.symm] using M.eRank_ne_zero
 --     obtain rfl | b := b

@@ -1,9 +1,16 @@
 module
 
 public import Mathlib.Order.CompactlyGenerated.Basic
-public import Mathlib.Tactic.ApplyFun
-public import Matroid.ForMathlib.Relation
+
+import Mathlib.Tactic.ApplyFun
+
+/-
+The following imports did not appear in the new import list, but had comments around them:
+```
 public import Matroid.ForMathlib.Function -- for Function.onFun_comp
+```
+
+-/
 
 @[expose] public section
 

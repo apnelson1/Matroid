@@ -1,7 +1,14 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Real
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.SegmentCover
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Affine
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Real
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
 /-!
 # Maximal segments of a figure

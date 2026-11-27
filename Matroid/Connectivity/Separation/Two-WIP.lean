@@ -32,7 +32,7 @@ lemma IsBase.exists_isBase_contract_inter_of_eConn_le_one {B} (hB : M.IsBase B) 
   obtain ⟨i, hi⟩ : ∃ i, J i = B ∩ P i := by
     simp_rw [subset_antisymm_iff, and_iff_left hss, subset_inter_iff, and_iff_left hb.subset,
       ← sdiff_eq_empty, ← encard_eq_zero, Bool.exists_bool]
-    enat_to_nat!; lia
+    basify; lia
   -- and this is the one that works
   use i
   grw [hb.contract_eq_contract_delete, delete_isBase_iff, contract_ground, sdiff_sdiff,
@@ -263,7 +263,7 @@ lemma Separation.twoSummand_contractElem (hP : P.eConn = 1) (hfP : f ∉ P i) :
       (show M.closure I ∩ P i ⊆ P i from inter_subset_right) (P !i)] at hP1
   refine ⟨fun h ↦ ?_, fun h h0 ↦ ?_⟩
   · grw [← Ne, ← Order.one_le_iff_ne_zero, ← hP1, ENat.add_le_right_iff, eLocalConn_eq_zero,
-      or_iff_left (by enat_to_nat!)] at h
+      or_iff_left (by basify)] at h
     exact h.mono_left (by grind)
   replace hP1 := hP1.ge
   grw [h0, add_zero, eLocalConn_mono_left _ inter_subset_left, eLocalConn_closure_left,

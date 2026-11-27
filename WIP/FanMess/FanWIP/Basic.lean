@@ -579,7 +579,7 @@ lemma eq_tail_cons (F : M.Fan b c) (hF : 3 ≤ F.length) : F = (F.tail hF).consN
 --       cases b
 --       · grw [eRk_insert_le_add_one, mul_add, ih (by grind)]
 --         simp [h.bool_right_eq]
---         enat_to_nat! <;> lia
+--         basify <;> lia
 --       grw [← eRk_closure_eq, closure_insert_eq_of_mem_closure, eRk_closure_eq, ih (by grind)]
 --       · simp [h.bool_right_eq]
 --       exact mem_of_mem_of_subset hT.mem_closure₁ <| M.closure_subset_closure <| by grind

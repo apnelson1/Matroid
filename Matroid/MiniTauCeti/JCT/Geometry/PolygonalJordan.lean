@@ -1,15 +1,19 @@
 module
 
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.SetTheory.Cardinal.NatCard
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalCrossing
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.RayCrossing
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
-public import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLink
-public import Matroid.MiniTauCeti.JCT.Geometry.StarComponents
-public import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.CrossesOnce
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalCrossing
+import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLink
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.RayCrossing
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
+import Matroid.MiniTauCeti.JCT.Geometry.StarComponents
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.CompactParametrization
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 
 /-!
 # The polygonal Jordan curve theorem

@@ -1,7 +1,8 @@
 module
 
-public import Matroid.ForMathlib.ENat
-public import Mathlib.Data.ENat.Lattice -- inefficient import
+public import Mathlib.Data.ENat.Lattice
+
+import Matroid.ForMathlib.ENat
 
 @[expose] public section
 

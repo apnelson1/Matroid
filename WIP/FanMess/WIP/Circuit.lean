@@ -315,7 +315,7 @@ lemma eRk_le (F : M.Fan) : 2 * M.eRk F ≤ F.length + 1 + F.b.toNat + F.c.toNat 
     · grw [eRk_insert_le_add_one, mul_add, ih, hb, toNat_false]
       simp only [Nat.cast_zero, add_zero, mul_one, cons_left, hb, Bool.not_false, toNat_true,
         Nat.cast_one, cons_right]
-      enat_to_nat!; lia
+      basify; lia
     grw [eRk_insert_of_mem_closure, cons_left, cons_right, ih, hb, Bool.not_true, toNat_false,
       Nat.cast_zero, add_zero, toNat_true, Nat.cast_one]
     rw [hb, Bool.not_true, Matroid.bDual_false] at hT
@@ -506,7 +506,7 @@ lemma eConn_le_two (F : M.Fan) : M.eConn F ≤ 2 := by
   simp only [dual_length, dual_left, dual_right, encard_toSet_eq]
   have h1 := F.b.toNat_add_toNat_bnot
   have h2 := F.c.toNat_add_toNat_bnot
-  enat_to_nat!; lia
+  basify; lia
 
 /-- If the head is spanned by the tail in the appropriate dual of `b`, then the fan
 has connectivity one. -/

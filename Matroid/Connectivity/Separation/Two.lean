@@ -1,7 +1,13 @@
 module
 
-public import Matroid.Connectivity.Separation.Vertical
+public import Matroid.Connectivity.Separation.Minor
+public import Matroid.Connectivity.Separation.Tutte
 public import Matroid.Extension.Guts
+
+import Matroid.Connectivity.Minor
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.ForMathlib.Matroid.Constructions
+import Matroid.ForMathlib.Other
 
 @[expose] public section
 

@@ -1,11 +1,12 @@
 module
 
-public import Matroid.ForMathlib.Tactic.ENatToNat
 public import Matroid.GraphTheory.Graph.Connected.Component
-public import Matroid.GraphTheory.Graph.Map
 public import Matroid.GraphTheory.Graph.Connected.Set.Defs
-public import Mathlib.Combinatorics.Graph.Delete
-public import Matroid.GraphTheory.Graph.Connected.Vertex.Basic
+public import Matroid.GraphTheory.Graph.Simple
+
+import Matroid.ForMathlib.ENat
+import Matroid.ForMathlib.Tactic.ENatToNat
+import Matroid.GraphTheory.Graph.Connected.Vertex.Basic
 
 @[expose] public section
 

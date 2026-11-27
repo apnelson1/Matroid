@@ -338,7 +338,7 @@ lemma verticallyConnected_iff_forall_exists_eRk_le (hk : k ≠ ⊤) : M.Vertical
   rw [verticallyConnected_iff_forall]
   intro P hPk hP
   obtain ⟨i, hle⟩ := h P hPk
-  rw [isVerticalSeparation_iff_eRk (by enat_to_nat!)] at hP
+  rw [isVerticalSeparation_iff_eRk (by basify)] at hP
   exact (hP i).not_ge hle
 
 lemma VerticallyConnected.exists_spanning (h : M.VerticallyConnected (k + 1))
@@ -539,25 +539,25 @@ lemma VerticallyConnected.tutteConnected_of_girth_ge (h : M.VerticallyConnected 
   obtain ⟨i, hi⟩ := h.exists_eRk_eq hPconn
   use i
   rw [← hi, Indep.eRk_eq_encard]
-  exact indep_of_eRk_add_one_lt_girth <| by enat_to_nat!; lia
+  exact indep_of_eRk_add_one_lt_girth <| by basify; lia
 
 /-- This needs the strict inequality in the hypothesis, since nothing like this can be true
 for `k = ⊤`. This is also false for matroids like `U₂,₅` if there is no lower bound on size. -/
 lemma tutteConnected_iff_verticallyConnected_girth (hlt : 2 * k < M.E.encard + 1) :
     M.TutteConnected (k + 1) ↔ M.VerticallyConnected (k + 1) ∧ k + 1 ≤ M.girth :=
-  ⟨fun h ↦ ⟨h.verticallyConnected, h.girth_ge (by enat_to_nat! <;> lia)⟩,
-    fun h ↦ h.1.tutteConnected_of_girth_ge (by enat_to_nat!) h.2⟩
+  ⟨fun h ↦ ⟨h.verticallyConnected, h.girth_ge (by basify <;> lia)⟩,
+    fun h ↦ h.1.tutteConnected_of_girth_ge (by basify) h.2⟩
 
 lemma tutteConnected_iff_verticallyConnected_cyclicallyConnected (hlt : 2 * k < M.E.encard) :
     M.TutteConnected (k + 1) ↔ M.VerticallyConnected (k + 1) ∧ M.CyclicallyConnected (k + 1) := by
   wlog hcon : k + 1 ≤ M✶.eRank generalizing M with aux
   · have hle' : k + 1 ≤ M.eRank := by
       rw [← eRank_add_eRank_dual] at hlt
-      enat_to_nat! <;> lia
+      basify <;> lia
     rw [← tutteConnected_dual_iff, aux (by simpa) (by simpa), and_comm]
     simp
   exact ⟨fun h ↦ ⟨h.verticallyConnected, h.cyclicallyConnected⟩,
-    fun ⟨hv, hc⟩ ↦ hv.tutteConnected_of_girth_ge (by enat_to_nat!) <| hc.le_girth hcon⟩
+    fun ⟨hv, hc⟩ ↦ hv.tutteConnected_of_girth_ge (by basify) <| hc.le_girth hcon⟩
 
 lemma VerticallyConnected.contract {C : Set α} (h : M.VerticallyConnected (k + M.eRk C)) :
     (M ／ C).VerticallyConnected k := by
@@ -631,10 +631,10 @@ lemma TutteConnected.contract {C : Set α} (h : M.TutteConnected (k + M.eRk C + 
     exact aux h hnt
   have hnt' := Order.le_of_lt_add_one hnt
   have hgirth := h.girth_ge hnt'
-  have hC : M.Indep C := indep_of_eRk_add_one_lt_girth (by enat_to_nat! <;> lia) hCE
+  have hC : M.Indep C := indep_of_eRk_add_one_lt_girth (by basify <;> lia) hCE
   have hfin : C.Finite := not_infinite.1 fun hinf ↦ by
     simp [hC.eRk_eq_encard, hinf.encard_eq] at hnt
-  refine VerticallyConnected.tutteConnected_of_girth_ge ?_ (by enat_to_nat!) ?_
+  refine VerticallyConnected.tutteConnected_of_girth_ge ?_ (by basify) ?_
   · rw [add_right_comm] at h
     exact h.verticallyConnected.contract
   grw [M.girth_le_girth_contract_add C, add_right_comm,

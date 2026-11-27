@@ -1,8 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
-public import Mathlib.GroupTheory.Perm.Cycle.Concrete
-public import Mathlib.GroupTheory.Perm.Support
 
 @[expose] public section
 

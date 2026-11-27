@@ -1,7 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
 
 /-!
 # Tripods with prescribed boundary endpoints

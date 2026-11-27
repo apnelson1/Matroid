@@ -1,10 +1,8 @@
 module
 
-public import Matroid.GraphTheory.Graph.Subgraph.Compatible
-public import Matroid.GraphTheory.Graph.Subgraph.Delete
 public import Matroid.GraphTheory.Graph.Walk.Cycle
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+
+import Matroid.GraphTheory.Graph.Subgraph.Delete
 
 
 @[expose] public section

@@ -1,6 +1,9 @@
 module
 
-public import Matroid.Extension.Principal
+public import Matroid.Extension.ProjectionBy
+
+import Matroid.Extension.Principal
+import Matroid.ForMathlib.Card
 
 @[expose] public section
 

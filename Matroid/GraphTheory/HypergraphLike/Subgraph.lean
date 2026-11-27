@@ -7,6 +7,8 @@ module
 
 public import Matroid.GraphTheory.HypergraphLike.Basic
 
+import Mathlib.Data.Set.Lattice.Indexed
+
 /-!
 # Subgraphs of hypergraph-like structures
 

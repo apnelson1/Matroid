@@ -1,7 +1,10 @@
 module
 
-public import Matroid.GraphTheory.Graph.Minor.Defs
 public import Matroid.GraphTheory.Graph.Forest
+public import Matroid.GraphTheory.Graph.Minor.Defs
+
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Set
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
 public import Matroid.GraphTheory.Graph.Walk.Cycle
-public import Matroid.GraphTheory.Graph.WList.Operations
+
+import Matroid.GraphTheory.Graph.Subgraph.Delete
 
 /-!
 # Graph immersions

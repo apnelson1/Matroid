@@ -1,8 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitivePath
 public import Matroid.MiniTauCeti.JCT.Topology.Arc
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Parametrization
+public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitivePath
+
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Parametrization
 
 /-!
 # Primitive links

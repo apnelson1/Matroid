@@ -1,9 +1,6 @@
 module
 
 public import Matroid.GraphTheory.Graph.Forest
-public import Matroid.GraphTheory.Graph.Walk.Cycle
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
 
 
 @[expose] public section

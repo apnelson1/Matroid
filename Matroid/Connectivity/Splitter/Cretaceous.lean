@@ -1,15 +1,13 @@
 module
 
-public import Mathlib.Data.Set.Defs
-public import Mathlib.Logic.Equiv.Basic
-public import Mathlib.Combinatorics.Matroid.Minor.Order
-public import Mathlib.Combinatorics.Matroid.Map
-public import Matroid.ForMathlib.Set
-public import Matroid.Connectivity.Separation.Two
-public import Matroid.Triangle
-public import Matroid.Constructions.Small
-public import Matroid.Uniform.Minor
-public import Matroid.Connectivity.Separation.Adherent
+public import Matroid.Connectivity.Separation.Tutte
+
+import Matroid.Connectivity.Minor
+import Matroid.Connectivity.Separation.Adherent
+import Matroid.Connectivity.Separation.Two
+import Matroid.Connectivity.Separation.Vertical
+import Matroid.Constructions.Small
+import Matroid.ForMathlib.Card
 
 @[expose] public section
 

@@ -3,6 +3,8 @@ module
 public import Matroid.GraphTheory.GraphTopology.Map
 public import Matroid.GraphTheory.GraphTopology.StraightLine
 
+import Matroid.GraphTheory.GraphTopology.Basic
+
 /-! # Affine transport of straight-line and polygonal graph-like spaces -/
 
 @[expose] public section

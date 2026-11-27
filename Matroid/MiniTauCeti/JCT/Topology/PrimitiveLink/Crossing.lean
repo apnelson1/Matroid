@@ -1,8 +1,10 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
-public import Matroid.MiniTauCeti.JCT.Topology.Path.Crossing
 public import Matroid.MiniTauCeti.JCT.Topology.CrossesOnce
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.Path.Crossing
 
 /-!
 # Crossing parity and endpoint separation for primitive links

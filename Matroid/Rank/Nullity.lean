@@ -1,9 +1,11 @@
 module
 
-public import Matroid.Rank.ENat
+public import Matroid.Circuit
 public import Matroid.Constructions.Project
-public import Matroid.Minor.Contract
-public import Mathlib.Tactic.Ring
+
+import Mathlib.Tactic.Ring.RingNF
+import Matroid.ForMathlib.Matroid.Basic
+import Matroid.OnUniv
 
 @[expose] public section
 
@@ -156,11 +158,11 @@ lemma Indep.nullity_le_encard_diff_of_subset (hI : M.Indep I) (hIX : I ⊆ X) :
   wlog hX : X ⊆ M.E generalizing X with aux
   · have hIE := hI.subset_ground
     grw [nullity_eq_nullity_inter_ground_add_encard_diff, aux (subset_inter hIX hIE)
-      inter_subset_right, ← encard_union_eq (by tauto_set)]
-    exact encard_le_encard <| by tauto_set
+      inter_subset_right, ← encard_union_eq (by grind)]
+    exact encard_le_encard <| by grind
   obtain ⟨J, hJ, hIJ⟩ := hI.subset_isBasis_of_subset hIX
   rw [hJ.nullity_eq]
-  exact encard_le_encard <| by tauto_set
+  exact encard_le_encard <| by grind
 
 lemma nullity_corestrict_univ_eq (M : Matroid α) (X : Set α) (hX : X ⊆ M.E := by grind) :
     (M✶ ↾ univ)✶.nullity X = M.nullity X := by
@@ -191,18 +193,18 @@ lemma nullity_union_eq_nullity_contract_add_nullity (M : Matroid α) (X Y : Set 
   · have hrw : ((X ∪ Y) \ M.E).encard = ((Y \ X) \ (M ／ X).E).encard + (X \ M.E).encard := by
       rw [← encard_union_eq (disjoint_sdiff_left.mono sdiff_subset sdiff_subset), contract_ground]
       congr
-      tauto_set
+      grind
     rw [nullity_eq_nullity_inter_ground_add_encard_diff, union_inter_distrib_right,
       aux _ _ (by simp), M.nullity_eq_nullity_inter_ground_add_encard_diff X,
       (M ／ X).nullity_eq_nullity_inter_ground_add_encard_diff, contract_inter_ground_eq, hrw,
-      ← show (Y \ X) ∩ (M.E \ X) = (Y ∩ M.E) \ (X ∩ M.E) by tauto_set, contract_ground]
+      ← show (Y \ X) ∩ (M.E \ X) = (Y ∩ M.E) \ (X ∩ M.E) by grind, contract_ground]
     ring
   obtain ⟨J, hJu, hJi⟩ := M.exists_isBasis_union_inter_isBasis Y X
   have hb : (M ／ X).IsBasis (J \ X) (Y \ X) := by
     simpa using hJu.contract_isBasis hJi (by simpa [sdiff_union_inter] using hJu.indep)
-  rw [union_comm, hJu.nullity_eq, hb.nullity_eq, hJi.nullity_eq, ← encard_union_eq (by tauto_set)]
+  rw [union_comm, hJu.nullity_eq, hb.nullity_eq, hJi.nullity_eq, ← encard_union_eq (by grind)]
   congr
-  tauto_set
+  grind
 
 lemma nullity_union_eq_nullity_add_encard_diff (hYX : Y ⊆ M.closure X) :
     M.nullity (X ∪ Y) = M.nullity X + (Y \ X).encard := by

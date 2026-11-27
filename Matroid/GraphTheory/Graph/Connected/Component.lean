@@ -1,8 +1,7 @@
 module
 
-public import Matroid.ForMathlib.Partition.Set
-public import Matroid.GraphTheory.Graph.Lattice
 public import Matroid.GraphTheory.Graph.Connected.Vertex.Defs
+public import Matroid.GraphTheory.Graph.Lattice
 
 @[expose] public section
 

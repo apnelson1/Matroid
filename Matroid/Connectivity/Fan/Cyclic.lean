@@ -1,9 +1,19 @@
 module
 
-public import Matroid.Connectivity.Fan.Circuit
-public import Matroid.Connectivity.Fan.Minor
-public import Matroid.Connectivity.Separation.Tutte
 public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Order.Circular.ZMod
+public import Matroid.Connectivity.Fan.Basic
+public import Matroid.Connectivity.Separation.Tutte
+public import Matroid.Constructions.Relax
+
+import Mathlib.Order.Interval.Set.Fin
+import Matroid.Connectivity.Fan.Circuit
+import Matroid.Connectivity.Fan.Minor
+import Matroid.Connectivity.Minor
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Fin
+import Matroid.ForMathlib.List.Basic
+import Matroid.ForMathlib.Parity
 
 @[expose] public section
 

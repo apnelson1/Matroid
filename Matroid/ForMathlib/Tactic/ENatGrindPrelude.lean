@@ -1,6 +1,8 @@
 module
 
-public meta import Mathlib.Tactic.Attr.Register -- inefficient import
+public meta import Mathlib.Tactic.Linter.DocPrime
+public meta import Lean.Meta.Tactic.Simp.RegisterCommand
+public meta import Mathlib.Tactic.Linter.Style
 
 public meta section
 

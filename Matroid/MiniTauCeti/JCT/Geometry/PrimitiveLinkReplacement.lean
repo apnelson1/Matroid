@@ -1,9 +1,15 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
-public import Mathlib.Algebra.Order.Field.Pi
-public import Mathlib.Order.Filter.Bases.Finite
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Algebra.Order.Field.Pi
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Approximation
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.SegmentFigure
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Subset
 
 /-!
 # Polygonal replacement of finite families of primitive links

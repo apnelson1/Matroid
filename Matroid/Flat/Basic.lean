@@ -1,7 +1,12 @@
 module
 
+public import Mathlib.Tactic.Have
+public import Matroid.Sum
+public import Matroid.ForMathlib.Set
+public import Matroid.Minor.Delete
 public import Matroid.Minor.Rank
-public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Linarith.Frontend
+public import Mathlib.Algebra.Order.Ring.Int
 
 @[expose] public section
 

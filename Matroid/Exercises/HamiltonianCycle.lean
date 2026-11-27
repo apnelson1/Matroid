@@ -1,13 +1,11 @@
 module
 
-public import Matroid.GraphTheory.Graph.Independent
-public import Matroid.GraphTheory.Graph.Connected.Menger
-public import Matroid.ForMathlib.Minimal
-
-public import Matroid.Exercises.HamiltonianCycle.Degree
-public import Matroid.Exercises.HamiltonianCycle.Walk
-public import Matroid.Exercises.HamiltonianCycle.Connected
-public import Matroid.Exercises.HamiltonianCycle.Bipartite
+meta import Lean.Meta.Tactic.NormCast
+import Mathlib.Tactic.Have
+import Mathlib.Tactic.ReduceModChar
+import Matroid.Exercises.HamiltonianCycle.Walk
+import Matroid.GraphTheory.Graph.Bipartite
+import Matroid.GraphTheory.Graph.Tree
 
 open Qq Lean Meta Elab Tactic WList Set
 

@@ -1,8 +1,9 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Map -- inefficient import
-public import Matroid.ForMathlib.Matroid.Basic
-public import Matroid.ForMathlib.Function
+public import Mathlib.Combinatorics.Matroid.Closure
+
+import Matroid.ForMathlib.Function
+import Matroid.ForMathlib.Matroid.Basic
 
 @[expose] public section
 

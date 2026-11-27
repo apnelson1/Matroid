@@ -4,7 +4,7 @@ module
 public import Matroid.ForMathlib.Data.Set.Subsingleton
 public import Matroid.ForMathlib.Set
 -- import Mathlib.Tactic.DepRewrite
-public import Mathlib.Tactic.NthRewrite -- inefficient import
+public import Mathlib.Tactic.NthRewrite
 
 @[expose] public section
 

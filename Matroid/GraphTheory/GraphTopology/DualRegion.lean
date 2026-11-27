@@ -1,9 +1,15 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Matroid.GraphTheory.GraphTopology.Dual
 public import Matroid.GraphTheory.GraphTopology.ToGraph
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Surface
-public import Matroid.MiniTauCeti.JCT.Topology.SphereJordan
+public import Matroid.MiniTauCeti.JCT.Topology.JordanCurve
+
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Matroid.ForMathlib.Topology.RegularOpen
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Surface
+import Matroid.MiniTauCeti.JCT.Topology.SphereJordan
 
 @[expose] public section
 

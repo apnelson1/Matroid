@@ -1,7 +1,12 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Separation
-public import Matroid.MiniTauCeti.JCT.Topology.OrderedCompactification
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
+
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Separation
+import Matroid.MiniTauCeti.JCT.Topology.Circuit.Topology
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.OrderedCompactification
 
 /-! # Compactness of intrinsic circuits with totally disconnected remainders -/
 

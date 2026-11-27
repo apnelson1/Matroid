@@ -1,6 +1,5 @@
 module
 
-public import Matroid.ForMathlib.Card
 public import Matroid.GraphTheory.Graph.Simple
 
 @[expose] public section

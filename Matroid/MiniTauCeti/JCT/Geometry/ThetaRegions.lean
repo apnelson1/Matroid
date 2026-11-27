@@ -1,7 +1,17 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalJordan
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Regions
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.Normed.Module.Convex
+import Matroid.ForMathlib.Topology.MetricSpace
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalJordan
+import Matroid.MiniTauCeti.JCT.Geometry.PrimitiveLink
+import Matroid.MiniTauCeti.JCT.Geometry.StarComponents
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Regions
 
 /-!
 # Polygonal theta regions

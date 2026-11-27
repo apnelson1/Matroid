@@ -1,13 +1,9 @@
 module
 
-public import Mathlib.Combinatorics.Matroid.Rank.ENat -- inefficient import
-public import Mathlib.Combinatorics.Matroid.Rank.Finite -- inefficient import
-public import Matroid.Loop
-public import Matroid.OnUniv
-public import Matroid.ForMathlib.Other
-public import Matroid.ForMathlib.Matroid.Closure
 public import Matroid.Closure
-public import Matroid.Sum
+public import Matroid.Loop
+
+import Matroid.Sum
 
 @[expose] public section
 

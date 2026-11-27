@@ -5,8 +5,9 @@ Authors: Jun Kwon
 -/
 module
 
-public import Matroid.GraphTheory.Graph.Transport
-public import Matroid.GraphTheory.Graph.Minor.Walk
+public import Matroid.ForMathlib.Tactic.IRw
+public import Matroid.GraphTheory.Graph.Hom.Basic
+public import Matroid.GraphTheory.Graph.Walk.Cycle
 
 /-!
 # Walks under graph isomorphism

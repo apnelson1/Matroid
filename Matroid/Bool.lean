@@ -1,6 +1,10 @@
 module
 
-public import Matroid.Minor.Order
+public import Mathlib.Combinatorics.Matroid.Minor.Order
+public import Matroid.Invariant
+
+import Matroid.ForMathlib.Data.Set.Subsingleton
+import Matroid.Minor.Order
 
 @[expose] public section
 

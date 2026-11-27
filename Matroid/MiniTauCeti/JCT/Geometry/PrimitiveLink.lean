@@ -1,7 +1,14 @@
 module
 
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Mathlib.Analysis.Normed.Module.Convex
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
+import Matroid.MiniTauCeti.JCT.Topology.Circle
 
 /-!
 # Local stars of polygonal primitive links

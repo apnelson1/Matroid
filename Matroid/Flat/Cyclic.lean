@@ -1,6 +1,8 @@
 module
 
-public import Matroid.Flat.Lattice
+public import Matroid.Circuit
+
+import Matroid.Flat.Basic
 
 @[expose] public section
 

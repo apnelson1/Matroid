@@ -1,10 +1,12 @@
 module
 
-public import Mathlib.Algebra.Order.Ring.Nat
-public import Mathlib.Algebra.Order.Sub.Basic
-public import Mathlib.Data.List.Nodup
-public import Mathlib.Data.List.TakeDrop
-public import Mathlib.Data.List.Rotate
+public import Mathlib.Data.Nat.Notation
+
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Algebra.Order.Sub.Basic
+import Mathlib.Data.List.Infix
+import Mathlib.Data.List.Nodup
+import Mathlib.Data.List.TakeDrop
 
 @[expose] public section
 

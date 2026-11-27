@@ -1,7 +1,9 @@
 module
 
-public import Matroid.GraphTheory.Graph.Subdivision
 public import Matroid.GraphTheory.Graph.Minor.Defs
+public import Matroid.GraphTheory.Graph.Subdivision
+
+import Matroid.ForMathlib.List.Basic
 
 /-!
 # Topological minors, subdivisions, and contraction

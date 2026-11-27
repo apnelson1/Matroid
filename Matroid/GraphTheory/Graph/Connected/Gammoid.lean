@@ -1,7 +1,10 @@
 module
 
-public import Matroid.GraphTheory.Graph.Connected.Menger
 public import Mathlib.Combinatorics.Matroid.IndepAxioms
+public import Matroid.GraphTheory.Graph.Connected.Set.Defs
+public import Matroid.GraphTheory.Graph.Finite
+
+import Matroid.GraphTheory.Graph.Connected.Menger
 
 @[expose] public section
 

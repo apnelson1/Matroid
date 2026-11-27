@@ -1,10 +1,14 @@
 module
 
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.Basic
-public import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
-public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Subset
+public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
+
+import Matroid.MiniTauCeti.JCT.Analysis.Convex.RadialPoint
+import Matroid.MiniTauCeti.JCT.Geometry.PolygonalPath.PrimitivePath
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Star
+import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Subset
 
 /-!
 # Polygonal representatives of primitive links

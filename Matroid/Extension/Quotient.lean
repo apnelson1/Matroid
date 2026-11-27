@@ -1,11 +1,10 @@
 module
 
-public import Matroid.Rank.Skew
-public import Matroid.Order.Quotient
-public import Matroid.Order.Discrepancy
-public import Matroid.Extension.Minor
 public import Matroid.Extension.ProjectBy
-public import Matroid.ForMathlib.Data.Set.Finite
+public import Matroid.Order.Discrepancy
+
+import Matroid.Constructions.Truncate
+import Matroid.Extension.Minor
 
 @[expose] public section
 
@@ -39,15 +38,15 @@ def Quotient.modularCut [N.Finitary] (h : N ≤q M) : M.ModularCut :=
     rw [hF'e] at h1'
     have hI : (N.project (F ∩ F')).Indep I := by
       rw [hFe] at h1
-      exact (h1.of_project_subset inter_subset_left).subset <| by tauto_set
+      exact (h1.of_project_subset inter_subset_left).subset <| by grind
     have h2 : ((N.project (F ∩ F')).project I).Indep (B \ F') := by
       rw [project_project]
-      exact h1'.of_project_subset <| by (rw [hI_def]; tauto_set)
+      exact h1'.of_project_subset <| by grind
     rw [project_indep_iff, hI.contract_indep_iff, hI_def] at h2
     have hq := h.project_quotient_project (F ∩ F')
     refine Eq.symm <| hq.eq_of_closure_indep ?_ h2.2
     grw [project_closure,
-      ← M.closure_subset_closure (show B ⊆ _ by tauto_set), hB.closure_eq, project_ground])
+      ← M.closure_subset_closure (show B ⊆ _ by grind), hB.closure_eq, project_ground])
   (h_chain := by
     refine fun Fs hFs hCne hmod hchain ↦ ⟨?_, ?_⟩
     · exact IsFlat.sInter hCne.nonempty fun F hF ↦ (hFs hF).1

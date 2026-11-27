@@ -1,6 +1,6 @@
 module
 
-public import Matroid.Connectivity.ConnSystem.Matroid
+import Matroid.Connectivity.ConnSystem.Matroid
 
 open Set Set.Notation Function
 

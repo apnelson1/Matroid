@@ -1,9 +1,11 @@
 module
 
-public import Matroid.Connectivity.Basic
-public import Matroid.ForMathlib.Data.Set.Finite
-public import Mathlib.Tactic.Cases
-public import Mathlib.Order.Interval.Set.Infinite
+public import Matroid.Connectivity.Skew
+
+import Mathlib.Order.Interval.Set.Infinite
+import Matroid.Connectivity.Basic
+import Matroid.ForMathlib.Card
+import Matroid.ForMathlib.Matroid.Basic
 
 @[expose] public section
 

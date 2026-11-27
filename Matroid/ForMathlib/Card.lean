@@ -6,8 +6,11 @@ public import Mathlib.Algebra.Ring.Parity
 public import Matroid.ForMathlib.ENat
 public import Mathlib.Algebra.BigOperators.WithTop
 public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Algebra.Order.Interval.Set.SuccPred
+public import Mathlib.Data.Set.Card
+
+import Mathlib.Algebra.BigOperators.WithTop
+import Mathlib.Tactic.ENatToNat
+import Matroid.ForMathlib.ENat
 
 @[expose] public section
 

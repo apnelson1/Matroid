@@ -1,9 +1,10 @@
 module
 
+public import Matroid.GraphTheory.Graph.Subgraph.Defs
 public import Matroid.GraphTheory.Graph.WList.Operations
-public import Matroid.GraphTheory.Graph.Subgraph.Delete
-import all Mathlib.Combinatorics.Graph.Delete
-public import Mathlib.Combinatorics.Graph.Delete
+
+import Matroid.ForMathlib.Set
+import Matroid.GraphTheory.Graph.Subgraph.Delete
 
 @[expose] public section
 
@@ -873,4 +874,37 @@ lemma IsWalk.le_of_edgeSet_subset (hw₁ : G.IsWalk w₁) (hne : w₁.Nonempty) 
   rw [hw₁.isLink_iff_isLink_of_mem h.edge_mem, ← hw₂.isLink_iff_isLink_of_mem hew₂] at h
   simpa using h.left_mem
 
+section Attach
+
+variable {p q : WList α β}
+
+open List
+
+def IsWalk.vertexAttach (hp : G.IsWalk p) : List ↑V(G) :=
+  p.vertex.attachWith (· ∈ V(G)) (fun _ ↦ hp.vertex_mem_of_mem)
+
+@[simp]
+lemma IsWalk.vertexAttach_length (hp : G.IsWalk p) : hp.vertexAttach.length = p.vertex.length :=
+  length_attachWith
+
+@[simp]
+lemma IsWalk.vertexAttach_map_val (hp : G.IsWalk p) : hp.vertexAttach.map Subtype.val = p.vertex :=
+  unattach_attachWith
+
+def IsWalk.edgeAttach (hp : G.IsWalk p) : List ↑E(G) :=
+  p.edge.attachWith (· ∈ E(G)) (fun _ ↦ hp.edge_mem_of_mem)
+
+@[simp]
+lemma IsWalk.edgeAttach_length (hp : G.IsWalk p) : hp.edgeAttach.length = p.length :=
+  length_attachWith.trans p.length_edge
+
+lemma IsWalk.eq_of_edgeAttach_eq_first_eq (hp : G.IsWalk p) (hq : G.IsWalk q)
+    (hfirst : p.first = q.first) (heq : hp.edgeAttach = hq.edgeAttach) : p = q := by
+  apply congr_arg (List.map Subtype.val) at heq
+  have hedge : p.edge = q.edge := by
+    simpa only [edgeAttach, map_subtype, p.edge.unattach_attachWith, map_id_fun', id_eq,
+      q.edge.unattach_attachWith] using heq
+  exact hp.eq_of_edge_eq_first_eq hq hfirst hedge
+
+end Attach
 end Graph

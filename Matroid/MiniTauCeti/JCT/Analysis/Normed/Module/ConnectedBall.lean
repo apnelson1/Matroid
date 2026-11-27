@@ -1,8 +1,11 @@
 module
 
-public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.Dimension.Basic
+public import Mathlib.Topology.Connected.PathConnected
 
 import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # Connectedness of the complement of a ball
