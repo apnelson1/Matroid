@@ -7,133 +7,13 @@ public import Matroid.GraphTheory.GraphTopology.Defs
 open Set Function Topology Set.Notation
 open scoped GraphLike
 
-namespace GraphLike
-
-variable {X : Type*} [TopologicalSpace X]
-
-structure IsLinkDecomposition (S Z : Set X) (D : Set (Set X)) : Prop where
-  cover : S = Z ∪ ⋃₀ D
-  link : ∀ e ∈ D, ∃ a b, IsPrimitiveLink e a b ∧ e ∩ Z = {a, b}
-  separated : IsTotallySeparated (S ↓∩ Z)
-  interior_open : ∀ e ∈ D, IsOpen (S ↓∩ (e \ Z))
-
-variable {S Z e : Set X} {G : GraphLike X} {D : Set (Set X)} {x a b : X}
-
-theorem IsLinkDecomposition.subset_carrier (h : IsLinkDecomposition S Z D) (he : e ∈ D) :
-    e ⊆ S := by
-  rw [h.cover]
-  exact (subset_sUnion_of_mem he).trans subset_union_right
-
-theorem IsLinkDecomposition.vertices_isClosed (h : IsLinkDecomposition S Z D) :
-    IsClosed (S ↓∩ Z) := by
-  apply isOpen_compl_iff.mp
-  convert isOpen_biUnion h.interior_open
-  ext y
-  simp only [mem_compl_iff, mem_preimage, mem_iUnion, mem_sdiff]
-  refine ⟨fun hyZ ↦ ?_, fun ⟨_, _, _, hyd⟩ ↦ hyd⟩
-  obtain ⟨d, hd, hyd⟩ := (h.cover ▸ y.2 : y.1 ∈ Z ∪ ⋃₀ D).resolve_left hyZ
-  exact ⟨d, hd, hyd, hyZ⟩
-
-variable [T2Space S]
-
-private theorem component_spec (h : IsLinkDecomposition S Z D) (hx : x ∈ S \ Z) :
-    ∃ d ∈ D, connectedComponentIn (S \ Z) x = d \ Z ∧
-      S ∩ closure (connectedComponentIn (S \ Z) x) = d := by
-  obtain ⟨d, hd, hxd⟩ := (h.cover ▸ hx.1 : x ∈ Z ∪ ⋃₀ D).resolve_left hx.2
-  obtain ⟨a, b, hl, hv⟩ := h.link d hd
-  have hc := hl.connectedComponentIn_sdiff_eq (h.subset_carrier hd) hv
-    (h.interior_open d hd) ⟨hxd, hx.2⟩
-  exact ⟨d, hd, hc, by rw [hc]; exact hl.inter_closure_sdiff_eq (h.subset_carrier hd) hv⟩
-
-theorem edgeSet_eq (h : IsLinkDecomposition G.carrier V(G) D) : E(G) = D := by
-  ext d
-  refine ⟨?_, fun hd ↦ ?_⟩
-  · rintro ⟨x, hx, rfl⟩
-    obtain ⟨e, he, -, hclosure⟩ := component_spec h hx
-    exact hclosure.symm ▸ he
-  obtain ⟨a, b, hl, hv⟩ := h.link d hd
-  obtain ⟨x, hxd, hxV⟩ : (d \ V(G)).Nonempty := by
-    rw [← sdiff_self_inter, hv]
-    exact hl.diff_endpoints_nonempty
-  refine ⟨x, ⟨h.subset_carrier hd hxd, hxV⟩, ?_⟩
-  rw [hl.connectedComponentIn_sdiff_eq (h.subset_carrier hd) hv
-    (h.interior_open d hd) ⟨hxd, hxV⟩,
-    hl.inter_closure_sdiff_eq (h.subset_carrier hd) hv]
-
-theorem IsLinkDecomposition.pairwise_disjoint_interior (h : IsLinkDecomposition S Z D) :
-    D.Pairwise fun d f ↦ Disjoint (d \ Z) (f \ Z) := by
-  intro d hd f hf hdf
-  rw [Set.disjoint_left]
-  intro y hyd hyf
-  obtain ⟨p, q, hl, hv⟩ := h.link d hd
-  obtain ⟨p', q', hl', hv'⟩ := h.link f hf
-  have hdcomp := hl.connectedComponentIn_sdiff_eq (h.subset_carrier hd) hv
-    (h.interior_open d hd) hyd
-  have hfcomp := hl'.connectedComponentIn_sdiff_eq (h.subset_carrier hf) hv'
-    (h.interior_open f hf) hyf
-  have hpiece : d = f := by
-    rw [← hl.inter_closure_sdiff_eq (h.subset_carrier hd) hv,
-      ← hl'.inter_closure_sdiff_eq (h.subset_carrier hf) hv', ← hdcomp, ← hfcomp]
-  exact hdf hpiece
-
-def IsLinkDecomposition.toGraphLike (h : IsLinkDecomposition S Z D) :
-    GraphLike X where
-  carrier := S
-  vertexSet := Z
-  t2Space := inferInstance
-  subset := by rw [h.cover]; exact subset_union_left
-  isClosed := h.vertices_isClosed
-  isTotallySeparated := h.separated
-  interior_isOpen' := fun x hx => by
-    obtain ⟨d, hd, hcomponent, -⟩ := component_spec h hx
-    exact hcomponent ▸ h.interior_open d hd
-  exists_IsPrimitiveLink' := fun x hx => by
-    obtain ⟨d, hd, hcomponent, hclosure⟩ := component_spec h hx
-    obtain ⟨a, b, hl, hv⟩ := h.link d hd
-    have ha : a ∈ Z := (show a ∈ d ∩ Z from hv.symm ▸ mem_insert _ _).2
-    have hb : b ∈ Z := (show b ∈ d ∩ Z from hv.symm ▸ mem_insert_of_mem _ rfl).2
-    dsimp only
-    rw [hclosure, hcomponent]
-    exact ⟨⟨a, ha⟩, ⟨b, hb⟩, by rw [sdiff_sdiff_right_self, hv], hl⟩
-
-@[simp] theorem IsLinkDecomposition.toGraphLike_carrier (h : IsLinkDecomposition S Z D) :
-    (h.toGraphLike).carrier = S := rfl
-
-@[simp] theorem IsLinkDecomposition.toGraphLike_vertexSet (h : IsLinkDecomposition S Z D) :
-    V(h.toGraphLike) = Z := rfl
-
-@[simp] theorem IsLinkDecomposition.toGraphLike_edgeSet (h : IsLinkDecomposition S Z D) :
-    E(h.toGraphLike) = D := edgeSet_eq (G := h.toGraphLike) h
-
-theorem IsLinkDecomposition.unique {D' : Set (Set X)} (h : IsLinkDecomposition S Z D)
-    (h' : IsLinkDecomposition S Z D') : D = D' := by
-  let G := h.toGraphLike
-  exact (edgeSet_eq (G := G) h).symm.trans (edgeSet_eq (G := G) h')
-
-omit [TopologicalSpace X] in
-theorem injective_of_pairwise_disjoint_interior {ι : Type*} {L : ι → Set X}
-    (hdisj : Pairwise fun i j ↦ Disjoint (L i \ Z) (L j \ Z))
-    (hne : ∀ i, (L i \ Z).Nonempty) : Injective L := by
-  intro i j hij
-  by_contra hneij
-  obtain ⟨y, hy⟩ := hne i
-  exact (hdisj hneij).notMem_of_mem_left hy (hij ▸ hy)
-
-noncomputable def edgeEquivOfRange (G : GraphLike X) {ι : Type*} {L : ι → Set X}
-    (hE : E(G) = range L) (hL : Injective L) : ι ≃ ↥E(G) :=
-  (Equiv.ofInjective L hL).trans (Set.equivOfEq hE.symm)
-
-@[simp] lemma edgeEquivOfRange_coe (G : GraphLike X) {ι : Type*} {L : ι → Set X}
-    (hE : E(G) = range L) (hL : Injective L) (i : ι) :
-    (G.edgeEquivOfRange hE hL i).1 = L i := rfl
-
 section Finite
 
-variable {S Z : Set X} {D : Set (Set X)} [T2Space S]
+variable {X : Type*} [TopologicalSpace X] {S V e : Set X} {E : Set (Set X)} [T2Space S]
 
-private theorem isTotallySeparated_preimage_of_finite (hZ : Z.Finite) :
-    IsTotallySeparated (S ↓∩ Z) := by
-  have hZ' : (S ↓∩ Z).Finite := hZ.preimage Subtype.val_injective.injOn
+private theorem isTotallySeparated_preimage_of_finite (hZ : V.Finite) :
+    IsTotallySeparated (S ↓∩ V) := by
+  have hZ' : (S ↓∩ V).Finite := hZ.preimage Subtype.val_injective.injOn
   intro x hx y hy hxy
   obtain ⟨U, V, hU, hV, hxU, hrestV, hd⟩ :=
     SeparatedNhds.of_finite (finite_singleton x) (hZ'.sdiff (t := {x}))
@@ -144,19 +24,19 @@ private theorem isTotallySeparated_preimage_of_finite (hZ : Z.Finite) :
   · exact Or.inl (hxU (by simp))
   · exact Or.inr (hrestV ⟨hz, hzx⟩)
 
-private theorem isOpen_preimage_sdiff_of_finite (hZ : Z.Finite) (hD : D.Finite)
-    (hcover : S = Z ∪ ⋃₀ D) (hcompact : ∀ d ∈ D, IsCompact d)
-    (hdisj : D.Pairwise fun d d' ↦ Disjoint (d \ Z) (d' \ Z)) (he : e ∈ D) :
-    IsOpen (S ↓∩ (e \ Z)) := by
-  have hsub (d) (hd : d ∈ D) : d ⊆ S :=
-    hcover ▸ subset_union_of_subset_right (subset_sUnion_of_mem hd) Z
-  have heq : S ↓∩ (e \ Z) = (S ↓∩ Z ∪ ⋃ d ∈ D \ {e}, S ↓∩ d)ᶜ := by
+private theorem isOpen_preimage_sdiff_of_finite (hZ : V.Finite) (hD : E.Finite)
+    (hcover : S = V ∪ ⋃₀ E) (hcompact : ∀ d ∈ E, IsCompact d)
+    (hdisj : E.Pairwise fun d d' ↦ Disjoint (d \ V) (d' \ V)) (he : e ∈ E) :
+    IsOpen (S ↓∩ (e \ V)) := by
+  have hsub (d) (hd : d ∈ E) : d ⊆ S :=
+    hcover ▸ subset_union_of_subset_right (subset_sUnion_of_mem hd) V
+  have heq : S ↓∩ (e \ V) = (S ↓∩ V ∪ ⋃ d ∈ E \ {e}, S ↓∩ d)ᶜ := by
     ext x
     simp only [mem_preimage, mem_sdiff, mem_compl_iff, mem_union, mem_iUnion,
       mem_singleton_iff, not_or, not_exists]
     refine ⟨fun ⟨hxe, hxZ⟩ ↦ ?_, fun ⟨hxZ, hother⟩ ↦ ?_⟩
     · exact ⟨hxZ, fun d hd hxd ↦ (hdisj hd.1 he hd.2).notMem_of_mem_left ⟨hxd, hxZ⟩ ⟨hxe, hxZ⟩⟩
-    obtain ⟨d, hd, hxd⟩ := ((hcover ▸ x.2 : x.1 ∈ Z ∪ ⋃₀ D).resolve_left hxZ)
+    obtain ⟨d, hd, hxd⟩ := ((hcover ▸ x.2 : x.1 ∈ V ∪ ⋃₀ E).resolve_left hxZ)
     obtain rfl | hde := eq_or_ne d e
     · exact ⟨hxd, hxZ⟩
     · exact (hother d ⟨hd, hde⟩ hxd).elim
@@ -169,19 +49,89 @@ private theorem isOpen_preimage_sdiff_of_finite (hZ : Z.Finite) (hD : D.Finite)
 
 end Finite
 
-theorem IsLinkDecomposition.ofFinite (hZ : Z.Finite) (hD : D.Finite) (hS : S = Z ∪ ⋃₀ D)
-    (hlink : ∀ e ∈ D, ∃ a b, IsPrimitiveLink e a b ∧ e ∩ Z = {a, b})
-    (hdisj : D.Pairwise fun d f ↦ Disjoint (d \ Z) (f \ Z)) : IsLinkDecomposition S Z D := by
+namespace GraphLike
+
+variable {X : Type*} [TopologicalSpace X] {S V e : Set X} {G : GraphLike X} {E : Set (Set X)}
+  {x a b : X}
+
+structure IsLinkDecomposition (S V : Set X) (E : Set (Set X)) : Prop where
+  cover : S = V ∪ ⋃₀ E
+  link ⦃e : Set X⦄ : e ∈ E → ∃ a b, IsPrimitiveLink e a b ∧ e ∩ V = {a, b}
+  separated : IsTotallySeparated (S ↓∩ V)
+  interior_open ⦃e : Set X⦄ : e ∈ E → IsOpen (S ↓∩ (e \ V))
+
+namespace IsLinkDecomposition
+
+theorem subset_carrier (h : IsLinkDecomposition S V E) (he : e ∈ E) : e ⊆ S :=
+  (subset_sUnion_of_mem he).trans <| h.cover ▸ subset_union_right
+
+theorem component_spec [T2Space S] (h : IsLinkDecomposition S V E) (hxS : x ∈ S) (hxV : x ∉ V) :
+    ∃ d ∈ E, connectedComponentIn (S \ V) x = d \ V ∧
+      S ∩ closure (connectedComponentIn (S \ V) x) = d := by
+  obtain ⟨d, hd, hxd⟩ := (h.cover ▸ hxS).resolve_left hxV
+  obtain ⟨a, b, hl, hv⟩ := h.link hd
+  have hc :=
+    hl.connectedComponentIn_sdiff_eq (h.subset_carrier hd) hv (h.interior_open hd) ⟨hxd, hxV⟩
+  exact ⟨d, hd, hc, hc ▸ hl.inter_closure_sdiff_eq (h.subset_carrier hd) hv⟩
+
+theorem edgeSet_eq (h : IsLinkDecomposition G.carrier V(G) E) : E(G) = E := by
+  ext d
+  refine ⟨?_, fun hd ↦ ?_⟩
+  · rintro ⟨x, hx, rfl⟩
+    obtain ⟨e, he, -, hclosure⟩ := component_spec h hx.1 hx.2
+    exact hclosure.symm ▸ he
+  obtain ⟨a, b, hl, hv⟩ := h.link hd
+  obtain ⟨x, hxd, hxV⟩ : (d \ V(G)).Nonempty := by
+    rw [← sdiff_self_inter, hv]
+    exact hl.diff_endpoints_nonempty
+  refine ⟨x, ⟨h.subset_carrier hd hxd, hxV⟩, ?_⟩
+  rw [hl.connectedComponentIn_sdiff_eq (h.subset_carrier hd) hv (h.interior_open hd) ⟨hxd, hxV⟩,
+    hl.inter_closure_sdiff_eq (h.subset_carrier hd) hv]
+
+@[simps (attr := grind =)]
+def toGraphLike [T2Space S] (h : IsLinkDecomposition S V E) : GraphLike X where
+  carrier := S
+  vertexSet := V
+  t2Space := inferInstance
+  subset := h.cover ▸ subset_union_left
+  isClosed := by
+    rw [← isOpen_compl_iff]
+    convert isOpen_biUnion h.interior_open
+    grind [h.cover, mem_iUnion]
+  isTotallySeparated := h.separated
+  interior_isOpen' x hx := by
+    obtain ⟨d, hd, hcomponent, -⟩ := component_spec h hx.1 hx.2
+    exact hcomponent ▸ h.interior_open hd
+  exists_IsPrimitiveLink' x hx := by
+    obtain ⟨d, hd, hcomponent, hclosure⟩ := component_spec h hx.1 hx.2
+    obtain ⟨a, b, hl, hv⟩ := h.link hd
+    have ha : a ∈ V := (show a ∈ d ∩ V from hv.symm ▸ mem_insert _ _).2
+    have hb : b ∈ V := (show b ∈ d ∩ V from hv.symm ▸ mem_insert_of_mem _ rfl).2
+    dsimp only
+    rw [hclosure, hcomponent]
+    exact ⟨⟨a, ha⟩, ⟨b, hb⟩, by rw [sdiff_sdiff_right_self, hv], hl⟩
+
+@[simp, grind =]
+theorem toGraphLike_edgeSet [T2Space S] (h : IsLinkDecomposition S V E) : E(h.toGraphLike) = E :=
+  edgeSet_eq h
+
+theorem unique [T2Space S] {D' : Set (Set X)} (h : IsLinkDecomposition S V E)
+    (h' : IsLinkDecomposition S V D') : E = D' := by
+  let G := h.toGraphLike
+  exact h.edgeSet_eq.symm.trans (h'.edgeSet_eq (G := G))
+
+theorem ofFinite [T2Space S] (hZ : V.Finite) (hD : E.Finite) (hS : S = V ∪ ⋃₀ E)
+    (hlink : ∀ e ∈ E, ∃ a b, IsPrimitiveLink e a b ∧ e ∩ V = {a, b})
+    (hdisj : E.Pairwise fun d f ↦ Disjoint (d \ V) (f \ V)) : IsLinkDecomposition S V E := by
   refine ⟨hS, hlink, isTotallySeparated_preimage_of_finite hZ, fun e he ↦ ?_⟩
   refine isOpen_preimage_sdiff_of_finite hZ hD hS (fun d hd ↦ ?_) hdisj he
   obtain ⟨a, b, hl, -⟩ := hlink d hd
   exact hl.isCompact
 
-theorem IsLinkDecomposition.ofFiniteIndexed {ι : Type*} [_root_.Finite ι] {L : ι → Set X}
-    (hZ : Z.Finite) (hS : S = Z ∪ ⋃ i, L i)
-    (hlink : ∀ i, ∃ a b, IsPrimitiveLink (L i) a b ∧ L i ∩ Z = {a, b})
-    (hdisj : Pairwise fun i j ↦ Disjoint (L i \ Z) (L j \ Z)) :
-    IsLinkDecomposition S Z (range L) := by
+theorem ofFiniteIndexed [T2Space S] {ι : Type*} [Finite ι] {L : ι → Set X} (hZ : V.Finite)
+    (hS : S = V ∪ ⋃ i, L i) (hlink : ∀ i, ∃ a b, IsPrimitiveLink (L i) a b ∧ L i ∩ V = {a, b})
+    (hdisj : Pairwise fun i j ↦ Disjoint (L i \ V) (L j \ V)) :
+    IsLinkDecomposition S V (range L) := by
   refine ofFinite hZ (finite_range L) ?_ ?_ ?_
   · rw [hS, sUnion_range]
   · rintro _ ⟨i, rfl⟩
@@ -189,10 +139,11 @@ theorem IsLinkDecomposition.ofFiniteIndexed {ι : Type*} [_root_.Finite ι] {L :
   rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hdf
   exact hdisj fun hij ↦ hdf (congrArg L hij)
 
-theorem IsLinkDecomposition.toGraphLike_finite (h : IsLinkDecomposition S Z D)
-    (hZ : Z.Finite) (hD : D.Finite) : h.toGraphLike.Finite := by
+theorem toGraphLike_finite [T2Space S] (h : IsLinkDecomposition S V E) (hZ : V.Finite)
+    (hD : E.Finite) : h.toGraphLike.Finite := by
   refine ⟨hZ, ?_⟩
   rw [h.toGraphLike_edgeSet]
   exact hD
 
+end IsLinkDecomposition
 end GraphLike

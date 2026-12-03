@@ -16,11 +16,11 @@ variable {V I E Gr Gr' : Type*} {G : Gr} [HypergraphLike V I E G] {H : Gr'} [Hyp
 
 structure IsClosedSubgraph (G : Gr) [HypergraphLike V I E G] (H : Gr') [HypergraphLike V I E H] :
     Prop extends IsSubgraph G H where
-  isVertClosed (v) : vertexFiber H v ⊆ I(G)
-  isEdgeClosed (e) : edgeFiber H e ⊆ I(G)
+  isVertClosed {v} : v ∈ V(G) → vertexFiber H v ⊆ I(G)
+  isEdgeClosed {e} : e ∈ E(G) → edgeFiber H e ⊆ I(G)
 
 def _root_.GraphModel.IsCompOf (G : GraphModel V I E) (H : Gr) [HypergraphLike V I E H] :=
-  MinimalWith (IsClosedSubgraph · ·) (fun H ↦ Nonempty I(H)) G
+  MinimalWith (IsClosedSubgraph · ·) (fun G ↦ G ≠ ⊥ ∧ IsClosedSubgraph G H) G
 
 def IsCompOf (G : Gr) [HypergraphLike V I E G] (H : Gr') [HypergraphLike V I E H] :=
   (toModel G).IsCompOf H

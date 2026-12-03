@@ -5,7 +5,6 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Basic
 
 import Matroid.GraphTheory.GraphTopology.SegmentFigure
-import Matroid.GraphTheory.GraphTopology.Subset
 import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
 
 @[expose] public section

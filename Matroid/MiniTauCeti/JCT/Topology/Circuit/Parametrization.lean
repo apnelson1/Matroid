@@ -26,8 +26,8 @@ lemma isCircuit_range_of_injective_circle_map (f : C(Circle, X)) [T2Space ↥(ra
   have he' : IsEmbedding f := IsEmbedding.subtypeVal.comp he
   simpa only [image_univ] using circle_isCircuit.image (he'.comp IsEmbedding.subtypeVal)
 
-lemma Path.IsSimpleLoop.isCircuit {P : Path x x} [T2Space ↥(range P)]
-    (hP : P.IsSimpleLoop) : IsCircuit (range P) := by
+lemma Path.IsSimpleLoop.isCircuit {P : Path x x} [T2Space ↥(range P)] (hP : P.IsSimpleLoop) :
+    IsCircuit (range P) := by
   have : T2Space ↥(range P.onCircle) := by
     rw [P.range_onCircle]
     infer_instance

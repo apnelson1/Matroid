@@ -86,9 +86,7 @@ lemma eq_or_eq_other (i j : IncidenceAt G e) : j = i ∨ j = i.other := by
 end IncidenceAt
 
 /-- A choice of one incidence of every edge, used only to parametrize its interval. -/
-def Orientation (G : Gr) [HypergraphLike V I E G] [Undirected G] := ∀ e : E(G), IncidenceAt G e.1
-
-variable [Undirected G]
+def Orientation (G : Gr) [HypergraphLike V I E G] := ∀ e : E(G), IncidenceAt G e.1
 
 namespace Orientation
 

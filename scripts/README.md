@@ -1,5 +1,6 @@
 # Repository tools
 
+AI-generated tools.
 Run commands below from the repository root. Each tool lives with its tests and supporting
 files.
 
@@ -7,6 +8,8 @@ files.
 | --- | --- | --- |
 | [imports](imports/README.md) | Import lists, import minimization, and Lean module headers | `update_matroid_imports.py`, `detect_inefficient_imports.py`, `Modulize.lean` |
 | [benchmarks](benchmarks/README.md) | Definition benchmarks and compile-time analysis | `benchmark_lean.py`, `analyze_compile_times.py` |
+| [proofs](proofs/README.md) | Interactive map of shared Lean proof terms, checked reuse and source repetition | `proof_map.py` |
+| [cache](cache) | Public Lake-cache registration | `register_lake_cache.sh` |
 
 Common commands:
 
@@ -27,6 +30,8 @@ Run all script regression tests, including their Lean and native-execution check
 ```sh
 uv run --no-project python -m unittest \
   scripts.benchmarks.test_benchmark_lean \
+  scripts.imports.test_detect_inefficient_imports \
+  scripts.cache.test_register_lake_cache \
   scripts.imports.test_detect_inefficient_imports -v
 ```
 

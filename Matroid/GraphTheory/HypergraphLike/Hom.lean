@@ -113,7 +113,7 @@ noncomputable def vertMap [Nonempty V₁] (F : IncHom G H) (x : V₀) : V₁ :=
 lemma vertMap'_eq_vertMap [Nonempty V₁] (F : IncHom G H) (x : V(G)) :
     (F.vertMap' x).val = F.vertMap x.val := by simp [vertMap]
 
-lemma vertMap_mem [Nonempty V₁] (F : IncHom G H) {x : V₀} (h : x ∈ V(G)) : F.vertMap x ∈ V(H) := by
+lemma vertMap_mem [Nonempty V₁] (F : IncHom G H) (h : x ∈ V(G)) : F.vertMap x ∈ V(H) := by
   simpa using (F.vertMap' ⟨x, h⟩).property
 
 grind_pattern vertMap_mem => F.vertMap x, x ∈ V(G)
@@ -127,7 +127,7 @@ noncomputable def incMap [Nonempty I₁] (F : IncHom G H) (i : I₀) : I₁ :=
 lemma incMap'_eq_incMap [Nonempty I₁] (F : IncHom G H) (i : I(G)) :
     (F.incMap' i).val = F.incMap i.val := by simp [incMap]
 
-lemma incMap_mem [Nonempty I₁] (F : IncHom G H) {i : I₀} (h : i ∈ I(G)) : F.incMap i ∈ I(H) := by
+lemma incMap_mem [Nonempty I₁] (F : IncHom G H) (h : i ∈ I(G)) : F.incMap i ∈ I(H) := by
   simpa using (F.incMap' ⟨i, h⟩).property
 
 grind_pattern incMap_mem => F.incMap i, i ∈ I(G)
@@ -141,7 +141,7 @@ noncomputable def edgeMap [Nonempty E₁] (F : IncHom G H) (e : E₀) : E₁ :=
 lemma edgeMap'_eq_edgeMap [Nonempty E₁] (F : IncHom G H) (e : E(G)) :
     (F.edgeMap' e).val = F.edgeMap e.val := by simp [edgeMap]
 
-lemma edgeMap_mem [Nonempty E₁] (F : IncHom G H) {e : E₀} (h : e ∈ E(G)) : F.edgeMap e ∈ E(H) := by
+lemma edgeMap_mem [Nonempty E₁] (F : IncHom G H) (h : e ∈ E(G)) : F.edgeMap e ∈ E(H) := by
   simpa using (F.edgeMap' ⟨e, h⟩).property
 
 grind_pattern edgeMap_mem => F.edgeMap e, e ∈ E(G)
@@ -187,36 +187,36 @@ lemma comp_assoc (F : IncHom G H) (F' : IncHom H K) (F'' : IncHom K L) :
 lemma vertMap_id [Nonempty V₀] (h : x ∈ V(G)) : (id G).vertMap x = x := by simp [vertMap, id, h]
 
 @[simp]
-lemma vertMap_comp [Nonempty V₁] [Nonempty V₂] (F : IncHom G H) (F' : IncHom H K)
-    (h : x ∈ V(G)) : (F.comp F').vertMap x = F'.vertMap (F.vertMap x) := by
+lemma vertMap_comp [Nonempty V₁] [Nonempty V₂] (F : IncHom G H) (F' : IncHom H K) (h : x ∈ V(G)) :
+    (F.comp F').vertMap x = F'.vertMap (F.vertMap x) := by
   simp [vertMap, comp, h, -vertMap'_eq_vertMap]
 
 @[simp]
 lemma incMap_id [Nonempty I₀] (h : i ∈ I(G)) : (id G).incMap i = i := by simp [incMap, id, h]
 
 @[simp]
-lemma incMap_comp [Nonempty I₁] [Nonempty I₂] (F : IncHom G H) (F' : IncHom H K)
-    (h : i ∈ I(G)) : (F.comp F').incMap i = F'.incMap (F.incMap i) := by
+lemma incMap_comp [Nonempty I₁] [Nonempty I₂] (F : IncHom G H) (F' : IncHom H K) (h : i ∈ I(G)) :
+    (F.comp F').incMap i = F'.incMap (F.incMap i) := by
   simp [incMap, comp, h, -incMap'_eq_incMap]
 
 @[simp]
 lemma edgeMap_id [Nonempty E₀] (h : e ∈ E(G)) : (id G).edgeMap e = e := by simp [edgeMap, id, h]
 
 @[simp]
-lemma edgeMap_comp [Nonempty E₁] [Nonempty E₂] (F : IncHom G H) (F' : IncHom H K)
-    (h : e ∈ E(G)) : (F.comp F').edgeMap e = F'.edgeMap (F.edgeMap e) := by
+lemma edgeMap_comp [Nonempty E₁] [Nonempty E₂] (F : IncHom G H) (F' : IncHom H K) (h : e ∈ E(G)) :
+    (F.comp F').edgeMap e = F'.edgeMap (F.edgeMap e) := by
   simp [edgeMap, comp, h, -edgeMap'_eq_edgeMap]
 
 @[simp]
-lemma isLocallySurjective_id (G : Gr₀) [HypergraphLike V₀ I₀ E₀ G] :
-    (id G).IsLocallySurjective := fun _ j hj ↦ ⟨j, hj, rfl⟩
+lemma isLocallySurjective_id (G : Gr₀) [HypergraphLike V₀ I₀ E₀ G] : (id G).IsLocallySurjective :=
+  fun _ j hj ↦ ⟨j, hj, rfl⟩
 
-lemma IsLocallySurjective.comp {F : IncHom G H} {F' : IncHom H K}
-    (hF : F.IsLocallySurjective) (hF' : F'.IsLocallySurjective) :
-    (F.comp F').IsLocallySurjective := fun e ↦ (hF' (F.edgeMap' e)).comp (hF e)
+lemma IsLocallySurjective.comp {F : IncHom G H} {F' : IncHom H K} (hF : F.IsLocallySurjective)
+    (hF' : F'.IsLocallySurjective) : (F.comp F').IsLocallySurjective :=
+  fun e ↦ (hF' (F.edgeMap' e)).comp (hF e)
 
-lemma map_attach [Nonempty V₀] [Nonempty V₁] [Nonempty I₁] (F : IncHom G H)
-    (hi : i ∈ I(G)) : attach H (F.incMap i) = F.vertMap (attach G i) := by
+lemma map_attach [Nonempty V₀] [Nonempty V₁] [Nonempty I₁] (F : IncHom G H) (hi : i ∈ I(G)) :
+    attach H (F.incMap i) = F.vertMap (attach G i) := by
   simpa using congrArg Subtype.val (F.map_attach' ⟨i, hi⟩)
 
 lemma map_edgeMap [Nonempty E₀] [Nonempty E₁] [Nonempty I₁] (F : IncHom G H) (hi : i ∈ I(G)) :
@@ -379,15 +379,14 @@ def edgeEmbedding (F : IncEmb G H) : E(G) ↪ E(H) where
   toFun := F.edgeMap'
   inj' := F.edgeMap'_injective
 
-lemma map_isLink [Nonempty V₁] [Nonempty E₁] (F : IncEmb G H)
-    {e : E₀} {x y : V₀} (h : IsLink G e x y) :
+lemma map_isLink [Nonempty V₁] [Nonempty E₁] (F : IncEmb G H) (h : IsLink G e x y) :
     IsLink H (F.edgeMap e) (F.vertMap x) (F.vertMap y) := by
   obtain ⟨l⟩ := h
   let : Nonempty I₁ := ⟨(F.incMap' ⟨l.source, l.isSource_source.mem_incs⟩).val⟩
   exact F.toIncHom.map_isLink_of_injOn (F.incMap_injOn.mono edgeFiber_subset_incs) ⟨l⟩
 
-lemma map_adj [Nonempty V₁] (F : IncEmb G H)
-    {x y : V₀} (h : Adj G x y) : Adj H (F.vertMap x) (F.vertMap y) := by
+lemma map_adj [Nonempty V₁] (F : IncEmb G H) (h : Adj G x y) :
+    Adj H (F.vertMap x) (F.vertMap y) := by
   obtain ⟨e, he⟩ := h
   let : Nonempty E₁ := ⟨(F.edgeMap' ⟨e, he.edge_mem_edgeSet⟩).val⟩
   exact ⟨F.edgeMap e, F.map_isLink he⟩
@@ -449,12 +448,10 @@ def ofIncHom (F : IncHom G H) (hF : F.IsLocallySurjective) : Hom G H where
   toIncHom := F
   isLocallySurjective := hF
 
-/-- The identity homomorphism. -/
 @[simps! toIncHom]
 def id (G : Gr₀) [HypergraphLike V₀ I₀ E₀ G] : Hom G G :=
   ofIncHom (IncHom.id G) (IncHom.isLocallySurjective_id G)
 
-/-- Composition in diagrammatic order. -/
 @[simps! toIncHom]
 def comp (F : Hom G H) (F' : Hom H K) : Hom G K :=
   ofIncHom (F.toIncHom.comp F'.toIncHom) (F.isLocallySurjective.comp F'.isLocallySurjective)
@@ -469,12 +466,12 @@ lemma comp_assoc (F : Hom G H) (F' : Hom H K) (F'' : Hom K L) :
     (F.comp F').comp F'' = F.comp (F'.comp F'') := rfl
 
 /-- Each edge's incidences map onto all incidences of its image edge. -/
-lemma surjOn_incMap [Nonempty I₁] [Nonempty E₁] (F : Hom G H) {e : E₀} (he : e ∈ E(G)) :
+lemma surjOn_incMap [Nonempty I₁] [Nonempty E₁] (F : Hom G H) (he : e ∈ E(G)) :
     SurjOn F.incMap (edgeFiber G e) (edgeFiber H (F.edgeMap e)) :=
   F.isLocallySurjective.surjOn_incMap he
 
 /-- The vertices incident to an edge map onto exactly the vertices incident to its image edge. -/
-lemma image_incVerts [Nonempty V₁] [Nonempty E₁] (F : Hom G H) {e : E₀} (he : e ∈ E(G)) :
+lemma image_incVerts [Nonempty V₁] [Nonempty E₁] (F : Hom G H) (he : e ∈ E(G)) :
     F.vertMap '' incVerts G e = incVerts H (F.edgeMap e) := by
   refine Subset.antisymm (image_subset_iff.mpr fun _ hx ↦ F.map_mem_incVerts hx) ?_
   rintro _ ⟨j, hj, rfl⟩
@@ -509,9 +506,8 @@ lemma ext [Nonempty V₁] [Nonempty I₁] [Nonempty E₁] {F F' : Emb G H}
 
 /-- Bundle a homomorphism whose maps on labels are injective on the source ground sets. -/
 @[simps toHom]
-def ofInjOn [Nonempty V₁] [Nonempty I₁] [Nonempty E₁] (F : Hom G H)
-    (hv : InjOn F.vertMap V(G)) (hi : InjOn F.incMap I(G)) (he : InjOn F.edgeMap E(G)) :
-    Emb G H where
+def ofInjOn [Nonempty V₁] [Nonempty I₁] [Nonempty E₁] (F : Hom G H) (hv : InjOn F.vertMap V(G))
+    (hi : InjOn F.incMap I(G)) (he : InjOn F.edgeMap E(G)) : Emb G H where
   toHom := F
   vertMap'_injective := (IncEmb.ofInjOn F.toIncHom hv hi he).vertMap'_injective
   incMap'_injective := (IncEmb.ofInjOn F.toIncHom hv hi he).incMap'_injective
@@ -562,19 +558,17 @@ lemma comp_assoc (F : Emb G H) (F' : Emb H K) (F'' : Emb K L) :
     (F.comp F').comp F'' = F.comp (F'.comp F'') := rfl
 
 /-- An embedding maps each edge's incidences bijectively onto those of its image edge. -/
-lemma bijOn_incMap [Nonempty I₁] [Nonempty E₁] (F : Emb G H) {e : E₀} (he : e ∈ E(G)) :
+lemma bijOn_incMap [Nonempty I₁] [Nonempty E₁] (F : Emb G H) (he : e ∈ E(G)) :
     BijOn F.incMap (edgeFiber G e) (edgeFiber H (F.edgeMap e)) :=
   ⟨F.mapsTo_edgeFiber, F.incMap_injOn.mono edgeFiber_subset_incs, F.surjOn_incMap he⟩
 
 @[simp]
-lemma mem_incVerts_map_iff [Nonempty V₁] [Nonempty E₁] (F : Emb G H)
-    {e : E₀} {x : V₀} (he : e ∈ E(G)) (hx : x ∈ V(G)) :
-    F.vertMap x ∈ incVerts H (F.edgeMap e) ↔ x ∈ incVerts G e := by
+lemma mem_incVerts_map_iff [Nonempty V₁] [Nonempty E₁] (F : Emb G H) (he : e ∈ E(G))
+    (hx : x ∈ V(G)) : F.vertMap x ∈ incVerts H (F.edgeMap e) ↔ x ∈ incVerts G e := by
   simpa only [← F.image_incVerts he] using F.vertMap_injOn.mem_image_iff incVerts_subset_verts hx
 
-lemma mem_incEdges_map_iff [Nonempty V₁] [Nonempty E₁] (F : Emb G H)
-    {e : E₀} {x : V₀} (he : e ∈ E(G)) (hx : x ∈ V(G)) :
-    F.edgeMap e ∈ incEdges H (F.vertMap x) ↔ e ∈ incEdges G x := by
+lemma mem_incEdges_map_iff [Nonempty V₁] [Nonempty E₁] (F : Emb G H) (he : e ∈ E(G))
+    (hx : x ∈ V(G)) : F.edgeMap e ∈ incEdges H (F.vertMap x) ↔ e ∈ incEdges G x := by
   simp only [mem_incEdges, F.mem_incVerts_map_iff he hx]
 
 end Emb
@@ -660,12 +654,12 @@ lemma ofBijOn_toIncHom [Nonempty V₁] [Nonempty I₁] [Nonempty E₁] (F : IncH
     (ofBijOn F hv hi he hs ht).toIncHom = F := rfl
 
 @[simp]
-lemma isSource_map_iff [Nonempty I₁] (F : Iso G H) {i : I₀} (hi : i ∈ I(G)) :
+lemma isSource_map_iff [Nonempty I₁] (F : Iso G H) (hi : i ∈ I(G)) :
     IsSource H (F.incMap i) ↔ IsSource G i :=
   ⟨fun h ↦ F.isSource_of_map' (i := ⟨i, hi⟩) (by simpa using h), F.map_isSource⟩
 
 @[simp]
-lemma isTarget_map_iff [Nonempty I₁] (F : Iso G H) {i : I₀} (hi : i ∈ I(G)) :
+lemma isTarget_map_iff [Nonempty I₁] (F : Iso G H) (hi : i ∈ I(G)) :
     IsTarget H (F.incMap i) ↔ IsTarget G i :=
   ⟨fun h ↦ F.isTarget_of_map' (i := ⟨i, hi⟩) (by simpa using h), F.map_isTarget⟩
 
@@ -691,10 +685,10 @@ def symm (F : Iso G H) : Iso H G where
   incMap' := F.invIncMap'
   edgeMap' := F.invEdgeMap'
   map_attach' i := by
-    apply F.vertMap'_injective
+    refine F.vertMap'_injective ?_
     rw [F.vertMap'_rightInverse, ← F.map_attach', F.incMap'_rightInverse]
   map_edgeMap' i := by
-    apply F.edgeMap'_injective
+    refine F.edgeMap'_injective ?_
     rw [F.edgeMap'_rightInverse, ← F.map_edgeMap', F.incMap'_rightInverse]
   map_isSource' := fun {i} h ↦ F.isSource_of_map'
     (by simpa only [F.incMap'_rightInverse] using h)
@@ -768,14 +762,14 @@ lemma toHom_id (G : Gr₀) [HypergraphLike V₀ I₀ E₀ G] : (id G).toHom = Ho
 lemma toHom_comp (F : Iso G H) (F' : Iso H K) : (F.comp F').toHom = F.toHom.comp F'.toHom := rfl
 
 @[simp]
-lemma symm_vertMap_vertMap [Nonempty V₀] [Nonempty V₁] (F : Iso G H)
-    {x : V₀} (hx : x ∈ V(G)) : F.symm.vertMap (F.vertMap x) = x := by
+lemma symm_vertMap_vertMap [Nonempty V₀] [Nonempty V₁] (F : Iso G H) (hx : x ∈ V(G)) :
+    F.symm.vertMap (F.vertMap x) = x := by
   simpa using (show (F.symm.vertMap' (F.vertMap' ⟨x, hx⟩)).val = x from
     congrArg Subtype.val (F.vertMap'_leftInverse ⟨x, hx⟩))
 
 @[simp]
-lemma vertMap_symm_vertMap [Nonempty V₀] [Nonempty V₁] (F : Iso G H)
-    {x : V₁} (hx : x ∈ V(H)) : F.vertMap (F.symm.vertMap x) = x := by
+lemma vertMap_symm_vertMap [Nonempty V₀] [Nonempty V₁] (F : Iso G H) {x : V₁} (hx : x ∈ V(H)) :
+    F.vertMap (F.symm.vertMap x) = x := by
   simpa using F.symm.symm_vertMap_vertMap hx
 
 lemma vertMap_bijOn [Nonempty V₁] (F : Iso G H) : BijOn F.vertMap V(G) V(H) := by
@@ -791,14 +785,14 @@ def vertEquiv (F : Iso G H) : V(G) ≃ V(H) where
   right_inv := F.vertMap'_rightInverse
 
 @[simp]
-lemma symm_incMap_incMap [Nonempty I₀] [Nonempty I₁] (F : Iso G H)
-    {i : I₀} (hi : i ∈ I(G)) : F.symm.incMap (F.incMap i) = i := by
+lemma symm_incMap_incMap [Nonempty I₀] [Nonempty I₁] (F : Iso G H) (hi : i ∈ I(G)) :
+    F.symm.incMap (F.incMap i) = i := by
   simpa using (show (F.symm.incMap' (F.incMap' ⟨i, hi⟩)).val = i from
     congrArg Subtype.val (F.incMap'_leftInverse ⟨i, hi⟩))
 
 @[simp]
-lemma incMap_symm_incMap [Nonempty I₀] [Nonempty I₁] (F : Iso G H)
-    {i : I₁} (hi : i ∈ I(H)) : F.incMap (F.symm.incMap i) = i := by
+lemma incMap_symm_incMap [Nonempty I₀] [Nonempty I₁] (F : Iso G H) {i : I₁} (hi : i ∈ I(H)) :
+    F.incMap (F.symm.incMap i) = i := by
   simpa using F.symm.symm_incMap_incMap hi
 
 lemma incMap_bijOn [Nonempty I₁] (F : Iso G H) : BijOn F.incMap I(G) I(H) := by
@@ -814,14 +808,14 @@ def incEquiv (F : Iso G H) : I(G) ≃ I(H) where
   right_inv := F.incMap'_rightInverse
 
 @[simp]
-lemma symm_edgeMap_edgeMap [Nonempty E₀] [Nonempty E₁] (F : Iso G H)
-    {e : E₀} (he : e ∈ E(G)) : F.symm.edgeMap (F.edgeMap e) = e := by
+lemma symm_edgeMap_edgeMap [Nonempty E₀] [Nonempty E₁] (F : Iso G H) (he : e ∈ E(G)) :
+    F.symm.edgeMap (F.edgeMap e) = e := by
   simpa using (show (F.symm.edgeMap' (F.edgeMap' ⟨e, he⟩)).val = e from
     congrArg Subtype.val (F.edgeMap'_leftInverse ⟨e, he⟩))
 
 @[simp]
-lemma edgeMap_symm_edgeMap [Nonempty E₀] [Nonempty E₁] (F : Iso G H)
-    {e : E₁} (he : e ∈ E(H)) : F.edgeMap (F.symm.edgeMap e) = e := by
+lemma edgeMap_symm_edgeMap [Nonempty E₀] [Nonempty E₁] (F : Iso G H) {e : E₁} (he : e ∈ E(H)) :
+    F.edgeMap (F.symm.edgeMap e) = e := by
   simpa using F.symm.symm_edgeMap_edgeMap he
 
 lemma edgeMap_bijOn [Nonempty E₁] (F : Iso G H) : BijOn F.edgeMap E(G) E(H) := by
@@ -837,9 +831,8 @@ def edgeEquiv (F : Iso G H) : E(G) ≃ E(H) where
   right_inv := F.edgeMap'_rightInverse
 
 @[simp]
-lemma isLink_map_iff [Nonempty V₁] [Nonempty E₁] (F : Iso G H) {e : E₀} {x y : V₀}
-    (he : e ∈ E(G)) (hx : x ∈ V(G)) (hy : y ∈ V(G)) :
-    IsLink H (F.edgeMap e) (F.vertMap x) (F.vertMap y) ↔ IsLink G e x y := by
+lemma isLink_map_iff [Nonempty V₁] [Nonempty E₁] (F : Iso G H) (he : e ∈ E(G)) (hx : x ∈ V(G))
+    (hy : y ∈ V(G)) : IsLink H (F.edgeMap e) (F.vertMap x) (F.vertMap y) ↔ IsLink G e x y := by
   let : Nonempty V₀ := ⟨x⟩
   let : Nonempty E₀ := ⟨e⟩
   refine ⟨fun h ↦ ?_, F.map_isLink⟩
@@ -847,7 +840,7 @@ lemma isLink_map_iff [Nonempty V₁] [Nonempty E₁] (F : Iso G H) {e : E₀} {x
     using F.symm.map_isLink h
 
 @[simp]
-lemma adj_map_iff [Nonempty V₁] (F : Iso G H) {x y : V₀} (hx : x ∈ V(G)) (hy : y ∈ V(G)) :
+lemma adj_map_iff [Nonempty V₁] (F : Iso G H) (hx : x ∈ V(G)) (hy : y ∈ V(G)) :
     Adj H (F.vertMap x) (F.vertMap y) ↔ Adj G x y := by
   let : Nonempty V₀ := ⟨x⟩
   refine ⟨fun h ↦ ?_, F.map_adj⟩

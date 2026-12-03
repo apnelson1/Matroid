@@ -1,10 +1,11 @@
 module
 
 public import Matroid.GraphTheory.GraphTopology.Restriction
+public import Matroid.MiniTauCeti.JCT.Topology.Crossing
 
 import Matroid.ForMathlib.Set
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
-public import Mathlib.Order.Preorder.Finite
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 
 @[expose] public section
 
@@ -153,7 +154,7 @@ lemma IsEdgeCut.finite (hB : G.IsEdgeCut B) (hG : IsCompact G.carrier) : B.Finit
   obtain ⟨U, W, hU, hW, hd, hc, rfl⟩ := hB
   let K : Set G := Subtype.val ⁻¹' (U ∪ W)ᶜ
   have hK : IsCompact K := ((hU.union hW).isClosed_compl.preimage continuous_subtypeVal).isCompact
-  refine (G.finite_edges_meeting hK (fun x hx hv ↦ hx (hc hv))).subset ?_
+  refine (G.finite_edges_meeting hK (by grind : Disjoint (U ∪ W)ᶜ V(G))).subset ?_
   rintro e ⟨x, y, hxy, hx, hy⟩
   have hyW := (hc hxy.right_mem).resolve_left hy
   obtain ⟨z, hze, hz⟩ := not_subset.mp
@@ -161,7 +162,7 @@ lemma IsEdgeCut.finite (hB : G.IsEdgeCut B) (hG : IsCompact G.carrier) : B.Finit
     (hd.mono (inter_subset_inter_left _ (G.edge_subset hxy.edge_mem))
       (inter_subset_inter_left _ (G.edge_subset hxy.edge_mem)))
     ⟨x, hxy.isPrimitiveLink.left_mem, hx⟩ ⟨y, hxy.isPrimitiveLink.right_mem, hyW⟩)
-  exact ⟨hxy.edge_mem, ⟨z, G.edge_subset hxy.edge_mem hze⟩, hz, hze⟩
+  exact ⟨hxy.edge_mem, z, hze, hz⟩
 
 lemma induce_union_compl (G : GraphLike X) (U : Set X) :
     (G.induce U : Set X) ∪ (G.induce Uᶜ : Set X) = V(G) ∪ ⋃₀ (E(G) \ G.edgeCut U) := by

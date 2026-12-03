@@ -201,28 +201,66 @@ def edgeMap (f : E → F) (G : GraphModel V I E) : GraphModel V I F where
   IsTarget := G.IsTarget
   mem_incs_iff' := by grind [G.mem_incs_iff]
 
-def induce (X : Set V) (G : GraphModel V I E) : GraphModel V I E := by
-  let S : Set I := Subtype.val '' G.attach' ⁻¹' (V(G) ↓∩ X)
-  have mem_original {i : I} (hi : i ∈ S) : i ∈ I(G) := by
-    obtain ⟨j, _, rfl⟩ := hi
-    exact j.prop
-  refine
-    { verts := X
-      edges := E(G)
-      incs := S
-      edgeMap' i := G.edgeMap' ⟨i, mem_original i.prop⟩
-      attach' i := ⟨G.attach' ⟨i, mem_original i.prop⟩, ?_⟩
-      IsSource i := i ∈ S ∧ G.IsSource i
-      IsTarget i := i ∈ S ∧ G.IsTarget i
-      mem_incs_iff' i := ?_ }
-  · obtain ⟨j, hj, hji⟩ := i.prop
-    obtain rfl : (⟨i.val, mem_original i.prop⟩ : I(G)) = j := Subtype.ext hji.symm
-    exact hj
-  rw [← and_or_left, ← G.mem_incs_iff]
-  exact ⟨fun hi ↦ ⟨hi, mem_original hi⟩, And.left⟩
+lemma attach'_preimage_subset_incs (G : GraphModel V I E) (X : Set V(G)) :
+    Subtype.val '' G.attach' ⁻¹' X ⊆ I(G) := by
+  rintro i
+  simp only [mem_image, mem_preimage, Subtype.exists, exists_and_right, exists_eq_right,
+    forall_exists_index]
+  exact fun hi _ ↦ hi
 
-def restrict (F : Set E) (G : GraphModel V I E) : GraphModel V I E :=
-  (G.dual.induce F).dual
+def restrictVerts (X : Set V) (G : GraphModel V I E) : GraphModel V I E where
+  verts := X
+  edges := E(G)
+  incs := Subtype.val '' G.attach' ⁻¹' (V(G) ↓∩ X)
+  edgeMap' i := G.edgeMap' ⟨i, attach'_preimage_subset_incs _ _ i.prop⟩
+  attach' i := by
+    refine ⟨G.attach' ⟨i, attach'_preimage_subset_incs _ _ i.prop⟩, ?_⟩
+    obtain ⟨j, hj, hji⟩ := i.prop
+    obtain rfl : (⟨i.val, attach'_preimage_subset_incs _ _ i.prop⟩ : I(G)) = j :=
+      Subtype.ext hji.symm
+    exact hj
+  IsSource i := i ∈ Subtype.val '' G.attach' ⁻¹' (V(G) ↓∩ X) ∧ G.IsSource i
+  IsTarget i := i ∈ Subtype.val '' G.attach' ⁻¹' (V(G) ↓∩ X) ∧ G.IsTarget i
+  mem_incs_iff' i := by
+    rw [← and_or_left, ← G.mem_incs_iff]
+    exact ⟨fun hi ↦ ⟨hi, attach'_preimage_subset_incs _ _ hi⟩, And.left⟩
+
+def restrictEdges (F : Set E) (G : GraphModel V I E) : GraphModel V I E :=
+  (G.dual.restrictVerts F).dual
+
+def removeIsolatedVerts (G : GraphModel V I E) : GraphModel V I E where
+  verts := Subtype.val '' range G.attach'
+  edges := Subtype.val '' range G.edgeMap'
+  incs := I(G)
+  edgeMap' i := ⟨G.edgeMap' i, by
+    simp only [mem_image, mem_range, Subtype.exists, exists_and_right, exists_eq_right,
+      Subtype.coe_eta, Subtype.coe_prop, exists_const]
+    exact ⟨i, i.prop, rfl⟩⟩
+  attach' i := ⟨G.attach' i, by
+    simp only [mem_image, mem_range, Subtype.exists, exists_and_right, exists_eq_right,
+      Subtype.coe_eta, Subtype.coe_prop, exists_const]
+    exact ⟨i, i.prop, rfl⟩⟩
+  IsSource i := G.IsSource i
+  IsTarget i := G.IsTarget i
+  mem_incs_iff' := G.mem_incs_iff'
+
+noncomputable def incidenceMap (φ : I → J) (G : GraphModel V I E) : GraphModel V J E where
+  verts := V(G)
+  edges := E(G)
+  incs := {j | ∃ i : I(G), φ i = j ∧
+    ∀ i' : I(G), φ i' = j → G.attach' i = G.attach' i' ∧ G.edgeMap' i = G.edgeMap' i'}
+  edgeMap' j := G.edgeMap' j.prop.choose
+  attach' j := G.attach' j.prop.choose
+  IsSource j := j ∈ {j | ∃ i : I(G), φ i = j ∧ ∀ i' : I(G), φ i' = j → G.attach' i = G.attach' i' ∧
+    G.edgeMap' i = G.edgeMap' i'} ∧ ∃ i : I(G), φ i = j ∧ G.IsSource i
+  IsTarget j := j ∈ {j | ∃ i : I(G), φ i = j ∧ ∀ i' : I(G), φ i' = j → G.attach' i = G.attach' i' ∧
+    G.edgeMap' i = G.edgeMap' i'} ∧ ∃ i : I(G), φ i = j ∧ G.IsTarget i
+  mem_incs_iff' j := by
+    rw [← and_or_left]
+    refine ⟨fun hj ↦ ⟨hj, ?_⟩, And.left⟩
+    obtain ⟨i, hi, -⟩ := hj
+    exact (G.mem_incs_iff.mp i.property).elim
+      (fun hs ↦ Or.inl ⟨i, hi, hs⟩) (fun ht ↦ Or.inr ⟨i, hi, ht⟩)
 
 end GraphModel
 

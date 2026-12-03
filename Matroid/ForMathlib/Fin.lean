@@ -201,8 +201,8 @@ lemma Fin.bodd_val_add_of_even (hn : n.bodd = false) (a b : Fin n) :
 
 lemma Fin.bodd_val_sub_of_even (hn : n.bodd = false) (a b : Fin n) :
     (a - b).1.bodd = (a.1.bodd ^^ b.1.bodd) := by
-  rw [val_sub, Nat.mod_bodd hn, Nat.bodd_add, Nat.bodd_sub b.2.le]
-  simp [hn, Bool.xor_comm]
+  rw [val_sub, Nat.mod_bodd hn, Nat.bodd_add, Nat.bodd_sub b.2.le, hn]
+  simp [Bool.xor_comm]
 
 lemma Fin.bodd_val_neg_of_even (hn : n.bodd = false) (a : Fin n) : (-a).val.bodd = a.val.bodd := by
   simp [Fin.val_neg', Nat.mod_bodd hn, Nat.bodd_sub a.2.le, hn]
@@ -559,8 +559,8 @@ lemma finTwoEquiv_apply (n : Fin 2) : finTwoEquiv n = n.1.bodd := by
   · simp [finTwoEquiv]
   simp at hn
 
-lemma image_image_fin_getElem {α β : Type*} (L : List α) (f : β → Fin L.length)
-    (s : Set β) : (fun i ↦ L[(f i).1]) '' s = (fun (i : Fin L.length) ↦ L[i.1]) '' (f '' s) := by
+lemma image_image_fin_getElem {α β : Type*} (L : List α) (f : β → Fin L.length) (s : Set β) :
+    (fun i ↦ L[(f i).1]) '' s = (fun (i : Fin L.length) ↦ L[i.1]) '' (f '' s) := by
   simp [image_image]
 
 open Fin.NatCast in

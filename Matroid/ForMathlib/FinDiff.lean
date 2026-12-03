@@ -262,12 +262,15 @@ lemma finDiff_insert_insert (heX : e ∉ X) (hfX : f ∉ X) : FinDiff (insert e 
   · exact finDiff_refl _
   exact (isExchange_insert_insert heX hfX hne).finDiff
 
-lemma FinDiff.union_union_disjoint {P} (hXY : FinDiff X Y) (hPX : Disjoint P X)
+lemma FinDiff.union_union_of_disjoint {P} (hXY : FinDiff X Y) (hPX : Disjoint P X)
     (hPY : Disjoint P Y) : FinDiff (X ∪ P) (Y ∪ P) := by
   induction hXY using FinDiff.induction with
   | refl X => simp
   | exchange X Y Z hXY hYZ hu hi ih =>
     exact (ih hPX (by grind)).trans_exchange <| hYZ.union_union (by grind) hPY
+
+@[deprecated FinDiff.union_union_of_disjoint (since := "2026-11-27")]
+alias FinDiff.union_union_disjoint := FinDiff.union_union_of_disjoint
 
 lemma FinDiff.sdiff_sdiff {P} (hXY : FinDiff X Y) (hPX : P ⊆ X) (hPY : P ⊆ Y) :
     FinDiff (X \ P) (Y \ P) := by
@@ -276,12 +279,18 @@ lemma FinDiff.sdiff_sdiff {P} (hXY : FinDiff X Y) (hPX : P ⊆ X) (hPY : P ⊆ Y
   | exchange X Y Z hXY hYZ hu hi ih =>
     exact (ih hPX (by grind)).trans_exchange <| hYZ.sdiff_sdiff (by grind) hPY
 
+@[deprecated FinDiff.sdiff_sdiff (since := "2026-11-27")]
+alias FinDiff.sdiff_sdiff_right := FinDiff.sdiff_sdiff
+
 lemma finDiff_union_union_disjoint_iff {P} (hPX : Disjoint P X) (hPY : Disjoint P Y) :
     FinDiff (X ∪ P) (Y ∪ P) ↔ FinDiff X Y := by
-  refine ⟨fun h ↦ ?_, fun h ↦ h.union_union_disjoint hPX hPY⟩
+  refine ⟨fun h ↦ ?_, fun h ↦ h.union_union_of_disjoint hPX hPY⟩
   rw [← union_sdiff_cancel_left hPX.inter_eq.subset, union_comm P,
   ← union_sdiff_cancel_left hPY.inter_eq.subset, union_comm P]
   exact h.sdiff_sdiff (by simp) (by simp)
+
+@[deprecated FinDiff.union_union_of_disjoint (since := "2026-11-27")]
+alias FinDiff.union_union_right := FinDiff.union_union_of_disjoint
 
 lemma finDiff_iff {X Y : Set α} :
     X.FinDiff Y ↔ (X \ Y).Finite ∧ (X \ Y).encard = (Y \ X).encard := by
@@ -322,20 +331,6 @@ lemma FinDiff.nonempty_of_nonempty (h : FinDiff X Y) (hX : X.Nonempty) : Y.Nonem
 @[simp]
 lemma finDiff_singleton_singleton (e f : α) : FinDiff {e} {f} := by
   convert finDiff_insert_insert (X := ∅) (e := e) (f := f) (by simp) (by simp) <;> simp
-
-lemma FinDiff.union_union_right {P : Set α} (hXY : FinDiff X Y) (hPX : Disjoint P X)
-    (hPY : Disjoint P Y) : FinDiff (X ∪ P) (Y ∪ P) := by
-  induction hXY using FinDiff.induction with
-  | refl X => simp
-  | exchange X Y Z hXY hYZ hu hi ih =>
-    exact (ih hPX (by grind)).trans_exchange <| hYZ.union_union (by grind) hPY
-
-lemma FinDiff.sdiff_sdiff_right {P : Set α} (hXY : FinDiff X Y) (hPX : P ⊆ X) (hPY : P ⊆ Y) :
-    FinDiff (X \ P) (Y \ P) := by
-  induction hXY using FinDiff.induction with
-  | refl X => simp
-  | exchange X Y Z hXY hYZ hu hi ih =>
-    exact (ih hPX (by grind)).trans_exchange <| hYZ.sdiff_sdiff (by grind) hPY
 
 lemma FinDiff.finDiff_union_union_iff {P Q : Set α} (hPQ : FinDiff P Q) (hPX : Disjoint P X)
     (hQY : Disjoint Q Y) : FinDiff (X ∪ P) (Y ∪ Q) ↔ FinDiff X Y := by

@@ -1,8 +1,7 @@
 module
 
 public import Mathlib.Topology.Perfect
-public import Matroid.MiniTauCeti.JCT.Topology.Circuit.Basic
-public import Matroid.MiniTauCeti.JCT.Topology.PrimitivePath
+public import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink
 
 import Mathlib.Topology.Separation.Connected
 import Matroid.MiniTauCeti.JCT.Topology.Circuit.Components
@@ -316,3 +315,9 @@ theorem IsCircuit.range_subset_of_isPrimitive {X : Type*}
   · simpa using ha
   · simpa using hb
   exact hsub ⟨t, ht, rfl⟩
+
+theorem IsCircuit.subset_of_isPrimitiveLink {X : Type*} [TopologicalSpace X] [T2Space X]
+    {e K : Set X} {a b : X} (hK : IsCircuit K) (he : IsPrimitiveLink e a b)
+    (hopen : IsOpen (e \ {a, b})) (hne : (K ∩ (e \ {a, b})).Nonempty) : e ⊆ K := by
+  obtain ⟨P, hP, rfl⟩ := he
+  refine hK.range_subset_of_isPrimitive hP ?_ ?_ <;> rwa [← hP.range_diff_endpoints]
