@@ -5,6 +5,14 @@ defaultTargets = ["Matroid"]
 testDriver = "MatroidTests"
 enableArtifactCache = true
 restoreAllArtifacts = true
+downloadCacheService = "matroid-cache"
+
+[[cache_service]]
+name = "matroid-cache"
+kind = "s3"
+hasPackageScopes = false
+artifactEndpoint = "https://pub-8410780127634ed2b09f7b7f09c7f4e5.r2.dev/artifacts/apnelson1/Matroid"
+revisionEndpoint = "https://pub-8410780127634ed2b09f7b7f09c7f4e5.r2.dev/revisions/apnelson1/Matroid"
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
