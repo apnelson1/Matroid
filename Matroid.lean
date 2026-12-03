@@ -138,7 +138,6 @@ public import Matroid.GraphTheory.Graph.Subgraph.Union
 public import Matroid.GraphTheory.Graph.TopologicalMinor
 public import Matroid.GraphTheory.Graph.TopologicalMinor.CycleDichotomy
 public import Matroid.GraphTheory.Graph.TopologicalMinor.Obstructions
--- public import Matroid.GraphTheory.Graph.Topology.StraightLine
 public import Matroid.GraphTheory.Graph.Transport
 public import Matroid.GraphTheory.Graph.Tree
 public import Matroid.GraphTheory.Graph.WList.Basic
@@ -151,25 +150,16 @@ public import Matroid.GraphTheory.Graph.Walk.Cycle
 public import Matroid.GraphTheory.Graph.Walk.Iso
 -- public import Matroid.GraphTheory.Graph.Walk.OrientationWalk
 public import Matroid.GraphTheory.Graph.Walk.Path
--- public import Matroid.GraphTheory.GraphTopology.Assembly
+public import Matroid.GraphTheory.GraphTopology.Assembly
 public import Matroid.GraphTheory.GraphTopology.Basic
 public import Matroid.GraphTheory.GraphTopology.Circuit
 public import Matroid.GraphTheory.GraphTopology.Cut
 public import Matroid.GraphTheory.GraphTopology.Defs
 public import Matroid.GraphTheory.GraphTopology.Dual
-public import Matroid.GraphTheory.GraphTopology.Map
-public import Matroid.GraphTheory.GraphTopology.MapGeometry
-public import Matroid.GraphTheory.GraphTopology.MapRestriction
 public import Matroid.GraphTheory.GraphTopology.Matroid
-public import Matroid.GraphTheory.GraphTopology.OnePoint
 public import Matroid.GraphTheory.GraphTopology.Polygonal
-public import Matroid.GraphTheory.GraphTopology.PolygonalFace
-public import Matroid.GraphTheory.GraphTopology.PolygonalStar
 public import Matroid.GraphTheory.GraphTopology.Restriction
-public import Matroid.GraphTheory.GraphTopology.RestrictionGeometry
 public import Matroid.GraphTheory.GraphTopology.SegmentFigure
-public import Matroid.GraphTheory.GraphTopology.StraightLine
--- public import Matroid.GraphTheory.GraphTopology.Subset
 public import Matroid.GraphTheory.GraphTopology.ToGraph
 public import Matroid.GraphTheory.HypergraphLike.Basic
 public import Matroid.GraphTheory.HypergraphLike.Compatibility

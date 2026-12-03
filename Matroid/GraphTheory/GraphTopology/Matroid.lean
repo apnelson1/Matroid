@@ -15,8 +15,7 @@ variable {X : Type*} [TopologicalSpace X] {G : GraphLike X} {B C I : Set (Set X)
 def finiteCycleMatroid (G : GraphLike X) : Matroid (Set X) := G.toGraph.cycleMatroid
 
 noncomputable def finiteBondMatroid (G : GraphLike X) : Matroid (Set X) :=
-  Matroid.ofSymmDiff E(G) {F | G.IsEdgeCut F}
-    (fun _ _ hF hD _ _ ↦ hF.symmDiff hD)
+  Matroid.ofSymmDiff E(G) {F | G.IsEdgeCut F} (fun _ _ hF hD _ _ ↦ hF.symmDiff hD)
 
 noncomputable def topologicalCycleMatroid (G : GraphLike X) : Matroid (Set X) :=
   G.finiteBondMatroid✶

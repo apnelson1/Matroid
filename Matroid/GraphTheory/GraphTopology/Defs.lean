@@ -22,6 +22,8 @@ structure GraphLike (X : Type*) [TopologicalSpace X] where
     ∃ x y : vertexSet, (carrier ∩ closure U) \ U = {x.1, y.1} ∧
       IsPrimitiveLink (carrier ∩ closure U) x.1 y.1
 
+initialize_simps_projections GraphLike (as_prefix carrier, carrier → coe)
+
 attribute [instance] GraphLike.t2Space
 
 def IsGraphLike (S : Set X) : Prop := ∃ G : GraphLike X, G.carrier = S
@@ -50,7 +52,7 @@ def edgeBoundary (G : GraphLike X) (e : Set X) : Set X := e ∩ V(G)
 def IsLink (G : GraphLike X) (e : Set X) (x y : X) : Prop :=
   e ∈ E(G) ∧ G.edgeBoundary e = {x, y}
 
-class Finite (G : GraphLike X) : Prop where
+protected class Finite (G : GraphLike X) : Prop where
   vertexSet_finite : G.vertexSet.Finite
   edgeSet_finite : E(G).Finite
 
@@ -79,5 +81,8 @@ def FaceInc (G : GraphLike X) (v : X) (F : Set X) : Prop :=
 
 def IsBoundaryEdge (G : GraphLike X) (e F : Set X) : Prop :=
   F ∈ F(G) ∧ e ∈ E(G) ∧ (G.edgeInterior e ∩ frontier F).Nonempty
+
+def boundingFaces (G : GraphLike X) (x : X) : Set (Set X) :=
+  {F | F ∈ F(G) ∧ x ∈ frontier F}
 
 end GraphLike

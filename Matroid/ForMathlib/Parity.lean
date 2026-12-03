@@ -157,8 +157,8 @@ lemma Fin.add_bodd {n : ℕ} (hn : n.bodd = false) (a b : Fin n) :
 
 lemma Fin.sub_bodd {n : ℕ} (hn : n.bodd = false) (a b : Fin n) :
     (a - b).1.bodd = (a.1.bodd ^^ b.1.bodd) := by
-  rw [Fin.val_sub, Nat.mod_bodd hn, Nat.bodd_add, Nat.bodd_sub b.2.le]
-  simp [hn, Bool.xor_comm]
+  rw [Fin.val_sub, Nat.mod_bodd hn, Nat.bodd_add, Nat.bodd_sub b.2.le, hn]
+  simp [Bool.xor_comm]
 
 lemma Fin.rev_bodd {n : ℕ} (a : Fin n) : a.rev.1.bodd = (n.bodd == a.1.bodd) := by
   rw [Fin.val_rev, Nat.bodd_sub (by grind)]

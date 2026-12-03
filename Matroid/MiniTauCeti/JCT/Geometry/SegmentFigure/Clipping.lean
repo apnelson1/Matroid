@@ -2,7 +2,7 @@ module
 
 public import Matroid.MiniTauCeti.JCT.Analysis.Convex.Segment
 public import Matroid.MiniTauCeti.JCT.Geometry.SegmentFigure.Topology
-public import Matroid.GraphTheory.GraphTopology.Subset
+public import Matroid.GraphTheory.GraphTopology.SegmentFigure
 
 @[expose] public section
 
@@ -49,8 +49,7 @@ theorem IsSegmentFigure.relativeClosure_sdiff [T2Space S] {T : Set V}
   let : T2Space ↥(⋃ i, U i) := hUnion.symm ▸ inferInstance
   obtain ⟨G, hfin, hstraight, hcarrier, _, hcover⟩ :=
     exists_common_straightLineGraphLike_restrictions hU finite_empty (empty_subset _)
-  have h := GraphLike.isSegmentFigure_relativeClosure_sdiff hstraight
-    (U true) (U false)
+  have h := GraphLike.isSegmentFigure_relativeClosure_sdiff hstraight (U false) (A := (U true))
     (GraphLike.Finite.vertexSet_finite.subset inter_subset_right)
     (GraphLike.Finite.edgeSet_finite.subset (sep_subset _ _))
   rw [hcover, hcover, hcarrier, hUnion] at h

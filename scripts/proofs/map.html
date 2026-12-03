@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean proof repetition</title>
+<style>
+:root { color-scheme:light dark; --ink:light-dark(#17312d,#dfebe6); --muted-ink:light-dark(#4a635d,#adbfba); --line:light-dark(#b6c9c0,#455b52); --panel:light-dark(#f0f5f1,#202f28); --mark:light-dark(#d9eee2,#214233); --pick:light-dark(#e0eaf5,#243b57) }
+* {box-sizing:border-box} body {margin:0;color:var(--ink);font:15px/1.45 "Inter",system-ui,sans-serif}
+main {max-width:1120px;margin:0 auto} h1,h2,h3,p {margin:.45em 0} h1 {font-size:1.65rem;letter-spacing:-.035em} h2 {font-size:1.15rem} h3 {font-size:.95rem} small,.muted {color:var(--muted-ink)}
+header,.control,.bread,.move {display:flex;align-items:center;flex-wrap:wrap;gap:8px} header{justify-content:space-between} .control,.bread,.move{margin:8px 0}
+select,button,summary{font:inherit;color:inherit} button,select{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 8px;max-width:100%}
+button,select,summary{cursor:pointer} button:disabled{opacity:.45}.control label{display:flex;align-items:center;gap:6px;font-size:13px}
+#summary{font-variant-numeric:tabular-nums}#map{position:relative;width:100%;height:260px;overflow:hidden}
+.tile{position:absolute;overflow:hidden;border:2px solid Canvas;text-align:left;line-height:1.17;font-weight:650;color:white;border-radius:4px;padding:4px 7px}.tile:hover,.tile:focus-visible{outline:3px solid white;outline-offset:-5px;z-index:1}.tile small{display:block;color:white;font-weight:400;margin-top:2px}
+#picker{margin:7px 0}.wide{width:100%}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.excerpt,.term{background:var(--panel);border-radius:6px;padding:10px;min-width:0}.term{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.excerpt p{margin:0 0 4px}.excerpt a{font-size:12px;overflow-wrap:anywhere}a{color:inherit}.name{font:600 13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{overflow:auto;padding:4px 0;margin:5px 0;font:12px/1.55 ui-monospace,monospace}.row{display:block;width:max-content;min-width:100%;white-space:pre}.num{display:inline-block;padding:0 8px;min-width:3.4em;text-align:right;color:var(--muted-ink)}.hit{background:var(--mark)}.unpack{background:var(--pick)}
+mark{background:#ffe190;color:#2c240c;border-bottom:2px solid #a16a16;padding:1px 0}
+.possible mark{background:#e0eafa;border-bottom:2px dashed #416693}.shape-title{overflow-wrap:anywhere}.proposition{max-height:10em;overflow:auto}.excerpt pre{max-height:25rem}.located .row{display:grid;grid-template-columns:3.4em minmax(0,1fr);width:100%}
+.located .code{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.columns select{margin:3px 0;font-size:13px;width:100%}.location{overflow-wrap:anywhere;font-size:13px;color:var(--muted-ink)}details{margin:10px 0}summary{font-weight:600}.method{font-size:13px}.method p{max-width:80ch}#coverage select{margin:2px 8px 4px 0}.empty{color:var(--muted-ink)}
+@media(max-width:620px){.columns{grid-template-columns:1fr}#map{height:235px}.tile{font-size:12px}.control label{font-size:12px}h1{font-size:1.4rem}}
+</style></head>
+<body><main><header><h1>Proof repetition</h1><small id="snapshot"></small></header>
+<div class="control"><label>Source <select id="scope"></select></label><label>Measure <select id="metric">
+<option value="ranked">Repeated authored steps · ranked</option><option value="terms">Theorems with shared proof terms</option><option value="novel">Shared terms missed by source windows</option><option value="reuse">Kernel-checked reuse</option>
+<option value="text">Matched source lines</option><option value="within">Matched lines within one file</option>
+<option value="witness">Unpack → construct sites</option></select></label></div>
+<p id="summary" aria-live="polite">Loading scan…</p><div id="crumb" class="bread"></div>
+<div id="map" aria-label="File and area treemap"></div><div id="picker"></div><section id="detail"></section>
+<details id="coverage"><summary id="coverageTitle">Semantic coverage</summary><div id="coverageList"></div></details>
+<details class="method"><summary>What the map counts</summary>
+<p><b>Ranked proof fragments.</b> Each pair of distinct written steps confirmed in the same source span in D declarations earns D − 1 points when D ≥ 3. Constructing or unpacking a named representation can earn the same points independently. Ties use the previous written-step score and then term size. All matched fragments are selectable, including zero scores. Nested fragments with identical credited evidence and score share a rank with their enclosing fragment. Tile area and labels show total duplicated source lines, counting each matched line once per file.</p>
+<p><b>Shared terms.</b> Each tile counts distinct theorems containing a repeated explicit application tree in the same top-level source tree. Select an area, file, and fragment to compare two declarations. Variable numbers count outward from the innermost binder. Each λ or let body introduces one binder.</p>
+<p>Shapes preserve constant names, argument order, repeated variable references, lambdas and lets. They omit universes, binder types and implicit arguments of known constants. A shape must contain at least two theorem or proposition-constructor calls and 4–36 nodes. Traversal stops at depth 150 or 12,000 visits per theorem. The “missed by source windows” view requires two distinct declarations that both entered the source scanner and had no matching four-line window in the source-window scan. An expression highlight identifies a written term whose elaboration matches the fragment’s scoped lookup key. A tactic highlight identifies the smallest recorded tactic or tactic block whose goal assignment contains it. The example proposition on each side is the inferred type of one occurrence of the shared fragment in that declaration. The shared rules list counts applications in the normalized tree. Each side lists its recorded source spans. One tactic can generate several occurrences. Lean can also elaborate the shape at additional written sites while constructing the final proof. If several kernel shapes share a lookup key, the scanner compares their implicit arguments too. A dashed highlight marks a possible span when the comparison cannot resolve its shape. “No source span” means the replay supplied no matching range.</p>
+<p><b>Checked reuse.</b> Under the combined imports, the kernel accepted a fresh theorem with the target’s complete type. Candidates use a named source theorem directly or project one conjunct, optionally retaining its existential witness. The original input telescope is preserved. Normalized type hashes shortlist candidates. The check does not establish that a migration would be acyclic.</p>
+<p><b>Source.</b> Four consecutive nonblank body lines with at least 100 characters in total, after stripping comments, outer whitespace and heuristically renaming binders. Each position counts once. Pair details omit windows occurring more than 40 times. The within-file view counts only displayed pairs.</p>
+<p><b>Witnesses.</b> A tuple unpack followed within eight nonblank lines by a constructor or use that mentions a bound name, before the next unpack. The two highlighted lines identify that textual observation.</p>
+</details></main>
+<script type="application/octet-stream" id="payload">SCAN_PAYLOAD</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+function element(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function button(text, click) {
+  const b = element('button', text);
+  b.onclick = click;
+  return b;
+}
+function select(label, items, chosen, change) {
+  const s = element('select');
+  s.setAttribute('aria-label', label);
+  for (const [key, name] of items) s.add(new Option(name, String(key)));
+  s.value = String(chosen);
+  s.onchange = () => change(s.value);
+  return s;
+}
+function place(items, box, draw) {
+  if (!items.length) return;
+  if (items.length === 1) { draw(items[0], box); return; }
+  const sum = items.reduce((n,v) => n + v.count, 0);
+  let k = 1, share = items[0].count;
+  while (k < items.length-1 && Math.abs(sum/2-share-items[k].count) < Math.abs(sum/2-share))
+    share += items[k++].count;
+  const [x,y,w,h] = box, fraction = share/sum;
+  const [first, rest] = w >= h
+    ? [[x,y,w*fraction,h], [x+w*fraction,y,w*(1-fraction),h]]
+    : [[x,y,w,h*fraction], [x,y+h*fraction,w,h*(1-fraction)]];
+  place(items.slice(0,k), first, draw);
+  place(items.slice(k), rest, draw);
+}
+
+function show(D) {
+  const {files, bodies, declarations, groups, pairs, witnesses, direct} = D;
+  const colors = ['#23655a','#376a88','#665990','#82603a','#417457','#81576d','#4e6750'];
+  const state = {area:null, file:null, metric:D.textOnly?'text':'ranked', row:0, side:0, span:0};
+  const maps = files.map(() => ({ranked:[], terms:[], novel:[], reuse:[], text:[], within:[], witness:[]}));
+  const termHits = files.map(() => new Set()), withinHits = files.map(() => new Set());
+  const textKeys = new Set();
+  groups.forEach((g,index) => {
+    const here = new Set();
+    for (const [i] of g.sites) {
+      const f = declarations[i].file;
+      termHits[f].add(i); here.add(f);
+    }
+    for (const f of here) maps[f].terms.push(index);
+  });
+  const siblings=new Map();
+  const rankedParents=[];
+  groups.forEach((g,id)=>{
+    if(g.nestedIn===undefined){rankedParents.push(id);return}
+    if(!siblings.has(g.nestedIn))siblings.set(g.nestedIn,[]);
+    siblings.get(g.nestedIn).push(id);
+  });
+  rankedParents.sort((a,b)=>groups[b].score-groups[a].score ||
+    groups[b].stepScore-groups[a].stepScore || groups[b].size-groups[a].size || a-b);
+  const ranks=new Map(rankedParents.map((id,i)=>[id,i+1]));
+  const rankedIds=rankedParents.flatMap(id=>[id,...(siblings.get(id)||[])]);
+  const credited=site=>Object.keys(site[6]||{}).length>0;
+  for(const id of rankedIds){
+    for(const f of new Set(groups[id].sites.map(s=>declarations[s[0]].file)))maps[f].ranked.push(id);
+  }
+  direct.forEach(([,target],i) => maps[declarations[target].file].reuse.push(i));
+  pairs.forEach((p,i) => {
+    const a=bodies[p.a].file, b=bodies[p.b].file;
+    maps[a].text.push(i);
+    if (a!==b) maps[b].text.push(i);
+    else {
+      maps[a].within.push(i);
+      for(const [left,right] of p.spans)
+        for(const n of [...left,...right]) withinHits[a].add(n);
+    }
+    textKeys.add(p.a+','+p.b); textKeys.add(p.b+','+p.a);
+  });
+  witnesses.forEach((w,i) => maps[bodies[w.body].file].witness.push(i));
+  const common=new Map();
+  D.frequent.forEach((ids,g)=>{for(const i of ids){if(!common.has(i))common.set(i,new Set());common.get(i).add(g)}});
+  function matchedText(a,b){
+    if(textKeys.has(a+','+b))return true;
+    for(const g of common.get(a)||[])if(common.get(b)?.has(g))return true;
+    return false;
+  }
+  const missed = (a,b) => a!==b && declarations[a].lexical!=null && declarations[b].lexical!=null
+    && !matchedText(declarations[a].lexical,declarations[b].lexical);
+  const novelHits=files.map(()=>new Set());
+  const novelSites=groups.map((g,index)=>{
+    const sites=g.sites.filter(([a])=>declarations[a].lexical!=null && g.sites.some(([b])=>missed(a,b)));
+    const here=new Set();
+    for(const [i] of sites){const f=declarations[i].file;novelHits[f].add(i);here.add(f)}
+    for(const f of here)maps[f].novel.push(index);
+    return sites;
+  });
+  const pairSize=p => new Set(p.spans.flatMap(span => span[0])).size;
+  for (const m of maps)
+    for (const k of ['text','within']) m[k].sort((a,b)=>pairSize(pairs[b])-pairSize(pairs[a]));
+  const labels = {ranked:'duplicated source lines',terms:'theorems with shared terms', novel:'theorems with a term match missed by source windows', reuse:'kernel-checked uses',
+                  text:'matched lines',within:'within-file matched lines',witness:'witness sites'};
+  const count = i => {
+    switch(state.metric) {
+      case 'terms': return termHits[i].size;
+      case 'novel': return novelHits[i].size;
+      case 'ranked':
+      case 'text': return files[i].matched;
+      case 'within': return withinHits[i].size;
+      default: return maps[i][state.metric].length;
+    }
+  };
+  function reset(area=null,file=null) {
+    Object.assign(state,{area,file,row:0,side:0,span:0});
+    if(file!==null && (state.metric==='terms'||state.metric==='novel')){
+      const rows=maps[file][state.metric];
+      for(const exactOnly of [true,false]){
+        const usable=([,spans])=>exactOnly?spans.some(r=>r[4]==='expression'):spans.length>0;
+        const row=rows.findIndex(id=>{
+          const sites=state.metric==='novel'?novelSites[id]:groups[id].sites;
+          return sites.some(a=>declarations[a[0]].file===file && usable(a) && sites.some(b=>
+            a[0]!==b[0] && usable(b) && (state.metric!=='novel'||missed(a[0],b[0]))));
+        });
+        if(row>=0){state.row=row;break}
+      }
+    }
+    render();
+  }
+  function inScope(i){return $('scope').value==='*'||files[i].tree===$('scope').value}
+  const scoped = () => files.map((_,i)=>i).filter(inScope);
+  const trees = [...new Set(files.map(f=>f.tree))].sort();
+  for(const value of ['*',...trees]) $('scope').add(new Option(value==='*'?'Entire checkout':value,value));
+  $('scope').value = trees.includes('Matroid')?'Matroid':'*';
+  $('scope').onchange = () => reset();
+  $('metric').value=state.metric;
+  $('metric').onchange=()=>{state.metric=$('metric').value;reset(state.area)};
+  $('snapshot').textContent = D.head+' · '+D.date.slice(0,16).replace('T',' ')+' UTC';
+
+  function sourcePanel(d, indices, highlight=()=>'', span=null) {
+    const f=files[d.file], first=indices[0], panel=element('div',undefined,span?'excerpt located':'excerpt');
+    panel.append(element('p',d.name,'name'));
+    const lineNo=span ? span[0] : first;
+    const column=span ? Array.from(f.source[lineNo-1]).slice(0,span[1]).join('').length+1 : 1;
+    const link=element('a',f.path+':'+lineNo+(span ? ':'+(span[1]+1) : ''));
+    link.href='vscode://file'+(D.root+'/'+f.path).split('/').map(encodeURIComponent).join('/')+':'+lineNo+':'+column;
+    panel.append(link);
+    const pre=element('pre');
+    const visible=!span && indices.length>55?[...indices.slice(0,40),null,...indices.slice(-12)]:indices;
+    for(const n of visible) {
+      if(n===null){pre.append(element('span','… '+fmt(indices.length-52)+' lines …','row'));continue}
+      const line=element('span',undefined,'row '+highlight(n));
+      line.append(element('span',n,'num'));
+      const code=element('span',undefined,'code');
+      const chars=Array.from(f.source[n-1]||'');
+      if(span && n>=span[0] && n<=span[2]){
+        const from=n===span[0]?span[1]:0, to=n===span[2]?span[3]:chars.length;
+        code.append(chars.slice(0,from).join(''),element('mark',chars.slice(from,to).join('')),chars.slice(to).join(''));
+      }else code.append(chars.join(''));
+      line.append(code);pre.append(line);
+    }
+    panel.append(pre);
+    return panel;
+  }
+  function declarationPanel(i) {
+    const d=declarations[i];
+    return sourcePanel(d,Array.from({length:d.end-d.start+1},(_,j)=>j+d.start));
+  }
+  function spanText(i,r) {
+    const lines=files[declarations[i].file].source;
+    return lines.slice(r[0]-1,r[2]).map((line,k)=>Array.from(line).slice(
+      k===0?r[1]:0,k===r[2]-r[0]?r[3]:undefined).join('')).join('\n');
+  }
+  const compact=text=>text.replace(/\s+/gu,' ').trim();
+  const shorten=(text,limit)=>text.length<=limit?text:text.slice(0,limit-1)+'…';
+  const chosenOccurrence=new WeakMap(), rankedOccurrence=new WeakMap();
+  function termSite(site, which) {
+    const [i, confirmed, total,, possible]=site, d=declarations[i], box=element('div');
+    const ranking=state.metric==='ranked';
+    const counted=ranking?Object.entries(site[6]||{}):[];
+    const spans=confirmed.concat(possible);
+    const note=element('p',fmt(total)+' kernel occurrence'+(total===1?'':'s')+' · '+fmt(confirmed.length)+' located'+(possible.length?' · '+fmt(possible.length)+' possible':''),'location');
+    if(site[5]) {
+      box.append(element('p','Example proposition in this declaration','location'),
+                 element('pre',site[5],'term proposition'));
+    }
+    box.append(note);
+    if(!spans.length){
+      box.append(element('p',files[d.file].locationError?'Source replay failed':'No source span','name'));
+      const fallback=element('details');
+      fallback.append(element('summary','Enclosing declaration'),declarationPanel(i));box.append(fallback);
+      return box;
+    }
+    const excerpt=element('div');
+    const occurrences=ranking?rankedOccurrence:chosenOccurrence;
+    const remembered=occurrences.get(site);
+    const evidenceIndex=counted.flatMap(([,ids])=>ids)[0];
+    const chosen=remembered??evidenceIndex??Math.max(0,spans.findIndex(r=>r[4]==='expression'));
+    function display(index){
+      occurrences.set(site,index);
+      const r=spans[index], lo=Math.max(d.start,r[0]-1), hi=Math.min(d.end,r[2]+1);
+      excerpt.classList.toggle('possible',index>=confirmed.length);
+      excerpt.replaceChildren(sourcePanel(d,Array.from({length:hi-lo+1},(_,j)=>lo+j),undefined,r));
+      const steps=counted.filter(([,ids])=>ids.includes(index)).map(([step])=>step);
+      if(steps.length)excerpt.prepend(element('p','Written steps here · '+steps.join(', '),'location'));
+      if(index>=confirmed.length) excerpt.prepend(element('p','Possible span · Multiple compiled fragments fit this source key.','location'));
+    }
+    function spanLabel(r,j){
+      let origin='Expression';
+      if(r[4]==='tactic') {
+        const tactic=spanText(i,r).trim().match(/^(?:simp(?:_all)?|aesop|grind|omega|exact|apply|rw|refine|use)\b/u);
+        origin=(r[2]>r[0]?'Tactic block':'Tactic')+(tactic?' · '+tactic[0]:'');
+      }
+      return (j>=confirmed.length?'Possible · ':'')+origin+' · '+r[0]+':'+(r[1]+1)+'–'+r[2]+':'+(r[3]+1);
+    }
+    if(spans.length>1) box.append(select(which+' occurrence',spans.map((r,j)=>[j,spanLabel(r,j)]),chosen,n=>display(Number(n))));
+    else box.append(element('p',spanLabel(spans[0],0),'location'));
+    display(chosen);box.append(excerpt);
+    return box;
+  }
+  const precision=site=>site[1].some(r=>r[4]==='expression')?0:(site[1].length?1:site[4].length?2:3);
+  const locatedFirst=(a,b)=>precision(a)-precision(b);
+  function termDetail(root,id,exampleFile=state.file,preferred=[]) {
+    const g=groups[id];
+    const sites=state.metric==='novel'?novelSites[id]:g.sites;
+    const siteOrder=(a,b)=>(state.metric==='ranked'?Number(credited(b))-Number(credited(a)):0)||locatedFirst(a,b);
+    const locals=sites.filter(([i])=>declarations[i].file===exampleFile).sort(siteOrder);
+    if(preferred.length)locals.sort((a,b)=>Number(b===preferred[0])-Number(a===preferred[0]));
+    const lhs=locals[state.span]||locals[0];
+    const others=sites.filter(([i])=>i!==lhs[0] && (state.metric!=='novel'||missed(lhs[0],i))).sort(siteOrder);
+    if(preferred.length)others.sort((a,b)=>Number(b===preferred[1])-Number(a===preferred[1]));
+    const rhs=others[state.side]||others[0];
+    function choices(sites){return sites.map(([i,spans,,,possible],n)=>[n,declarations[i].name+' · '+files[declarations[i].file].path+(spans.length?'':possible.length?' · possible spans':' · no source span')])}
+    const columns=element('div',undefined,'columns');
+    for(const [options,site,which] of [[locals,lhs,'left'],[others,rhs,'right']]) {
+      const column=element('div');
+      column.append(element('p',which==='left'?'Declaration in the example file':'Other declarations sharing this fragment','location'),select(which+' declaration',choices(options),options.indexOf(site),n=>{
+        if(which==='left'){state.span=Number(n);state.side=0}else state.side=Number(n);
+        detail();
+      }),termSite(site,which));
+      columns.append(column);
+    }
+    const a=declarations[lhs[0]].lexical, b=declarations[rhs[0]].lexical;
+    const comparison=(a===null||b===null)?'At least one declaration is outside the source-window scan.'
+      :matchedText(a,b)?'The source-window scan also matched this pair.':'No four-line source window matched this pair.';
+    const raw=element('details');raw.append(element('summary','Normalized proof term · '+g.size+' nodes'),element('pre',g.term,'term'));
+    for(const site of [lhs,rhs]){
+      raw.append(element('p',declarations[site[0]].name,'name'));
+      for(const names of site[3])raw.append(element('p',names.map((name,i)=>'#'+i+' '+name).join(' · '),'location'));
+    }
+    if(g.score!==undefined){
+      const why=element('details');
+      why.open=state.metric==='ranked';
+      why.append(element('summary','Score '+g.score+' · written-step tie-break '+g.stepScore));
+      for(const [steps,n] of g.compositions)why.append(element('div',steps.join(' + ')+' · '+n+' declarations · +'+(n-1),'location'));
+      if(!g.score)why.append(element('p','No pair of written steps or named representation earned points in three declarations.','location'));
+      if(g.stepScore){
+        const tie=element('details');tie.append(element('summary','Written-step tie-break · '+g.stepScore));
+        for(const [step,n] of Object.entries(g.rankSteps))tie.append(element('div',step+' · '+n+' declarations · +'+(n-1),'location'));
+        why.append(tie);
+      }
+      root.append(why);
+    }
+    root.append(element('h3',groupTitle(g),'shape-title'),
+      element('p','Shared rule applications · '+countRules(g.rules).join(', '),'location'),columns,raw,element('p',fmt(g.sites.length)+' declarations share this term shape. '+comparison,'muted'));
+  }
+  function countRules(names) {
+    const counts=new Map();
+    for(const name of names) counts.set(name,(counts.get(name)||0)+1);
+    return Array.from(counts,([name,n])=>n===1?name:name+' ×'+n);
+  }
+  const transport=new Set(['Eq.trans','Eq.symm','Eq.mp','Eq.mpr','Eq.refl','congr','congrArg',
+    'congrFun', "congrFun'",'funext','propext','Iff.of_eq','Iff.mp','Iff.mpr','of_eq_true']);
+  const displayRule=name=>name.replace(/^_private\..*?\.\d+\./u,'').replace(/\._simp_\d+$/u,'');
+  const titles=new WeakMap();
+  function groupTitle(g) {
+    if(titles.has(g))return titles.get(g);
+    const named=g.rules.filter(rule=>!transport.has(rule));
+    const rules=countRules((named.length?named:g.rules).map(displayRule));
+    // A source expression is an example. A tactic span can contain unrelated proof steps.
+    let expression='', bestMentions=-1;
+    for(const [i,spans] of g.sites)for(const r of spans) {
+      if(r[4]!=='expression')continue;
+      const text=compact(spanText(i,r));
+      if(!text || /^[?(\s]*(?:by|aesop|simp|grind)\b/u.test(text))continue;
+      const words=new Set(text.match(/[\p{L}\p{N}_']+/gu)||[]);
+      const mentions=new Set(named.filter(rule=>words.has(displayRule(rule).split('.').pop()))).size;
+      if(!mentions && /^[\p{L}\p{N}_'.!?()\s]+$/u.test(text) && words.size<2)continue;
+      if(mentions>bestMentions || (mentions===bestMentions && text.length<expression.length)){
+        bestMentions=mentions;expression=text;
+      }
+    }
+    const props=g.sites.map(s=>s[5]&&compact(s[5])).filter(Boolean);
+    // The instantiated proposition may differ by declaration. Display it as an example.
+    const example=props.sort((a,b)=>a.length-b.length)[0];
+    const summary=rules.join(', ');
+    const title=expression?'Example term · '+shorten(expression,95)+(bestMentions?'':' · '+shorten(summary,75))
+      :example && example.length<=82?'Example proposition · '+example+' · '+shorten(summary,90)
+      :'Applies '+shorten(summary,130);
+    titles.set(g,title);
+    return title;
+  }
+  function groupLabel(g){
+    return groupTitle(g)+' · '+g.size+' nodes · '+g.sites.length+' declarations';
+  }
+  function detail() {
+    const root=$('detail');root.replaceChildren();
+    if(state.metric==='ranked'){
+      const matchesScope=site=>{
+        const f=declarations[site[0]].file;
+        return inScope(f) && (state.area===null || files[f].area===state.area);
+      };
+      const rows=state.file!==null?maps[state.file].ranked:rankedIds.filter(id=>groups[id].sites.some(matchesScope));
+      if(!rows.length){root.append(element('p','No shared term fragments in this selection.'));return}
+      const id=rows[state.row], g=groups[id];
+      const options=rows.map((v,j)=>{
+        const group=groups[v], parent=group.nestedIn;
+        const title=Object.keys(group.rankSteps).map(displayRule).join(' · ') || groupTitle(group);
+        return [j,'#'+ranks.get(parent??v)+(parent===undefined?'':' · nested')+' · Score '+group.score+' · '+title];
+      });
+      const picker=select('Ranked fragment',options,state.row,n=>{state.row=Number(n);state.span=state.side=0;detail()});
+      picker.className='wide';
+      root.append(element('h2','Ranked fragments · '+fmt(rows.length)),picker);
+      const local=g.sites.find(site=>matchesScope(site) && credited(site)) || g.sites.find(matchesScope);
+      termDetail(root,id,state.file??declarations[local[0]].file);
+      return;
+    }
+    if(state.file===null){
+      if(state.metric!=='terms'&&state.metric!=='novel')return;
+      const sourceSites=(id)=>state.metric==='novel'?novelSites[id]:groups[id].sites;
+      const eligible=([i,spans])=>spans.some(r=>r[4]==='expression') && inScope(declarations[i].file)
+        && (state.area===null||files[declarations[i].file].area===state.area);
+      function expressionText([i,spans]){
+        const r=spans.find(r=>r[4]==='expression');
+        if(!r)return null;
+        return spanText(i,r);
+      }
+      let pair=null, id=-1;
+      for(let k=0;k<groups.length;k++){
+        const candidates=sourceSites(k), left=candidates.find(eligible);
+        if(!left)continue;
+        const text=expressionText(left);
+        const peers=candidates.filter(t=>t!==left && precision(t)===0 &&
+          (state.metric!=='novel'||missed(left[0],t[0])));
+        if(!peers.length)continue;
+        const right=peers.find(t=>expressionText(t)!==text);
+        if(!pair||right){pair=[left,right||peers[0]];id=k}
+        if(right)break;
+      }
+      if(!pair)return;
+      const f=declarations[pair[0][0]].file;
+      root.append(element('h2','Source match'),button('See matches in '+files[f].path.split('/').pop(),()=>{
+        Object.assign(state,{area:files[f].area,file:f,row:maps[f][state.metric].indexOf(id),span:0,side:0});
+        render();
+      }));
+      termDetail(root,id,f,pair);return;
+    }
+    const rows=maps[state.file][state.metric];
+    if(!rows.length){root.append(element('p','No displayed pairs in this file.'));return}
+    const options=rows.map((id,j)=>{
+      let label;
+      if(state.metric==='terms'||state.metric==='novel') {
+        label=groupLabel(groups[id]);
+      } else if(state.metric==='reuse') {
+        const [s,t,how]=direct[id];label=how+' · '+declarations[s].name+' → '+declarations[t].name;
+      } else if(state.metric==='witness') {
+        const w=witnesses[id];label=w.start+' → '+w.end+' · '+w.producer+' · '+bodies[w.body].name;
+      } else {
+        const p=pairs[id];label=pairSize(p)+' lines · '+bodies[p.a].name+' ↔ '+bodies[p.b].name;
+      }
+      return [j,label];
+    });
+    const picker=select('Evidence',options,state.row,n=>{state.row=Number(n);state.span=state.side=0;detail()});
+    picker.className='wide';
+    const kind={terms:'Shared term shapes',novel:'Shared term shapes',reuse:'Checked uses',witness:'Witness sites',text:'Declaration pairs',within:'Declaration pairs'};
+    root.append(element('h2',kind[state.metric]+' · '+fmt(rows.length)),picker);
+    const id=rows[state.row];
+    if(state.metric==='terms'||state.metric==='novel') {termDetail(root,id);return}
+    if(state.metric==='reuse') {
+      const [s,t,how,reference]=direct[id], cols=element('div',undefined,'columns');
+      root.append(element('p','Kernel accepted '+declarations[s].name+' ('+how+') as a proof of the full type of '+declarations[t].name+'.'),element('p','Current proofs: '+reference+'.','muted'));
+      cols.append(declarationPanel(s),declarationPanel(t));root.append(cols);return;
+    }
+    if(state.metric==='witness') {
+      const w=witnesses[id];
+      root.append(sourcePanel(bodies[w.body],Array.from({length:w.end-w.start+1},(_,j)=>w.start+j),
+        n=>n===w.start?'unpack':n===w.end?'hit':''));return;
+    }
+    const p=pairs[id], ns=p.spans[state.span], cols=element('div',undefined,'columns');
+    root.append(select('Matched span',p.spans.map(([l,r],i)=>[i,'Lines '+l[0]+' ↔ '+r[0]+' · '+l.length+' matched']),state.span,
+      n=>{state.span=Number(n);detail()}));
+    cols.append(sourcePanel(bodies[p.a],ns[0],()=>'hit'),sourcePanel(bodies[p.b],ns[1],()=>'hit'));root.append(cols);
+  }
+  function renderCoverage(ids) {
+    const counts=new Map();
+    for(const i of ids) counts.set(files[i].status,(counts.get(files[i].status)||0)+1);
+    const scanned=counts.get('Terms inspected')||0;
+    const included=new Set(ids);
+    let allSites=0, located=0, candidateOnly=0;
+    for(const g of groups)for(const [i,spans,,,possible] of g.sites)if(included.has(declarations[i].file)){
+      allSites++;if(spans.length)located++;else if(possible.length)candidateOnly++;
+    }
+    $('coverageTitle').textContent='Semantic coverage · '+fmt(scanned)+' of '+fmt(ids.length)+' files'+
+      (allSites?' · '+fmt(located)+' located · '+fmt(candidateOnly)+' possible only · '+fmt(allSites-located-candidateOnly)+' without a source span':'');
+    const list=$('coverageList');list.replaceChildren();
+    for(const [status,n] of counts) {
+      const d=element('details');d.append(element('summary',status+' · '+fmt(n)));
+      for(const i of ids.filter(i=>files[i].status===status)) {
+        const f=files[i]; d.append(element('div',f.path+(status==='Terms inspected'?' · '+f.theorems+' theorems':'')+
+          (f.bounded?' · '+f.bounded+' traversal limits reached':'')+(f.error?' · '+f.error:'')+(f.locationError?' · Source replay failed: '+f.locationError:'')));
+      }
+      list.append(d);
+    }
+  }
+  function render() {
+    const all=scoped(), ids=all.filter(i=>state.area===null||files[i].area===state.area);
+    const total=ids.reduce((n,i)=>n+count(i),0);
+    const hitFiles=ids.filter(i=>count(i)>0).length;
+    $('summary').textContent=fmt(total)+' '+labels[state.metric]+' · '+fmt(hitFiles)+(hitFiles===1?' file':' files')+' with hits';
+    const crumb=$('crumb');crumb.replaceChildren(button('All areas',()=>reset()));
+    if(state.area!==null)crumb.append('›',button(state.area,()=>reset(state.area)));
+    if(state.file!==null)crumb.append('›',element('b',files[state.file].path.split('/').pop()));
+    const weights=new Map();
+    for(const i of ids) {
+      const key=state.area===null?files[i].area:i;
+      weights.set(key,(weights.get(key)||0)+count(i));
+    }
+    const items=Array.from(weights,([key,count])=>({key,count,
+      name:state.area===null?key:files[key].path.split('/').pop(),
+      title:state.area===null?key:files[key].path})).sort((a,b)=>b.count-a.count||a.title.localeCompare(b.title));
+    const change=key=>state.area===null?reset(key):reset(state.area,key);
+    const map=$('map');map.replaceChildren();
+    const width=map.clientWidth||700,height=map.clientHeight||260;let index=0;
+    const tiles=items.filter(o=>o.count>0);
+    place(tiles,[0,0,width,height],(o,[x,y,w,h])=>{
+      const tile=button('',()=>change(o.key));tile.className='tile';
+      Object.assign(tile.style,{left:100*x/width+'%',top:100*y/height+'%',width:100*w/width+'%',height:100*h/height+'%',background:colors[index++%colors.length]});
+      tile.title=o.title+' · '+fmt(o.count)+' '+labels[state.metric];tile.setAttribute('aria-label',tile.title);
+      if(w>50&&h>24){tile.append(o.name);if(h>39)tile.append(element('small',fmt(o.count)))}
+      map.append(tile);
+    });
+    map.hidden=!tiles.length;
+    const choices=state.metric==='ranked'?items:tiles;
+    const picker=$('picker');
+    if(choices.length)picker.replaceChildren(select(state.area===null?'Area':'File',
+      [['','Choose '+(state.area===null?'an area':'a file')+'…'],...choices.map((o,j)=>[j,o.title+' · '+fmt(o.count)])],
+      state.file===null?'':choices.findIndex(o=>o.key===state.file),v=>{if(v!=='')change(choices[Number(v)].key)}));
+    else picker.replaceChildren(element('p','No hits for this selection.','empty'));
+    detail();renderCoverage(ids);
+  }
+  render();window.addEventListener('resize',render);
+}
+async function start() {
+  const bytes=Uint8Array.from(atob($('payload').textContent.trim()),s=>s.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  show(await new Response(stream).json());
+}
+start().catch(error=>{$('summary').textContent='Could not load the map. '+error.message});
+</script></body></html>

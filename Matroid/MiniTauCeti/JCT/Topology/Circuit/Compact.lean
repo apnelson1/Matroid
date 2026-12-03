@@ -72,8 +72,8 @@ private lemma isCompact_completed_component (hK : IsCircuit K)
   exact hxnot (hrange.symm ▸ ⟨⟨x, hxK⟩, hxE, rfl⟩)
 
 theorem isCompact_of_closure_diff_subset (hK : IsCircuit K) (hcompact : IsCompact (closure K))
-    (hV : IsClosed V)
-    (hdisc : IsTotallyDisconnected V) (hrem : closure K \ K ⊆ V) : IsCompact K := by
+    (hV : IsClosed V) (hdisc : IsTotallyDisconnected V) (hrem : closure K \ K ⊆ V) :
+    IsCompact K := by
   have hK' : IsCircuit (univ : Set K) := isCircuit_iff_subtype.mp hK
   obtain ⟨p, _, q, _, hpq⟩ := hK'.nontrivial
   have hnot := hK'.pair_puncture_not_isPreconnected (mem_univ p) (mem_univ q) hpq

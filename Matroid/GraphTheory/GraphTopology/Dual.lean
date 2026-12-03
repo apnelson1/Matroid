@@ -3,12 +3,15 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Matroid.GraphTheory.GraphTopology.Matroid
+public import Matroid.MiniTauCeti.JCT.Topology.CrossesOnce
 public import Matroid.MiniTauCeti.JCT.Topology.JordanCurve
 
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Matroid.ForMathlib.Topology.RegularOpen
 import Matroid.MiniTauCeti.JCT.Topology.ArcComplement
+import Matroid.MiniTauCeti.JCT.Topology.ConnectedComponent
 import Matroid.MiniTauCeti.JCT.Topology.Janiszewski
+import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Crossing
 import Matroid.MiniTauCeti.JCT.Topology.PrimitiveLink.Surface
 import Matroid.MiniTauCeti.JCT.Topology.SphereJordan
 

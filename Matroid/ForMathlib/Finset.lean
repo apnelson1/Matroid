@@ -77,11 +77,11 @@ lemma finset_biUnion_inter (s t : Finset α) (u : α → Finset β) [DecidableEq
   simp only [biUnion_subset_iff_forall_subset]
   intro x h
   obtain ⟨hs, ht⟩ := mem_inter.mp h
-  refine subset_inter ?_ ?_ <;> intro a ha <;> aesop
+  refine subset_inter ?_ ?_ <;> intro a ha <;> grind
 
 lemma erase_inter_distrib (s : Finset α) (t : Finset α) (a : α) :
     (s ∩ t).erase a = s.erase a ∩ t.erase a := by
-  aesop
+  grind
 
 @[simp, deprecated (since := "2026-11-22")]
 alias coe_nontrivial := nontrivial_coe
