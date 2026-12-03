@@ -668,7 +668,7 @@ theorem freeOn_isoMinor_iff {E : Set α} {M : Matroid β} :
       exists_eq_right_right, iff_self_and, forall_exists_index]
     grind
   simp only [freeOn_ground, freeOn_indep_iff, image_subset_iff, coe_preimage_self, comp_apply,
-    image_image, rangeFactorization_coe, restrict_indep_iff, preimage_range, iff_and_self]
+    image_image, subtypeVal_rangeFactorization, restrict_indep_iff, preimage_range, iff_and_self]
   exact fun _ ↦ hf.subset <| by grind
 
 theorem freeOn_isoMinor_iff_of_finite {E : Set α} (hE : E.Finite) :

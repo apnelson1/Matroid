@@ -75,7 +75,7 @@ theorem mem_connectedComponentIn_compl_iff_exists_log {K : Set ℂ} (hK : IsComp
         (by rw [rank_real_complex]; norm_num) hb hn
       exact hxy (he ▸ mem_connectedComponentIn hy)
     have hlog' (z : ℂ) (hz : z ∈ K) : exp ((-F) z) = (z - y) / (z - x) := by
-      simp only [ContinuousMap.neg_apply, exp_neg, hlog z hz, inv_div]
+      simp only [neg_apply, exp_neg, hlog z hz, inv_div]
     have hyx := mem_component_of_log_of_bounded hK.isClosed hy hx (-F) hlog' hb'
     exact hxy ((connectedComponentIn_eq hyx) ▸ mem_connectedComponentIn hy)
 

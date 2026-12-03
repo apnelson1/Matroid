@@ -63,7 +63,7 @@ theorem truncateTo_indep_eq : (M.truncateTo k).Indep = fun I ↦ M.Indep I ∧ I
 
 @[simp] theorem truncateTo_zero (M : Matroid α) : M.truncateTo 0 = loopyOn M.E := by
   refine ext_indep rfl ?_
-  suffices ∀ I ⊆ M.E, I = ∅ → M.Indep I by simpa
+  suffices ∀ I ⊆ M.E, I = ∅ → M.Indep I by simp
   rintro I - rfl; exact M.empty_indep
 
 @[simp] theorem truncateTo_emptyOn (α : Type*) (k : ℕ∞) : (emptyOn α).truncateTo k = emptyOn α := by
@@ -71,7 +71,7 @@ theorem truncateTo_indep_eq : (M.truncateTo k).Indep = fun I ↦ M.Indep I ∧ I
 
 @[simp] theorem truncate_loopyOn (E : Set α) (k : ℕ∞) : (loopyOn E).truncateTo k = loopyOn E := by
   apply ext_indep (by simp)
-  suffices ∀ I ⊆ E, I = ∅ → encard I ≤ k by simpa
+  suffices ∀ I ⊆ E, I = ∅ → encard I ≤ k by simp
   rintro _ - rfl; simp
 
 theorem truncate_eq_self_of_rank_le (h_rank : M.eRank ≤ k) : M.truncateTo k = M := by

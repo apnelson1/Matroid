@@ -35,7 +35,7 @@ lemma IsArc.image (hA : IsArc A) {f : C(α, β)} (hf : Injective f) :
   use f.comp f', hf.comp hf', by simp [range_comp]
 
 lemma range_path_isArc (P : Path x y) (hP : Injective P) : IsArc (range P) :=
-  ⟨P, hP, rfl⟩
+  ⟨P.toContinuousMap, hP, rfl⟩
 
 noncomputable def IsArc.ends (A : Set α) (hA : IsArc A) : Sym2 α :=
   s(hA.choose 0, hA.choose 1)

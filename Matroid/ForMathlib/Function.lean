@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Set.Notation
 public import Mathlib.Data.Set.Pairwise.Basic
+public import Mathlib.Data.Sum.Basic
 
 @[expose] public section
 

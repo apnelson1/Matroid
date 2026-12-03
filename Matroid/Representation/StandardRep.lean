@@ -87,7 +87,7 @@ noncomputable def Rep.FullRank.basis_of_isBase {v : M.Rep 𝔽 W} (h : v.FullRan
 lemma Rep.FullRank.compEquiv {v : M.Rep 𝔽 W} (h : v.FullRank) (ψ : W ≃ₗ[𝔽] W') :
     (v.compEquiv ψ).FullRank := by
   rw [Rep.fullRank_iff, Rep.compEquiv, comp', comp, ← Rep.to_fun_eq_coe]
-  simp [LinearEquiv.coe_coe, range_comp, h.span_range]
+  simp [range_comp, h.span_range]
 
 /-- A base of `M` gives a (linear) basis for the span of the range of a representation -/
 noncomputable def Rep.isBasis_of_isBase (v : M.Rep 𝔽 W) (hB : M.IsBase B) :
@@ -368,6 +368,7 @@ lemma Rep.IsStandard.isCocircuit_insert_support {v : M.Rep 𝔽 (B →₀ 𝔽)}
   · simp [hxE, v.eq_zero_of_notMem_ground hxE]
   rw [hv.mem_closure_iff sdiff_subset hxE]
   simp [subset_sdiff, hxE, disjoint_iff_forall_ne]
+  exact ⟨fun h ↦ ⟨e.1, e.2, h, rfl⟩, fun ⟨_, _, h, he⟩ ↦ he ▸ h⟩
 
 
 end IsStandard

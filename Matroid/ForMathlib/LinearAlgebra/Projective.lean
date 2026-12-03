@@ -332,8 +332,9 @@ noncomputable def Projectivization.subspace_orderIso_submodule (K V : Type*)
   right_inv := Submodule.toProjSubspace_toSubmodule
   map_rel_iff' := by
     intro X₁ X₂
-    simp only [Equiv.coe_fn_mk, IsConcreteLE.le_iff, Subspace.mem_toSubmodule_iff, ne_eq, true_and,
-      forall_eq_or_imp, not_true_eq_false, IsEmpty.exists_iff, or_false, forall_exists_index]
+    simp only [Equiv.coe_fn_mk, IsMemLE.le_iff_mem_imp_mem, Subspace.mem_toSubmodule_iff, ne_eq,
+      true_and, forall_eq_or_imp, not_true_eq_false, IsEmpty.exists_iff, or_false,
+      forall_exists_index]
     exact ⟨fun h x hx₁ ↦ by simpa [x.rep_ne_zero, hx₁] using h x.rep,
       fun h v hv hvX₁ ↦ .inr ⟨hv, h hvX₁⟩⟩
 
@@ -388,7 +389,7 @@ lemma Projectivization.Subspace.span_toSubmodule {K V : Type*} [Field K] [AddCom
   refine (Submodule.span_eq_of_le _ ?_ ?_).symm
   · suffices ∀ a ∈ s, a ∈ span s by simpa [Subspace.mem_toSubmodule_iff, subset_def, rep_ne_zero]
     exact fun a has ↦ subset_span _ has
-  simp only [IsConcreteLE.le_iff, mem_toSubmodule_iff, ne_eq, forall_eq_or_imp, Submodule.zero_mem,
-    forall_exists_index, true_and]
+  simp only [IsMemLE.le_iff_mem_imp_mem, mem_toSubmodule_iff, ne_eq, forall_eq_or_imp,
+    Submodule.zero_mem, forall_exists_index, true_and]
   intro a ha hasp
   rwa [mem_span_image_rep_iff _ _ ha]

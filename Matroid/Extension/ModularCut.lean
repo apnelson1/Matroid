@@ -524,8 +524,8 @@ def comapOfSubsetRange {β : Type*} {M : Matroid β} (U : M.ModularCut) (f : α 
       isFlat_comap_iff_exists]
     exact fun F hF ↦ ⟨F, U.isFlat_of_mem hF, rfl⟩
   forall_superset := by
-    simp [isFlat_comap_iff_exists]
-    rintro _ _ F hF rfl F' hF' rfl hss
+    simp_rw [isFlat_comap_iff_exists]
+    rintro _ _ ⟨F, hF, rfl⟩ ⟨F', hF', rfl⟩ hss
     have hF_flat := U.isFlat_of_mem hF
     rw [preimage_subset_preimage_iff (hF_flat.subset_ground.trans hf)] at hss
     exact ⟨F', U.superset_mem hF hF' hss, rfl⟩

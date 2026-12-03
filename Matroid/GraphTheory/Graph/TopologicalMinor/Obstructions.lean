@@ -361,7 +361,7 @@ theorem isTopologicalMinor_completeGraph_of_three_common_neighbors
   have route_isPath : ∀ e, G.IsPath (route e) := by
     rintro ⟨e, -⟩
     induction e with
-    | h i j =>
+    | mk i j =>
       simp only [route, Sym2.lift_mk, routeOf]
       split <;>
         first
@@ -398,7 +398,7 @@ theorem isTopologicalMinor_completeGraph_of_three_common_neighbors
       s((route e).first, (route e).last) := by
     rintro ⟨e, he⟩
     induction e with
-    | h i j =>
+    | mk i j =>
       simp only [edgeSet_CompleteGraph, mem_ofPred_eq, Sym2.ball, Sym2.mk_isDiag_iff] at he
       obtain ⟨⟨hi, hj⟩, hneij⟩ := he
       have hlink : (CompleteGraph 5).IsLink s(i, j) i j := ⟨hi, hj, hneij, rfl⟩

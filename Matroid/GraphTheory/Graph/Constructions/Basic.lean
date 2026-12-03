@@ -158,7 +158,7 @@ def CompleteGraph (n : ℕ) : Graph ℕ (Sym2 ℕ) where
     simp only [h, Sym2.eq, Sym2.rel_iff', Prod.mk.injEq, Prod.swap_prod_mk]
     tauto
   edge_mem_iff_exists_isLink e := by
-    induction e with | h x y =>
+    induction e with | mk x y =>
     simp +contextual only [mem_ofPred_eq, Sym2.mem_iff, forall_eq_or_imp, forall_eq,
       Sym2.mk_isDiag_iff, ne_eq, Sym2.eq, Sym2.rel_iff', Prod.mk.injEq, Prod.swap_prod_mk,
       exists_and_left, iff_def, and_imp, forall_exists_index]
@@ -170,7 +170,7 @@ def CompleteGraph (n : ℕ) : Graph ℕ (Sym2 ℕ) where
 @[simp]
 lemma inc_completeGraph (n x : ℕ) (e : Sym2 ℕ) :
     (CompleteGraph n).Inc e x ↔ x ∈ e ∧ e ∈ E(CompleteGraph n) := by
-  induction e with | h u v => _
+  induction e with | mk u v => _
   simp only [Inc, CompleteGraph_isLink, ne_eq, Sym2.eq, Sym2.rel_iff', Prod.mk.injEq,
     Prod.swap_prod_mk, exists_and_left, Sym2.mem_iff, edgeSet_CompleteGraph, mem_ofPred_eq,
     forall_eq_or_imp, forall_eq, Sym2.mk_isDiag_iff]
@@ -220,7 +220,7 @@ lemma encard_neighbors_completeGraph (n : ℕ) (x : ℕ) (hx : x < n) :
 lemma incEdges_completeGraph (n : ℕ) (x : ℕ) (hx : x < n) :
     E(CompleteGraph n, x) = { s(x, y) | y ∈ Set.Iio n \ {x} } := by
   ext e
-  induction e with | h u v => aesop
+  induction e with | mk u v => aesop
 
 /-- `G.IsComplete` means that any two distinct vertices are adjacent. -/
 def IsComplete (G : Graph α β) : Prop := ∀ x ∈ V(G), ∀ y ∈ V(G), x ≠ y → G.Adj x y

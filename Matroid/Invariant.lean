@@ -149,8 +149,9 @@ protected instance toList {γ δ : Type* → Type*} [Sγ : Matroid.SupportClass 
   transferEmpty hβ L hL := L.pmap (T.transferEmpty hβ) <| by simpa
   supported_transfer α β M f hf X hx := by
     simpa using fun x hxX ↦ T.supported_transfer hf <| hx x hxX
-  supported_transferEmpty α β hβ L hx := by
-    simpa using fun y x hxL hx_eq ↦ hx_eq ▸ T.supported_transferEmpty hβ x (hx x hxL)
+  supported_transferEmpty α β hβ L hx y hy := by
+    obtain ⟨x, hxL, rfl⟩ := List.mem_pmap.mp hy
+    exact T.supported_transferEmpty hβ x (hx x hxL)
 
 @[simps transferEmpty]
 protected instance toFun {γ δ : Type* → Type*} {ι : Type*} [hγ : Matroid.SupportClass γ]

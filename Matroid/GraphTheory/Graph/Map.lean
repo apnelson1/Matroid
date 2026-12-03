@@ -25,7 +25,7 @@ def ofPFun (f : β →. Sym2 α) : Graph α β where
     simp +contextual only [PFun.mem_dom, Part.coe_some, iff_def, forall_exists_index,
       Part.mem_some_iff, exists_eq, implies_true, and_true]
     rintro s hs
-    induction s with | h u v => use u, v, Part.eq_some_iff.mpr hs
+    induction s with | mk u v => use u, v, Part.eq_some_iff.mpr hs
   isLink_symm e he := ⟨fun x y hxy ↦ by
     simp only [Part.coe_some] at hxy ⊢
     rw [hxy, Part.some_inj, Sym2.eq_swap]⟩
