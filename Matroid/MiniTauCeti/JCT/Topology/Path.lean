@@ -109,37 +109,35 @@ lemma squishRight_injective : Injective squishRight :=
 lemma squishRight_eq_one_iff : squishRight t = 1 ↔ t = 1 :=
   squishRight_injective.eq_iff' squishRight_one
 
-noncomputable def half : I := ⟨2⁻¹, by constructor <;> linarith⟩
-
 @[simp]
 lemma squishLeft_le_half (t) : squishLeft t ≤ half := by
-  simp only [half, squishLeft, ← Subtype.coe_le_coe]
-  linarith [t.prop.right]
+  simp only [← Subtype.coe_le_coe, squishLeft, coe_half]
+  grind
 
 @[simp]
 lemma half_le_squishRight (t) : half ≤ squishRight t := by
-  simp only [half, squishRight, ← Subtype.coe_le_coe]
-  linarith [t.prop.left]
+  simp only [← Subtype.coe_le_coe, squishRight, coe_half]
+  grind
 
 @[simp]
 lemma squishLeft_one : squishLeft 1 = half := by
-  simp [half, squishLeft]
+  ext
+  simp [squishLeft]
 
 @[simp]
 lemma squishRight_zero : squishRight 0 = half := by
-  simp [half, squishRight]
+  ext
+  simp [squishRight]
 
 @[simp]
 lemma zero_lt_half : 0 < half := by
-  simp only [half, ← Subtype.coe_lt_coe, Icc.coe_zero]
-  positivity
+  norm_num [← Subtype.coe_lt_coe]
 
 @[simp] lemma half_ne_zero : half ≠ 0 := zero_lt_half.ne'
 
 @[simp]
 lemma half_lt_one : half < 1 := by
-  simp only [half, ← Subtype.coe_lt_coe, Icc.coe_one]
-  exact two_inv_lt_one
+  norm_num [← Subtype.coe_lt_coe]
 
 @[simp] lemma half_ne_one : half ≠ 1 := half_lt_one.ne
 
@@ -166,14 +164,14 @@ lemma mem_Ioo_iff_exists_squishLeft_or_eq_half_or_exists_squishRight :
     t ∈ Ioo (0 : I) 1 ↔ (∃ s ∈ Ioo (0 : I) 1, squishLeft s = t) ∨ t = half ∨
       (∃ s ∈ Ioo (0 : I) 1, squishRight s = t) := by
   refine ⟨fun ht ↦ ?_, ?_⟩
-  · unfold squishLeft squishRight half
+  · unfold squishLeft squishRight
     simp_rw [mem_Ioo_iff]
     obtain h | h | h := lt_trichotomy (t : ℝ) (1 / 2)
     · refine Or.inl ⟨⟨2 * t.val, (mul_pos_mem_iff zero_lt_two).mpr ⟨t.prop.left, h.le⟩⟩, ?_, ?_⟩
       · constructor <;> simp only [ne_eq, Subtype.ext_iff, Icc.coe_zero, Icc.coe_one]
         <;> linarith [coe_pos.mpr ht.left]
       exact Subtype.ext (by ring)
-    · exact Or.inr <| Or.inl <| Subtype.ext (by linarith)
+    · exact Or.inr <| Or.inl <| Subtype.ext (h.trans coe_half.symm)
     refine Or.inr <|
       Or.inr ⟨⟨2 * t.val - 1, two_mul_sub_one_mem_iff.mpr ⟨h.le, t.prop.right⟩⟩, ?_, ?_⟩
     · constructor <;> simp only [ne_eq, Subtype.ext_iff, Icc.coe_zero, Icc.coe_one]
