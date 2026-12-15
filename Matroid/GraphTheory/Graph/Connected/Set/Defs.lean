@@ -343,6 +343,135 @@ lemma IsSetCut.suffixFrom_isWalk_deleteVerts [DecidablePred (· ∈ C)] (hP : G.
   rw [isWalk_deleteVerts_iff]
   use hP.suffix (suffixFromLast_isSuffix P (· ∈ C)), hC.suffixFrom_disjoint hP hPf hPl
 
+section
+
+-- proof-specific: disconnects the union cut constructed in `IsSetCut.exists_union_inter`.
+private lemma not_setConnected_union_cut_left {T₁ C₁ C₂ : Set α} (h₁ : G.IsSetCut S T₁ C₁) :
+    ¬ (G - ((C₁ ∩ C₂) ∪
+        (C₁ ∩ {v ∈ V(G - C₂) | (G - C₂).SetConnected S {v}}) ∪
+        (C₂ ∩ {v ∈ V(G - C₁) | (G - C₁).SetConnected S {v}}))).SetConnected S T₁ := by
+  classical
+  set U₁ := {v ∈ V(G - C₁) | (G - C₁).SetConnected S {v}}
+  set U₂ := {v ∈ V(G - C₂) | (G - C₂).SetConnected S {v}}
+  set Cu := (C₁ ∩ C₂) ∪ (C₁ ∩ U₂) ∪ (C₂ ∩ U₁)
+  intro hconn
+  obtain ⟨W, hW⟩ := hconn.exists_isPathFrom
+  have hWG : G.IsPath W := hW.isPath.of_le deleteVerts_le
+  have hWdj : Disjoint V(W) Cu := (isWalk_deleteVerts_iff.mp hW.isWalk).2
+  have hex : ∃ v ∈ W, v ∈ C₁ :=
+    (IsWalkFrom.mk hWG.isWalk hW.first_mem hW.last_mem).exists_mem_isSetCut h₁
+  let P := W.prefixUntil (· ∈ C₁)
+  have hPpre : P.IsPrefix W := W.prefixUntil_isPrefix (· ∈ C₁)
+  have hPpath : G.IsPath P := hWG.prefix hPpre
+  have hPfirst : P.first ∈ S := by rw [W.prefixUntil_first]; exact hW.first_mem
+  have hPlast : P.last ∈ C₁ := W.prefixUntil_prop_last hex
+  have hPdj : Disjoint V(P) Cu := hWdj.mono_left hPpre.subset
+  have hPlast_not_Cu : P.last ∉ Cu := hPdj.notMem_of_mem_left last_mem
+  have hPlast_not_C2 : P.last ∉ C₂ := fun h ↦ hPlast_not_Cu (Or.inl (Or.inl ⟨hPlast, h⟩))
+  have hPlast_not_U2 : P.last ∉ U₂ := fun h ↦ hPlast_not_Cu (Or.inl (Or.inr ⟨hPlast, h⟩))
+  have hPdjC2 : Disjoint V(P) C₂ := by
+    rw [disjoint_left]
+    intro u huP huC2
+    obtain rfl | hne := eq_or_ne u P.last
+    · exact hPlast_not_C2 huC2
+    let Q := P.prefixUntilVertex u
+    have hQpre : Q.IsPrefix P := P.prefixUntilVertex_isPrefix u
+    have hQdjC1 : Disjoint V(Q) C₁ := by
+      rw [disjoint_left]
+      intro w hwQ hwC1
+      have hwlast : P.last = w := prefixUntil_last_eq_of_prop (hQpre.subset hwQ) hwC1
+      have hwSuf : w ∈ P.suffixFromVertex u := by
+        rw [← hwlast, ← P.suffixFromVertex_last u]
+        exact last_mem
+      have hw_eq : u = w := hPpath.eq_of_mem_prefixUntilVertex_suffixFromVertex hwQ hwSuf huP
+      exact hne (hw_eq.trans hwlast.symm)
+    have hQwalk : (G - C₁).IsWalk Q := (hPpath.isWalk.prefix hQpre).deleteVerts hQdjC1
+    have hQlast : Q.last = u := P.prefixUntilVertex_last huP
+    have huU1 : u ∈ U₁ := by
+      refine ⟨by rw [← hQlast]; exact hQwalk.vertexSet_subset last_mem,
+        Q.first, by rw [P.prefixUntilVertex_first]; exact hPfirst, u, rfl, Q, hQwalk, rfl, hQlast⟩
+    exact hPdj.notMem_of_mem_left huP (Or.inr ⟨huC2, huU1⟩)
+  have hPwalk2 : (G - C₂).IsWalk P := hPpath.isWalk.deleteVerts hPdjC2
+  exact hPlast_not_U2
+    ⟨hPwalk2.vertexSet_subset last_mem, P.first, hPfirst, P.last, rfl, P, hPwalk2, rfl, rfl⟩
+
+-- proof-specific: disconnects the intersection cut constructed in `IsSetCut.exists_union_inter`.
+private lemma not_setConnected_inter_cut {T₁ T₂ C₁ C₂ : Set α}
+    (h₁ : G.IsSetCut S T₁ C₁) (h₂ : G.IsSetCut S T₂ C₂) :
+    ¬ (G - ((C₁ ∩ C₂) ∪
+        (C₁ \ {v ∈ V(G - C₂) | (G - C₂).SetConnected S {v}}) ∪
+        (C₂ \ {v ∈ V(G - C₁) | (G - C₁).SetConnected S {v}}))).SetConnected S (T₁ ∩ T₂) := by
+  classical
+  set Ci := (C₁ ∩ C₂) ∪
+    (C₁ \ {v ∈ V(G - C₂) | (G - C₂).SetConnected S {v}}) ∪
+    (C₂ \ {v ∈ V(G - C₁) | (G - C₁).SetConnected S {v}})
+  intro hconn
+  obtain ⟨W, hW⟩ := hconn.exists_isPathFrom
+  have hWG : G.IsWalk W := hW.isWalk.of_le deleteVerts_le
+  have hWdj : Disjoint V(W) Ci := (isWalk_deleteVerts_iff.mp hW.isWalk).2
+  have hex : ∃ v ∈ W, v ∈ C₁ ∪ C₂ := by
+    obtain ⟨v, hvW, hvC1⟩ :=
+      (IsWalkFrom.mk hWG hW.first_mem hW.last_mem.1).exists_mem_isSetCut h₁
+    exact ⟨v, hvW, Or.inl hvC1⟩
+  let Q := W.suffixFromLast (· ∈ C₁ ∪ C₂)
+  have hQsuf : Q.IsSuffix W := W.suffixFromLast_isSuffix (· ∈ C₁ ∪ C₂)
+  have hQwalkG : G.IsWalk Q := hWG.suffix hQsuf
+  have hQfirst : Q.first ∈ C₁ ∪ C₂ := W.suffixFromLast_prop_first hex
+  have hQlast : Q.last ∈ T₁ ∩ T₂ := by rw [W.suffixFromLast_last]; exact hW.last_mem
+  have hQfirst_not_Ci : Q.first ∉ Ci := hWdj.notMem_of_mem_left (hQsuf.subset first_mem)
+  have hstep : ∀ {T' C C' : Set α}, G.IsSetCut S T' C' →
+      Q.first ∈ C → Q.last ∈ T' →
+      (∀ v ∈ Q, v ∈ C ∪ C' → Q.first = v) →
+      C ∩ C' ⊆ Ci →
+      C \ {v ∈ V(G - C') | (G - C').SetConnected S {v}} ⊆ Ci → False := by
+    intro T' C C' hC' hQfC hQlT' hfirst hsub1 hsub2
+    have hQf_not_C' : Q.first ∉ C' := fun h ↦ hQfirst_not_Ci (hsub1 ⟨hQfC, h⟩)
+    have hQf_U' : Q.first ∈ {v ∈ V(G - C') | (G - C').SetConnected S {v}} := by
+      by_contra hnot
+      exact hQfirst_not_Ci (hsub2 ⟨hQfC, hnot⟩)
+    have hQdjC' : Disjoint V(Q) C' := by
+      rw [disjoint_left]
+      intro v hvQ hvC'
+      have hveq : Q.first = v := hfirst v hvQ (Or.inr hvC')
+      exact hQf_not_C' (by rw [hveq]; exact hvC')
+    have hQwalk' : (G - C').IsWalk Q := hQwalkG.deleteVerts hQdjC'
+    obtain ⟨s, hs, -, rfl, hsQ⟩ := hQf_U'.2
+    exact hC'.ST_disconnects ⟨s, hs, Q.last, hQlT', hsQ.trans ⟨Q, hQwalk', rfl, rfl⟩⟩
+  obtain hQf1 | hQf2 := hQfirst
+  · exact hstep h₂ hQf1 hQlast.2 (fun _ hvQ hv ↦ suffixFromLast_first_eq_of_prop hvQ hv)
+      (subset_union_left.trans subset_union_left) (subset_union_right.trans subset_union_left)
+  · exact hstep h₁ hQf2 hQlast.1
+      (fun _ hvQ hv ↦ suffixFromLast_first_eq_of_prop hvQ hv.symm)
+      (by rw [inter_comm]; exact subset_union_left.trans subset_union_left) subset_union_right
+
+/-- Submodularity of vertex set cuts: given an `S`-`T₁` cut `C₁` and an `S`-`T₂` cut `C₂`,
+there exist an `S`-`(T₁ ∪ T₂)` cut `Cu` and an `S`-`(T₁ ∩ T₂)` cut `Ci` with
+`Cu ∪ Ci = C₁ ∪ C₂` and `Cu ∩ Ci = C₁ ∩ C₂`. -/
+lemma IsSetCut.exists_union_inter {T₁ T₂ C₁ C₂ : Set α}
+    (h₁ : G.IsSetCut S T₁ C₁) (h₂ : G.IsSetCut S T₂ C₂) :
+    ∃ Cu Ci, G.IsSetCut S (T₁ ∪ T₂) Cu ∧ G.IsSetCut S (T₁ ∩ T₂) Ci ∧
+      Cu ∪ Ci = C₁ ∪ C₂ ∧ Cu ∩ Ci = C₁ ∩ C₂ := by
+  let U₁ := {v ∈ V(G - C₁) | (G - C₁).SetConnected S {v}}
+  let U₂ := {v ∈ V(G - C₂) | (G - C₂).SetConnected S {v}}
+  let Cu := (C₁ ∩ C₂) ∪ (C₁ ∩ U₂) ∪ (C₂ ∩ U₁)
+  let Ci := (C₁ ∩ C₂) ∪ (C₁ \ U₂) ∪ (C₂ \ U₁)
+  have hCu_sub : Cu ⊆ V(G) :=
+    union_subset (union_subset (inter_subset_left.trans h₁.subset_vertexSet)
+      (inter_subset_left.trans h₁.subset_vertexSet)) (inter_subset_left.trans h₂.subset_vertexSet)
+  have hCi_sub : Ci ⊆ V(G) :=
+    union_subset (union_subset (inter_subset_left.trans h₁.subset_vertexSet)
+      (sdiff_subset.trans h₁.subset_vertexSet)) (sdiff_subset.trans h₂.subset_vertexSet)
+  have hCu_symm : Cu = (C₂ ∩ C₁) ∪ (C₂ ∩ U₁) ∪ (C₁ ∩ U₂) := by
+    ext v; simp only [Cu, mem_union, mem_inter_iff]; tauto
+  refine ⟨Cu, Ci, ⟨hCu_sub, ?_⟩, ⟨hCi_sub, not_setConnected_inter_cut h₁ h₂⟩, ?_, ?_⟩
+  · rw [setConnected_right_union_iff, not_or]
+    exact ⟨not_setConnected_union_cut_left h₁, by
+      rw [hCu_symm]; exact not_setConnected_union_cut_left h₂⟩
+  · ext v; simp only [Cu, Ci, mem_union, mem_inter_iff, mem_sdiff]; tauto
+  · ext v; simp only [Cu, Ci, mem_union, mem_inter_iff, mem_sdiff]; tauto
+
+end
+
 structure IsEdgeSetCut (G : Graph α β) (S T : Set α) (C : Set β) where
   subset_edgeSet : C ⊆ E(G)
   ST_disconnects : ¬ (G ＼ C).SetConnected S T
@@ -622,6 +751,20 @@ lemma setConnectivity_le_inter_right_encard (G : Graph α β) (S T) :
 lemma setConnectivity_self : G.setConnectivity S S = (V(G) ∩ S).encard :=
   (setConnectivity_le_inter_left_encard (T := S) ..).antisymm <| by
     simpa [inter_assoc, inter_self] using G.inter_encard_le_setConnectivity S S
+
+/-- Submodularity of vertex set connectivity in the second argument. -/
+lemma setConnectivity_union_add_inter_le (G : Graph α β) (S T₁ T₂ : Set α) :
+    G.setConnectivity S (T₁ ∪ T₂) + G.setConnectivity S (T₁ ∩ T₂) ≤
+      G.setConnectivity S T₁ + G.setConnectivity S T₂ := by
+  refine ENat.le_iInf_add_iInf fun C₁ C₂ ↦ ?_
+  obtain ⟨Cu, Ci, hCu, hCi, hunion, hinter⟩ := C₁.2.exists_union_inter C₂.2
+  calc
+    G.setConnectivity S (T₁ ∪ T₂) + G.setConnectivity S (T₁ ∩ T₂)
+      ≤ Cu.encard + Ci.encard :=
+        add_le_add ((le_setConnectivity_iff S (T₁ ∪ T₂)).1 le_rfl hCu)
+          ((le_setConnectivity_iff S (T₁ ∩ T₂)).1 le_rfl hCi)
+    _ = C₁.1.encard + C₂.1.encard := by
+        rw [← encard_union_add_encard_inter, hunion, hinter, encard_union_add_encard_inter]
 
 
 def SetConnGE (G : Graph α β) (S T : Set α) (n : ℕ) : Prop :=

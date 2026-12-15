@@ -102,58 +102,94 @@ lemma image_first_restrictFirst_eq (hI : I ⊆ first '' A.paths) :
 
 end SetEnsemble
 
-/-! ### The strict gammoid matroid (finite graph; axioms TBD) -/
+/-! ### Augmentation and the strict gammoid matroid -/
+
+/-- Augmentation for strict gammoid independence (Perfect 1968 / Mason 1972). -/
+lemma GammoidIndep.augment {B : Set α} (hI : G.GammoidIndep T I) (hB : G.GammoidIndep T B)
+    (hlt : I.ncard < B.ncard) : ∃ x ∈ B \ I, G.GammoidIndep T (insert x I) := by
+  by_contra! hno
+  have hpt : ∀ x ∈ B \ I, G.setConnectivity T (insert x I) ≤ I.ncard := by
+    intro x hx
+    have hlt_conn : G.setConnectivity T (insert x I) < (insert x I).ncard := by
+      rw [← not_le, ← setConnGE_iff_le_setConnectivity]
+      exact fun hconn ↦
+        hno x hx ⟨insert_subset (hB.subset_ground hx.1) hI.subset_ground, hI.finite.insert x, hconn⟩
+    rw [ncard_insert_of_notMem hx.2 hI.finite, Nat.cast_add, Nat.cast_one] at hlt_conn
+    exact Order.le_of_lt_add_one hlt_conn
+  have hS : ∀ S, S.Finite → S ⊆ B \ I → G.setConnectivity T (I ∪ S) ≤ I.ncard := by
+    intro S hSfin
+    refine Set.Finite.induction_on S hSfin ?_ ?_
+    · intro _
+      rw [union_empty, hI.finite.cast_ncard_eq]
+      exact (G.setConnectivity_le_inter_right_encard T I).trans_eq
+        (congrArg Set.encard (inter_eq_right.mpr hI.subset_ground))
+    · intro x S _ _ ih hSB
+      have hle1 : G.setConnectivity T (I ∪ S) ≤ I.ncard := ih ((subset_insert x S).trans hSB)
+      have hle2 : G.setConnectivity T (insert x I) ≤ I.ncard := hpt x (hSB (mem_insert x S))
+      have hI_le : (I.ncard : ℕ∞) ≤ G.setConnectivity T ((I ∪ S) ∩ insert x I) :=
+        ((setConnGE_iff_le_setConnectivity T I I.ncard).1 hI.fully_conn).trans
+          (setConnectivity_right_mono (subset_inter subset_union_left (subset_insert x I)))
+      have hEq : I ∪ insert x S = (I ∪ S) ∪ insert x I := by
+        ext v; simp only [mem_union, mem_insert_iff]; tauto
+      have hsum : G.setConnectivity T (I ∪ insert x S) + (I.ncard : ℕ∞) ≤
+          (I.ncard : ℕ∞) + I.ncard := by
+        rw [hEq]
+        exact (add_le_add le_rfl hI_le).trans
+          ((G.setConnectivity_union_add_inter_le T (I ∪ S) (insert x I)).trans
+            (add_le_add hle1 hle2))
+      exact (ENat.add_le_add_iff_right (ENat.natCast_ne_top I.ncard)).mp hsum
+  have hBle : (B.ncard : ℕ∞) ≤ I.ncard :=
+    ((setConnGE_iff_le_setConnectivity T B B.ncard).1 hB.fully_conn).trans <|
+      (setConnectivity_right_mono (by rw [union_sdiff_self]; exact subset_union_right)).trans
+        (hS (B \ I) hB.finite.sdiff Subset.rfl)
+  exact not_lt_of_ge (Nat.cast_le.mp hBle) hlt
 
 variable (G) in
 /-- `IndepMatroid` presentation of the strict gammoid (finite graph). -/
-def gammoidIndepMatroid (T : Set α) [G.Finite] : IndepMatroid α where
-  E := V(G)
-  Indep := fun I => G.GammoidIndep T I
-  indep_empty := by
-    simpa using (Graph.gammoidIndep_empty (G := G) (T := T))
-  indep_subset := by
-    intro I J hJ hIJ
-    exact (Graph.GammoidIndep.subset (G := G) (T := T) hJ hIJ)
-  indep_aug I B hTI hnMI hMB := by
-    have hconn := hMB.1.fully_conn.vertexSet_inter_left.vertexSet_inter_right
-    obtain ⟨A, hA, hAcard⟩ := hTI.exists_setEnsemble
-    have := G.Menger'sTheorem_aux inter_subset_left inter_subset_left hconn (A := A)
-    
-    rw [maximal_iff] at hnMI hMB
-    obtain ⟨hTB, hMB⟩ := hMB
-    obtain ⟨J, hTJ, hIJ⟩ := (by simpa [hTI] using hnMI); clear hnMI
-    rw [← ssubset_iff_subset_ne] at hIJ
-    rw [gammoidIndep_iff] at hTI hTJ hTB
+def gammoidIndepMatroid (T : Set α) [G.Finite] : IndepMatroid α :=
+  IndepMatroid.ofFinite G.vertexSet_finite (G.GammoidIndep T)
+    (Graph.gammoidIndep_empty G T)
+    (fun _ _ hJ hIJ ↦ hJ.subset hIJ)
+    (fun _ _ hI hJ hlt ↦ by
+      obtain ⟨e, ⟨heJ, heI⟩, he⟩ := hI.augment hJ hlt
+      exact ⟨e, heJ, heI, he⟩)
+    (fun _ hI ↦ hI.subset_ground)
 
-    /-
-    ⊢ ∃ x ∈ B \ I, G.GammoidIndep T (insert x I)
-    hMB : Maximal (fun I ↦ G.GammoidIndep T I) B
-    hnMI : ¬Maximal (fun I ↦ G.GammoidIndep T I) I
-    hTI : G.GammoidIndep T I
-    I B : Set α
-    J K T : Set α
-    G : Graph α β
-    -/
-    -- TODO: derive from `gammoidIndep_augment` (and/or directly from Menger) in the required form.
-    sorry
-  indep_maximal I hI J hJ hIJ := by
-    -- TODO: finite-ground maximality.
-    /-
-    ⊢ ∃ J_1, J ⊆ J_1 ∧ Maximal (fun K ↦ (fun I ↦ G.GammoidIndep T I) K ∧ K ⊆ I) J_1
-    hIJ : J ⊆ I
-    hJ : (fun I ↦ G.GammoidIndep T I) J
-    J : Set α
-    hI : I ⊆ V(G)
-    I : Set α
-    K T : Set α
-    G : Graph α β
-    -/
-    sorry
-  subset_ground I hI :=  hI.subset_ground
+variable (G) in
+/-- The ground set of `G.gammoidIndepMatroid T` is `V(G)`. -/
+@[simp]
+lemma gammoidIndepMatroid_E (T : Set α) [G.Finite] :
+    (G.gammoidIndepMatroid T).E = V(G) := by
+  simp only [gammoidIndepMatroid, IndepMatroid.ofFinite_E]
+
+variable (G) in
+/-- Independence in `G.gammoidIndepMatroid T` is `G.GammoidIndep T`. -/
+@[simp]
+lemma gammoidIndepMatroid_indep_iff (T I : Set α) [G.Finite] :
+    (G.gammoidIndepMatroid T).Indep I ↔ G.GammoidIndep T I := by
+  simp only [gammoidIndepMatroid, IndepMatroid.ofFinite_indep]
 
 variable (G) in
 /-- Strict gammoid matroid on `V(G)` (finite graph). -/
 def gammoid (T : Set α) [G.Finite] : Matroid α :=
   (Graph.gammoidIndepMatroid (G := G) T).matroid
+
+variable (G) in
+/-- The ground set of the strict gammoid `G.gammoid T` is `V(G)`. -/
+@[simp]
+lemma gammoid_E (T : Set α) [G.Finite] :
+    (G.gammoid T).E = V(G) := by
+  simp only [gammoid, IndepMatroid.matroid_E, gammoidIndepMatroid_E]
+
+variable (G) in
+/-- Independence in the strict gammoid `G.gammoid T` is `G.GammoidIndep T`. -/
+@[simp]
+lemma gammoid_indep_iff (T I : Set α) [G.Finite] :
+    (G.gammoid T).Indep I ↔ G.GammoidIndep T I := by
+  simp only [gammoid, IndepMatroid.matroid_Indep, gammoidIndepMatroid_indep_iff]
+
+/-- The strict gammoid of a finite graph is a finite matroid. -/
+instance gammoid_finite (G : Graph α β) (T : Set α) [G.Finite] : (G.gammoid T).Finite :=
+  ⟨by rw [gammoid_E]; exact G.vertexSet_finite⟩
 
 end Graph

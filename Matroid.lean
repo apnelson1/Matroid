@@ -80,7 +80,7 @@ public import Matroid.GraphTheory.Graph.Connected.Component
 public import Matroid.GraphTheory.Graph.Connected.Construction
 public import Matroid.GraphTheory.Graph.Connected.Defs
 public import Matroid.GraphTheory.Graph.Connected.Ear
--- public import Matroid.GraphTheory.Graph.Connected.Gammoid
+public import Matroid.GraphTheory.Graph.Connected.Gammoid
 public import Matroid.GraphTheory.Graph.Connected.LineGraph
 public import Matroid.GraphTheory.Graph.Connected.Menger
 public import Matroid.GraphTheory.Graph.Connected.Minor
