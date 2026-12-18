@@ -81,11 +81,11 @@ lemma banana_degree_right (hab : a ≠ b) (F : Set α) : (banana a b F).degree b
 
 lemma union_incFun_eq (hdj : Disjoint E(G) E(H)) : (G ∪ H).incFun = G.incFun + H.incFun := by
   ext e x
-  rw [Pi.add_apply, Finsupp.add_apply]
+  rw [Pi.add_apply, add_apply]
   by_cases heG : e ∈ E(G)
   · rw [incFun_eq_of_le (Graph.left_le_union G H) heG, Nat.left_eq_add, incFun_vertex_eq_zero_iff]
     exact fun h ↦ hdj.notMem_of_mem_right h.edge_mem heG
-  rw [incFun_eq_zero_of_notMem heG, Finsupp.coe_zero, Pi.zero_apply, zero_add]
+  rw [incFun_eq_zero_of_notMem heG, FunLike.coe_zero, Pi.zero_apply, zero_add]
   by_cases heH : e ∈ E(H)
   · rw [incFun_eq_of_le (Compatible.of_disjoint_edgeSet hdj).right_le_union heH]
   rw [incFun_eq_zero_of_notMem (by simp [heH, heG]), incFun_eq_zero_of_notMem heH]

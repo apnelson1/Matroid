@@ -495,7 +495,7 @@ lemma multiApex_empty : (G.multiApex (∅ : Set γ)) = (G.map Sum.inl).edgeMap S
 lemma multiApex_preconnected_iff :
     (G.multiApex A).Preconnected ↔ ((G = ⊥ → A.Subsingleton) ∧ (A = ∅ → G.Preconnected)) := by
   obtain rfl | hne := eq_or_ne G ⊥
-  · simp [multiApex, Sum.inr_injective.subsingleton_image_iff]
+  · simp [multiApex, Sum.inr_injective.injOn.subsingleton_image_iff]
   obtain rfl | hA := A.eq_empty_or_nonempty
   · simp [preconnected_map_iff_of_injOn Sum.inl_injective.injOn]
   refine iff_of_true ?_ (by simp [hne, hA.ne_empty])

@@ -58,8 +58,7 @@ example (n : ℕ) : (Graph.singleEdge u v e).PreconnGE n := by simp
 @[simp]
 lemma singleEdge_connGE (hne : u ≠ v) (n : ℕ) : (Graph.singleEdge u v e).ConnGE n ↔ n ≤ 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ConnGE.anti_right h (by simp)⟩
-  obtain ⟨rfl, hlt⟩ := by simpa [encard_pair hne] using h.le_card
-  all_goals lia
+  simpa [hne.symm, encard_pair hne] using h.le_card
 
 @[simp]
 lemma banana_preconnected_iff : (banana u v F).Preconnected ↔ u = v ∨ F.Nonempty := by

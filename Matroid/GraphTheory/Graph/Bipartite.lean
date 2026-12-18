@@ -607,9 +607,9 @@ lemma completeBipartiteGraphOn_preconnected_iff :
     (completeBipartiteGraphOn A B).Preconnected ↔
       ((A = ∅ → B.Subsingleton) ∧ (B = ∅ → A.Subsingleton)) := by
   obtain rfl | hA := A.eq_empty_or_nonempty
-  · simp [Sum.inr_injective.subsingleton_image_iff]
+  · simp [Sum.inr_injective.injOn.subsingleton_image_iff]
   obtain rfl | hB := B.eq_empty_or_nonempty
-  · simp [Sum.inl_injective.subsingleton_image_iff]
+  · simp [Sum.inl_injective.injOn.subsingleton_image_iff]
   simp only [hA.ne_empty, IsEmpty.forall_iff, hB.ne_empty, and_self, iff_true]
   obtain ⟨a, ha⟩ := hA
   obtain ⟨b, hb⟩ := hB

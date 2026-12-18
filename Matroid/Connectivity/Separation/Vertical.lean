@@ -881,7 +881,7 @@ lemma Separation.IsTutteSeparation.isVerticalSeparation_of_girth (hP : P.IsTutte
   rw [not_nonspanning_iff] at hcon
   refine (hP.dep_of_spanning hcon).not_indep ?_
   rw [← P.eConn_eq j, hcon.eConn_eq, P.compl_eq] at hPgirth
-  refine indep_of_eRk_add_one_lt_girth <| by lia
+  exact indep_of_eRk_add_one_lt_girth hPgirth
 
 lemma Separation.IsTutteSeparation.isCyclicSeparation_of_girth (hP : P.IsTutteSeparation)
     (hPgirth : P.eConn + 1 < M✶.girth) : P.IsCyclicSeparation :=

@@ -84,8 +84,7 @@ lemma Menger'sTheorem_aux [G.Finite] {S T : Set α} (hS : S ⊆ V(G)) (hT : T �
       rw [← ENat.natCast_lt_natCast, hn']
       simp only [cast_zero, encard_pos]
       use R.Q, R.Q_mem
-    rw [Nat.sub_add_cancel (by lia), ← ENat.natCast_lt_natCast]
-    lia
+    rwa [Nat.sub_add_cancel (by lia), ← ENat.natCast_lt_natCast, hn']
   have hT' : T ∪ V(R.bQ2) ⊆ V(G) := by
     rw [R.bQ2_vertexSet]
     exact union_subset hT <| union_subset (hP'P.subset.trans hGP.vertexSet_subset)

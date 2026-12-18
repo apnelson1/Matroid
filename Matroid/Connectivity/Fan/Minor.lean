@@ -175,7 +175,7 @@ lemma IsFan.delete_head (hF : M.IsFan F b c) (h3 : 3 ≤ F.length)
     (h_pair : b = true → c = true → ¬ M✶.Parallel F[0] F[F.length - 1])
     (h4 : F.length = 4 → b = false → ¬ F[0] ∈ M✶.closure {F[1], F[2]} := by lia) :
     (M ＼ {F[0]}).IsFan F.tail (!b) c := by
-  simpa using (hF.dual.contract_head (by lia) (by simpa) (by simpa)).dual
+  simpa using (hF.dual.contract_head h3 (by simpa) (by simpa) (by simpa using h4)).dual
 
 lemma IsFan.remove_head (hF : M.IsFan F b c) (h3 : 3 ≤ F.length) {d : Bool}
     (h_init : b = d → ¬ (M.bDual !d).Parallel F[0] F[1])

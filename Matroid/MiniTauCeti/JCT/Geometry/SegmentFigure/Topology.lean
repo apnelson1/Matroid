@@ -68,7 +68,7 @@ theorem locallyConnectedSpace [T2Space V] (hS : IsSegmentFigure S) : LocallyConn
   infer_instance
 
 theorem finite_connectedComponents (hS : IsSegmentFigure S) : Finite (ConnectedComponents S) := by
-  choose r hr using ConnectedComponents.surjective_coe (α := S)
+  choose r hr using ConnectedComponents.surjective_coe (X := S)
   let := hS.finite_range_connectedComponentIn.to_subtype
   let f : ConnectedComponents S → range (_root_.connectedComponentIn S) := fun q ↦
     ⟨Subtype.val '' connectedComponent (r q), (r q).val, connectedComponentIn_eq_image (r q).prop⟩

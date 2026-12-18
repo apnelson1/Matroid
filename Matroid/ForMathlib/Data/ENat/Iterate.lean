@@ -31,6 +31,7 @@ lemma iterateDepth_apply_add_one (f : α → α) {P : α → Prop} {a : α} (ha 
     | zero => simp [ha] at hP
     | succ n =>
     · simp only [Nat.cast_add, Nat.cast_one, add_one_le_add_one_iff]
+      rw [Function.iterate_succ_apply] at hP
       refine sInf_le <| by simpa [ENat.natCast_inj]
   obtain he | hne := {i | P (f^[i] (f a))}.eq_empty_or_nonempty
   · simp [he]
@@ -57,7 +58,8 @@ lemma iterateDepth_eq_self_of_forall_apply_eq_add_one {f : α → α} (d : α �
       induction k generalizing a with
       | zero => simpa using hk
       | succ n IH =>
-      · apply IH
+      · rw [Function.iterate_succ_apply]
+        apply IH
         rw [hdf _ (by simp [hk]), Nat.cast_add, Nat.cast_one] at hk
         simpa using hk
   suffices ∀ k, d (f^[k] a) = 0 → d a ≤ k by simpa

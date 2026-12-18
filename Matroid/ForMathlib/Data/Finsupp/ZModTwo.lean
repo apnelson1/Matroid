@@ -57,7 +57,8 @@ lemma zmodTwoEquivFinsupp_symm_apply [DecidableEq α] (s : Finset α) :
 
 theorem support_add_zmodTwo (x y : α →₀ ZMod 2) :
     ((x + y).support : Set α) = (x.support : Set α) ∆ (y.support : Set α) := by
-  rw [← fun_support_eq, coe_add, Function.support_add_zmodTwo, fun_support_eq, fun_support_eq]
+  rw [← fun_support_eq, FunLike.coe_add, Function.support_add_zmodTwo, fun_support_eq,
+    fun_support_eq]
 
 def zmodTwoAddEquivFinset [DecidableEq α] : (α →₀ ZMod 2) ≃+ AsBoolRing (Finset α) where
   toEquiv := zmodTwoEquivFinsupp
